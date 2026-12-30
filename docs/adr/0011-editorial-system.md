@@ -26,7 +26,7 @@ Heatmap, relationship graph, before/after view, analysis view, kinetic typograph
 ## Addition of 2026-12-30: Pilot V2
 The user chose the proposed direction and ordered seven kinds of pictures. Built: spring heatmap, walked route, stock gauge, spotlight, collapse map, value panel, and the comparison of two springs.
 They exist only in cuts that ask for them, report through `Stage.probe`, and are compared with the database in `verify.py`. The first pilot keeps its script, staging, pictures and evidence.
-Six new proofs in `story/proof.py` support the new sentences. The originality thresholds are unchanged; three new proof names were given to existing or new event labels.
+Seven new proofs in `story/proof.py` support the new sentences. The originality thresholds are unchanged; three new proof names were given to existing or new event labels.
 Still not built: relationship graph, before/after view, kinetic typography, action sounds, planned silence, music.
 
 ## Compatibility impact
