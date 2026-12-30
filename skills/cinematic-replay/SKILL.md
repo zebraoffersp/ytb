@@ -1,19 +1,24 @@
 ---
 name: cinematic-replay
-description: "Replay a verified run as moving pictures without simulating. Use when working on backend/cinema/bundle.py or verify.py, or on replay.ts, view.ts, stage.ts, world.ts or viewer.ts."
+description: "Replay verified runs as moving pictures without simulating. Use when working on backend/cinema/bundle.py or verify.py, or on replay.ts, view.ts, stage.ts, world.ts or viewer.ts."
 ---
 
 # cinematic-replay
-Read ADR 0005 and ADR 0010 before editing; AGENTS.md is binding.
+Read ADR 0005, ADR 0010, ADR 0012 and ADR 0015 before editing; AGENTS.md is binding.
 
 ## Procedure
-1. Open the database through `RunStore` without `writable`. Export with `python -m cinema.bundle`; it refuses a run whose hashes do not match.
-2. Never run or import an engine rule to fill a gap. If the picture needs a value that is not stored, leave it out.
-3. Display time T equals the state after tick T. Keep the order of events; only their spacing inside the hour is staging.
-4. Interpolate position only between two stored tiles, and let a figure arrive when its own event happens. An effect needs a stored event.
-5. Make drawing depend only on the frame number: no clock, no random numbers.
-6. A new thing on screen needs a value in `Stage.probe` and a comparison in `verify.py`, which rebuilds it from the database.
-7. Free viewing: `npm.cmd --prefix frontend run dev`, then http://127.0.0.1:5173/replay.html (needs replay.json and cut.json in data/vs3).
+1. An episode is a manifest (spec/episode/episode_manifest.schema.json): runs with checksums, scenes, camera, overlays, sounds. Check it with `python -m episode.manifest --check <file>`. No episode data in shared code; a test looks for it.
+2. Open the database through `RunStore` without `writable`. Export with `python -m cinema.bundle`; it refuses a run whose hashes do not match.
+3. Never run or import an engine rule to fill a gap. If the picture needs a value that is not stored, leave it out.
+4. Display time T equals the state after tick T. Keep the order of events; only their spacing inside the hour is staging.
+5. Interpolate position only between two stored tiles of one run, and let a figure arrive when its own event happens. An effect needs a stored event.
+6. Make drawing depend only on the frame number: no clock, no random numbers.
+7. A new thing on screen needs a value in `Stage.probe` and a comparison in `verify.py`, which rebuilds it from the database.
+8. Free viewing: `npm.cmd --prefix frontend run dev`, then http://127.0.0.1:5173/replay.html (needs replay.json and cut.json in data/vs3).
+
+## State
+Built: one run per episode (manifest v1). ADR 0015 step 1, several runs with one world per scene, is approved but **not built** yet: v1 refuses a second run. Split screen and comparison panels (steps 2 and 3) are proposed only.
+Until then never fake a comparison by joining videos or typing numbers of another run into a label.
 
 ## Exit gate
 All ticks and all frames match the database. The test that damages the data must fail the check. The database checksum is unchanged.

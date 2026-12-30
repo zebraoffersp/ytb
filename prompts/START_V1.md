@@ -1,3 +1,5 @@
+> Record: this prompt started M0 on the bare specification. M0 is long done. For new work use prompts/NEXT_MILESTONE.md and the state table in AGENTS.md.
+
 # Copy this prompt into Codex or Claude Code
 You are the lead engineer for Project Genesis V1. Work in the current extracted repository. This is a spec-only handoff. Read README.md, AGENTS.md, CLAUDE.md, docs/01-ARCHITECTURE.md, docs/08-ROADMAP.md, docs/09-WINDOWS.md, spec/* and relevant repo-local skills. 
 Implement M0 only now:

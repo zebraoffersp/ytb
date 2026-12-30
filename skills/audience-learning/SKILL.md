@@ -14,4 +14,4 @@ Schema: spec/editorial/audience_data.schema.json; empty form: production/episode
 5. Data may change how a true story is told, never what happened.
 
 ## State
-No channel data exists. The structure is ready and unused.
+No channel data exists. The structure is ready and unused. **Not built:** anything that reads or draws the data.

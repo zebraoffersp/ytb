@@ -1,0 +1,375 @@
+{
+ "format": "genesis-skill-manifest-v1",
+ "about": "State of every skill and ADR. Checked by tools/check_skills.py. process: work of a person, no code of its own.",
+ "count": 26,
+ "skills": {
+  "api-dashboard": {
+   "version": "1.1",
+   "state": "partly_implemented",
+   "adrs": [],
+   "code": [
+    "backend/app/main.py",
+    "backend/app/api/health.py",
+    "frontend/src/App.tsx"
+   ],
+   "not_built": [
+    "run control, data endpoints, inspector and dashboard (M4)"
+   ]
+  },
+  "audience-learning": {
+   "version": "1.1",
+   "state": "partly_implemented",
+   "adrs": [],
+   "code": [
+    "spec/editorial/audience_data.schema.json"
+   ],
+   "not_built": [
+    "reading of any channel data; none exists"
+   ]
+  },
+  "audience-retention": {
+   "version": "1.0",
+   "state": "process",
+   "adrs": [],
+   "code": [],
+   "not_built": []
+  },
+  "character-behavior": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [],
+   "code": [
+    "backend/genesis/behavior.py",
+    "backend/genesis/policy.py"
+   ],
+   "not_built": []
+  },
+  "cinematic-replay": {
+   "version": "1.1",
+   "state": "partly_implemented",
+   "adrs": [
+    "0005",
+    "0010",
+    "0012",
+    "0015"
+   ],
+   "code": [
+    "backend/cinema/bundle.py",
+    "backend/cinema/verify.py",
+    "backend/episode/loader.py",
+    "frontend/src/cinema/stage.ts"
+   ],
+   "not_built": [
+    "several runs in one episode (ADR 0015 step 1, approved)",
+    "split screen and comparison panels (proposed)"
+   ]
+  },
+  "economy": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [],
+   "code": [
+    "backend/genesis/economy.py"
+   ],
+   "not_built": []
+  },
+  "editorial-direction": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [],
+   "code": [
+    "backend/editorial/review.py"
+   ],
+   "not_built": []
+  },
+  "episode-originality": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [
+    "0011",
+    "0014"
+   ],
+   "code": [
+    "backend/editorial/originality.py",
+    "backend/editorial/meaning.py"
+   ],
+   "not_built": []
+  },
+  "episode-quality-gate": {
+   "version": "1.0",
+   "state": "implemented",
+   "adrs": [
+    "0010",
+    "0011"
+   ],
+   "code": [
+    "backend/cinema/gate.py",
+    "backend/editorial/review.py"
+   ],
+   "not_built": []
+  },
+  "event-recorder": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [],
+   "code": [
+    "backend/app/persistence/store.py",
+    "backend/app/persistence/migrations.py"
+   ],
+   "not_built": []
+  },
+  "evidence-visualization": {
+   "version": "1.1",
+   "state": "partly_implemented",
+   "adrs": [
+    "0015"
+   ],
+   "code": [
+    "frontend/src/cinema/world.ts",
+    "frontend/src/cinema/hud.ts"
+   ],
+   "not_built": [
+    "relationship graph, before/after, kinetic typography",
+    "several worlds in one episode (approved)",
+    "two worlds in one picture, comparison panels (proposed)"
+   ]
+  },
+  "experiment-design": {
+   "version": "1.0",
+   "state": "partly_implemented",
+   "adrs": [
+    "0013"
+   ],
+   "code": [
+    "backend/experiments/ep002.py",
+    "backend/experiments/analyse.py"
+   ],
+   "not_built": [
+    "a runner for any protocol"
+   ]
+  },
+  "hybrid-ai": {
+   "version": "1.1",
+   "state": "approved_not_implemented",
+   "adrs": [
+    "0003"
+   ],
+   "code": [],
+   "not_built": [
+    "adapter, journal, budget and model calls (M3)"
+   ]
+  },
+  "quality-gate": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [],
+   "code": [
+    "tools/check_package.py",
+    "tools/check_skills.py",
+    "backend/tests"
+   ],
+   "not_built": []
+  },
+  "series-continuity": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [],
+   "code": [
+    "production/series.json",
+    "backend/editorial/review.py"
+   ],
+   "not_built": []
+  },
+  "social-memory": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [],
+   "code": [
+    "backend/genesis/social.py"
+   ],
+   "not_built": []
+  },
+  "sound-design": {
+   "version": "1.0",
+   "state": "partly_implemented",
+   "adrs": [
+    "0010"
+   ],
+   "code": [
+    "backend/cinema/sound.py"
+   ],
+   "not_built": [
+    "transition sounds",
+    "music"
+   ]
+  },
+  "story-export": {
+   "version": "1.1",
+   "state": "partly_implemented",
+   "adrs": [
+    "0008",
+    "0009"
+   ],
+   "code": [
+    "backend/story/report.py",
+    "backend/story/narrative.py"
+   ],
+   "not_built": [
+    "genesis-export-v1 bundle and genesis.cli export (M5)"
+   ]
+  },
+  "storytelling": {
+   "version": "1.0",
+   "state": "implemented",
+   "adrs": [
+    "0009",
+    "0012"
+   ],
+   "code": [
+    "backend/story/narrative.py",
+    "backend/story/proof.py"
+   ],
+   "not_built": []
+  },
+  "video-composer": {
+   "version": "1.1",
+   "state": "partly_implemented",
+   "adrs": [
+    "0009",
+    "0010",
+    "0012",
+    "0015"
+   ],
+   "code": [
+    "backend/cinema/cut.py",
+    "backend/cinema/compose.py",
+    "backend/cinema/produce.py"
+   ],
+   "not_built": [
+    "several runs and up to 180 s (ADR 0015 step 1, approved)"
+   ]
+  },
+  "visual-identity": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [
+    "0010"
+   ],
+   "code": [
+    "frontend/src/cinema/art.ts",
+    "frontend/src/cinema/hud.ts",
+    "production/series.json"
+   ],
+   "not_built": []
+  },
+  "voice-direction": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [
+    "0003",
+    "0010"
+   ],
+   "code": [
+    "backend/cinema/voice.py"
+   ],
+   "not_built": []
+  },
+  "windows-dev": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [],
+   "code": [
+    "scripts",
+    "README.md"
+   ],
+   "not_built": []
+  },
+  "world-simulation": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [
+    "0013"
+   ],
+   "code": [
+    "backend/genesis/engine.py",
+    "backend/genesis/world.py"
+   ],
+   "not_built": []
+  },
+  "youtube-compliance": {
+   "version": "1.1",
+   "state": "implemented",
+   "adrs": [],
+   "code": [
+    "docs/YOUTUBE_COMPLIANCE.md",
+    "spec/editorial/compliance.schema.json"
+   ],
+   "not_built": []
+  },
+  "youtube-packaging": {
+   "version": "1.0",
+   "state": "partly_implemented",
+   "adrs": [],
+   "code": [
+    "backend/episode/manifest.py"
+   ],
+   "not_built": [
+    "tool or schema for description, chapters and pinned comment",
+    "uploading, on purpose"
+   ]
+  }
+ },
+ "adrs": {
+  "0001": {
+   "state": "implemented"
+  },
+  "0002": {
+   "state": "implemented"
+  },
+  "0003": {
+   "state": "approved_not_implemented",
+   "note": "belongs to M3; no adapter code exists"
+  },
+  "0004": {
+   "state": "implemented"
+  },
+  "0005": {
+   "state": "implemented"
+  },
+  "0006": {
+   "state": "implemented"
+  },
+  "0007": {
+   "state": "implemented"
+  },
+  "0008": {
+   "state": "implemented"
+  },
+  "0009": {
+   "state": "implemented"
+  },
+  "0010": {
+   "state": "implemented"
+  },
+  "0011": {
+   "state": "partly_implemented",
+   "note": "relationship graph, before/after view, kinetic typography, transition sounds and music are not built; its status line leaves the second and third additions unapproved, although the user ordered both"
+  },
+  "0012": {
+   "state": "partly_implemented",
+   "note": "steps VS4a and VS4b are built; step VS4c (several runs) continues as ADR 0015"
+  },
+  "0013": {
+   "state": "implemented"
+  },
+  "0014": {
+   "state": "implemented",
+   "note": "advisory only; it changes no verdict"
+  },
+  "0015": {
+   "state": "approved_not_implemented",
+   "approval": "step 1, by the user, 2026-12-30, message for VS4.4; the ADR text is updated with that milestone",
+   "note": "steps 2 to 4 are proposed, not approved"
+  }
+ }
+}

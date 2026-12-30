@@ -1,0 +1,13 @@
+STRUCTURE FAIL: 2 problems in 24 skills
+  AGENTS.md: artifacts/evidence/Mx/report.md does not exist
+  skills/manifest.json does not exist
+CONTENT FAIL: 9 problems in 24 skills
+  visual-identity: data of one episode in a rule: '083' in '2. Looks follow the resident ID through `pick`. The cast has fixed col'
+  voice-direction: data of one episode in a rule: '083' in '- Read 083 as "zero eight three". Do not change, add or drop a word.'
+  voice-direction: fixed date in a rule: '- Voices of category `premade` are refused: the provider ends them on '
+  voice-direction: data of one episode in a rule: 'EP001' in 'All sentences of the locked script (31 in EP001), words equal to the s'
+  same sentence in api-dashboard, character-behavior, economy, event-recorder, hybrid-ai, quality-gate, social-memory, story-export, windows-dev, world-simulation: 'Use when working on the corresponding Genesis V1 component."'
+  same sentence in api-dashboard, character-behavior, economy, event-recorder, hybrid-ai, quality-gate, social-memory, story-export, windows-dev, world-simulation: 'Record commands and results under artifacts/evidence;'
+  AGENTS.md: out of date: 'specification at handoff'
+  AGENTS.md: out of date: 'not working code'
+  README.md: out of date: 'ADR 0015 mới là đề xuất'

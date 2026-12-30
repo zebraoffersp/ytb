@@ -18,16 +18,19 @@ Read skills/cinematic-replay and skills/visual-identity; their rules apply. Use 
 | Collapse map (`collapses`) | where it happened to everyone | built |
 | Value panel (`panel`) | two springs compared, or two or three totals | built |
 | Relationship graph | gifts, trades, trust over time | **not built** |
-| Before/after | two moments of one run, or two runs, clearly named | **not built** |
+| Before/after | two moments of one run, clearly named | **not built** |
+| Several worlds in one episode, one per scene | the same resident or hour under another policy | approved, **not built** (ADR 0015 step 1) |
+| Two worlds in one picture, comparison panels | the difference itself | proposed, **not built** (ADR 0015 steps 2 and 3) |
 | Kinetic typography, stressed words in subtitles | one number or word that matters | **not built** |
 
 ## Rules
 1. A picture must show what the sentence says, at that moment. No filler pictures.
 2. Move the camera for a reason in the story, never because some seconds have passed.
 3. One idea per picture; at most two numbers to read at once. It is a film, not a dashboard.
-4. A heatmap has one hue from low to high and a legend; load the dataviz guidance when it is available.
-5. Every new drawing reports its values through `Stage.probe` and is compared in `verify.py`.
-6. An untested idea is marked UNTESTED on screen and is never drawn as if it had happened.
+4. **Comparing runs:** same unit, same scale and axis range, same period, same population. Every picture and every number names its run and policy, in words and not by colour alone. Say what a number covers: one world, or all registered seeds; never both in one sentence. Show all seeds in registered order, not sorted by result. Two results side by side are not a cause.
+5. A heatmap has one hue from low to high and a legend; load the dataviz guidance when it is available.
+6. Every new drawing reports its values through `Stage.probe` and is compared in `verify.py`.
+7. An untested idea is marked UNTESTED on screen and is never drawn as if it had happened.
 
 ## Exit gate
 Check 1 of the technical gate covers the new view, and a damaged value makes it fail.
