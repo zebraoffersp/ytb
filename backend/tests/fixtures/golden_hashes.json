@@ -1,0 +1,38 @@
+{
+ "engine_version": "0.1.0-m1",
+ "source": "real runs of this engine; see docs/adr/0004",
+ "cases": [
+  {
+   "seed": 42,
+   "population": 100,
+   "ticks": 96,
+   "initial_state": "3df2fc21fc12a77b1c5fec62b28e6bfc5c85345a29a4c2114563e0255cf7181d",
+   "final_state": "49853cc806198b3828b6b8150c7c16185ef70e73d7206307cdaf0824fbb66de5",
+   "event_head": "662a69e69cc8cdd2673f4d663d2f922289f03ecc47d886cb936bfaecd923a7bb"
+  },
+  {
+   "seed": 7,
+   "population": 100,
+   "ticks": 96,
+   "initial_state": "6dca3b550220f57eed0298a516c54595408bb38b006b691525762d8c5794b337",
+   "final_state": "4976ac39b391c82b7fae83e6947ed9af4e885cbb615c915fcb187605ebc19e8a",
+   "event_head": "2b1c6ba4e2517e84014a7f08f04a1419132e24da52e4a7919de9da120a44267f"
+  },
+  {
+   "seed": 2026,
+   "population": 100,
+   "ticks": 96,
+   "initial_state": "cf91a93d565474e95eff1c34e9309ae654bdac2a2c3f61e1f8b7a70b23b5b7aa",
+   "final_state": "6e38a6eb4f16efc2c6dfdfdf32bf6f6e4acd93625c9bf1020b16185301674575",
+   "event_head": "db4b1994cf2c4f6ef412956047d9deb4ebaf6f837f6cbc866029c486f28b233e"
+  },
+  {
+   "seed": 42,
+   "population": 30,
+   "ticks": 96,
+   "initial_state": "1b84c851708bf528be3a5f59f0cbe02251e4fd7400a29e2b29d66d12eb082f09",
+   "final_state": "e38574c495f82833935e8d41cdfa5b05afa56be3803f6896e72743816d4fee14",
+   "event_head": "b7295b8fdc5ac6e5ba9ec805cbb901483704b0b189fd845508ab3ea8e7fa2852"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 # Canonical state V1
-M1 implements and freezes this exact layout; deviations require ADR, engine version bump and regenerated independently computed fixture. All arrays in order indicated; avoid float and dynamic IDs. Strings UTF-8. Every hash uses canonical JSON in docs/02. State contains no run ID, model raw output or operational status.
+M1 implements and freezes this exact layout (spec/state.schema.json, ADR 0004); deviations require ADR, engine version bump and regenerated independently computed fixture. All arrays in order indicated; avoid float and dynamic IDs. Strings UTF-8. Every hash uses canonical JSON in docs/02. State contains no run ID, model raw output or operational status.
 
 ```text
 {

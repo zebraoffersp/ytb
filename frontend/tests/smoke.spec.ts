@@ -4,7 +4,7 @@ test("built page reaches the real local API and starts PixiJS", async ({ page })
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  await expect(page.getByRole("status")).toHaveText("API: connected (engine 0.0.0-m0-scaffold)");
+  await expect(page.getByRole("status")).toHaveText(/^API: connected \(engine \d+\.\d+\.\d+.*\)$/);
   await expect(page.locator("canvas")).toHaveCount(1);
   await expect(page.locator("canvas")).toHaveAttribute("width", "640");
   expect(errors).toEqual([]);

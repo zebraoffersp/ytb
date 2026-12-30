@@ -1,5 +1,5 @@
 # Project Genesis V1 — Engineering handoff
-Version 1.0 | 2026-12-29 | Windows-first | M0 scaffold; simulation NOT implemented
+Version 1.0 | 2026-12-29 | Windows-first | M1 headless engine; no persistence, AI or dashboard yet
 
 ## Mục tiêu
 Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng luật mô phỏng, có kinh tế hàng đổi hàng, ký ức, quan hệ xã hội và nhật ký sự kiện kiểm chứng được. Hệ thống tạo dữ liệu gốc cho Story Discovery V2, không làm video hoặc đăng YouTube trong V1.
@@ -9,10 +9,10 @@ Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng 
 2. Mở thư mục trong VS Code bằng Codex hoặc Claude Code. Kiểm tra Git, Python 3.12 x64, Node LTS, npm, dung lượng đĩa. Không cài hệ thống hoặc nâng cấp driver khi chưa xin phép.
 3. Copy nội dung prompts/START_V1.md vào chat agent. Yêu cầu chỉ triển khai M0 rồi M1 trước.
 4. Mở AGENTS.md, docs/01-ARCHITECTURE.md, docs/02-SIMULATION.md, docs/08-ROADMAP.md. Các skill là tài liệu quy trình nội bộ; AGENTS.md quy định cách gọi, không cần cài skill toàn cục.
-5. Dùng các lệnh trong mục "Trạng thái M0" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
+5. Dùng các lệnh trong mục "Trạng thái hiện tại (M1)" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
 6. Chỉ chuyển milestone sau khi xem artifacts/evidence/<milestone>/report.md và log test thật.
 
-## Trạng thái M0: lệnh đã chạy thật
+## Trạng thái hiện tại (M1): lệnh đã chạy thật
 Chạy từ thư mục gốc của repo, không cần quyền administrator. Cách này không cần chạy file `.ps1`:
 ```powershell
 py -0p                                          # tìm một bản Python 3.12 x64
@@ -30,13 +30,20 @@ npm.cmd --prefix frontend run smoke             # cần Edge và cổng 8765, 51
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --workers 1 --app-dir backend
 npm.cmd --prefix frontend run dev               # ở cửa sổ thứ hai
 ```
+Chạy mô phỏng headless (kết quả in ra JSON; `--out` ghi dữ liệu từng tick vào một thư mục mới):
+```powershell
+.\.venv\Scripts\python.exe -m genesis.cli run --config spec\config.default.json --ticks 720
+.\.venv\Scripts\python.exe -m genesis.cli run --config spec\config.default.json --ticks 720 --population 30 --seed 7 --out data\pilot-30
+```
+Cùng seed, cấu hình và phiên bản engine luôn cho cùng `hashes`; phần `performance` thay đổi theo máy. Lưu vào database bằng `--db` thuộc M2.
+
 Nếu execution policy của máy cho phép chạy script, có thể dùng `scripts\bootstrap.ps1`, `scripts\test.ps1` và `scripts\dev.ps1` thay thế. Trên máy kiểm tra M0, policy mặc định chặn file `.ps1`. Dự án không tự đổi hoặc vượt policy này.
 
 Khác biệt so với docs/09-WINDOWS.md:
 - `py -3.12` chỉ nhận bản python.org. `bootstrap.ps1` tự tìm Python 3.12 qua `py -0p`, hoặc nhận `-Python <đường dẫn>`.
-- `genesis.cli` mới có `schema-check`. `run`, `verify`, `replay`, `export`, `benchmark` và `scripts\benchmark.ps1` trả mã lỗi 3 (NOT IMPLEMENTED).
+- `genesis.cli` mới có `schema-check` và `run` (chưa có `--db`). `verify`, `replay`, `export`, `benchmark` và `scripts\benchmark.ps1` trả mã lỗi 3 (NOT IMPLEMENTED).
 - UI chỉ hiện trạng thái kết nối API và canvas trống; API mới có `GET /api/v1/health`.
-- SHA256SUMS.txt là checksum của bộ bàn giao gốc, nên README.md và .gitignore không còn khớp sau M0.
+- SHA256SUMS.txt là checksum của bộ bàn giao gốc, nên các file đã sửa theo ADR không còn khớp. Lịch sử thay đổi nằm trong Git.
 
 ## Bản đồ tài liệu
 - AGENTS.md: luật bắt buộc cho agent; CLAUDE.md: điểm vào cho Claude.

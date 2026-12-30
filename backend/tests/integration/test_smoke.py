@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from genesis import cli
+from genesis import ENGINE_VERSION, cli
 
 
 def test_health_matches_contract():
@@ -13,7 +13,7 @@ def test_health_matches_contract():
     assert response.status_code == 200
     assert response.json() == {
         "status": "ok",
-        "engine_version": "0.0.0-m0-scaffold",
+        "engine_version": ENGINE_VERSION,
         "schema_version": 1,
         "active_run_id": None,
         "model_available": False,

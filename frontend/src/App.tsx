@@ -20,7 +20,7 @@ export function App() {
   return (
     <main>
       <h1>Project Genesis V1</h1>
-      <p>M0 scaffold. The simulation is not implemented, so there is no world data to show.</p>
+      <p>The dashboard is not implemented yet (planned for M4), so there is no world data to show.</p>
       <p role="status">
         API: {connection.state}
         {connection.state === "connected" && ` (engine ${connection.health.engine_version})`}
