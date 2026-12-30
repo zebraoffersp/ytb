@@ -143,6 +143,7 @@
    ],
    "code": [
     "backend/experiments/lock.py",
+    "tools/verify_archive.py",
     "backend/experiments/ep002.py",
     "backend/experiments/analyse.py"
    ],
@@ -384,8 +385,8 @@
    "note": "only step 1 is approved and nothing of it is built yet; steps 2 to 4 are proposed"
   },
   "0016": {
-   "state": "proposed",
-   "note": "the check exists in backend/experiments/lock.py and guards the closed record of EP002; format 2 waits for approval"
+   "state": "partly_implemented",
+   "note": "lock, start guard, gate and archive check are built and tested; the independent check of them is open and no experiment uses format 2 yet"
   }
  }
 }

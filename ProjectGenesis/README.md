@@ -11,7 +11,7 @@ Version 1.0 | 2026-12-30 | Windows-first | EP001 has narration and a finished vi
 | EP002, thí nghiệm cách chọn suối (ADR 0013, VS4.2) | đã chạy đủ 38 run, giả thuyết được hỗ trợ; báo cáo ở `artifacts/evidence/EP002-EXPERIMENT/experiment_report.md`. Chưa có kịch bản hay video |
 | EP002, brief biên tập (VS4.3) | đã duyệt: `production/episodes/EP002-one-rule/episode_brief.md` |
 | Pipeline cho nhiều thế giới trong một tập (ADR 0015) | bước 1 đã duyệt, chưa triển khai; các bước sau mới là đề xuất. VS4.4 tạm dừng ở bước sao lưu |
-| Xử lý review độc lập | `REVIEW.md` và `REVIEW_RESPONSE.md`; chờ review lại trước khi gộp. ADR 0016 (khóa thí nghiệm) là đề xuất |
+| Xử lý review độc lập | `REVIEW.md` và `REVIEW_RESPONSE.md`; ADR 0016 (khóa thí nghiệm) đã duyệt và đã làm; phần cuối chờ kiểm tra độc lập trước khi gộp |
 | Skill và hợp đồng agent (V1.1) | 26 skill, kiểm tra bằng `tools/check_skills.py`; báo cáo ở `artifacts/evidence/SKILLS-V1.1/report.md` |
 | M3, Cloud AI, dashboard | chưa bắt đầu |
 
@@ -84,6 +84,7 @@ Tập mới chỉ cần một file `manifest.json` (ADR 0012), không cần vi�
 .\.venv\Scripts\python.exe -m cinema.produce --manifest <manifest.json> --storyboard <storyboard.json> --out <thư mục mới> --draft
 .\.venv\Scripts\python.exe -m experiments.ep002 --plan                                      # chỉ in kế hoạch EP002, không chạy
 .\.venv\Scripts\python.exe -m experiments.lock --check artifacts\evidence\EP002-EXPERIMENT    # hồ sơ EP002 còn đúng bản đã khóa không
+.\.venv\Scripts\python.exe tools\verify_archive.py --databases    # và còn đúng bản đã commit không
 ```
 Trang replay đọc `replay.json` và `cut.json` trong `data/vs3`; chép hai file đó từ thư mục `work` của một lần sản xuất.
 Biên tập (ADR 0011): brief, so trùng lặp và Quality Gate V2. Không gửi gì ra ngoài:

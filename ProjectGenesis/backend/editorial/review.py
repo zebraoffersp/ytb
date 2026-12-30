@@ -98,6 +98,8 @@ def technical(production: Path | None, video: str | None, storyboard_sha: str) -
     checks, manifest = read(production / "quality_gate.json"), read(production / "replay_manifest.json")
     problems = [f"{n}: {c['result']}" for n, c in checks["checks"].items() if c["result"] == FAIL]
     waiting = [f"{n}: {c['result']}" for n, c in checks["checks"].items() if c["result"] not in (PASS, FAIL)]
+    if manifest.get("rendering") == "draft":
+        problems.append("the video is a draft; a release is rendered in exact mode")
     if manifest["storyboard_sha256"] != storyboard_sha:
         problems.append("the video was made from another storyboard")
     if video is None:

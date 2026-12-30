@@ -95,7 +95,7 @@ def speech(cut: dict, recorded: dict, speech_levels: list[float], bed: list[floa
     return faults, timing, {"sentences": rows, "ambience_lowered_db": round(lowered, 1), "speech_above_ambience_db": round(above, 1)}
 
 
-def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict], states: list[dict], out: Path, segments: Path, voice: Path | None, again: list[dict] | None, final: str) -> tuple[dict, dict, list[dict]]:
+def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict], states: list[dict], out: Path, segments: Path, voice: Path | None, again: list[dict] | None, final: str, draft: bool = False) -> tuple[dict, dict, list[dict]]:
     names = [compose.SILENT, compose.AMBIENT] + ([final] if voice else [])
     infos = {n: compose.probe(out / n) for n in names}
     faults = compose.picture_faults(out / compose.SILENT)
@@ -132,7 +132,7 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
         "6_no_broken_frames": _result(pictures, "Format, frame count, black, frozen, repeated and empty frames; the last 0.7 s fade out on purpose"),
         "7_consistent_look": _result([p for p in drawn if "drawn" in p], "One figure per resident ID and one drawing rule per tile for the whole run; looks are also covered by unit tests"),
         "8_simulation_disclosed": _result([f"frame {f['frame']}: no notice" for f in frames if f["hud"]["disclosure"] != "COMPUTER SIMULATION"], "The notice is visible in every frame; the narration says 'simulated island'"),
-        "9_can_be_rendered_again": _result([f"frame {a['frame']} differs" for a, b in zip(frames, again) if a["png_sha256"] != b["png_sha256"]] + ([] if len(again) == len(frames) else ["another number of frames"]), "A second full render gave the same picture hashes") if again else {"result": BLOCKED, "note": "No second render was made", "problems": [], "problem_count": 0},
+        "9_can_be_rendered_again": _result([f"frame {a['frame']} differs" for a, b in zip(frames, again) if a["png_sha256"] != b["png_sha256"]] + ([] if len(again) == len(frames) else ["another number of frames"]), "A second full render gave the same picture hashes") if again and not draft else {"result": BLOCKED, "note": "Draft on the graphics card: a preview, not a release" if draft else "No second render was made", "problems": [], "problem_count": 0},
     }  # fmt: skip
     results = {c["result"] for c in checks.values()}
     overall = FAIL if FAIL in results else BLOCKED if BLOCKED in results else PASS

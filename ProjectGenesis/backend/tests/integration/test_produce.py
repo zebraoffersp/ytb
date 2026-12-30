@@ -43,6 +43,23 @@ def test_the_sources_are_what_is_loaded_and_what_the_page_is_built_from():
     assert not {p for p in listed if "shots_" in p or "resident_" in p or "/tests/" in p or "App.tsx" in p or p.endswith(("ep002.py", "analyse.py"))}
 
 
+def test_a_draft_proves_nothing_about_rendering_again(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["produce", "--manifest", "x.json", "--storyboard", "x.json", "--out", "x", "--draft", "--check-again"])
+    with pytest.raises(SystemExit) as caught:
+        produce.main()
+    assert caught.value.code == 2 and "--draft is a preview" in capsys.readouterr().err
+
+
+def test_a_draft_is_not_a_release(tmp_path):
+    from editorial import review
+
+    checks = {"checks": {"9_can_be_rendered_again": {"result": "PASS"}}}
+    (tmp_path / "quality_gate.json").write_text(json.dumps(checks), encoding="utf-8")
+    for rendering, result in (({}, "PASS"), ({"rendering": "exact"}, "PASS"), ({"rendering": "draft"}, "FAIL")):  # older records do not say it
+        (tmp_path / "replay_manifest.json").write_text(json.dumps({"storyboard_sha256": "b", "files": [{"sha256": "v"}]} | rendering), encoding="utf-8")
+        assert review.technical(tmp_path, "v", "b")["result"] == result
+
+
 def _render(folder: Path, out: Path, *options: str) -> subprocess.CompletedProcess:
     return subprocess.run(["node", "scripts/render.mjs", "--out", str(out), "--port", "5197", "--gpu", *options], cwd=ROOT / "frontend", env=os.environ | {"GENESIS_REPLAY_DIR": str(folder)}, capture_output=True, text=True, encoding="utf-8", timeout=120)
 

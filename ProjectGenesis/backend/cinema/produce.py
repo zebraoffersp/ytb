@@ -95,6 +95,8 @@ def main() -> int:
     parser.add_argument("--check-again", action="store_true", help="render everything twice and compare")
     parser.add_argument("--draft", action="store_true", help="draw on the graphics card: fast, but a second render may differ in a few pixels")
     args = parser.parse_args()
+    if args.draft and args.check_again:
+        parser.error("--draft is a preview: its pictures may differ from one render to the next, so it can not show that the video can be made again")
     if bool(args.staging) != bool(args.database):
         parser.error("--staging and --database belong together")
     if args.manifest:
@@ -165,7 +167,7 @@ def main() -> int:
     frames, shown = verify.read_lines(work / "a" / "frames.ndjson"), verify.read_lines(work / "s" / "states.ndjson")
     thumbnail = json.loads((work / "s" / "thumbnail_probe.json").read_text(encoding="utf-8"))
     truth = verify.Truth(database, storyboard["run_id"], {f["hud"]["seq"] for f in frames} | {thumbnail["hud"]["seq"]})
-    result, measured, mapping = gate.run(truth=truth, bundle=bundle, cut=cut, storyboard=storyboard, frames=frames, states=shown, out=out, segments=segments, voice=args.voice, again=again, final=final)
+    result, measured, mapping = gate.run(truth=truth, bundle=bundle, cut=cut, storyboard=storyboard, frames=frames, states=shown, out=out, segments=segments, voice=args.voice, again=again, final=final, draft=args.draft)
     result["thumbnail"] = check_thumbnail(truth, cut, thumbnail, getattr(staging, "CLAIMS", FROZEN_CLAIMS))
     if result["thumbnail"]["result"] == gate.FAIL:
         result["overall"] = gate.FAIL
@@ -187,7 +189,7 @@ def main() -> int:
         "cut_sha256": bundling.sha256(work / "cut.json"), "frames": cut["frames"], "fps": cut["fps"], "seconds": round(cut["seconds"], 3), "narration": recorded and {k: recorded[k] for k in ("provider", "model", "voice")} or "BLOCKED: not recorded",
         "command": f"python -m cinema.produce {options} --storyboard {args.storyboard.as_posix()} --out <new folder> --name {final}",
         **({"episode_manifest_sha256": bundling.sha256(args.manifest)} if args.manifest else {}), "cast_colours": cut.get("cast_colours") or json.loads((ROOT / "production" / "series.json").read_text(encoding="utf-8"))["cast_colours"],
-        "sources_version": 2, "sources": made_from, "files": _manifest(out, files)}), encoding="utf-8", newline="\n")  # fmt: skip
+        "rendering": "draft" if args.draft else "exact", "sources_version": 2, "sources": made_from, "files": _manifest(out, files)}), encoding="utf-8", newline="\n")  # fmt: skip
     print(gate.markdown(result))
     for name, check in result["checks"].items():
         for problem in check["problems"]:

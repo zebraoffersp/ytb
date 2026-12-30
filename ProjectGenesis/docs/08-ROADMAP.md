@@ -17,6 +17,11 @@
 | M5 days 23–30 | export, soak, verification, user review | T19,T22, benchmark gates, story potential check, clean start docs |
 
 Strict dependency M0 -> M1 -> M2 -> VS1 -> VS2 -> VS3 -> M3 -> M4 -> M5 (ADR 0006, ADR 0010). M0 can include test scaffolds but not implement simulation. At each gate stop; ask user whether to proceed. If failed, fix only current scope. No hardware purchase required by default.
+## Technical debt
+| Level | Fault | Rule |
+|---|---|---|
+| P1 | `ambience_ducked.wav` ends early by chance (FFmpeg `sidechaincompress`): up to 37,184 samples, 0.77 s, in 40 repeats. The last part of the finished video then differs too, after the narration has ended. The approved EP001 is not affected (`artifacts/evidence/REVIEW-REMEDIATION/ducked_effect.txt`) | Before any sound of EP002: fixed length and number of samples, with a regression test. EP001 is not made again |
+
 ## Definition of done
 A fresh operator can bootstrap on Windows, execute headless seeded run, reproduce final hashes with evidence, recover and inspect individual events, launch dashboard, export verified bundle. No paid keys needed. Hybrid optional but validated fake adapter/replay. No V2 features. Do not claim YouTube results.
 ## ADR template
