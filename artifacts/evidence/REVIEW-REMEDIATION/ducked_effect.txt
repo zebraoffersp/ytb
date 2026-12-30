@@ -1,0 +1,9 @@
+bed 5386560 frames; lengths in 40 repeats: [5349376, 5365760, 5369856, 5378048, 5382144, 5386240, 5386560]
+narration 5386560 frames; approved video 5387264 samples of sound, mono, 48 kHz
+ducked 5349376: sound 5387264 samples, 34494 samples differ, first at 111.404 s, largest difference 746 of 32767; same file as approved: False
+ducked 5365760: sound 5387264 samples, 17789 samples differ, first at 111.746 s, largest difference 393 of 32767; same file as approved: False
+ducked 5369856: sound 5387264 samples, 13536 samples differ, first at 111.832 s, largest difference 261 of 32767; same file as approved: False
+ducked 5378048: sound 5387264 samples, 4490 samples differ, first at 112.025 s, largest difference 77 of 32767; same file as approved: False
+ducked 5382144: sound 5387264 samples, 374 samples differ, first at 112.108 s, largest difference 4 of 32767; same file as approved: False
+ducked 5386240: sound 5387264 samples, 0 samples differ; same file as approved: True
+ducked 5386560: sound 5387264 samples, 0 samples differ; same file as approved: True

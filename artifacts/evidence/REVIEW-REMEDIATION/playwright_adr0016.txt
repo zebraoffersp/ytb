@@ -1,0 +1,60 @@
+
+> project-genesis-frontend@0.0.0 build
+> tsc --noEmit && vite build
+
+[36mvite v8.4.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 781 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      0.51 kB │ gzip:  0.31 kB
+dist/replay.html                                     1.65 kB │ gzip:  0.66 kB
+dist/assets/inter-latin-500-normal-Blzu4CY6.woff2   23.92 kB
+dist/assets/inter-latin-600-normal-Wun7TJiI.woff2   24.03 kB
+dist/assets/inter-latin-700-normal-BjA58v-Z.woff2   24.05 kB
+dist/assets/index-BNkltIPb.css                       0.16 kB │ gzip:  0.16 kB
+dist/assets/replay-DOfjRmwP.css                      2.38 kB │ gzip:  0.79 kB
+dist/assets/webworkerAll-DiCDo8rq.js                 0.05 kB │ gzip:  0.06 kB
+dist/assets/getTextureBatchBindGroup-CYierNSO.js     0.37 kB │ gzip:  0.27 kB
+dist/assets/getPo2TextureFromSource-Byn9vyse.js      0.46 kB │ gzip:  0.31 kB
+dist/assets/Filter-xNLSu0TO.js                       0.87 kB │ gzip:  0.46 kB
+dist/assets/canvasUtils-BxGEjlQ5.js                  5.84 kB │ gzip:  1.94 kB
+dist/assets/getTexelRangeBoxes-DQCKJIJf.js          11.50 kB │ gzip:  3.02 kB
+dist/assets/init-DLHg-uX0.js                        15.55 kB │ gzip:  4.77 kB
+dist/assets/CanvasRenderer-BWUn2Rot.js              17.36 kB │ gzip:  5.73 kB
+dist/assets/BatchableSprite-C_vZbCOD.js             19.83 kB │ gzip:  6.40 kB
+dist/assets/CanvasPool-CNUmwag9.js                  27.14 kB │ gzip:  8.85 kB
+dist/assets/browserAll-arnObTFU.js                  43.59 kB │ gzip: 11.27 kB
+dist/assets/RenderTargetSystem-Bht3DWZX.js          53.69 kB │ gzip: 14.70 kB
+dist/assets/WebGPURenderer-C27hTOtA.js              61.37 kB │ gzip: 17.60 kB
+dist/assets/Graphics-CIPsZ_Rh.js                    71.78 kB │ gzip: 22.88 kB
+dist/assets/WebGLRenderer-CaDJHf_V.js               76.69 kB │ gzip: 20.98 kB
+dist/assets/replay-DUkwA_gL.js                      82.73 kB │ gzip: 29.82 kB
+dist/assets/lib-CyQbevkx.js                        127.36 kB │ gzip: 39.58 kB
+dist/assets/index-DtbR2dMK.js                      218.70 kB │ gzip: 68.62 kB
+
+[32m✓ built in 159ms[39m
+
+> project-genesis-frontend@0.0.0 smoke
+> playwright test
+
+[WebServer] INFO:     Started server process [48668]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+
+Running 11 tests using 2 workers
+
+  ok  1 tests\smoke.spec.ts:3:1 › built page reaches the real local API and starts PixiJS (461ms)
+  ok  3 tests\smoke.spec.ts:13:1 › page reports disconnected when the API is unreachable (164ms)
+  ok  2 tests\cinema.spec.ts:43:1 › seek shows the stored state of a tick (927ms)
+  ok  4 tests\cinema.spec.ts:62:1 › play, pause and speed (979ms)
+  ok  5 tests\cinema.spec.ts:73:1 › track, zoom, pan and mark a spring (570ms)
+  ok  6 tests\cinema.spec.ts:98:1 › the episode plays inside the viewer (397ms)
+  ok  7 tests\cinema.spec.ts:104:1 › added layers show stored values (354ms)
+  ok  8 tests\cinema.spec.ts:120:1 › the large HUD shows the same values (339ms)
+  ok  9 tests\cinema.spec.ts:134:1 › the contextual HUD shows only what the scene asks for (4.3s)
+  ok 10 tests\cinema.spec.ts:151:1 › health of the followed resident in large type replaces the name (348ms)
+  ok 11 tests\cinema.spec.ts:160:1 › missing replay data is reported (144ms)
+
+  11 passed (13.3s)

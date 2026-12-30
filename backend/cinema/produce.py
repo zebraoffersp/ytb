@@ -8,8 +8,10 @@ import importlib
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -36,6 +38,36 @@ def _manifest(folder: Path, names: list[str]) -> list[dict]:
     return [{"path": n, "bytes": (folder / n).stat().st_size, "sha256": bundling.sha256(folder / n)} for n in names]
 
 
+def sources() -> list[dict]:
+    """Every file of this repository that takes part in making the video: the Python modules that are loaded, and what the replay page and its renderer are built from.
+
+    Modules that only other episodes use are not loaded, so they are not listed. Versions of Node, FFmpeg and Python are in render_log.json.
+    """
+    backend = ROOT / "backend"
+    loaded = {Path(f).resolve() for m in list(sys.modules.values()) if (f := getattr(m, "__file__", None))}
+    page = [*(FRONTEND / "src" / "cinema").glob("*.*"), *(FRONTEND / n for n in ("scripts/render.mjs", "replay.html", "vite.config.ts", "tsconfig.json", "package.json", "package-lock.json"))]
+    files = {f for f in loaded if f.is_relative_to(backend) and f.suffix == ".py" and "tests" not in f.parts} | set(page) | {ROOT / "production" / "series.json", backend / "requirements.lock"}
+    return [{"path": p.relative_to(ROOT).as_posix(), "sha256": bundling.sha256(p)} for p in sorted(files)]
+
+
+def video_name(value: str) -> str:
+    """A plain file name in the output folder that no other file of a production has."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,79}\.mp4", value) or value in (compose.SILENT, compose.AMBIENT):
+        raise argparse.ArgumentTypeError(f"{value!r} is not a name for the finished video: lower case letters, digits, _ and -, ending in .mp4")
+    return value
+
+
+def worker_count(value: str) -> int:
+    if not value.isdecimal() or not 1 <= int(value) <= 32:
+        raise argparse.ArgumentTypeError(f"{value!r} is not a number of workers from 1 to 32")
+    return int(value)
+
+
+def other_count(workers: int) -> int:
+    """For the second render: another number, so the result may not depend on how the frames were divided."""
+    return workers - 1 if workers > 1 else 2
+
+
 def _version(command: list[str]) -> str:
     return subprocess.run(command, capture_output=True, text=True, check=True).stdout.splitlines()[0]
 
@@ -58,10 +90,13 @@ def main() -> int:
     parser.add_argument("--storyboard", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--voice", type=Path, help="folder made by cinema.voice")
-    parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--name", type=video_name, help="file name of the finished video; default: <episode>_<revision>_final.mp4, or <staging>_final.mp4 without a manifest")
+    parser.add_argument("--workers", type=worker_count, default=6)
     parser.add_argument("--check-again", action="store_true", help="render everything twice and compare")
     parser.add_argument("--draft", action="store_true", help="draw on the graphics card: fast, but a second render may differ in a few pixels")
     args = parser.parse_args()
+    if args.draft and args.check_again:
+        parser.error("--draft is a preview: its pictures may differ from one render to the next, so it can not show that the video can be made again")
     if bool(args.staging) != bool(args.database):
         parser.error("--staging and --database belong together")
     if args.manifest:
@@ -73,14 +108,14 @@ def main() -> int:
         if args.voice:
             wanted = episode.manifest.voice and episode.manifest.voice.recording_sha256
             need(bundling.sha256(args.voice / "voice.json") == wanted, "the recording is not the one named in the manifest")
-        options = f"--manifest {args.manifest.as_posix()}"
+        options, final = f"--manifest {args.manifest.as_posix()}", args.name or video_name(f"{episode.manifest.episode_id}_{episode.manifest.revision}_final.mp4".lower())
     else:
         staging, database = importlib.import_module(f"cinema.{args.staging}"), args.database
-        options = f"--database {database.as_posix()} --staging {args.staging}"
+        options, final = f"--database {database.as_posix()} --staging {args.staging}", args.name or video_name(f"{args.staging}_final.mp4".lower())
     card = ["--gpu"] if args.draft else []
     out, work = args.out, args.out / "work"
     work.mkdir(parents=True)
-    log, began = [], time.perf_counter()
+    log, began, made_from = [], time.perf_counter(), sources()
 
     def step(name: str, start: float, **details) -> None:
         log.append({"step": name, "seconds": round(time.perf_counter() - start, 1)} | details)
@@ -112,8 +147,7 @@ def main() -> int:
     again = None
     if args.check_again:
         start = time.perf_counter()
-        # Another number of workers, so the result may not depend on how the frames were divided
-        _render(work, work / "b", 5199, "--video", "--workers", str(args.workers - 1), *card)
+        _render(work, work / "b", 5199, "--video", "--workers", str(other_count(args.workers)), *card)
         again = verify.read_lines(work / "b" / "frames.ndjson")
         step("second render", start)
 
@@ -124,7 +158,7 @@ def main() -> int:
     compose.mux(out / compose.SILENT, [ambience], out / compose.AMBIENT)
     if args.voice:
         spoken = compose.narration(cut, args.voice, out)
-        compose.mux(out / compose.SILENT, [spoken, compose.duck(ambience, spoken, out)], out / compose.PILOT)
+        compose.mux(out / compose.SILENT, [spoken, compose.duck(ambience, spoken, out)], out / final)
         shutil.copyfile(args.voice / "voice.json", out / "voice_config.json")
     compose.ffmpeg("-n", "-i", work / "s" / "thumbnail_1080.png", "-vf", "scale=1280:720:flags=lanczos", "-fflags", "+bitexact", out / "thumbnail.png")
     step("video files", start)
@@ -133,15 +167,15 @@ def main() -> int:
     frames, shown = verify.read_lines(work / "a" / "frames.ndjson"), verify.read_lines(work / "s" / "states.ndjson")
     thumbnail = json.loads((work / "s" / "thumbnail_probe.json").read_text(encoding="utf-8"))
     truth = verify.Truth(database, storyboard["run_id"], {f["hud"]["seq"] for f in frames} | {thumbnail["hud"]["seq"]})
-    result, measured, mapping = gate.run(truth=truth, bundle=bundle, cut=cut, storyboard=storyboard, frames=frames, states=shown, out=out, segments=segments, voice=args.voice, again=again)
+    result, measured, mapping = gate.run(truth=truth, bundle=bundle, cut=cut, storyboard=storyboard, frames=frames, states=shown, out=out, segments=segments, voice=args.voice, again=again, final=final, draft=args.draft)
     result["thumbnail"] = check_thumbnail(truth, cut, thumbnail, getattr(staging, "CLAIMS", FROZEN_CLAIMS))
     if result["thumbnail"]["result"] == gate.FAIL:
         result["overall"] = gate.FAIL
     need(bundling.sha256(database) == before, "the database file changed")
+    need(sources() == made_from, "a source file was changed while the video was made")
     step("quality gate", start)
 
     head = {"run_id": storyboard["run_id"], "database_sha256": before, "state_hash": bundle["state_hash"], "event_head_hash": bundle["event_head_hash"], "engine_version": bundle["engine_version"]}
-    sources = [p for f in ("backend/cinema", "frontend/src/cinema", "frontend/scripts") for p in sorted((ROOT / f).glob("*.*"))] + [FRONTEND / "replay.html", FRONTEND / "package-lock.json"]
     (out / "quality_gate.json").write_text(gate.dump(result), encoding="utf-8", newline="\n")
     (out / "quality_gate.md").write_text(gate.markdown(result), encoding="utf-8", newline="\n")
     (out / "measurements.json").write_text(gate.dump(measured), encoding="utf-8", newline="\n")
@@ -153,9 +187,9 @@ def main() -> int:
     files = sorted(p.name for p in out.iterdir() if p.is_file())
     (out / "replay_manifest.json").write_text(gate.dump({"format": "genesis-episode-v1", **head, "storyboard_sha256": bundling.sha256(args.storyboard), "replay_bundle_sha256": bundling.sha256(work / "replay.json"),
         "cut_sha256": bundling.sha256(work / "cut.json"), "frames": cut["frames"], "fps": cut["fps"], "seconds": round(cut["seconds"], 3), "narration": recorded and {k: recorded[k] for k in ("provider", "model", "voice")} or "BLOCKED: not recorded",
-        "command": f"python -m cinema.produce {options} --storyboard {args.storyboard.as_posix()} --out <new folder>",
+        "command": f"python -m cinema.produce {options} --storyboard {args.storyboard.as_posix()} --out <new folder> --name {final}",
         **({"episode_manifest_sha256": bundling.sha256(args.manifest)} if args.manifest else {}), "cast_colours": cut.get("cast_colours") or json.loads((ROOT / "production" / "series.json").read_text(encoding="utf-8"))["cast_colours"],
-        "sources": [{"path": p.relative_to(ROOT).as_posix(), "sha256": bundling.sha256(p)} for p in sources], "files": _manifest(out, files)}), encoding="utf-8", newline="\n")  # fmt: skip
+        "rendering": "draft" if args.draft else "exact", "sources_version": 2, "sources": made_from, "files": _manifest(out, files)}), encoding="utf-8", newline="\n")  # fmt: skip
     print(gate.markdown(result))
     for name, check in result["checks"].items():
         for problem in check["problems"]:

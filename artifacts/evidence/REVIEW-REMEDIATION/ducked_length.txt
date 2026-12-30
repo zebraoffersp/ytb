@@ -1,0 +1,6 @@
+bed: frames 5386560
+approved: frames 5386240 ; new: 5386560
+12 repeats, frames -> times: {5378048: 2, 5382144: 2, 5386240: 4, 5386560: 4} ; common part identical: True
+largest sample in the last 2000 frames of the approved file: 0
+sound of the final videos: samples 5387264 5387264 ; differing in the common part: 0 first at [] s of 56.117
+largest sample of the bed in its last 8512 frames (0.18 s, the longest missing end): 55 of 32767
