@@ -39,7 +39,9 @@ def value(row: dict, column: str):
 
 
 def _spread(values: list) -> dict:
-    return {"median": median(values), "min": min(values), "max": max(values)}
+    """Without a collapse there is no length of one: such seeds are counted, not replaced by a number."""
+    known = [v for v in values if v is not None]
+    return ({"median": median(known), "min": min(known), "max": max(known)} if known else {"median": None, "min": None, "max": None}) | ({"seeds_without_value": len(values) - len(known)} if len(known) < len(values) else {})
 
 
 def summary(runs: list[dict], seeds: list[int]) -> dict:
@@ -49,8 +51,9 @@ def summary(runs: list[dict], seeds: list[int]) -> dict:
     for c in COLUMNS:
         out[c] = {p: _spread([value(by[p, s], c) for s in seeds]) for p in "ABC"}
         for p in "BC":
-            gaps = [value(by[p, s], c) - value(by["A", s], c) for s in seeds]
-            out[c][f"{p} minus A"] = _spread(gaps) | {"seeds_lower": sum(g < 0 for g in gaps), "seeds_higher": sum(g > 0 for g in gaps)}
+            both = [(value(by[p, s], c), value(by["A", s], c)) for s in seeds]
+            gaps = [None if None in pair else pair[0] - pair[1] for pair in both]
+            out[c][f"{p} minus A"] = _spread(gaps) | {"seeds_lower": sum(g is not None and g < 0 for g in gaps), "seeds_higher": sum(g is not None and g > 0 for g in gaps)}
     return out
 
 

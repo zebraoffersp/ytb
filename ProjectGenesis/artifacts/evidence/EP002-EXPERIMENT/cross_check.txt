@@ -1,0 +1,3 @@
+runs whose residents, collapses and hours at zero agree: 39 of 39
+seeds with one identical start (text compared): 13 of 13
+archived runs of policy A give their stored hashes: [('balanced-p100-s42.db', True), ('balanced-p100-s7.db', True), ('balanced-p100-s2026.db', True)]

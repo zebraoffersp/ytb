@@ -1,5 +1,5 @@
 # ADR 0013: experiment on how residents choose water (EP002)
-Status: approved by the user on 2026-12-30. Running it needs a separate approval. No run of policy B or C exists, and none may be made before approval.
+Status: approved by the user on 2026-12-30, and run on the same day after a separate approval (VS4.2). Both comparisons: hypothesis supported. Results: `artifacts/evidence/EP002-EXPERIMENT/experiment_report.md`. The text below is as it was before the runs.
 On approval the rules below are committed first; that commit is the registration. The runs come after it.
 
 ## Question
