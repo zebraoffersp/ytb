@@ -4,7 +4,7 @@ description: "Record the approved English narration through the voice provider a
 ---
 
 # voice-direction
-Read ADR 0003, ADR 0010 item 9 and the approved narration before editing.
+Read ADR 0003, ADR 0010 item 9, docs/CHANNEL_IDENTITY.md and the approved narration before editing.
 
 ## Before any call
 1. Run `python -m cinema.voice --settings <file> --storyboard <file> --check`. It sends nothing. BLOCKED means: make the silent preview and report BLOCKED.
@@ -19,6 +19,10 @@ Read ADR 0003, ADR 0010 item 9 and the approved narration before editing.
 - Read 083 as "zero eight three". Do not change, add or drop a word.
 - Pause after "Emptied." and before the last sentence. Do not act sadness, fear or triumph; the residents have no recorded feelings.
 - Listen to every sentence before using it. Record a sentence again rather than editing words together.
+
+- One narrator for the whole series: write the chosen voice into production/series.json and keep it.
+- No voice for residents: the simulation has no dialogue.
+- Record only an approved script. A later change of words costs characters again.
 
 ## Exit gate
 28 sentences, words equal to the storyboard, no clipping, cut-off or overlap, finished video at most 120 s. Report characters used and cost from the ledger. Listening is a human step: mark it pending until the user has done it.

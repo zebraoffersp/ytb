@@ -1,0 +1,177 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "Approval": {
+   "additionalProperties": false,
+   "properties": {
+    "decision": {
+     "anyOf": [
+      {
+       "enum": [
+        "approved",
+        "rejected"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Decision"
+    },
+    "on": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "On"
+    },
+    "sha256": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Checksum of what was approved; a later change makes the approval invalid",
+     "title": "Sha256"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "title": "Approval",
+   "type": "object"
+  },
+  "Score": {
+   "additionalProperties": false,
+   "properties": {
+    "ai_review": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ai Review"
+    },
+    "human": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Human"
+    },
+    "basis": {
+     "minLength": 1,
+     "title": "Basis",
+     "type": "string"
+    }
+   },
+   "required": [
+    "basis"
+   ],
+   "title": "Score",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "What people decided, and scores. AI scores are advice; only human scores count towards the threshold.",
+ "properties": {
+  "episode_id": {
+   "pattern": "^EP\\d{3}$",
+   "title": "Episode Id",
+   "type": "string"
+  },
+  "production": {
+   "anyOf": [
+    {
+     "minLength": 1,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "description": "Folder with quality_gate.json and replay_manifest.json of the nine technical checks",
+   "title": "Production"
+  },
+  "thumbnail": {
+   "minLength": 1,
+   "title": "Thumbnail",
+   "type": "string"
+  },
+  "approvals": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Approval"
+   },
+   "propertyNames": {
+    "enum": [
+     "episode_brief",
+     "hook",
+     "editorial_value",
+     "script",
+     "storyboard",
+     "final_video",
+     "title_and_thumbnail",
+     "rights_and_policy"
+    ]
+   },
+   "title": "Approvals",
+   "type": "object"
+  },
+  "originality_accepted": {
+   "$ref": "#/$defs/Approval"
+  },
+  "scores": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Score"
+   },
+   "propertyNames": {
+    "enum": [
+     "originality",
+     "story",
+     "editorial_value",
+     "visual_storytelling",
+     "voice_and_sound",
+     "audience_retention",
+     "series_continuity"
+    ]
+   },
+   "title": "Scores",
+   "type": "object"
+  }
+ },
+ "required": [
+  "episode_id",
+  "thumbnail",
+  "approvals",
+  "scores"
+ ],
+ "title": "Review",
+ "type": "object"
+}

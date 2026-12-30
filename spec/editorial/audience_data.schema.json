@@ -1,0 +1,215 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "Metrics": {
+   "additionalProperties": false,
+   "properties": {
+    "views": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Views"
+    },
+    "impressions_ctr_percent": {
+     "anyOf": [
+      {
+       "maximum": 100,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Impressions Ctr Percent"
+    },
+    "average_view_duration_seconds": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Average View Duration Seconds"
+    },
+    "average_percentage_viewed": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Average Percentage Viewed"
+    },
+    "retention_curve": {
+     "anyOf": [
+      {
+       "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Position in the video and share still watching, both in percent",
+     "title": "Retention Curve"
+    },
+    "returning_viewers": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Returning Viewers"
+    },
+    "traffic_sources_percent": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "propertyNames": {
+        "minLength": 1
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Traffic Sources Percent"
+    },
+    "subscribers_gained": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Subscribers Gained"
+    },
+    "comments": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Comments"
+    },
+    "rpm_usd": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Rpm Usd"
+    }
+   },
+   "title": "Metrics",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "Numbers a person exported from YouTube Studio. Empty until a real video has real viewers.",
+ "properties": {
+  "episode_id": {
+   "pattern": "^EP\\d{3}$",
+   "title": "Episode Id",
+   "type": "string"
+  },
+  "source_file": {
+   "anyOf": [
+    {
+     "minLength": 1,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "description": "The unchanged export the numbers were read from",
+   "title": "Source File"
+  },
+  "period": {
+   "anyOf": [
+    {
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "format": "date",
+       "type": "string"
+      }
+     ],
+     "type": "array"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Period"
+  },
+  "metrics": {
+   "$ref": "#/$defs/Metrics"
+  }
+ },
+ "required": [
+  "episode_id"
+ ],
+ "title": "AudienceData",
+ "type": "object"
+}

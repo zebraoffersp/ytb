@@ -1,0 +1,91 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "Asset": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "minLength": 1,
+     "title": "Name",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "picture",
+      "font",
+      "sound",
+      "music",
+      "voice",
+      "text",
+      "footage"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "origin": {
+     "minLength": 1,
+     "title": "Origin",
+     "type": "string"
+    },
+    "license": {
+     "minLength": 1,
+     "title": "License",
+     "type": "string"
+    },
+    "license_source": {
+     "description": "File in this repository, or https address, where the licence was read",
+     "minLength": 1,
+     "title": "License Source",
+     "type": "string"
+    },
+    "commercial_use": {
+     "enum": [
+      "yes",
+      "no",
+      "unconfirmed"
+     ],
+     "title": "Commercial Use",
+     "type": "string"
+    },
+    "note": {
+     "default": "",
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "kind",
+    "origin",
+    "license",
+    "license_source",
+    "commercial_use"
+   ],
+   "title": "Asset",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "Everything that is seen or heard in the finished video.",
+ "properties": {
+  "episode_id": {
+   "pattern": "^EP\\d{3}$",
+   "title": "Episode Id",
+   "type": "string"
+  },
+  "assets": {
+   "items": {
+    "$ref": "#/$defs/Asset"
+   },
+   "minItems": 1,
+   "title": "Assets",
+   "type": "array"
+  }
+ },
+ "required": [
+  "episode_id",
+  "assets"
+ ],
+ "title": "Assets",
+ "type": "object"
+}

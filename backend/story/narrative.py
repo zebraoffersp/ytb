@@ -1,8 +1,9 @@
-"""Build the VS2 narration, storyboard and evidence map from checked templates (ADR 0009). No AI, audio or video.
+"""Build narration, storyboard and evidence map from checked templates (ADR 0009, 0011). No AI, audio or video.
 
-Usage: python -m story.narrative --dir data/vs1 --out <new folder>
+Usage: python -m story.narrative --dir data/vs1 --out <new folder> [--script resident_083_v2]
 """
 import argparse
+import importlib
 import json
 import re
 from pathlib import Path
@@ -11,6 +12,7 @@ from . import resident_083 as story
 from .beats import INFERRED, OBSERVED
 from .proof import RULES, Proof, ProofError, Run, need
 
+QUESTION = "QUESTION"  # an open question or untested idea; it claims nothing
 WORDS_PER_MINUTE = 145
 PAUSE = 1.0  # seconds after each scene
 MIN_SECONDS, MAX_SECONDS = 60, 120
@@ -74,8 +76,9 @@ def build_sentence(run: Run, sentence_id: str, sentence: tuple) -> dict:
     en, vi, classification, checks = sentence
     check_wording(en, vi)
     proof = prove(run, checks)
-    if classification == story.DRAMATIZED:
-        need(not checks, f"{sentence_id}: a dramatized line does not claim proof")
+    if classification in (story.DRAMATIZED, QUESTION):
+        need(not checks, f"{sentence_id}: a {classification} line does not claim proof")
+        need((classification == QUESTION) <= (en.endswith("?") and vi.endswith("?")), f"{sentence_id}: a QUESTION must be asked as one")
     else:
         need(bool(proof.evidence), f"{sentence_id}: no evidence")
         need((classification == INFERRED) == bool(proof.rules), f"{sentence_id}: a line is INFERRED exactly when it uses an engine rule")
@@ -125,6 +128,7 @@ def build_scene(run: Run, number: int, scene: dict) -> dict:
         "camera_direction": scene["camera"],
         "staging_classification": story.DRAMATIZED,
         "classifications": sorted({s["classification"] for s in sentences}),
+        **{k: scene[k] for k in ("view", "sound") if k in scene},
     }  # fmt: skip
 
 
@@ -150,7 +154,7 @@ def build(folder: Path) -> dict:
     people = {story.HERO, *story.MINOR, *(c[0] for c in story.CAST)}
     checks = [c for scene in story.SCENES for s in scene["sentences"] for c in s[3]]
     # Actions whose decision is recomputed
-    decided = {c[1] for c in checks if c[0] == "nearest"} | {c[3] for c in checks if c[0] == "redirected"}
+    decided = {c[1] for c in checks if c[0] in ("nearest", "nearest_not_fullest")} | {c[3] for c in checks if c[0] == "redirected"}
     run = Run(folder / story.DATABASE, story.RUN_ID, people, decided)
     scenes = [build_scene(run, n, s) for n, s in enumerate(story.SCENES, start=1)]
     seqs = sorted({q for s in scenes for q in s["event_seq"]["cited"]})
@@ -188,8 +192,8 @@ def measures(result: dict) -> dict:
         "spoken_words": spoken,
         "seconds_at_145_wpm_with_pauses": result["seconds"],
         "seconds_at_130_and_160_wpm_with_pauses": [round(spoken / w * 60 + PAUSE * len(result["scenes"]), 1) for w in (130, 160)],
-        "by_classification": {c: sum(s["classification"] == c for s in sentences) for c in (OBSERVED, INFERRED, story.DRAMATIZED)},
-        "factual_sentences_without_evidence": sum(not s["evidence"] and s["classification"] != story.DRAMATIZED for s in sentences),
+        "by_classification": {c: sum(s["classification"] == c for s in sentences) for c in (OBSERVED, INFERRED, story.DRAMATIZED, *([QUESTION] if any(s["classification"] == QUESTION for s in sentences) else []))},
+        "factual_sentences_without_evidence": sum(not s["evidence"] and s["classification"] not in (story.DRAMATIZED, QUESTION) for s in sentences),
         "evidence_items": sum(len(s["evidence"]) for s in sentences),
         "distinct_events": len(result["timeline"]),
         "longest_sentence_words": max(len(re.findall(r"[\w'-]+", s["en"])) for s in sentences),
@@ -202,7 +206,8 @@ def _table(head: list[str], rows: list[list]) -> str:
 
 
 def _narration(result: dict, language: str) -> str:
-    title = "# It Collapsed on a Spring" if language == "en" else "# Nó gục ngay trên một ô suối"
+    en, vi = getattr(story, "HEADING", ("It Collapsed on a Spring", "Nó gục ngay trên một ô suối"))
+    title = f"# {en if language == 'en' else vi}"
     note = (
         f"Narration draft. Computer simulation, run `{story.RUN_ID}`. About {result['seconds']:.0f} seconds at {WORDS_PER_MINUTE} words per minute, pauses included. Read 083 as \"zero eight three\"."
         if language == "en"
@@ -221,7 +226,7 @@ Hình ảnh, góc máy, ánh sáng và ngoại hình là dàn dựng, nên luôn
 """
     for s in result["scenes"]:
         t, place = s["simulation_ticks"], s["location"]
-        rows = [[x["sentence_id"], x["en"], x["vi"], x["classification"], ", ".join(str(e["event_seq"]) for e in x["evidence"]) or "không có (câu dẫn)"] for x in s["narration"]]
+        rows = [[x["sentence_id"], x["en"], x["vi"], x["classification"], ", ".join(str(e["event_seq"]) for e in x["evidence"]) or ("không có (câu hỏi)" if x["classification"] == QUESTION else "không có (câu dẫn)")] for x in s["narration"]]
         ground = {"water": "ô suối", "food": "ô đất màu"}.get(place["terrain_resource"], "ô đất khác")
         text += f"""
 ## Cảnh {s["scene"]}: {s["title"]} ({s["seconds"]} giây)
@@ -231,7 +236,7 @@ Hình ảnh, góc máy, ánh sáng và ngoại hình là dàn dựng, nên luôn
 - **Sự kiện chính:** event_seq {s["event_seq"]["focus"]}
 - **Hình ảnh (DRAMATIZED):** {s["visual_direction"]}
 - **Máy quay (DRAMATIZED):** {s["camera_direction"]}
-- **Chữ trên hình (OBSERVED):** {s["on_screen_text"]["en"]} / {s["on_screen_text"]["vi"]}
+{"".join(f"- **{n} (DRAMATIZED):** {s[k]}" + chr(10) for n, k in (("Góc nhìn", "view"), ("Âm thanh", "sound")) if k in s)}- **Chữ trên hình (OBSERVED):** {s["on_screen_text"]["en"]} / {s["on_screen_text"]["vi"]}
 
 {_table(["Câu", "Narration", "Bản dịch", "Phân loại", "event_seq"], rows)}
 """
@@ -294,7 +299,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="story.narrative")
     parser.add_argument("--dir", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--script", default="resident_083", help="module in backend/story that holds the templates")
     args = parser.parse_args()
+    global story
+    story = importlib.import_module(f"story.{args.script}")
     try:
         result = build(args.dir)
     except ProofError as exc:

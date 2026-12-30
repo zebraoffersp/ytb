@@ -1,0 +1,46 @@
+{
+ "episode_id": "EP001",
+ "assets": [
+  {
+   "name": "Island, residents, icons, charts, HUD",
+   "kind": "picture",
+   "origin": "Drawn by code of this project (frontend/src/cinema)",
+   "license": "Project's own work",
+   "license_source": "artifacts/evidence/VS3/asset_licenses.json",
+   "commercial_use": "yes"
+  },
+  {
+   "name": "Inter typeface",
+   "kind": "font",
+   "origin": "@fontsource/inter 6.0.1",
+   "license": "SIL Open Font License 1.1",
+   "license_source": "artifacts/evidence/VS3/asset_licenses.json",
+   "commercial_use": "yes"
+  },
+  {
+   "name": "ambience.wav, surf and wind",
+   "kind": "sound",
+   "origin": "Generated from noise by backend/cinema/compose.py",
+   "license": "Project's own work",
+   "license_source": "artifacts/evidence/VS3/asset_licenses.json",
+   "commercial_use": "yes"
+  },
+  {
+   "name": "Narration text",
+   "kind": "text",
+   "origin": "VS2 script, templates of this project",
+   "license": "Project's own work",
+   "license_source": "artifacts/evidence/VS3/asset_licenses.json",
+   "commercial_use": "yes"
+  },
+  {
+   "name": "Narration voice",
+   "kind": "voice",
+   "origin": "ElevenLabs, eleven_multilingual_v2; not recorded",
+   "license": "Depends on the plan of the account",
+   "license_source": "artifacts/evidence/VS3/audio/commercial_license_record.md",
+   "commercial_use": "unconfirmed",
+   "note": "Must be a paid plan at the time of recording"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "World": {
+   "additionalProperties": false,
+   "properties": {
+    "world_id": {
+     "minLength": 1,
+     "title": "World Id",
+     "type": "string"
+    },
+    "run_id": {
+     "minLength": 1,
+     "title": "Run Id",
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "main",
+      "other"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "scenario": {
+     "minLength": 1,
+     "title": "Scenario",
+     "type": "string"
+    },
+    "seed": {
+     "title": "Seed",
+     "type": "integer"
+    },
+    "engine_version": {
+     "minLength": 1,
+     "title": "Engine Version",
+     "type": "string"
+    },
+    "database_sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Database Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "world_id",
+    "run_id",
+    "role",
+    "scenario",
+    "seed",
+    "engine_version",
+    "database_sha256"
+   ],
+   "title": "World",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "format": {
+   "const": "genesis-series-v1",
+   "title": "Format",
+   "type": "string"
+  },
+  "name": {
+   "minLength": 1,
+   "title": "Name",
+   "type": "string"
+  },
+  "worlds": {
+   "items": {
+    "$ref": "#/$defs/World"
+   },
+   "minItems": 1,
+   "title": "Worlds",
+   "type": "array"
+  },
+  "cast_colours": {
+   "patternProperties": {
+    "^npc-\\d{3}$": {
+     "pattern": "^#[0-9a-f]{6}$",
+     "type": "string"
+    }
+   },
+   "title": "Cast Colours",
+   "type": "object"
+  },
+  "narrator_voice": {
+   "anyOf": [
+    {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "propertyNames": {
+      "enum": [
+       "provider",
+       "model",
+       "voice"
+      ]
+     },
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Narrator Voice"
+  },
+  "disclosure": {
+   "minLength": 1,
+   "title": "Disclosure",
+   "type": "string"
+  }
+ },
+ "required": [
+  "format",
+  "name",
+  "worlds",
+  "cast_colours",
+  "narrator_voice",
+  "disclosure"
+ ],
+ "title": "Series",
+ "type": "object"
+}

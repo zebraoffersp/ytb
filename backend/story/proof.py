@@ -14,6 +14,9 @@ from genesis.models import State
 from genesis.reducer import Projection
 
 
+DIAGNOSIS = Path(__file__).resolve().parents[2] / "artifacts" / "evidence" / "VS2" / "diagnosis" / "collapse_diagnosis.json"
+
+
 class ProofError(ValueError):
     """The stored run does not support a sentence."""
 
@@ -148,6 +151,14 @@ class Proof:
         self.cite(seq)
         self.rules.append("nearest_stocked_goal")
 
+    def _nearest_not_fullest(self, seq: int) -> None:
+        """When the NPC chose the nearest stocked tile, another tile of that resource held more."""
+        self._nearest(seq)
+        view = self.run.view(seq)
+        state, action = self.run.decisions[view["tick"]], view["action"]
+        most = max(state.stocks[t] for t, r in self.run.resources.items() if r == action["resource"])
+        need(state.stocks[action["target_tile"]] < most, f"event {seq}: the goal is the fullest tile as well")
+
     def _redirected(self, old_move: int, taken: int, new_action: int) -> None:
         """The NPC gave up a goal because it was empty: with one unit left there, the policy would have kept it."""
         old, last, new = (self.run.view(s) for s in (old_move, taken, new_action))
@@ -256,6 +267,14 @@ class Proof:
         self.slots[steps_slot] = ("number", steps)
         self.slots[units_slot] = ("number", sum(level[-1][1] for t, level in self.run.levels.items() if t in reached and self.run.resources[t] == resource))
         self.methods.append(f"Cộng tồn kho {resource} trên các ô cách {npc} tối đa {steps} bước đi, sau sự kiện cuối cùng của run.")
+
+    def _figure(self, slot: str, path: str, seq: int) -> None:
+        """A count over all residents of this run, from the VS2 diagnosis of the same stored run (ADR 0011)."""
+        self._run_ends(seq)
+        found = next((r for r in json.loads(DIAGNOSIS.read_text(encoding="utf-8"))["runs"] if r["run_id"] == self.run.run_id), None)
+        need(found is not None, "the diagnosis does not cover this run")
+        self.methods.append(f"{path} trong artifacts/evidence/VS2/diagnosis/collapse_diagnosis.json, cùng run_id; đếm trên cả run bằng story.diagnosis.")
+        self.slots[slot] = ("number", _path(found, path))
 
     def _run_ends(self, seq: int) -> None:
         self._fact(seq, "tick", self.run.last_tick)

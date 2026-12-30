@@ -1,1 +1,1 @@
-Read AGENTS.md and follow it as the project contract. Read the relevant skills/<name>/SKILL.md explicitly. Start with prompts/START_V1.md; do not implement every milestone in one turn.
+Read AGENTS.md and follow it as the project contract. Read the relevant skills/<name>/SKILL.md explicitly. Start with prompts/START_V1.md; do not implement every milestone in one turn. For any episode, title, script, picture, sound or publishing question read docs/EDITORIAL_RULES.md and docs/EPISODE_QUALITY_GATE.md first; the user approves, you do not.

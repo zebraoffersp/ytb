@@ -8,6 +8,7 @@ Read README and docs/08-ROADMAP first. This repository is a specification at han
 - All world mutations via validated actions during ordered ticks, invariants before atomic commit. User controls pause/step/speed and creation only; no live resource edit or invisible intervention.
 - Do not leak API keys, local paths, model prompts in public export; do not expose unauthenticated service outside loopback, or download/run a local model. Cloud AI (ADR 0003) is off by default; no provider call before M3, and none without a user-set budget. API keys only from environment variables.
 - Story discovery, narration text and storyboard drafts only in milestones VS1 and VS2 under the story rules of ADR 0006. Pictures, sound and video files only in VS3 under ADR 0010. No voice request without an approved provider and budget. No upload, publishing or monetization promises. No replacing specs/tests to manufacture PASS.
+- Editorial rules (ADR 0011, docs/EDITORIAL_RULES.md) bind every episode: brief first, one proven contribution of its own, classes OBSERVED / INFERRED / DRAMATIZED / QUESTION, originality check, and human approval of brief, hook, value, script, storyboard, video, title and rights. No final render or paid voice for an unapproved script. Never write an approval or human score the user did not give. Residents follow fixed rules: do not call them AI in titles or narration.
 - Read relevant skill below on every matching task; use exact documented paths. Skills are repo-local instructions, not assumed auto-discovered. Do not overwrite user files or reset Git; inspect status before edits.
 
 ## Skill routing
@@ -24,7 +25,16 @@ Read README and docs/08-ROADMAP first. This repository is a specification at han
 - visual-identity: original artwork, colours, HUD, charts
 - voice-direction: narration recording, provider approval
 - video-composer: staging, cut, FFmpeg, subtitles
-- episode-quality-gate: nine checks of a finished episode
+- episode-quality-gate: nine technical checks and Gate V2
+- editorial-direction: is this an episode; episode brief
+- storytelling: narration script and its proofs
+- episode-originality: registry, comparison with earlier episodes
+- evidence-visualization: views, heatmap, graphs, moving text
+- sound-design: ambience, action sounds, silence, music
+- audience-retention: hook, pace, clarity
+- series-continuity: worlds, looks, narrator across episodes
+- youtube-compliance: policies, rights, disclosure
+- audience-learning: real YouTube Studio data
 - windows-dev: native setup/config/dependencies
 
 ## Workflow

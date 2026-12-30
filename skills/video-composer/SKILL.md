@@ -14,5 +14,8 @@ Read ADR 0009 and ADR 0010 before editing.
 5. Ambience is generated noise at about -32 LUFS; narration at -16 LUFS; true peak below -1 dBFS.
 6. No debug text, library logo or watermark. Nothing is uploaded.
 
+## Editorial
+No final render before the user has approved script and storyboard. Cut for the story, not every so many seconds. See skills/evidence-visualization and skills/sound-design.
+
 ## Exit gate
 Exit code 0, and watch the finished file from start to end, not only its measurements.

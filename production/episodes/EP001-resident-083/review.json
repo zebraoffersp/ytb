@@ -1,0 +1,64 @@
+{
+ "episode_id": "EP001",
+ "production": "artifacts/evidence/VS3/episode-01",
+ "thumbnail": "artifacts/evidence/VS3/episode-01/thumbnail.png",
+ "approvals": {
+  "episode_brief": {
+   "note": "New since ADR 0011"
+  },
+  "hook": {
+   "note": "Part of the approved script; asked again if the proposal is taken"
+  },
+  "editorial_value": {
+   "note": "New since ADR 0011"
+  },
+  "script": {
+   "decision": "approved",
+   "on": "2026-12-30",
+   "sha256": "3a0d8c98cb6d76b9b90df8c3272e98bcc1f9816c656266cb83deba22d8d8c94d",
+   "note": "Approved with VS2, before these rules"
+  },
+  "storyboard": {
+   "decision": "approved",
+   "on": "2026-12-30",
+   "sha256": "3a0d8c98cb6d76b9b90df8c3272e98bcc1f9816c656266cb83deba22d8d8c94d",
+   "note": "Approved with VS2, before these rules"
+  },
+  "final_video": {
+   "note": "Does not exist: no narration"
+  },
+  "title_and_thumbnail": {
+   "note": "The user proposed this title and this thumbnail on 2026-12-30; to be confirmed with the final video"
+  },
+  "rights_and_policy": {
+   "note": ""
+  }
+ },
+ "scores": {
+  "originality": {
+   "basis": "No earlier episode to compare with"
+  },
+  "story": {
+   "ai_review": 14,
+   "basis": "Clear question, five attempts, a turn that returns to the opening picture. Two recoveries slow the middle, and the end adds numbers instead of an answer."
+  },
+  "editorial_value": {
+   "ai_review": 8,
+   "basis": "Two mechanisms are explained in passing. The video never says why the nearest spring was chosen, never joins the collapse rule to the opening question, and does not say whether 083 is an exception."
+  },
+  "visual_storytelling": {
+   "ai_review": 10,
+   "basis": "Every picture belongs to its sentence and to stored data. No heatmap, map of collapses or before/after view, so the analysis is only spoken."
+  },
+  "voice_and_sound": {
+   "basis": "No narration. One ambience for all scenes, no sounds of actions and no planned silence."
+  },
+  "audience_retention": {
+   "basis": "No viewers yet; not guessed"
+  },
+  "series_continuity": {
+   "ai_review": 4,
+   "basis": "One run, fixed colours, one map. The narrator voice is not chosen."
+  }
+ }
+}

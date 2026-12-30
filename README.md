@@ -59,6 +59,11 @@ Replay điện ảnh và video (VS3, ADR 0010). Cần FFmpeg, Node và Edge; ch�
 npm.cmd --prefix frontend run dev               # rồi mở http://127.0.0.1:5173/replay.html
 ```
 Trang replay đọc `replay.json` và `cut.json` trong `data/vs3`; chép hai file đó từ thư mục `work` của một lần sản xuất.
+Biên tập (ADR 0011): brief, so trùng lặp và Quality Gate V2. Không gửi gì ra ngoài:
+```powershell
+.\.venv\Scripts\python.exe -m editorial.review --episode production\episodes\EP001-resident-083    # mã thoát 0 chỉ khi không còn mục nào chặn
+.\.venv\Scripts\python.exe -m story.narrative --dir data\vs1 --out data\my-proposal --script resident_083_v2   # kịch bản đề xuất, chưa duyệt
+```
 Video nằm ở `artifacts/vs3/` (không đưa vào Git), báo cáo và checksum ở `artifacts/evidence/VS3/`.
 Kết quả VS2 nằm ở `artifacts/evidence/VS2/`, bản sao lưu dữ liệu ở `data/backups/vs1-2026-12-30`.
 Kết quả VS1 nằm ở `artifacts/evidence/VS1/`. Giữ lại `data/vs1`: mọi bằng chứng trích dẫn run_id trong các database đó.

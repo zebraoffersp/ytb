@@ -1,0 +1,58 @@
+{
+ "episode_id": "EP001",
+ "checked_on": "2026-12-30",
+ "checks": {
+  "inauthentic_content": {
+   "result": "REVIEW_REQUIRED",
+   "basis": "The policy targets templated or repetitive content and mass production, and reviewers look at the channel. One episode with its own story shows no such pattern; it has to be judged again with every new episode.",
+   "sources": [
+    "https://support.google.com/youtube/answer/1311392"
+   ]
+  },
+  "reused_content": {
+   "result": "PASS",
+   "basis": "No clip, picture, story or sound of others is used.",
+   "sources": [
+    "https://support.google.com/youtube/answer/1311392",
+    "artifacts/evidence/VS3/asset_licenses.json"
+   ]
+  },
+  "copyright": {
+   "result": "PASS",
+   "basis": "All pictures, text and ambience were made in this project; the font licence allows use in videos. The voice is covered by commercial_usage_rights.",
+   "sources": [
+    "artifacts/evidence/VS3/asset_licenses.json"
+   ]
+  },
+  "commercial_usage_rights": {
+   "result": "REVIEW_REQUIRED",
+   "basis": "The ElevenLabs plan of the account is not confirmed. Free-plan audio may not be used commercially.",
+   "sources": [
+    "artifacts/evidence/VS3/audio/commercial_license_record.md"
+   ]
+  },
+  "synthetic_content_disclosure": {
+   "result": "REVIEW_REQUIRED",
+   "basis": "The page asks for disclosure of realistic content; a fully animated, unrealistic scene is given as an exception. It does not mention a synthetic narrator that is not the creator's own voice. Suggested: name the synthetic narrator in the description and let the user decide about the AI setting.",
+   "sources": [
+    "https://support.google.com/youtube/answer/14328491"
+   ]
+  },
+  "advertiser_friendly": {
+   "result": "NOT_CHECKED",
+   "basis": "The guidelines were read in part only. Nothing was found about animated residents that collapse; about half of the page was not read word by word.",
+   "sources": [
+    "https://support.google.com/youtube/answer/6162278"
+   ]
+  },
+  "title_and_thumbnail_accuracy": {
+   "result": "PASS",
+   "basis": "083 collapses at event 82140 while the tile holds one unit; the thumbnail shows that moment. The title does not say that an AI model controls residents.",
+   "sources": [
+    "https://support.google.com/youtube/answer/2801973",
+    "https://support.google.com/youtube/answer/9229980",
+    "artifacts/evidence/VS2/story/storyboard.json"
+   ]
+  }
+ }
+}

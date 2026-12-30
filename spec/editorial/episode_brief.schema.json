@@ -1,0 +1,306 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "Contributed": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "explains_mechanism",
+      "analyses_decision",
+      "compares_runs",
+      "community_analysis",
+      "tests_hypothesis",
+      "new_perspective"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "statement": {
+     "$ref": "#/$defs/Statement"
+    }
+   },
+   "required": [
+    "kind",
+    "statement"
+   ],
+   "title": "Contributed",
+   "type": "object"
+  },
+  "Figure": {
+   "additionalProperties": false,
+   "description": "A number read from a stored result file; it is compared when the brief is checked.",
+   "properties": {
+    "file": {
+     "minLength": 1,
+     "title": "File",
+     "type": "string"
+    },
+    "path": {
+     "description": "Keys joined by dots; [key=value] finds an item of a list",
+     "minLength": 1,
+     "title": "Path",
+     "type": "string"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "title": "Value"
+    }
+   },
+   "required": [
+    "file",
+    "path",
+    "value"
+   ],
+   "title": "Figure",
+   "type": "object"
+  },
+  "Signature": {
+   "additionalProperties": false,
+   "properties": {
+    "conflict": {
+     "enum": [
+      "resource_scarcity",
+      "competition_for_resource",
+      "failed_exchange",
+      "isolation",
+      "rule_side_effect",
+      "community_change",
+      "experiment",
+      "other"
+     ],
+     "title": "Conflict",
+     "type": "string"
+    },
+    "cause": {
+     "enum": [
+      "goal_emptied_by_others",
+      "resource_far_away",
+      "rule_blocks_action",
+      "gift_or_trade",
+      "missing_gift_or_trade",
+      "position_at_start",
+      "changed_rule",
+      "unknown",
+      "other"
+     ],
+     "title": "Cause",
+     "type": "string"
+    },
+    "turning_point": {
+     "enum": [
+      "collapse",
+      "recovery",
+      "gift_received",
+      "trade",
+      "resource_lost",
+      "resource_found",
+      "relationship_change",
+      "population_shift",
+      "none",
+      "other"
+     ],
+     "title": "Turning Point",
+     "type": "string"
+    },
+    "outcome": {
+     "enum": [
+      "stays_collapsed",
+      "recovers",
+      "stable",
+      "community_declines",
+      "community_recovers",
+      "hypothesis_supported",
+      "hypothesis_not_supported",
+      "open",
+      "other"
+     ],
+     "title": "Outcome",
+     "type": "string"
+    }
+   },
+   "required": [
+    "conflict",
+    "cause",
+    "turning_point",
+    "outcome"
+   ],
+   "title": "Signature",
+   "type": "object"
+  },
+  "Statement": {
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "classification": {
+     "enum": [
+      "OBSERVED",
+      "INFERRED",
+      "DRAMATIZED",
+      "QUESTION"
+     ],
+     "title": "Classification",
+     "type": "string"
+    },
+    "sentences": {
+     "description": "Sentence IDs of the storyboard that carry the proof",
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Sentences",
+     "type": "array"
+    },
+    "figures": {
+     "items": {
+      "$ref": "#/$defs/Figure"
+     },
+     "title": "Figures",
+     "type": "array"
+    }
+   },
+   "required": [
+    "text",
+    "classification"
+   ],
+   "title": "Statement",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "Written before production. Without a value of its own the episode is EPISODE_NOT_READY.",
+ "properties": {
+  "episode_id": {
+   "pattern": "^EP\\d{3}$",
+   "title": "Episode Id",
+   "type": "string"
+  },
+  "title": {
+   "minLength": 1,
+   "title": "Title",
+   "type": "string"
+  },
+  "run_id": {
+   "minLength": 1,
+   "title": "Run Id",
+   "type": "string"
+  },
+  "storyboard": {
+   "minLength": 1,
+   "title": "Storyboard",
+   "type": "string"
+  },
+  "central_question": {
+   "$ref": "#/$defs/Statement"
+  },
+  "focal_characters": {
+   "items": {
+    "pattern": "^npc-\\d{3}$",
+    "type": "string"
+   },
+   "maxItems": 5,
+   "minItems": 1,
+   "title": "Focal Characters",
+   "type": "array"
+  },
+  "key_events": {
+   "items": {
+    "$ref": "#/$defs/Statement"
+   },
+   "minItems": 1,
+   "title": "Key Events",
+   "type": "array"
+  },
+  "causal_chain": {
+   "items": {
+    "$ref": "#/$defs/Statement"
+   },
+   "minItems": 2,
+   "title": "Causal Chain",
+   "type": "array"
+  },
+  "turning_point": {
+   "$ref": "#/$defs/Statement"
+  },
+  "outcome": {
+   "$ref": "#/$defs/Statement"
+  },
+  "entertainment_value": {
+   "minLength": 1,
+   "title": "Entertainment Value",
+   "type": "string"
+  },
+  "analytical_value": {
+   "items": {
+    "$ref": "#/$defs/Contributed"
+   },
+   "minItems": 1,
+   "title": "Analytical Value",
+   "type": "array"
+  },
+  "difference_from_previous": {
+   "minLength": 1,
+   "title": "Difference From Previous",
+   "type": "string"
+  },
+  "why_watch": {
+   "minLength": 1,
+   "title": "Why Watch",
+   "type": "string"
+  },
+  "audience_takeaway": {
+   "$ref": "#/$defs/Statement"
+  },
+  "signature": {
+   "$ref": "#/$defs/Signature"
+  },
+  "other_world_notice": {
+   "anyOf": [
+    {
+     "minLength": 1,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "description": "What viewers are told when the run is not the main world of the series",
+   "title": "Other World Notice"
+  }
+ },
+ "required": [
+  "episode_id",
+  "title",
+  "run_id",
+  "storyboard",
+  "central_question",
+  "focal_characters",
+  "key_events",
+  "causal_chain",
+  "turning_point",
+  "outcome",
+  "entertainment_value",
+  "analytical_value",
+  "difference_from_previous",
+  "why_watch",
+  "audience_takeaway",
+  "signature"
+ ],
+ "title": "Brief",
+ "type": "object"
+}

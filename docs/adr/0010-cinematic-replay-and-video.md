@@ -1,5 +1,5 @@
 # ADR 0010: VS3, cinematic replay and video production
-Status: scope and pictures accepted by the user on 2026-12-30. Items 9, 10 and 14 were extended for the audio step and await review of the full text.
+Status: accepted by the user on 2026-12-30.
 
 ## Context
 VS2 produced a proven script and storyboard. The user now wants a first complete pilot video of Civilization Zero from run

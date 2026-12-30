@@ -1,0 +1,146 @@
+{
+ "episode_id": "EP001",
+ "title": "Why Did This Islander Collapse on a Spring That Still Had Water?",
+ "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+ "storyboard": "production/episodes/EP001-resident-083/proposal_v2/storyboard.json",
+ "central_question": {
+  "text": "Vì sao 083 gục ngay trên một ô suối vẫn còn nước?",
+  "classification": "QUESTION"
+ },
+ "focal_characters": [
+  "npc-083",
+  "npc-030",
+  "npc-097",
+  "npc-060",
+  "npc-086"
+ ],
+ "key_events": [
+  {
+   "text": "083 gục trên ô suối còn 1 đơn vị nước.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S01-1",
+    "S01-2"
+   ]
+  },
+  {
+   "text": "097 lấy cạn suối thứ năm ngay trong giờ 083 tới nơi.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S05-1",
+    "S05-2"
+   ]
+  },
+  {
+   "text": "083 đứng dậy hai lần rồi gục lần cuối trên ô suối.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S07-2",
+    "S07-3",
+    "S08-2"
+   ]
+  }
+ ],
+ "causal_chain": [
+  {
+   "text": "083 đi tới suối gần nhất còn nước, không phải suối nhiều nước nhất.",
+   "classification": "INFERRED",
+   "sentences": [
+    "S03-1"
+   ]
+  },
+  {
+   "text": "Bốn suối đầu bị người khác lấy cạn, nên 083 đổi hướng.",
+   "classification": "INFERRED",
+   "sentences": [
+    "S04-1",
+    "S04-2",
+    "S04-3"
+   ]
+  },
+  {
+   "text": "Cư dân đã gục không thể thu thập.",
+   "classification": "INFERRED",
+   "sentences": [
+    "S08-3"
+   ]
+  },
+  {
+   "text": "Nghỉ chỉ hồi máu khi cả đói và khát đều thấp.",
+   "classification": "INFERRED",
+   "sentences": [
+    "S09-2"
+   ]
+  }
+ ],
+ "turning_point": {
+  "text": "083 tới được ô suối còn nước, nhưng máu về 0 trước khi kịp lấy.",
+  "classification": "OBSERVED",
+  "sentences": [
+   "S08-1",
+   "S08-2"
+  ]
+ },
+ "outcome": {
+  "text": "Cuối run, 083 vẫn gục; cả đảo còn 5.613 đơn vị nước và 217 ô suối đầy.",
+  "classification": "OBSERVED",
+  "sentences": [
+   "S11-1",
+   "S11-2"
+  ]
+ },
+ "entertainment_value": "Một nghịch lý nhìn thấy ngay: nằm trên nước mà không có nước. Người xem theo một nhân vật qua năm con suối, hai lần đứng dậy và một lần không.",
+ "analytical_value": [
+  {
+   "kind": "explains_mechanism",
+   "statement": {
+    "text": "Luật chọn suối gần nhất, luật cấm thu thập khi gục và điều kiện hồi máu cùng trả lời câu hỏi mở đầu.",
+    "classification": "INFERRED",
+    "sentences": [
+     "S03-1",
+     "S08-3",
+     "S09-2"
+    ]
+   }
+  },
+  {
+   "kind": "community_analysis",
+   "statement": {
+    "text": "083 không phải ngoại lệ: trong 54 lần gục của run này, 32 lần ô bên dưới từng có thức ăn hoặc nước.",
+    "classification": "OBSERVED",
+    "sentences": [
+     "S10-1",
+     "S10-2"
+    ],
+    "figures": [
+     {
+      "file": "artifacts/evidence/VS2/diagnosis/collapse_diagnosis.json",
+      "path": "runs.[run_id=eaa37ae7-1815-4443-91d0-c501b6c3867a].summary.collapses",
+      "value": 54
+     },
+     {
+      "file": "artifacts/evidence/VS2/diagnosis/collapse_diagnosis.json",
+      "path": "runs.[run_id=eaa37ae7-1815-4443-91d0-c501b6c3867a].summary.ever_on_stocked_tile_while_down",
+      "value": 32
+     }
+    ]
+   }
+  }
+ ],
+ "difference_from_previous": "Tập đầu tiên của series, chưa có tập nào để so.",
+ "why_watch": "Để biết điều gì chặn 083 lấy chỗ nước ngay dưới mình.",
+ "audience_takeaway": {
+  "text": "Vấn đề không phải thiếu nước: 217 ô suối đầy trong khi 083 không lấy được đơn vị ngay dưới mình.",
+  "classification": "INFERRED",
+  "sentences": [
+   "S08-3",
+   "S11-2"
+  ]
+ },
+ "signature": {
+  "conflict": "competition_for_resource",
+  "cause": "goal_emptied_by_others",
+  "turning_point": "collapse",
+  "outcome": "stays_collapsed"
+ }
+}

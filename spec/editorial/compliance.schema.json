@@ -1,0 +1,77 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "PolicyCheck": {
+   "additionalProperties": false,
+   "properties": {
+    "result": {
+     "enum": [
+      "PASS",
+      "FAIL",
+      "REVIEW_REQUIRED",
+      "NOT_CHECKED"
+     ],
+     "title": "Result",
+     "type": "string"
+    },
+    "basis": {
+     "minLength": 1,
+     "title": "Basis",
+     "type": "string"
+    },
+    "sources": {
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Sources",
+     "type": "array"
+    }
+   },
+   "required": [
+    "result",
+    "basis"
+   ],
+   "title": "PolicyCheck",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "episode_id": {
+   "pattern": "^EP\\d{3}$",
+   "title": "Episode Id",
+   "type": "string"
+  },
+  "checked_on": {
+   "format": "date",
+   "title": "Checked On",
+   "type": "string"
+  },
+  "checks": {
+   "additionalProperties": {
+    "$ref": "#/$defs/PolicyCheck"
+   },
+   "propertyNames": {
+    "enum": [
+     "inauthentic_content",
+     "reused_content",
+     "copyright",
+     "commercial_usage_rights",
+     "synthetic_content_disclosure",
+     "advertiser_friendly",
+     "title_and_thumbnail_accuracy"
+    ]
+   },
+   "title": "Checks",
+   "type": "object"
+  }
+ },
+ "required": [
+  "episode_id",
+  "checked_on",
+  "checks"
+ ],
+ "title": "Compliance",
+ "type": "object"
+}

@@ -1,0 +1,280 @@
+"""Editorial system (ADR 0011): brief, registry, originality, rights, continuity, gate and the proposed script."""
+import copy
+import json
+import shutil
+from datetime import date
+from pathlib import Path
+
+import jsonschema
+import pytest
+from pydantic import ValidationError
+
+from editorial import originality
+from editorial.models import APPROVALS, CRITERIA, MODELS, SCHEMAS, Assets, AudienceData, Brief, Compliance, Registry, Review, Series, schema
+from editorial.review import check_audience, check_brief, check_registry, entry, evaluate, original, policy, read, rights, scores, subjects
+from story.narrative import QUESTION, build_sentence
+from story.proof import ProofError
+
+ROOT = Path(__file__).resolve().parents[3]
+FOLDER = "production/episodes/EP001-resident-083"
+EPISODE = ROOT / FOLDER
+TODAY = date(2026, 12, 31)
+
+
+def load(name: str) -> dict:
+    return json.loads((EPISODE / name).read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def brief():
+    return load("episode_brief.json")
+
+
+@pytest.fixture
+def board(brief):
+    return json.loads((ROOT / brief["storyboard"]).read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def series():
+    return read(ROOT / "production/series.json", Series)
+
+
+def problems(brief: dict, board: dict) -> list[str]:
+    return check_brief(Brief.model_validate(brief), board, ROOT)
+
+
+def test_schemas_and_records_agree():
+    files = {"episode_brief": "episode_brief.json", "assets": "assets.json", "compliance": "compliance.json", "review": "review.json"}
+    for name in MODELS:
+        assert (SCHEMAS / f"{name}.schema.json").read_text(encoding="utf-8") == schema(name)
+        if name in files:
+            jsonschema.validate(load(files[name]), json.loads(schema(name)))
+    for name, file in (("episode_registry", "episode_registry.json"), ("series", "series.json"), ("audience_data", "episode_templates/audience_data.json")):
+        value = json.loads((ROOT / "production" / file).read_text(encoding="utf-8"))
+        jsonschema.validate(value, json.loads(schema(name)))
+        MODELS[name].model_validate(value)
+
+
+@pytest.mark.parametrize("folder", ["", "proposal_v2/"])
+def test_the_pilot_and_the_proposal_have_proof_for_every_statement(folder):
+    text = load(f"{folder}episode_brief.json")
+    assert problems(text, json.loads((ROOT / text["storyboard"]).read_text(encoding="utf-8"))) == []
+
+
+def test_a_brief_without_a_contribution_is_not_ready(brief, tmp_path, series):
+    for change in ({"analytical_value": []}, {"central_question": None}, {"why_watch": " "}, {"focal_characters": [f"npc-{i:03d}" for i in range(6)]}):
+        with pytest.raises(ValidationError):
+            Brief.model_validate(brief | change)
+    folder = tmp_path / "EP001"
+    shutil.copytree(EPISODE, folder)
+    (folder / "episode_brief.json").write_text(json.dumps(brief | {"analytical_value": []}), encoding="utf-8")
+    quality, _ = evaluate(folder, Registry(format="genesis-episode-registry-v1", episodes=[]), series, TODAY)
+    assert (quality["status"], quality["overall"]) == ("EPISODE_NOT_READY", "FAIL")
+    shutil.copy(ROOT / "production/episode_templates/episode_brief.json", folder / "episode_brief.json")
+    assert evaluate(folder, Registry(format="genesis-episode-registry-v1", episodes=[]), series, TODAY)[0]["status"] == "EPISODE_NOT_READY"
+
+
+def test_unproven_statements_are_found(brief, board):
+    good = brief["outcome"]
+    figure = {"file": "artifacts/evidence/VS2/diagnosis/collapse_diagnosis.json", "path": f"runs.[run_id={brief['run_id']}].summary.collapses", "value": 54}
+    assert problems(brief | {"outcome": good | {"text": "54 lần gục.", "figures": [figure]}}, board) == []
+    wrong = [
+        good | {"sentences": []}, good | {"sentences": ["S99-1"]}, good | {"sentences": ["S01-3"]}, good | {"classification": "INFERRED"}, good | {"classification": "DRAMATIZED"},
+        good | {"text": "083 còn 7 máu."}, good | {"text": "060 vẫn nằm trên ô suối."}, good | {"text": "55 lần gục.", "figures": [figure | {"value": 55}]}, good | {"figures": [figure | {"path": "runs.[run_id=x].y"}]},
+    ]  # fmt: skip
+    for statement in wrong:
+        assert problems(brief | {"outcome": statement}, board), statement
+    assert problems(brief | {"central_question": good}, board)
+    assert problems(brief | {"central_question": {"text": "Không phải câu hỏi", "classification": "QUESTION"}}, board)
+    assert problems(brief | {"central_question": {"text": "Sao 083 gục?", "classification": "QUESTION", "sentences": ["S01-1"]}}, board)
+
+
+def test_runs_are_not_mixed(brief, board):
+    mixed = copy.deepcopy(board)
+    mixed["scenes"][0]["narration"][0]["evidence"][0]["run_id"] = "another-run"
+    assert problems(brief, mixed) and problems(brief | {"run_id": "another-run"}, board)
+
+
+def registered(brief: dict, board: dict, **changes):
+    return entry(Brief.model_validate(brief), board, FOLDER).model_copy(update=changes)
+
+
+def renamed(board: dict) -> dict:
+    """The same story with another resident, other numbers, another run and other camera directions."""
+    text = json.dumps(board, ensure_ascii=False).replace("npc-083", "npc-041").replace("083", "041").replace("one unit", "three units").replace("fifteen", "eleven")
+    other = json.loads(text.replace(board["run_id"], "other-run"))
+    for scene in other["scenes"]:
+        scene["camera_direction"] = scene["visual_direction"] = "Khác hẳn."
+    return other
+
+
+def test_a_story_with_other_names_and_seed_is_rejected(brief, board):
+    second = brief | {"episode_id": "EP002", "run_id": "other-run", "focal_characters": ["npc-041"]}
+    report = originality.judge(Brief.model_validate(second), renamed(board), [(registered(brief, board), board)])
+    assert report["status"] == "EPISODE_REJECTED" and report["compared"][0]["similarity"]["same_events"] == 0
+    approved = Review.model_validate(load("review.json") | {"originality_accepted": {"decision": "approved", "on": "2026-12-31", "sha256": "0" * 64}})
+    assert original(report, approved, "0" * 64)["result"] == "FAIL"  # nobody can approve it away
+
+
+def test_a_similar_story_needs_a_person_and_a_new_one_passes(brief, board):
+    first = registered(brief, board)
+    proposal = load("proposal_v2/episode_brief.json") | {"episode_id": "EP002"}
+    text = json.loads((ROOT / proposal["storyboard"]).read_text(encoding="utf-8"))
+    assert originality.judge(Brief.model_validate(proposal), text, [(first, board)])["status"] == "REVIEW_REQUIRED"
+    assert originality.judge(Brief.model_validate(brief), board, [])["status"] == "REVIEW_REQUIRED"  # nothing to compare with is not a pass
+    new = copy.deepcopy(board)
+    new["scenes"] = new["scenes"][:1]
+    new["scenes"][0]["narration"] = [{"sentence_id": "S01-1", "en": "Two neighbours swap berries for logs until both houses stand.", "vi": "x", "classification": "OBSERVED",
+                                      "evidence": [{"run_id": brief["run_id"], "event_seq": 5}], "checks": [{"check": "act", "arguments": [5, "npc-001", "TRADE"]}]}]  # fmt: skip
+    different = brief | {"episode_id": "EP002", "signature": {"conflict": "failed_exchange", "cause": "gift_or_trade", "turning_point": "trade", "outcome": "stable"}}
+    different["analytical_value"] = [{"kind": "analyses_decision", "statement": {"text": "Hai cư dân đổi thức ăn lấy gỗ.", "classification": "OBSERVED", "sentences": ["S01-1"]}}]
+    assert originality.judge(Brief.model_validate(different), new, [(first, board)])["status"] == "ORIGINALITY_PASS"
+
+
+def test_registry_finds_duplicates_and_changes(brief, board):
+    def check(*episodes, ready=None):
+        return check_registry(Registry(format="genesis-episode-registry-v1", episodes=list(episodes)), ROOT, ready or {})
+
+    good = registered(brief, board)
+    assert check(good) == []
+    assert any("twice" in p for p in check(good, good))
+    assert any("same video or script" in p for p in check(good, good.model_copy(update={"episode_id": "EP002"})))
+    assert check(good.model_copy(update={"title": "Another title"})) and check(good.model_copy(update={"script_fingerprint": "0" * 64}))
+    assert check(good.model_copy(update={"folder": "production/episodes/none"}))
+    assert read(ROOT / "production/episode_registry.json", Registry).episodes[0] == good
+
+
+@pytest.mark.parametrize("status", ["APPROVED", "PUBLISHED"])
+def test_nothing_is_published_without_a_passed_gate(brief, board, status):
+    registry = Registry(format="genesis-episode-registry-v1", episodes=[registered(brief, board, status=status)])
+    assert check_registry(registry, ROOT, {"EP001": False}) and check_registry(registry, ROOT, {})
+    assert check_registry(registry, ROOT, {"EP001": True}) == []
+
+
+def test_assets_need_a_licence_for_commercial_use():
+    assets = load("assets.json")
+    assert rights(Assets.model_validate(assets), ROOT)["result"] == "BLOCKED"  # the voice
+
+    def result(**change):
+        return rights(Assets.model_validate(assets | {"assets": [assets["assets"][0] | change]}), ROOT)["result"]
+
+    assert result() == "PASS" and result(commercial_use="no") == "FAIL" and result(license_source="missing.txt") == "FAIL" and result(license_source="http://x.test") == "FAIL"
+    with pytest.raises(ValidationError):
+        result(license=" ")
+
+
+def test_policies_must_be_read_recently_and_have_sources():
+    value = load("compliance.json")
+    assert policy(Compliance.model_validate(value), TODAY)["result"] == "BLOCKED"
+    passed = {k: v | {"result": "PASS", "sources": ["https://support.google.com/youtube/answer/1311392"]} for k, v in value["checks"].items()}
+
+    def result(checks, today=TODAY):
+        return policy(Compliance.model_validate(value | {"checks": checks}), today)["result"]
+
+    assert result(passed) == "PASS" and result(passed, date(2027, 3, 1)) == "BLOCKED"
+    assert result({k: v for k, v in passed.items() if k != "copyright"}) == "BLOCKED"
+    assert result(passed | {"reused_content": passed["reused_content"] | {"sources": []}}) == "FAIL"
+    assert result(passed | {"reused_content": passed["reused_content"] | {"result": "FAIL"}}) == "FAIL"
+
+
+def test_only_human_scores_count_and_nobody_guesses_retention():
+    value = load("review.json")
+    full = {n: {"ai_review": None if n == "audience_retention" else m, "basis": "x"} for n, m in CRITERIA.items()}
+
+    def result(rows):
+        return scores(Review.model_validate(value | {"scores": rows}))
+
+    assert result(full)["result"] == "BLOCKED" and result(full)["human_total"] is None
+    human = {n: s | {"human": CRITERIA[n]} for n, s in full.items()}
+    assert result(human)["result"] == "PASS" and result(human)["human_total"] == 100
+    assert result(human | {"story": human["story"] | {"human": 4}})["result"] == "FAIL"
+    assert result(human | {"story": human["story"] | {"human": 21}})["result"] == "FAIL"
+    assert result(human | {"audience_retention": human["audience_retention"] | {"ai_review": 5}})["result"] == "FAIL"
+    assert result({k: v for k, v in human.items() if k != "story"})["result"] == "FAIL"
+
+
+@pytest.fixture
+def finished(tmp_path, brief, series):
+    """An invented episode in which everything is recorded, approved and licensed. Test data only."""
+    folder, made = tmp_path / "EP001", tmp_path / "made"
+    shutil.copytree(EPISODE, folder)
+    shutil.copytree(ROOT / "artifacts/evidence/VS3/episode-01", made)
+    video = "a" * 64
+
+    def save(path, value):
+        path.write_text(json.dumps(value), encoding="utf-8")
+
+    checks, manifest = (json.loads((made / n).read_text(encoding="utf-8")) for n in ("quality_gate.json", "replay_manifest.json"))
+    save(made / "quality_gate.json", checks | {"checks": {k: v | {"result": "PASS"} for k, v in checks["checks"].items()}})
+    save(made / "replay_manifest.json", manifest | {"files": [{"path": "final.mp4", "sha256": video}]})
+    voice = {"provider": "p", "model": "m", "voice": "v"}
+    save(made / "voice_config.json", voice)
+    assets, compliance = load("assets.json"), load("compliance.json")
+    save(folder / "assets.json", assets | {"assets": [a | {"commercial_use": "yes"} for a in assets["assets"]]})
+    save(folder / "compliance.json", compliance | {"checks": {k: v | {"result": "PASS", "sources": ["https://x.test"]} for k, v in compliance["checks"].items()}})
+    model = Brief.model_validate(brief)
+    wanted = subjects(folder, model, made / "thumbnail.png", video, ROOT)
+    review = load("review.json") | {"production": str(made), "thumbnail": str(made / "thumbnail.png"), "approvals": {n: {"decision": "approved", "on": "2026-12-31", "sha256": wanted[n]} for n in APPROVALS},
+                                    "originality_accepted": {"decision": "approved", "on": "2026-12-31", "sha256": wanted["episode_brief"]}, "scores": {n: {"human": m, "basis": "test"} for n, m in CRITERIA.items()}}  # fmt: skip
+    save(folder / "review.json", review)
+    registry = Registry(format="genesis-episode-registry-v1", episodes=[registered(brief, json.loads((ROOT / brief["storyboard"]).read_text(encoding="utf-8")), video_fingerprint=video)])
+    return folder, made, registry, series.model_copy(update={"narrator_voice": voice}), save
+
+
+def test_every_hard_gate_blocks_in_spite_of_full_points(finished):
+    folder, made, registry, series, save = finished
+
+    def outcome(today=TODAY, registry=registry, series=series):
+        q, _ = evaluate(folder, registry, series, today)
+        assert q["scores"]["human_total"] == 100
+        return q["overall"], [n for n, g in q["hard_gates"].items() if g["result"] != "PASS"]
+
+    assert outcome() == ("PASS", [])
+    assert outcome(today=date(2027, 6, 1)) == ("BLOCKED", ["policy"])
+    unknown = registry.model_copy(update={"episodes": [registry.episodes[0].model_copy(update={"video_fingerprint": "b" * 64})]})
+    assert outcome(registry=unknown) == ("FAIL", ["technical", "human_approval"])
+    assert outcome(series=series.model_copy(update={"narrator_voice": {"provider": "p", "model": "m", "voice": "another"}})) == ("FAIL", ["series_continuity"])
+    other = series.model_copy(update={"worlds": [series.worlds[0].model_copy(update={"role": "other"}), series.worlds[0].model_copy(update={"run_id": "main-run"})]})
+    assert outcome(series=other) == ("FAIL", ["series_continuity"])
+    assert outcome(series=series.model_copy(update={"cast_colours": {"npc-083": "#000000"}})) == ("FAIL", ["series_continuity"])
+    for file, change, gate in (
+        ("review.json", lambda v: v["approvals"].update(final_video={"decision": "rejected"}), "human_approval"),
+        ("review.json", lambda v: v["approvals"].pop("hook"), "human_approval"),
+        ("review.json", lambda v: v.update(originality_accepted={}), "originality"),
+        ("review.json", lambda v: v.update(production=None), "technical"),
+    ):
+        original_text = (folder / file).read_text(encoding="utf-8")
+        value = json.loads(original_text)
+        change(value)
+        save(folder / file, value)
+        assert outcome()[0] != "PASS" and gate in outcome()[1], gate
+        (folder / file).write_text(original_text, encoding="utf-8")
+    brief = json.loads((folder / "episode_brief.json").read_text(encoding="utf-8"))
+    save(folder / "episode_brief.json", brief | {"why_watch": "Changed after approval."})
+    assert outcome() == ("BLOCKED", ["originality", "human_approval"])
+
+
+def test_the_real_pilot_is_blocked(series):
+    quality, report = evaluate(EPISODE, read(ROOT / "production/episode_registry.json", Registry), series, TODAY)
+    assert quality["overall"] == "BLOCKED" and quality["status"] == "IN_REVIEW" and report["compared"] == []
+    assert quality["hard_gates"]["evidence"]["result"] == "PASS" and quality["scores"]["human_total"] is None
+
+
+def test_audience_numbers_need_an_export():
+    empty = {"episode_id": "EP001"}
+    assert check_audience(AudienceData.model_validate(empty), ROOT) == []
+    filled = empty | {"metrics": {"views": 10}}
+    assert check_audience(AudienceData.model_validate(filled), ROOT)
+    assert check_audience(AudienceData.model_validate(filled | {"period": ["2027-01-01", "2027-01-08"], "source_file": "missing.csv"}), ROOT)
+
+
+def test_a_question_claims_nothing():
+    class NoRun:
+        pass
+
+    good = build_sentence(NoRun(), "Q", ("What would change?", "Điều gì sẽ khác?", QUESTION, []))
+    assert good["classification"] == QUESTION and good["evidence"] == []
+    for bad in (("It would recover.", "Nó sẽ hồi phục.", QUESTION, []), ("Would 12 recover?", "Có 12 hồi phục?", QUESTION, []), ("What would change?", "Điều gì sẽ khác?", QUESTION, [("run_ends", 1)])):
+        with pytest.raises((ProofError, AttributeError)):
+            build_sentence(NoRun(), "Q", bad)

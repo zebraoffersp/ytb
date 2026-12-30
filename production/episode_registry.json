@@ -1,0 +1,82 @@
+{
+ "format": "genesis-episode-registry-v1",
+ "episodes": [
+  {
+   "episode_id": "EP001",
+   "folder": "production/episodes/EP001-resident-083",
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "title": "Why Did This Islander Collapse on a Spring That Still Had Water?",
+   "status": "IN_REVIEW",
+   "central_question": "Vì sao 083 gục ngay trên một ô suối vẫn còn nước?",
+   "focal_characters": [
+    "npc-083",
+    "npc-030",
+    "npc-097",
+    "npc-060",
+    "npc-086"
+   ],
+   "signature": {
+    "conflict": "competition_for_resource",
+    "cause": "goal_emptied_by_others",
+    "turning_point": "collapse",
+    "outcome": "stays_collapsed"
+   },
+   "story_beats": [
+    "collapse",
+    "introduction",
+    "move",
+    "rule_nearest",
+    "resource_emptied",
+    "goal_lost",
+    "resource_emptied",
+    "goal_lost",
+    "resource_emptied",
+    "goal_lost",
+    "resource_emptied",
+    "move",
+    "resource_emptied",
+    "collapse",
+    "rule_down",
+    "resource_emptied",
+    "gift",
+    "drink",
+    "recovery",
+    "move",
+    "gather",
+    "collapse",
+    "drink",
+    "recovery",
+    "move",
+    "collapse",
+    "resource_emptied",
+    "long_state",
+    "gift",
+    "drink",
+    "rule_no_healing",
+    "end",
+    "long_state",
+    "whole_island",
+    "surroundings"
+   ],
+   "editorial_contribution": [
+    {
+     "kind": "explains_mechanism",
+     "statement": {
+      "text": "Cư dân đã gục không thể đi hay thu thập, và nghỉ chỉ hồi máu khi cả đói và khát đều thấp.",
+      "classification": "INFERRED",
+      "sentences": [
+       "S06-2",
+       "S11-2"
+      ],
+      "figures": []
+     }
+    }
+   ],
+   "storyboard": "artifacts/evidence/VS2/story/storyboard.json",
+   "script_fingerprint": "4db048dd27058bbc239da511e520c7548c998b126746e5ea452de7f8d299455a",
+   "story_signature": "141e57d153ad1cb7dc875a9e1d38330816ddd2be2b0262d49a953808aab08d03",
+   "video_fingerprint": null,
+   "assets": "production/episodes/EP001-resident-083/assets.json"
+  }
+ ]
+}

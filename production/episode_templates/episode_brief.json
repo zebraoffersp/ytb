@@ -1,0 +1,65 @@
+{
+ "episode_id": "EP000",
+ "title": "",
+ "run_id": "",
+ "storyboard": "",
+ "central_question": {
+  "text": "",
+  "classification": "QUESTION"
+ },
+ "focal_characters": [],
+ "key_events": [
+  {
+   "text": "",
+   "classification": "OBSERVED",
+   "sentences": []
+  }
+ ],
+ "causal_chain": [
+  {
+   "text": "",
+   "classification": "INFERRED",
+   "sentences": []
+  },
+  {
+   "text": "",
+   "classification": "INFERRED",
+   "sentences": []
+  }
+ ],
+ "turning_point": {
+  "text": "",
+  "classification": "OBSERVED",
+  "sentences": []
+ },
+ "outcome": {
+  "text": "",
+  "classification": "OBSERVED",
+  "sentences": []
+ },
+ "entertainment_value": "",
+ "analytical_value": [
+  {
+   "kind": "",
+   "statement": {
+    "text": "",
+    "classification": "INFERRED",
+    "sentences": []
+   }
+  }
+ ],
+ "difference_from_previous": "",
+ "why_watch": "",
+ "audience_takeaway": {
+  "text": "",
+  "classification": "OBSERVED",
+  "sentences": []
+ },
+ "signature": {
+  "conflict": "",
+  "cause": "",
+  "turning_point": "",
+  "outcome": ""
+ },
+ "other_world_notice": null
+}

@@ -15,5 +15,7 @@ Read ADR 0010 items 5 to 8 before editing.
 6. Charts use replay values only, one axis from 0 to 100, days on the horizontal axis.
 7. Font: Inter (OFL). Keep text clear of the hero, the subtitles and the timeline.
 
+8. Colours of known residents are also in production/series.json; the gate compares both.
+
 ## Exit gate
 Look at stills from every scene at full size: nothing hides a named resident, no text overlaps, zoomed-out figures stay visible.

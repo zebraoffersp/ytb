@@ -1,0 +1,323 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "Contributed": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "explains_mechanism",
+      "analyses_decision",
+      "compares_runs",
+      "community_analysis",
+      "tests_hypothesis",
+      "new_perspective"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "statement": {
+     "$ref": "#/$defs/Statement"
+    }
+   },
+   "required": [
+    "kind",
+    "statement"
+   ],
+   "title": "Contributed",
+   "type": "object"
+  },
+  "Figure": {
+   "additionalProperties": false,
+   "description": "A number read from a stored result file; it is compared when the brief is checked.",
+   "properties": {
+    "file": {
+     "minLength": 1,
+     "title": "File",
+     "type": "string"
+    },
+    "path": {
+     "description": "Keys joined by dots; [key=value] finds an item of a list",
+     "minLength": 1,
+     "title": "Path",
+     "type": "string"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "title": "Value"
+    }
+   },
+   "required": [
+    "file",
+    "path",
+    "value"
+   ],
+   "title": "Figure",
+   "type": "object"
+  },
+  "RegistryEntry": {
+   "additionalProperties": false,
+   "properties": {
+    "episode_id": {
+     "pattern": "^EP\\d{3}$",
+     "title": "Episode Id",
+     "type": "string"
+    },
+    "folder": {
+     "minLength": 1,
+     "title": "Folder",
+     "type": "string"
+    },
+    "run_id": {
+     "minLength": 1,
+     "title": "Run Id",
+     "type": "string"
+    },
+    "title": {
+     "minLength": 1,
+     "title": "Title",
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "IN_REVIEW",
+      "APPROVED",
+      "PUBLISHED",
+      "REJECTED"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "central_question": {
+     "minLength": 1,
+     "title": "Central Question",
+     "type": "string"
+    },
+    "focal_characters": {
+     "items": {
+      "pattern": "^npc-\\d{3}$",
+      "type": "string"
+     },
+     "title": "Focal Characters",
+     "type": "array"
+    },
+    "signature": {
+     "$ref": "#/$defs/Signature"
+    },
+    "story_beats": {
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Story Beats",
+     "type": "array"
+    },
+    "editorial_contribution": {
+     "items": {
+      "$ref": "#/$defs/Contributed"
+     },
+     "title": "Editorial Contribution",
+     "type": "array"
+    },
+    "storyboard": {
+     "minLength": 1,
+     "title": "Storyboard",
+     "type": "string"
+    },
+    "script_fingerprint": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Script Fingerprint",
+     "type": "string"
+    },
+    "story_signature": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Story Signature",
+     "type": "string"
+    },
+    "video_fingerprint": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "SHA-256 of the final video; it recognises the same file only, not a similar video",
+     "title": "Video Fingerprint"
+    },
+    "assets": {
+     "minLength": 1,
+     "title": "Assets",
+     "type": "string"
+    }
+   },
+   "required": [
+    "episode_id",
+    "folder",
+    "run_id",
+    "title",
+    "status",
+    "central_question",
+    "focal_characters",
+    "signature",
+    "story_beats",
+    "editorial_contribution",
+    "storyboard",
+    "script_fingerprint",
+    "story_signature",
+    "video_fingerprint",
+    "assets"
+   ],
+   "title": "RegistryEntry",
+   "type": "object"
+  },
+  "Signature": {
+   "additionalProperties": false,
+   "properties": {
+    "conflict": {
+     "enum": [
+      "resource_scarcity",
+      "competition_for_resource",
+      "failed_exchange",
+      "isolation",
+      "rule_side_effect",
+      "community_change",
+      "experiment",
+      "other"
+     ],
+     "title": "Conflict",
+     "type": "string"
+    },
+    "cause": {
+     "enum": [
+      "goal_emptied_by_others",
+      "resource_far_away",
+      "rule_blocks_action",
+      "gift_or_trade",
+      "missing_gift_or_trade",
+      "position_at_start",
+      "changed_rule",
+      "unknown",
+      "other"
+     ],
+     "title": "Cause",
+     "type": "string"
+    },
+    "turning_point": {
+     "enum": [
+      "collapse",
+      "recovery",
+      "gift_received",
+      "trade",
+      "resource_lost",
+      "resource_found",
+      "relationship_change",
+      "population_shift",
+      "none",
+      "other"
+     ],
+     "title": "Turning Point",
+     "type": "string"
+    },
+    "outcome": {
+     "enum": [
+      "stays_collapsed",
+      "recovers",
+      "stable",
+      "community_declines",
+      "community_recovers",
+      "hypothesis_supported",
+      "hypothesis_not_supported",
+      "open",
+      "other"
+     ],
+     "title": "Outcome",
+     "type": "string"
+    }
+   },
+   "required": [
+    "conflict",
+    "cause",
+    "turning_point",
+    "outcome"
+   ],
+   "title": "Signature",
+   "type": "object"
+  },
+  "Statement": {
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "classification": {
+     "enum": [
+      "OBSERVED",
+      "INFERRED",
+      "DRAMATIZED",
+      "QUESTION"
+     ],
+     "title": "Classification",
+     "type": "string"
+    },
+    "sentences": {
+     "description": "Sentence IDs of the storyboard that carry the proof",
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Sentences",
+     "type": "array"
+    },
+    "figures": {
+     "items": {
+      "$ref": "#/$defs/Figure"
+     },
+     "title": "Figures",
+     "type": "array"
+    }
+   },
+   "required": [
+    "text",
+    "classification"
+   ],
+   "title": "Statement",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "format": {
+   "const": "genesis-episode-registry-v1",
+   "title": "Format",
+   "type": "string"
+  },
+  "episodes": {
+   "items": {
+    "$ref": "#/$defs/RegistryEntry"
+   },
+   "title": "Episodes",
+   "type": "array"
+  }
+ },
+ "required": [
+  "format",
+  "episodes"
+ ],
+ "title": "Registry",
+ "type": "object"
+}
