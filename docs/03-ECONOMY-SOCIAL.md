@@ -1,4 +1,5 @@
 # Economy, social graph and memory
+Open details are settled in docs/adr/0005-m2-economy-social-and-event-view.md.
 ## Economy
 V1 barter, not currency. Each resource r has conservation equation:
 initial_world_stock + initial_inventories + cumulative_regen = world_stock + inventories + cumulative_consumed + cumulative_construction.

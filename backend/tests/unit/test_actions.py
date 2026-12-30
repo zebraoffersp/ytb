@@ -148,10 +148,10 @@ def test_action_validation(scripted_state, action, energy, reason):
     assert rejection(state, state.npcs[0], action) == reason
 
 
-def test_actions_of_later_milestones_are_errors_not_events(scripted_state):
+def test_unspecified_actions_are_errors_not_events(scripted_state):
     state = scripted_state(["."], [{"at": (0, 0)}])
     with pytest.raises(UnknownActionError):
-        play(state, Action("BUILD_SHELTER", target_tile=0))
+        play(state, Action("STEAL", target_npc="npc-000"))
 
 
 def test_step_never_modifies_the_previous_state(scripted_state):

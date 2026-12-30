@@ -1,4 +1,5 @@
-"""Validation and effects of M1 actions. M2 adds BUILD_SHELTER, TRADE, GIFT and TALK."""
+"""Validation and effects of every action."""
+from . import economy
 from .models import INVENTORY_CAP, Action, Npc, State
 
 MOVE_ENERGY = 1
@@ -6,6 +7,14 @@ GATHER_ENERGY = 3
 GATHER_AMOUNT = 2
 INCAPACITATED_ACTIONS = ("DRINK", "EAT", "REST", "WAIT")
 CONSUMES = {"EAT": "food", "DRINK": "water"}
+SHELTER_REST_BONUS = 5
+SOCIAL_AND_BUILDING = {
+    "TRADE": economy.trade_rejection,
+    "GIFT": economy.gift_rejection,
+    "TALK": economy.talk_rejection,
+    "BUILD_SHELTER": economy.shelter_rejection,
+}
+BASIC = ("WAIT", "REST", "EAT", "DRINK", "MOVE", "GATHER")
 
 
 class UnknownActionError(ValueError):
@@ -18,10 +27,12 @@ def clamp(value: int) -> int:
 
 def rejection(state: State, npc: Npc, action: Action) -> str | None:
     """Reason the action is illegal in the given state, or None if it is legal."""
-    if action.type not in ("WAIT", "REST", "EAT", "DRINK", "MOVE", "GATHER"):
+    if action.type not in BASIC and action.type not in SOCIAL_AND_BUILDING:
         raise UnknownActionError(action.type)
     if npc.health == 0 and action.type not in INCAPACITATED_ACTIONS:
         return "INCAPACITATED"
+    if action.type in SOCIAL_AND_BUILDING:
+        return SOCIAL_AND_BUILDING[action.type](state, npc, action)
     if action.type in CONSUMES:
         return None if npc.inventory[CONSUMES[action.type]] > 0 else "INSUFFICIENT_RESOURCE"
     if action.type == "MOVE":
@@ -49,6 +60,12 @@ def _delta(location: str, id_: str, resource: str, delta: int) -> dict:
     return {"location": location, "id": id_, "resource": resource, "delta": delta}
 
 
+def _transfer(giver: Npc, receiver: Npc, resource: str) -> list[dict]:
+    giver.inventory[resource] -= 1
+    receiver.inventory[resource] += 1
+    return [_delta("npc", giver.id, resource, -1), _delta("npc", receiver.id, resource, 1)]
+
+
 def apply(state: State, npc: Npc, action: Action) -> list[dict]:
     """Apply an action already checked with rejection(); return its resource deltas."""
     if action.type in CONSUMES:
@@ -61,7 +78,8 @@ def apply(state: State, npc: Npc, action: Action) -> list[dict]:
             npc.thirst = clamp(npc.thirst - 45)
         return [_delta("npc", npc.id, resource, -1), _delta("consumed", npc.id, resource, 1)]
     if action.type == "REST":
-        npc.energy = clamp(npc.energy + 20)
+        at_home = state.shelters.get(npc.id) == npc.tile
+        npc.energy = clamp(npc.energy + 20 + (SHELTER_REST_BONUS if at_home else 0))
         if npc.hunger < 70 and npc.thirst < 70:
             npc.health = clamp(npc.health + 4)
     elif action.type == "MOVE":
@@ -76,4 +94,18 @@ def apply(state: State, npc: Npc, action: Action) -> list[dict]:
             _delta("tile", str(npc.tile), action.resource, -amount),
             _delta("npc", npc.id, action.resource, amount),
         ]
+    elif action.type == "TRADE":
+        target = state.find(action.target_npc)
+        return _transfer(npc, target, action.give) + _transfer(target, npc, action.take)
+    elif action.type == "GIFT":
+        return _transfer(npc, state.find(action.target_npc), action.resource)
+    elif action.type == "BUILD_SHELTER":
+        deltas = []
+        for resource, amount in economy.SHELTER_COST.items():
+            npc.inventory[resource] -= amount
+            state.ledger.construction[resource] += amount
+            deltas += [_delta("npc", npc.id, resource, -amount), _delta("construction", npc.id, resource, amount)]
+        npc.energy -= economy.SHELTER_ENERGY
+        state.shelters[npc.id] = npc.tile
+        return deltas
     return []

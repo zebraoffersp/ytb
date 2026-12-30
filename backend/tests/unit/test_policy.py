@@ -49,7 +49,7 @@ def test_scores_and_order_match_the_specification(scripted_state):
 
 
 def test_ties_break_by_action_type_then_tile(scripted_state):
-    state = scripted_state(["s.a"], [{"at": (1, 0), "hunger": 25, "thirst": 20, "energy": 50, "inventory": {"wood": 6, "stone": 2}}])
+    state = scripted_state(["s.a"], [{"at": (1, 0), "hunger": 25, "thirst": 20, "energy": 50, "inventory": {"wood": 6}}])
     best = candidates(state, state.npcs[0])[:3]
     assert [(score, a.type, a.target_tile) for score, a in best] == [(150, "MOVE", 0), (150, "MOVE", 2), (150, "REST", None)]
 

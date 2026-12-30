@@ -4,11 +4,13 @@
 | M0 days 1–2 | inventory Windows, version lock, scaffold, scripts, .gitignore, ADR, initial DB migration | confirmed actual tools, offline default, empty pytest smoke, package checker, baseline logs |
 | M1 days 3–7 | pure headless init, map, needs, actions, policy, tick, canonical hash, CLI | T01–05,T07 subset,T20 invariants; show logs actual 24/720 ticks; no LLM/UI |
 | M2 days 8–12 | barter, shelters, memory, directed trust, event recorder, checkpoints/recovery | T06–13,T23; repeat/restart hashes, ledger, inspect state |
+| VS1 | story discovery and evidence for one 30 NPC world (ADR 0006) | every claim resolves to an event; STORY_POTENTIAL_FAIL is a valid result |
+| VS2 | narration script and storyboard draft (ADR 0006) | every sentence classified and checked |
 | M3 days 13–16 | optional cloud LLM provider adapter, budget and replay (ADR 0003) | T14–15 always with fake provider, T21 only with user approval and budget; default no calls |
 | M4 days 17–22 | FastAPI & React/PixiJS | T16–18, end-to-end, local-only controls, build |
 | M5 days 23–30 | export, soak, verification, user review | T19,T22, benchmark gates, story potential check, clean start docs |
 
-Strict dependency M0 -> M1 -> M2 -> M3 -> M4 -> M5. M0 can include test scaffolds but not implement simulation. At each gate stop; ask user whether to proceed. If failed, fix only current scope. No hardware purchase required by default.
+Strict dependency M0 -> M1 -> M2 -> VS1 -> VS2 -> M3 -> M4 -> M5 (ADR 0006). M0 can include test scaffolds but not implement simulation. At each gate stop; ask user whether to proceed. If failed, fix only current scope. No hardware purchase required by default.
 ## Definition of done
 A fresh operator can bootstrap on Windows, execute headless seeded run, reproduce final hashes with evidence, recover and inspect individual events, launch dashboard, export verified bundle. No paid keys needed. Hybrid optional but validated fake adapter/replay. No V2 features. Do not claim YouTube results.
 ## ADR template

@@ -3,7 +3,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from random import Random
 
-from . import policy
+from . import policy, social
 from .actions import apply, clamp, rejection
 from .canonical import digest
 from .config import ConfigError, RunConfig
@@ -64,8 +64,13 @@ def state_hash(state: State) -> str:
     return digest(state.to_canonical())
 
 
+def _is_new_day(tick: int) -> bool:
+    """Hour 0 of every day except the first."""
+    return tick != 1 and (tick - 1) % TICKS_PER_DAY == 0
+
+
 def _regenerate(state: State, log: EventLog) -> None:
-    if state.tick == 1 or (state.tick - 1) % TICKS_PER_DAY != 0:
+    if not _is_new_day(state.tick):
         return
     for tile, resource in state.world.resource_tiles:
         before = state.stocks[tile]
@@ -110,6 +115,15 @@ def _resolve(state: State, npc: Npc, intent: Action, log: EventLog) -> None:
         "position_after": [npc.tile % size, npc.tile // size],
     }
     log.emit("action_completed", payload, npc.id, intent.target_npc)
+    action_seq = log.last_seq
+    if intent.type == "TRADE":
+        details = {"action_seq": action_seq, "give": intent.give, "take": intent.take, "quantity": 1}
+        log.emit("trade_completed", details, npc.id, intent.target_npc)
+    elif intent.type == "GIFT":
+        details = {"action_seq": action_seq, "resource": intent.resource, "quantity": 1}
+        log.emit("gift_completed", details, npc.id, intent.target_npc)
+    elif intent.type == "BUILD_SHELTER":
+        log.emit("shelter_built", {"action_seq": action_seq, "tile": npc.tile}, npc.id)
 
 
 def step(previous: State, event_head_hash: str, decide: Policy = policy.decide) -> TickResult:
@@ -125,6 +139,10 @@ def step(previous: State, event_head_hash: str, decide: Policy = policy.decide) 
     for offset in range(count):
         index = (state.tick - 1 + offset) % count
         _resolve(state, state.npcs[index], intents[index], log)
+    social.update_trust(state, log)
+    if _is_new_day(state.tick):
+        social.decay_trust(state, log)
+    social.update_memories(state, log)
     state.last_seq = log.last_seq + 1  # the tick_state event below is part of the hashed state
     check_state(state)
     check_transition(previous, state, log.events)

@@ -7,7 +7,7 @@ Read README and docs/08-ROADMAP first. This repository is a specification at han
 - Deterministic rule-only mode; same config/seed/engine version -> same canonical event and state hashes. Hybrid mode records decisions; replay NEVER calls a model. No global random, wall-clock, thread scheduling, float math, unordered collections, or Python hash() influencing world state.
 - All world mutations via validated actions during ordered ticks, invariants before atomic commit. User controls pause/step/speed and creation only; no live resource edit or invisible intervention.
 - Do not leak API keys, local paths, model prompts in public export; do not expose unauthenticated service outside loopback, or download/run a local model. Cloud AI (ADR 0003) is off by default; no provider call before M3, and none without a user-set budget. API keys only from environment variables.
-- No V2 story generation, audio, image, video, upload or monetization promises. No replacing specs/tests to manufacture PASS.
+- Story discovery, narration text and storyboard drafts only in milestones VS1 and VS2 under the story rules of ADR 0006. No audio, image, video, upload or monetization promises. No replacing specs/tests to manufacture PASS.
 - Read relevant skill below on every matching task; use exact documented paths. Skills are repo-local instructions, not assumed auto-discovered. Do not overwrite user files or reset Git; inspect status before edits.
 
 ## Skill routing

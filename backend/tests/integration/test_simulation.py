@@ -1,4 +1,4 @@
-"""T01 hashes, T07 (M1 part), T10 subset, T20, canonical layout and golden hashes."""
+"""T01 hashes, T07 conservation, T10 subset, T20, canonical layout and golden hashes."""
 import json
 import os
 import subprocess
@@ -13,8 +13,9 @@ from genesis.canonical import GENESIS_HASH, chain
 from genesis.config import ConfigError, RunConfig
 from genesis.engine import initial_state, state_hash, step
 from genesis.invariants import InvariantError, check_state
-from genesis.models import RESOURCES, Action
-from genesis.policy import decide
+from genesis.models import RESOURCES, Action, Memory, State
+from genesis.policy import candidates, decide
+from genesis.reducer import Projection
 
 ROOT = Path(__file__).resolve().parents[3]
 GOLDEN = json.loads((ROOT / "backend/tests/fixtures/golden_hashes.json").read_text(encoding="utf-8"))
@@ -73,16 +74,51 @@ def test_t20_invariants_hold_for_many_seeds(raw_config, seed, population):
     assert results[-1].state.tick == 96
 
 
+def chaotic_policy(seed):
+    rng = Random(seed)
+    kinds = ["WAIT", "REST", "EAT", "DRINK", "MOVE", "GATHER", "BUILD_SHELTER", "TRADE", "GIFT", "TALK"]
+
+    def choose(state, npc):
+        if rng.random() < 0.5:  # legal when chosen, possibly outdated when resolved
+            return rng.choice(candidates(state, npc))[1]
+        target = rng.choice([npc.tile, rng.randrange(-5, 4200), None])
+        near = [other.id for other in state.npcs if state.distance(other.tile, npc.tile) <= 1]
+        partner = rng.choice([*near, None, "npc-999"])
+        resource, give, take = (rng.choice([None, *RESOURCES]) for _ in range(3))
+        return Action(rng.choice(kinds), target, partner, resource, give, take)
+
+    return choose
+
+
 @pytest.mark.parametrize("seed", range(10))
 def test_t20_random_and_illegal_intents_never_break_invariants(raw_config, seed):
-    rng = Random(seed)
+    results = [r for _, r in simulate(raw_config(seed=seed, population=30), 96, chaotic_policy(seed))]
+    kinds = {e.core["kind"] for r in results for e in r.events}
+    assert {"action_completed", "action_rejected", "memory_changed"} <= kinds
 
-    def chaotic(state, npc):
-        target = rng.choice([npc.tile, rng.randrange(-5, 4200), None])
-        return Action(rng.choice(["WAIT", "REST", "EAT", "DRINK", "MOVE", "GATHER"]), target, resource=rng.choice([None, *RESOURCES]))
 
-    kinds = {e.core["kind"] for _, r in simulate(raw_config(seed=seed, population=30), 96, chaotic) for e in r.events}
-    assert {"action_completed", "action_rejected"} <= kinds
+def test_t20_random_intents_in_a_crowd_reach_every_social_action(scripted_state):
+    seen = set()
+    for seed in range(20):
+        rng = Random(seed)
+        people = [
+            {
+                "at": (rng.randrange(3), rng.randrange(2)),
+                "hunger": rng.randrange(60, 90),
+                "inventory": {r: rng.randrange(8) for r in RESOURCES},
+            }
+            for _ in range(12)
+        ]
+        state, head = scripted_state(["fqa", "s.."], people), GENESIS_HASH
+        projection = Projection(state.to_canonical())
+        for _ in range(30):
+            result = step(state, head, chaotic_policy(seed))
+            state, head = result.state, result.event_head_hash
+            for event in result.events:
+                projection.apply(event.core)
+                seen.add(event.core["kind"])
+            assert projection.state == state.to_canonical()
+    assert {"trade_completed", "gift_completed", "shelter_built", "relation_changed", "memory_changed"} <= seen
 
 
 @pytest.mark.parametrize(
@@ -96,6 +132,11 @@ def test_t20_random_and_illegal_intents_never_break_invariants(raw_config, seed)
         lambda s: setattr(s.npcs[0], "health", 101),
         lambda s: setattr(s.npcs[0], "energy", 1.5),
         lambda s: setattr(s.npcs[1], "id", "npc-000"),
+        lambda s: s.relations.update({("npc-000", "npc-001"): 101}),
+        lambda s: s.relations.update({("npc-000", "npc-001"): 0}),
+        lambda s: s.relations.update({("npc-000", "npc-000"): 1}),
+        lambda s: s.shelters.update({"npc-000": s.npcs[0].tile}),
+        lambda s: s.npcs[0].memories.append(Memory(5, 1, "talk", None, 1)),
     ],
 )
 def test_invariant_checks_detect_corruption(raw_config, corrupt):
@@ -105,47 +146,17 @@ def test_invariant_checks_detect_corruption(raw_config, corrupt):
         check_state(state)
 
 
-def replay_events(canonical, events):
-    """Independent reducer: rebuild a canonical state from event payloads only, without engine rules."""
-    state = json.loads(json.dumps(canonical))
-    people = {npc["id"]: npc for npc in state["npcs"]}
-    for event in events:
-        core, payload = event.core, event.core["payload"]
-        state["tick"], state["last_seq"] = core["tick"], core["seq"]
-        if core["kind"] == "resource_regenerated":
-            assert state["tiles"][payload["tile"]]["stock"] == payload["before"]
-            state["tiles"][payload["tile"]]["stock"] = payload["after"]
-            state["ledger"]["regen"][payload["resource"]] += payload["delta"]
-        elif core["kind"] == "metabolism_changed":
-            for change in payload["changes"]:
-                assert {k: people[change["npc_id"]][k] for k in change["before"]} == change["before"]
-                people[change["npc_id"]].update(change["after"])
-        elif core["kind"] == "action_rejected":
-            people[core["actor_id"]]["last_action"] = Action("WAIT").to_dict()
-        elif core["kind"] == "action_completed":
-            npc = people[core["actor_id"]]
-            assert [npc["x"], npc["y"]] == payload["position_before"]
-            assert abs(npc["x"] - payload["position_after"][0]) + abs(npc["y"] - payload["position_after"][1]) <= 1
-            npc.update(payload["needs_after"], last_action=payload["action"])
-            npc["x"], npc["y"] = payload["position_after"]
-            assert sum(d["delta"] for d in payload["resource_deltas"]) == 0
-            for d in payload["resource_deltas"]:
-                if d["location"] == "tile":
-                    state["tiles"][int(d["id"])]["stock"] += d["delta"]
-                elif d["location"] == "npc":
-                    people[d["id"]]["inventory"][d["resource"]] += d["delta"]
-                else:
-                    state["ledger"][d["location"]][d["resource"]] += d["delta"]
-    return state
-
-
 @pytest.mark.parametrize("population", [30, 100])
 def test_t07_events_alone_explain_every_state_and_resource(raw_config, population):
     head = GENESIS_HASH
-    rebuilt = None
+    projection = None
     for previous, result in simulate(raw_config(population=population), 60):
-        rebuilt = replay_events(rebuilt or previous.to_canonical(), result.events)
+        projection = projection or Projection(previous.to_canonical())
+        for event in result.events:
+            projection.apply(event.core)
+        rebuilt = projection.state
         assert rebuilt == result.state.to_canonical()
+        assert State.from_canonical(rebuilt).to_canonical() == rebuilt
         ledger = rebuilt["ledger"]
         for r in RESOURCES:
             stock = sum(t["stock"] for t in rebuilt["tiles"] if t["resource"] == r)
