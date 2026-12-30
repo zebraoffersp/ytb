@@ -1,0 +1,437 @@
+{
+ "format": "genesis-experiment-protocol-v1",
+ "experiment": "EP002-water-policy",
+ "locked_before_any_official_run": true,
+ "approved": "VS4.2 approved by the user on 2026-12-30: 36 registered runs and 2 runs in the world of EP001, at most 38, 90 minutes, 10 GB, 0 USD",
+ "registration": {
+  "file": "registration.json",
+  "sha256": "e850e19bd711d721f4a8c858eb008933679c21c8026bd35118c2ddb82f747a8d",
+  "note": "Seeds, policies, weights, hypothesis and its limits are unchanged. They are repeated here only to be read in one place."
+ },
+ "question": "Do fewer residents collapse if they do not simply walk to the nearest spring with water?",
+ "scenario": "island-balanced-v1",
+ "population": 100,
+ "ticks": 720,
+ "seeds": [
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212
+ ],
+ "policies": {
+  "A": {
+   "rules": "0.3.0-vs1",
+   "goal": "fewest steps; tie: lowest tile index"
+  },
+  "B": {
+   "rules": "0.3.0-vs1+water-reserve-v1",
+   "goal": "greatest stock - 1 x steps; ties: fewer steps, then lowest index"
+  },
+  "C": {
+   "rules": "0.3.0-vs1+water-crowd-v1",
+   "goal": "greatest stock - 1 x steps - 2 x others; same ties"
+  }
+ },
+ "verdict": {
+  "comparisons": [
+   [
+    "B",
+    "A"
+   ],
+   [
+    "C",
+    "A"
+   ]
+  ],
+  "main_measure": "residents_affected",
+  "seeds_better_at_least": 10,
+  "median_reduction_at_least": 5,
+  "median_share_of_time_at_zero": "not higher",
+  "seeds_worse_at_least": 10,
+  "tie": "not better"
+ },
+ "limits": {
+  "cost_usd": 0,
+  "disk_bytes": 10000000000,
+  "seconds_per_run": 600,
+  "seconds_in_all": 5400
+ },
+ "official_runs": [
+  {
+   "policy": "A",
+   "seed": 201,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 201,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 201,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 202,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 202,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 202,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 203,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 203,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 203,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 204,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 204,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 204,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 205,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 205,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 205,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 206,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 206,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 206,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 207,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 207,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 207,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 208,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 208,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 208,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 209,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 209,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 209,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 210,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 210,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 210,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 211,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 211,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 211,
+   "verdict": true
+  },
+  {
+   "policy": "A",
+   "seed": 212,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 212,
+   "verdict": true
+  },
+  {
+   "policy": "C",
+   "seed": 212,
+   "verdict": true
+  },
+  {
+   "policy": "B",
+   "seed": 2026,
+   "verdict": false
+  },
+  {
+   "policy": "C",
+   "seed": 2026,
+   "verdict": false
+  }
+ ],
+ "story_world": {
+  "seed": 2026,
+  "policies": [
+   "B",
+   "C"
+  ],
+  "part_of_the_verdict": false,
+  "resident": "npc-083",
+  "archive": "data/vs1/balanced-p100-s2026.db",
+  "policy_A": "the stored run of EP001 is read, not made again, and is not one of the 38"
+ },
+ "exact_difference_between_policies": {
+  "changed": "Only the target of an existing option 'MOVE to water'. The option appears under the same conditions, with the same score, as in policy A.",
+  "A": "genesis.policy.decide: spring with stock that is the fewest steps away; tie: lowest tile index",
+  "B": "experiments.water.reserve: greatest (stock - 1 x steps); ties: fewer steps, then lowest index",
+  "C": "experiments.water.crowd: greatest (stock - 1 x steps - 2 x others); same ties. others: residents above zero health whose last action was MOVE or GATHER for water at that spring",
+  "unchanged": [
+   "world and start state",
+   "needs and damage",
+   "scores and emergencies",
+   "food, wood and stone goals",
+   "gathering where one stands",
+   "gifts, trade, talk, trust",
+   "order of residents",
+   "regrowth"
+  ],
+  "seen_by_all": "Every policy may read the stock of every spring, as policy A already does for 'has water'. B and C use the amount, A only whether it is above zero. This is more information used, not more information given."
+ },
+ "causes_of_collapse": "By the rule of the engine: hunger at 90 or more takes 3 health an hour, thirst at 90 or more takes 3, together 6. thirst_only, hunger_only and both name which was at 90 or more in the hour in which health reached 0. Earlier hours may have had another cause.",
+ "statuses": {
+  "technical": {
+   "TECHNICAL_PASS": "all 36 runs exist, are verified, record the right rules, and A, B and C of a seed start from the same state",
+   "TECHNICAL_FAIL": "a stored run does not verify, has other rules or another start",
+   "TECHNICAL_BLOCKED": "a run is missing or a limit was reached",
+   "story_world": "the two extra runs get their own technical status by the same rule"
+  },
+  "hypothesis": {
+   "HYPOTHESIS_SUPPORTED": "better in at least 10 of 12 seeds, median reduction at least 5 residents, median share of time at zero not higher",
+   "HYPOTHESIS_NOT_SUPPORTED": "everything else, harm included; a valid result that is reported and never a reason for other seeds",
+   "HYPOTHESIS_INCONCLUSIVE": "only when the technical status is not TECHNICAL_PASS. An unclear or unwelcome result of valid runs is NOT_SUPPORTED, as registered"
+  }
+ },
+ "rules_for_trouble": [
+  "crash, timeout and stop by a limit are recorded with their message",
+  "no run is repeated: a repeat would go beyond 38. The registration allowed repeats; this is stricter. The user decides",
+  "no seed is replaced and no result is left out",
+  "nothing is tuned after a result",
+  "if analysis code must be repaired after the runs, the report says what and why; the stored runs stay"
+ ],
+ "smoke_runs_before_this_protocol": {
+  "what": "Fixture of backend/tests/integration/test_experiment.py: island-scarcity-v1, 30 residents, seed 100, 60 hours, policies A, B, C and C again",
+  "times": "found in the session log: four test sessions of four runs each, 2026-12-30 21:52, 21:56, 22:15 and one while this protocol was prepared, which also made one run of A for 72 hours. Further sessions of the same tests give the same runs",
+  "kept": "No. The tests write to temporary folders. The runs are deterministic and can be made again",
+  "seen": "Only whether tests pass: same result twice, three different end states, verification, measures equal to events. No comparison of policies was printed or used",
+  "also": "The policies were asked for single decisions on small hand-made maps. Policy A with 100 residents was known for seeds 42, 7 and 2026, which are not in the verdict",
+  "counted_as_official": false
+ },
+ "reported": [
+  "every run and every seed",
+  "median, least and most of the twelve seeds",
+  "paired difference to A for each seed",
+  "a mean only beside these"
+ ],
+ "story_potential": {
+  "source": "scale, grades and least points by the user; the exact steps below were set before the runs",
+  "scored": "B and C each against A. The story world gives the resident and the pictures, the twelve seeds give the effect on the island. The higher total counts for the episode, both are reported",
+  "grades": [
+   [
+    "STRONG_PASS",
+    25
+   ],
+   [
+    "PASS",
+    20
+   ],
+   [
+    "WEAK_PASS",
+    15
+   ],
+   [
+    "FAIL",
+    0
+   ]
+  ],
+  "at_least_3": [
+   "causal_evidence",
+   "new_analysis"
+  ],
+  "while_judgement_is_open": "HUMAN_REVIEW_REQUIRED, with the possible range. FAIL at once if the range stays below 15 or causal evidence is below 3",
+  "fate_difference": {
+   "by": "computed",
+   "residents_with_another_fate": [
+    1,
+    5,
+    15
+   ],
+   "steps": "one point each when at least 1, 5, 15 residents reach zero health in one world and never in the other; one more if this is so for Resident 083; one more if 083 is at zero at the end in only one of them"
+  },
+  "causal_evidence": {
+   "by": "computed",
+   "steps": "one point each: the runs are alike until an exact hour; every action of that hour follows from the rules on the shared state; a tested cause for the first other decision of 083; stored causes for its collapses; 083 has another fate, which by design is an effect of the rule"
+  },
+  "community_effect": {
+   "by": "computed",
+   "median_change": [
+    1,
+    3,
+    5
+   ],
+   "seeds_one_way": 10,
+   "great_change": 10,
+   "steps": "one point each when the median change of residents affected is at least 1, 3, 5; a fourth if also 10 of 12 seeds go the same way; a fifth if the median is also at least 10. Help and harm count alike"
+  },
+  "surprise": {
+   "by": "HUMAN_REVIEW_REQUIRED",
+   "steps": [
+    "nothing unexpected",
+    "expected by most viewers",
+    "a detail is unexpected",
+    "the main result is unexpected to viewers of EP001",
+    "the main result goes against the obvious advice",
+    "it changes how EP001 is understood"
+   ]
+  },
+  "new_analysis": {
+   "by": "HUMAN_REVIEW_REQUIRED",
+   "steps": [
+    "nothing new",
+    "repeats EP001 with other numbers",
+    "a new number, no new insight",
+    "answers the open question of EP001 with twelve paired seeds",
+    "also shows which part the rule can and can not change",
+    "also gives an insight that holds beyond this island"
+   ]
+  },
+  "can_be_shown": {
+   "by": "computed; whether it looks good is for a person",
+   "share_of_hours_elsewhere": 0.25,
+   "steps_apart": 10,
+   "springs_within_steps": 20,
+   "residents_at_zero_apart": 5,
+   "steps": "one point each: 083 is elsewhere in a quarter of the hours; once at least 10 steps apart; the first two different springs at most 20 steps from each other; collapses in other hours; at some hour at least 5 residents more or fewer at zero"
+  },
+  "material_exists": "the rule of the registration is also reported, and does not decide"
+ },
+ "locked_files": {
+  "backend/genesis/__init__.py": "8442c72abae15ea9ad9034868f93548b4f928128e05502e74c95c0188879cc8c",
+  "backend/genesis/actions.py": "ca91aebc9349c7f33a9021f78b43ac8cb5002f054ef6b86713cd8d13452c06cd",
+  "backend/genesis/behavior.py": "aaf24607106ba3bbf7a8c0142284c6c3704bb477b183443a53dd846a9010c285",
+  "backend/genesis/canonical.py": "c2c83aa0634a57bdc3254902e68a150d80dafdae08e3a033709f41e38b42decc",
+  "backend/genesis/cli.py": "cfe2b816d59d2b147b6104f144efe46748093c51480dd112f6bb75c711d10066",
+  "backend/genesis/config.py": "bbbad55c9d7d42b601b459700533002ed69152b7c39664d03868ac060d167e96",
+  "backend/genesis/economy.py": "67ca4d45ca53b994be43b78f7ad095a5ed3d80041c21476efd573f43fadd70b2",
+  "backend/genesis/engine.py": "09695fc5518d1bde86740c9ef49859ca5adad7700814783c1c056a79c34af8de",
+  "backend/genesis/event_view.py": "3df834d469fe42b0e9475f3e65036feccd16896fd50e00ae314d47950b9ddf62",
+  "backend/genesis/events.py": "17c435a4195b5c900ac9def974916317ddda6cdb88218f741b6cddcd8266237e",
+  "backend/genesis/invariants.py": "53dcb1b9330a9b5afd9ebaf2f81afefef2061e53f962c8da8a60102637989f49",
+  "backend/genesis/metrics.py": "633cd05449efbe5779ec84e677fb4a156dc8bbc4e93c6cf8c9a0e339be1038ae",
+  "backend/genesis/models.py": "3bde016dba783134e008cbdc315621109acf8601d7742a19a584a83533f2c2ca",
+  "backend/genesis/policy.py": "6ae79eb11f377f02e0981bd23d3688a2c235dea87eb75381360c9d55d3c3eeb2",
+  "backend/genesis/reducer.py": "664d7ae5999441cfab272b8b5418130deedb9ba356c788fcf9a658b3d3664d8a",
+  "backend/genesis/runner.py": "68691e79e7eb48369bd0ba6fdfb14e0c74f8d35ba85b2df58d9f7fb5df80aba5",
+  "backend/genesis/scenarios.py": "aad0b4456051334060d87ef91b8bd8c928ab1dab78cc944d6349277d92111b48",
+  "backend/genesis/social.py": "aa1e20e4c8d6d14626ca2201e350d304073722cfd11cf9589bcae6452d58b5b3",
+  "backend/genesis/world.py": "7ab6d2f51d3448617b322b53099e807bd13b976515b0577246c35efc29f489ce",
+  "backend/experiments/ep002.py": "104d2d3534345037f0c97da36be3dfe794eabc50f561a02095f2fc8d56ce0ad7",
+  "backend/experiments/measure.py": "fdef379c15c7e94e4219941949ad0d6bb8380a52cca8f7f07eb7535187f209ec",
+  "backend/experiments/detail.py": "c9387102bd68ea9b64b0846cb3c297ed7d5d124e0be13e5ea331d55a0d55796c",
+  "backend/experiments/water.py": "78bde59b216b72f5564991e530f749aaab34db3f87ccc5a3026ad029867e6f10",
+  "backend/experiments/fate.py": "175067d9a601bc8b117f709a9b9f7dd3ab955ff77df7ec083fa764d877517d27",
+  "backend/experiments/score.py": "20f101b067bf997efc54e6b751d0a163bf5866b0d6c0369780439d29139f5bb8",
+  "backend/experiments/analyse.py": "ae1f1d7080285d9698753ac81be6787d6a5c19c0e8ceb30171fa24fcac25bc05",
+  "backend/app/services/rules.py": "f23f09883a3bbb6c097b1c7f380f579aabfa4d769d77c07622895c178a9e25b2",
+  "backend/app/services/simulation.py": "66c0ccb67cd8ae322016b5ebbf47dd61db86b513c3b170271e977337d5cc870d",
+  "backend/app/persistence/store.py": "2e45c92d73ffae3c1e63ff82a28440ac120b9c9e56731fe5df30a2694f4071ec",
+  "spec/config.default.json": "6e046ea9a2af8a7b665d5c74390bb126840eaddf14379023e1b7078b23cc632a",
+  "artifacts/evidence/EP002-EXPERIMENT/registration.json": "e850e19bd711d721f4a8c858eb008933679c21c8026bd35118c2ddb82f747a8d"
+ }
+}
