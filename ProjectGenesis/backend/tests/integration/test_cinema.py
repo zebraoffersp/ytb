@@ -8,7 +8,7 @@ import pytest
 
 from app.persistence.store import RunStore
 from app.services.simulation import IntegrityError, Session
-from cinema import bundle as bundling, compose, cut as cutting, gate, shots_083, shots_083_v2, sound, verify, voice
+from cinema import bundle as bundling, compose, cut as cutting, gate, shots_083, shots_083_polish, shots_083_v2, sound, verify, voice
 from story.proof import ProofError
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -176,7 +176,10 @@ def test_added_layers_are_compared_with_the_database(stored, truth):
     assert len(found(good, {"springs": []})) == 7  # nothing was asked for, so all seven are too much
     assert found(good, seconds=0.2)  # the tile colours came too early
     full = f"{sum(stock[i] == truth.caps[i] for i in springs)} of {len(springs)}"
+    counts = ["2", "residents collapsed", "3", "collapses in all", "2", "with food or water beneath"]
     for panel, texts in (
+        ({"kind": "totals", "rows": [0.1, 0.9, 1.0]}, counts),
+        ({"kind": "totals", "rows": [0.1, 0.9, 1.1]}, counts[:4]),  # the third number has not been spoken yet
         ({"kind": "springs"}, [f"{sum(stock[i] for i in springs):,}", "units of water in the springs", full, "springs are full"]),
         ({"kind": "compare", "tick": 100, "tiles": [list(place)], "second_from": 0}, [f"{stock[tile]} of {truth.caps[tile]} units", f"{_walk(truth, truth.committed[100]['people'][hero][:2], tile)} steps away · the rule picks this one"]),
     ):
@@ -204,6 +207,46 @@ def test_the_second_pilot_has_staging_for_every_scene_and_leaves_the_first_alone
     assert not hasattr(shots_083, "HUD")
     assert not any(added & scene.keys() for scene in shots_083.SCENES)
     assert added == set().union(*(added & scene.keys() for scene in shots_083_v2.SCENES))
+
+
+def test_a_moment_can_be_the_spoken_word():
+    sentence = {"sentence_id": "S1", "en": "Resident 083 has two units, not three."}
+    text = cutting.spoken(sentence["en"])
+    letters = [i * 0.1 for i in range(len(text))]
+    assert cutting.word_at(sentence, "two", 5.0, 9.0, letters) == pytest.approx(5 + text.index("two") * 0.1)
+    assert cutting.word_at(sentence, "two", 5.0, 9.0, None) == pytest.approx(5 + 9 * text.index("two") / len(text))
+    for words in ("four", "t"):  # absent, and there more than once
+        with pytest.raises(ProofError):
+            cutting.word_at(sentence, words, 5.0, 9.0, letters)
+
+
+def test_the_polished_staging_keeps_script_events_and_sounds_of_the_baseline():
+    assert len(shots_083_polish.SCENES) == len(shots_083_v2.SCENES) and shots_083_polish.THUMBNAIL is shots_083.THUMBNAIL
+    assert (shots_083_v2.HUD, shots_083_polish.HUD) == ("large", "contextual") and not hasattr(shots_083_v2, "OUTRO")
+    for new, old in zip(shots_083_polish.SCENES, shots_083_v2.SCENES, strict=True):
+        assert (new.get("sounds"), new.get("gift"), new["names"]) == (old.get("sounds"), old.get("gift"), old["names"])
+        assert "show" in new and not {"show", "status", "vitals", "names_from", "names_to", "name_below"} & old.keys()
+    assert "chip" not in shots_083_polish.SCENES[0]  # its text repeated the permanent notice
+
+
+def test_the_contextual_hud_shows_what_was_asked_for_and_nothing_covers_anything():
+    scene = {"names": ["npc-083", "npc-030"], "names_from": {"npc-030": 2}, "show": ["clock", "status"], "status": ["health"], "vitals": {"from": 5, "to": 6}}
+    cut = {"hero": "npc-083", "outro": {"from": 8, "to": 9, "texts": ["A", "B"]}}
+    boxes = {"notice": [0, 0, 100, 40], "clock": [200, 0, 300, 40], "tag npc-083": [0, 100, 50, 130], "tag npc-030": [51, 100, 99, 130]}
+    good = {"frame": 1, "hud": {"parts": ["clock", "status"], "needs": ["health"], "boxes": boxes}}
+
+    def found(changes=None, seconds=3.0):
+        return verify.check_contextual(cut, scene, good | {"hud": good["hud"] | (changes or {})}, seconds, 7)
+
+    assert found() == []
+    assert found(seconds=1.0)  # 030 is named too early
+    without = {k: v for k, v in boxes.items() if k != "tag npc-083"}
+    assert found({"vital": "083 health: 7", "boxes": without}, 5.5) == []
+    assert found({"vital": "083 health: 8", "boxes": without}, 5.5)
+    closing = {"parts": [], "outro": ["A", "B"], "boxes": {"notice": boxes["notice"]}}
+    assert found(closing, 8.5) == [] and found(closing, 7.5) and found(closing | {"boxes": {}}, 8.5)
+    for wrong in ({"parts": ["clock"]}, {"needs": []}, {"outro": ["A", "B"]}, {"vital": "083 health: 7"}, {"boxes": boxes | {"tag npc-030": [40, 110, 90, 140]}}):
+        assert found(wrong), wrong
 
 
 def test_sounds_need_a_stored_event_at_the_right_moment(tmp_path, truth):

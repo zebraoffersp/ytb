@@ -1,7 +1,7 @@
 {
  "episode_id": "EP001",
- "production": "artifacts/evidence/EP001-FINAL/production",
- "thumbnail": "artifacts/evidence/EP001-FINAL/thumbnail.png",
+ "production": "artifacts/evidence/EP001-POLISH/production",
+ "thumbnail": "artifacts/evidence/EP001-POLISH/thumbnail.png",
  "approvals": {
   "episode_brief": {
    "decision": "approved",
@@ -34,7 +34,7 @@
    "note": "The user approved Pilot V2 and ordered the phone HUD and the sound design. Scenes and events are the same. Recorded by Claude from the user's message of 2026-12-30."
   },
   "final_video": {
-   "note": "Finished; waits for the user to watch and listen"
+   "note": "The user approved the earlier video technically and ordered a visual polish. The polished video waits for the user to watch and listen."
   },
   "title_and_thumbnail": {
    "decision": "approved",

@@ -4,7 +4,8 @@ export type Target = { npc?: string; tile?: [number, number] };
 type Span = { from: number; to: number };
 export type ChartSpec = Span & { fields: string[]; from_tick: number; to_tick: number; title: string };
 /** Large values in the corner. `tiles`: two springs to compare, seen from where the followed resident stood after `tick`. */
-export type PanelSpec = Span & { kind: "compare" | "collapses" | "springs"; tiles?: [number, number][]; tick?: number; second_from?: number };
+export type PanelSpec = Span & { kind: "compare" | "collapses" | "springs" | "totals"; rows?: number[]; // rows: second at which each value is spoken
+  tiles?: [number, number][]; tick?: number; second_from?: number };
 export type Scene = {
   scene: number;
   start: number;
@@ -12,7 +13,7 @@ export type Scene = {
   time: [number, number][];
   camera: [number, Target, number][];
   names: string[];
-  springs: (Span & { tile: [number, number]; label: string; gauge?: boolean; beside?: boolean })[];
+  springs: (Span & { tile: [number, number]; label: string; gauge?: boolean; beside?: boolean; big?: boolean })[];
   goal: boolean;
   gift: number | null;
   chart: ChartSpec | null;
@@ -27,13 +28,21 @@ export type Scene = {
   focus?: Span;
   collapses?: Span & { stocked_from: number };
   panel?: PanelSpec;
+  // HUD "contextual": what this scene needs, and nothing else
+  show?: ("clock" | "status" | "timeline")[];
+  status?: string[]; // needs listed on the card of the followed resident
+  names_from?: Record<string, number>;
+  names_to?: Record<string, number>;
+  name_below?: Record<string, number>; // from this second the name is written under the feet, where it hides nobody
+  vitals?: Span; // health of the followed resident in large type instead of the name tag
 };
 export type Cut = {
   hero: string;
   fps: number;
   width: number;
   height: number;
-  hud?: "large"; // sizes for a phone
+  hud?: "large" | "contextual"; // sizes for a phone
+  outro?: Span & { texts: string[] };
   seconds: number;
   frames: number;
   scenes: Scene[];

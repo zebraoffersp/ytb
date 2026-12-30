@@ -1,5 +1,5 @@
 # ADR 0012: one pipeline for every episode
-Status: proposed on 2026-12-30. Not approved; nothing is implemented.
+Status: approved by the user on 2026-12-30.
 
 ## Context
 EP001 works, but its script and staging are Python modules (docs/audits/2026-12-30-post-pilot-audit.md). A second episode would need new modules and would meet ten assumptions about EP001.

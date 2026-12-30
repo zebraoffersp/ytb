@@ -129,6 +129,34 @@ test("the large HUD shows the same values", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+const contextual = { hud: "contextual", outro: { from: 3.5, to: 4, texts: ["NAME", "Line"] } };
+
+test("the contextual HUD shows only what the scene asks for", async ({ page }) => {
+  const span = { from: 0, to: 9 };
+  const errors = await open(page, { time: [[0, 11.5], [4, 12]], names: ["npc-000", "npc-001"], show: ["status"], status: ["thirst"], panel: { kind: "totals", ...span, rows: [0, 9] } }, contextual);
+  await page.getByRole("button", { name: "Watch episode" }).click();
+  await expect.poll(async () => (await probe(page)).hud.panel).toEqual(["1", "residents collapsed"]); // the second number is not spoken yet
+  const { hud } = await probe(page);
+  expect(hud.parts).toEqual(["status"]);
+  expect(hud.needs).toEqual(["thirst"]);
+  const [a, b] = [hud.boxes["tag npc-000"], hud.boxes["tag npc-001"]];
+  expect(Math.max(a[0], b[0]) >= Math.min(a[2], b[2]) || Math.max(a[1], b[1]) >= Math.min(a[3], b[3])).toBe(true); // neighbours, names apart
+  await expect.poll(async () => (await probe(page)).hud.outro).toEqual(["NAME", "Line"]);
+  const end = (await probe(page)).hud;
+  expect(end.parts).toEqual([]);
+  expect(Object.keys(end.boxes)).toContain("notice");
+  expect(errors).toEqual([]);
+});
+
+test("health of the followed resident in large type replaces the name", async ({ page }) => {
+  await open(page, { time: [[0, 11.5], [4, 12]], names: ["npc-001"], show: [], vitals: { from: 0, to: 9 }, springs: [{ tile: [3, 3], label: "Spring water", from: 0, to: 9, big: true }] }, { hud: "contextual" });
+  await page.getByRole("button", { name: "Watch episode" }).click();
+  await expect.poll(async () => (await probe(page)).hud.vital).toBe("001 health: 0");
+  const { hud } = await probe(page);
+  expect(hud.labels).toEqual({ 27: "Spring water: 2" });
+  expect(Object.keys(hud.boxes)).not.toContain("tag npc-001");
+});
+
 test("missing replay data is reported", async ({ page }) => {
   await page.route("**/replay-data/**", (r) => r.fulfill({ status: 404 }));
   await page.goto("/replay.html");

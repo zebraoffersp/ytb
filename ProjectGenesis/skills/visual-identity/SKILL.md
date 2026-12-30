@@ -16,6 +16,7 @@ Read ADR 0010 items 5 to 8 before editing.
 7. Font: Inter (OFL). Keep text clear of the hero, the subtitles and the timeline.
 
 8. Colours of known residents are also in production/series.json; the gate compares both.
+9. New episodes use `HUD = "contextual"`: a scene shows only the blocks its sentences need, and a value appears with the word that states it.
 
 ## Exit gate
 Look at stills from every scene at full size: nothing hides a named resident, no text overlaps, zoomed-out figures stay visible.
