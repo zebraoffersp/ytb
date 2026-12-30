@@ -1,0 +1,53 @@
+{
+ "commit": "77f6db65434db4339f8cabad6d081eba65a1f6eb",
+ "commands": [
+  {
+   "name": "timing0_pop100",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 100 --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\timing0_pop100.db",
+   "started_utc": "2026-12-30T02:37:41+00:00",
+   "elapsed_s": 24.79,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "timing0_pop30",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 30 --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\timing0_pop30.db",
+   "started_utc": "2026-12-30T02:38:06+00:00",
+   "elapsed_s": 6.05,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "timing1_pop100",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 100 --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\timing1_pop100.db",
+   "started_utc": "2026-12-30T02:38:12+00:00",
+   "elapsed_s": 13.06,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "timing1_pop30",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 30 --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\timing1_pop30.db",
+   "started_utc": "2026-12-30T02:38:25+00:00",
+   "elapsed_s": 5.65,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "timing2_pop100",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 100 --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\timing2_pop100.db",
+   "started_utc": "2026-12-30T02:38:31+00:00",
+   "elapsed_s": 26.28,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "timing2_pop30",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 30 --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\timing2_pop30.db",
+   "started_utc": "2026-12-30T02:38:57+00:00",
+   "elapsed_s": 7.14,
+   "exit": 0,
+   "expected": 0
+  }
+ ]
+}

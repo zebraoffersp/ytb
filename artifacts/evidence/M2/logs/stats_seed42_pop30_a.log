@@ -1,0 +1,661 @@
+{
+ "name": "stats_seed42_pop30_a",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli stats --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\seed42_pop30_a.db --run-id 65b7a366-2012-4c61-8bca-6fe71b623f2b",
+ "started_utc": "2026-12-30T02:40:10+00:00",
+ "elapsed_s": 7.11,
+ "exit": 0,
+ "expected": 0
+}
+--- stdout
+{
+  "run_id": "65b7a366-2012-4c61-8bca-6fe71b623f2b",
+  "tick": 720,
+  "trades": {
+    "completed": 18,
+    "rejected": {
+      "TRADE:CONFLICT": 2,
+      "TRADE:INVALID_TARGET": 1,
+      "TRADE:RESERVE": 14
+    }
+  },
+  "shelters_built": 30,
+  "gifts": {
+    "completed": 0,
+    "givers": 0
+  },
+  "talks": 548,
+  "actions_completed": {
+    "BUILD_SHELTER": 30,
+    "DRINK": 4026,
+    "EAT": 3976,
+    "GATHER": 4214,
+    "MOVE": 5444,
+    "REST": 3320,
+    "TALK": 548,
+    "TRADE": 18
+  },
+  "actions_rejected": {
+    "TALK:INVALID_TARGET": 7,
+    "TRADE:CONFLICT": 2,
+    "TRADE:INVALID_TARGET": 1,
+    "TRADE:RESERVE": 14
+  },
+  "holdings": {
+    "note": "units held; not money. Shelters are counted separately.",
+    "per_resource": {
+      "food": {
+        "min": 2,
+        "median": 4,
+        "max": 4
+      },
+      "water": {
+        "min": 2,
+        "median": 3,
+        "max": 4
+      },
+      "wood": {
+        "min": 6,
+        "median": 6,
+        "max": 6
+      },
+      "stone": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      }
+    },
+    "total_units": {
+      "min": 13,
+      "median": 14,
+      "max": 16
+    },
+    "gini_total_units": 0.0351,
+    "shelter_owners": 30
+  },
+  "trust": {
+    "directed_edges": 14,
+    "possible_edges": 870,
+    "histogram": {
+      "7": 2,
+      "20": 2,
+      "22": 2,
+      "30": 2,
+      "93": 2,
+      "96": 2,
+      "100": 2
+    }
+  },
+  "communities": {
+    "definition": "3+ NPCs connected by mutual trust >= 10",
+    "count": 0,
+    "groups": []
+  },
+  "action_diversity_bits": {
+    "all": 2.4348,
+    "per_npc": {
+      "min": 2.2559,
+      "median": 2.3233,
+      "max": 2.5814
+    }
+  },
+  "characters": {
+    "npc-000": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 116,
+        "EAT": 117,
+        "GATHER": 123,
+        "MOVE": 245,
+        "REST": 118
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-001": {
+      "events": {
+        "action_completed": 743,
+        "action_rejected": 17,
+        "memory_changed": 41,
+        "relation_changed": 130,
+        "shelter_built": 1,
+        "trade_completed": 14
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 137,
+        "EAT": 135,
+        "GATHER": 143,
+        "MOVE": 179,
+        "REST": 109,
+        "TALK": 1,
+        "TRADE": 9
+      },
+      "social_partners": 2,
+      "lowest_health": 100
+    },
+    "npc-002": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 132,
+        "EAT": 133,
+        "GATHER": 140,
+        "MOVE": 198,
+        "REST": 116
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-003": {
+      "events": {
+        "action_completed": 719,
+        "action_rejected": 10,
+        "memory_changed": 24,
+        "relation_changed": 60,
+        "shelter_built": 1,
+        "trade_completed": 8
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 109,
+        "EAT": 101,
+        "GATHER": 112,
+        "MOVE": 273,
+        "REST": 102,
+        "TALK": 12,
+        "TRADE": 1
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-004": {
+      "events": {
+        "action_completed": 842,
+        "action_rejected": 3,
+        "memory_changed": 171,
+        "relation_changed": 300,
+        "shelter_built": 1,
+        "trade_completed": 4
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 125,
+        "EAT": 123,
+        "GATHER": 131,
+        "MOVE": 184,
+        "REST": 103,
+        "TALK": 48,
+        "TRADE": 4
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-005": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 118,
+        "EAT": 117,
+        "GATHER": 124,
+        "MOVE": 241,
+        "REST": 119
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-006": {
+      "events": {
+        "action_completed": 768,
+        "memory_changed": 49,
+        "relation_changed": 148,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 147,
+        "EAT": 145,
+        "GATHER": 153,
+        "MOVE": 162,
+        "REST": 112
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-007": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 147,
+        "EAT": 148,
+        "GATHER": 155,
+        "MOVE": 155,
+        "REST": 114
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-008": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 145,
+        "EAT": 144,
+        "GATHER": 152,
+        "MOVE": 165,
+        "REST": 113
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-009": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 128,
+        "EAT": 129,
+        "GATHER": 135,
+        "MOVE": 210,
+        "REST": 117
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-010": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 146,
+        "EAT": 145,
+        "GATHER": 152,
+        "MOVE": 163,
+        "REST": 113
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-011": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 145,
+        "EAT": 143,
+        "GATHER": 151,
+        "MOVE": 167,
+        "REST": 113
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-012": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 145,
+        "EAT": 143,
+        "GATHER": 151,
+        "MOVE": 167,
+        "REST": 113
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-013": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 131,
+        "EAT": 129,
+        "GATHER": 137,
+        "MOVE": 208,
+        "REST": 114
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-014": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 146,
+        "EAT": 143,
+        "GATHER": 151,
+        "MOVE": 166,
+        "REST": 113
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-015": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 144,
+        "EAT": 145,
+        "GATHER": 152,
+        "MOVE": 165,
+        "REST": 113
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-016": {
+      "events": {
+        "action_completed": 770,
+        "action_rejected": 3,
+        "memory_changed": 172,
+        "relation_changed": 300,
+        "shelter_built": 1,
+        "trade_completed": 4
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 124,
+        "EAT": 101,
+        "GATHER": 120,
+        "MOVE": 151,
+        "REST": 98,
+        "TALK": 123
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-017": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 143,
+        "EAT": 142,
+        "GATHER": 150,
+        "MOVE": 171,
+        "REST": 113
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-018": {
+      "events": {
+        "action_completed": 782,
+        "memory_changed": 124,
+        "relation_changed": 300,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 132,
+        "EAT": 133,
+        "GATHER": 140,
+        "MOVE": 149,
+        "REST": 104,
+        "TALK": 61
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-019": {
+      "events": {
+        "action_completed": 776,
+        "action_rejected": 3,
+        "memory_changed": 120,
+        "relation_changed": 290,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 132,
+        "EAT": 131,
+        "GATHER": 138,
+        "MOVE": 152,
+        "REST": 103,
+        "TALK": 63
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-020": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 143,
+        "EAT": 144,
+        "GATHER": 151,
+        "MOVE": 167,
+        "REST": 114
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-021": {
+      "events": {
+        "action_completed": 720,
+        "action_rejected": 7,
+        "memory_changed": 19,
+        "relation_changed": 70,
+        "shelter_built": 1,
+        "trade_completed": 6
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 140,
+        "EAT": 139,
+        "GATHER": 147,
+        "MOVE": 163,
+        "REST": 112,
+        "TALK": 12,
+        "TRADE": 4
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-022": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 1,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 143,
+        "EAT": 143,
+        "GATHER": 151,
+        "MOVE": 169,
+        "REST": 113
+      },
+      "social_partners": 0,
+      "lowest_health": 100
+    },
+    "npc-023": {
+      "events": {
+        "action_completed": 780,
+        "action_rejected": 3,
+        "memory_changed": 123,
+        "relation_changed": 290,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 132,
+        "EAT": 130,
+        "GATHER": 138,
+        "MOVE": 157,
+        "REST": 103,
+        "TALK": 56
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-024": {
+      "events": {
+        "action_completed": 721,
+        "action_rejected": 1,
+        "memory_changed": 7,
+        "relation_changed": 24,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 117,
+        "EAT": 116,
+        "GATHER": 124,
+        "MOVE": 241,
+        "REST": 116,
+        "TALK": 5
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-025": {
+      "events": {
+        "action_completed": 781,
+        "memory_changed": 124,
+        "relation_changed": 300,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 132,
+        "EAT": 133,
+        "GATHER": 139,
+        "MOVE": 149,
+        "REST": 104,
+        "TALK": 62
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-026": {
+      "events": {
+        "action_completed": 724,
+        "action_rejected": 1,
+        "memory_changed": 8,
+        "relation_changed": 24,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 117,
+        "EAT": 115,
+        "GATHER": 123,
+        "MOVE": 246,
+        "REST": 116,
+        "TALK": 1
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-027": {
+      "events": {
+        "action_completed": 776,
+        "memory_changed": 57,
+        "relation_changed": 164,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 145,
+        "EAT": 145,
+        "GATHER": 153,
+        "MOVE": 162,
+        "REST": 114
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-028": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 49,
+        "relation_changed": 148,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 134,
+        "EAT": 133,
+        "GATHER": 140,
+        "MOVE": 160,
+        "REST": 104,
+        "TALK": 48
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    },
+    "npc-029": {
+      "events": {
+        "action_completed": 720,
+        "memory_changed": 57,
+        "relation_changed": 164,
+        "shelter_built": 1
+      },
+      "actions": {
+        "BUILD_SHELTER": 1,
+        "DRINK": 131,
+        "EAT": 131,
+        "GATHER": 138,
+        "MOVE": 159,
+        "REST": 104,
+        "TALK": 56
+      },
+      "social_partners": 1,
+      "lowest_health": 100
+    }
+  }
+}
+
+--- stderr

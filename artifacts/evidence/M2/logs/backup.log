@@ -1,0 +1,12 @@
+{
+ "name": "backup",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli backup --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\restart.db --to C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\backup.db",
+ "started_utc": "2026-12-30T02:39:07+00:00",
+ "elapsed_s": 3.3,
+ "exit": 0,
+ "expected": 0
+}
+--- stdout
+BACKUP OK: 1 run(s) copied and verified in C:\Users\Hi\AppData\Local\Temp\claude\s\560973013259\scratchpad\m2\backup.db
+
+--- stderr

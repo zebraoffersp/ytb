@@ -1,0 +1,51 @@
+{
+ "name": "frontend",
+ "command": "cmd /c \"npm.cmd --prefix frontend run build && npm.cmd --prefix frontend run smoke\"",
+ "started_utc": "2026-12-30T02:37:01+00:00",
+ "elapsed_s": 12.1,
+ "exit": 0,
+ "expected": 0
+}
+--- stdout
+
+> project-genesis-frontend@0.0.0 build
+> tsc --noEmit && vite build
+
+[36mvite v8.4.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 766 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.44 kB │ gzip:   0.28 kB
+dist/assets/index-BNkltIPb.css                      0.16 kB │ gzip:   0.16 kB
+dist/assets/webworkerAll-DGTEuB6Y.js                0.05 kB │ gzip:   0.06 kB
+dist/assets/getTextureBatchBindGroup-BnXHcT-D.js    0.37 kB │ gzip:   0.27 kB
+dist/assets/canvasUtils-pgbV77YR.js                 5.84 kB │ gzip:   1.93 kB
+dist/assets/getTexelRangeBoxes-DyLZ4uNr.js         11.52 kB │ gzip:   3.03 kB
+dist/assets/init-C4zJ8XYQ.js                       15.85 kB │ gzip:   4.89 kB
+dist/assets/CanvasPool-DGj5-QqA.js                 27.96 kB │ gzip:   9.08 kB
+dist/assets/browserAll-Co9ikC-I.js                 43.60 kB │ gzip:  11.27 kB
+dist/assets/WebGPURenderer-DKsHg0dc.js             61.29 kB │ gzip:  17.59 kB
+dist/assets/RenderTargetSystem-DJMvUNku.js         73.47 kB │ gzip:  20.40 kB
+dist/assets/WebGLRenderer-XwQPypk5.js              76.61 kB │ gzip:  20.96 kB
+dist/assets/CanvasRenderer-DK0jky_W.js             88.97 kB │ gzip:  27.96 kB
+dist/assets/index-CcAEzd5n.js                     346.17 kB │ gzip: 107.84 kB
+
+[32m✓ built in 412ms[39m
+
+> project-genesis-frontend@0.0.0 smoke
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\smoke.spec.ts:3:1 › built page reaches the real local API and starts PixiJS (310ms)
+  ok 2 tests\smoke.spec.ts:13:1 › page reports disconnected when the API is unreachable (136ms)
+
+  2 passed (6.3s)
+
+--- stderr
+[WebServer] INFO:     Started server process [26232]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)

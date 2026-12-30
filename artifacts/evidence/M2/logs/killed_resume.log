@@ -1,0 +1,162 @@
+{
+ "name": "killed_resume",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli resume --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\killed.db --run-id 9e4107b2-91ff-4537-9c53-96476e94e563 --ticks 345",
+ "started_utc": "2026-12-30T02:39:14+00:00",
+ "elapsed_s": 10.33,
+ "exit": 0,
+ "expected": 0
+}
+--- stdout
+{
+  "run_id": "9e4107b2-91ff-4537-9c53-96476e94e563",
+  "engine_version": "0.2.0-m2",
+  "schema_version": 1,
+  "rng_algorithm": "python312-mt19937-v1",
+  "python": "3.12.16",
+  "seed": 42,
+  "population": 100,
+  "resumed_from_tick": 375,
+  "ticks": 345,
+  "last_tick": 720,
+  "hashes": {
+    "config": "3696e5b11f694d5f691c6c051b1a5849281a1cf74b88955f004bc3ff9289ffe5",
+    "final_state": "9619150aed85f37623fac3ff7993a8bb2290fe715750be7d4c0292cc8bb59cf6",
+    "event_head": "e81182f31a75eba42bfe5471478a1311a8eaf112b1886b93cd7ef717fbaf1a41"
+  },
+  "events": 109893,
+  "observed": {
+    "min_active": 100,
+    "lowest_health": 100,
+    "actions_completed": {
+      "DRINK": 6126,
+      "EAT": 5963,
+      "GATHER": 6048,
+      "MOVE": 9179,
+      "REST": 5136,
+      "TALK": 1475,
+      "TRADE": 272
+    },
+    "actions_rejected": {
+      "GATHER:CONFLICT": 40,
+      "TALK:INVALID_TARGET": 95,
+      "TRADE:CONFLICT": 22,
+      "TRADE:INVALID_TARGET": 9,
+      "TRADE:RESERVE": 135
+    },
+    "final": {
+      "tick": 720,
+      "alive": 100,
+      "incapacitated": 0,
+      "needs": {
+        "health": {
+          "min": 100,
+          "median": 100,
+          "max": 100,
+          "sum": 10000
+        },
+        "hunger": {
+          "min": 0,
+          "median": 12,
+          "max": 36,
+          "sum": 1206
+        },
+        "thirst": {
+          "min": 0,
+          "median": 15,
+          "max": 35,
+          "sum": 1320
+        },
+        "energy": {
+          "min": 56,
+          "median": 84,
+          "max": 100,
+          "sum": 8330
+        }
+      },
+      "inventory": {
+        "food": {
+          "min": 2,
+          "median": 3,
+          "max": 4,
+          "sum": 321
+        },
+        "water": {
+          "min": 2,
+          "median": 3,
+          "max": 5,
+          "sum": 309
+        },
+        "wood": {
+          "min": 6,
+          "median": 6,
+          "max": 6,
+          "sum": 600
+        },
+        "stone": {
+          "min": 0,
+          "median": 2,
+          "max": 2,
+          "sum": 194
+        }
+      },
+      "total_inventory": {
+        "food": 321,
+        "water": 309,
+        "wood": 600,
+        "stone": 194
+      },
+      "world_stock": {
+        "food": 7272,
+        "water": 21082,
+        "wood": 19720,
+        "stone": 13678
+      },
+      "regen": {
+        "food": 14972,
+        "water": 22902,
+        "wood": 10848,
+        "stone": 7228
+      },
+      "consumed": {
+        "food": 12215,
+        "water": 12571,
+        "wood": 0,
+        "stone": 0
+      },
+      "construction": {
+        "food": 0,
+        "water": 0,
+        "wood": 588,
+        "stone": 196
+      },
+      "community_count": 10,
+      "trade_count": 564,
+      "trade_rejected_count": 379,
+      "gift_count": 0,
+      "talk_count": 2858,
+      "shelter_count": 98,
+      "action_counts": {
+        "DRINK": 16,
+        "EAT": 16,
+        "GATHER": 20,
+        "MOVE": 32,
+        "REST": 11,
+        "TALK": 3,
+        "TRADE": 1
+      },
+      "rejected_counts": {
+        "TRADE:RESERVE": 1
+      }
+    }
+  },
+  "performance": {
+    "scope": "engine step, metrics and SQLite commit",
+    "tick_ms_median": 23.246,
+    "tick_ms_p95": 40.313,
+    "ticks_per_second": 40.6,
+    "peak_rss_mib": 43.3
+  }
+}
+
+--- stderr
+{"run_id": "9e4107b2-91ff-4537-9c53-96476e94e563", "from_tick": 375}

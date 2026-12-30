@@ -1,0 +1,78 @@
+{
+ "commit": "77f6db65434db4339f8cabad6d081eba65a1f6eb",
+ "comparison": "run row, all ticks with metrics, all events, all checkpoints",
+ "recovery": {
+  "original_unchanged_by_backup_resume": true,
+  "kill": {
+   "killed_at_tick": 375,
+   "status_after_kill": "running"
+  },
+  "restart_equals_uninterrupted": true,
+  "backup_equals_uninterrupted": true,
+  "killed_equals_uninterrupted": true,
+  "repeat_equal": {
+   "seed42_pop100": true,
+   "seed42_pop30": true,
+   "seed7_pop100": true,
+   "seed7_pop30": true,
+   "seed2026_pop100": true,
+   "seed2026_pop30": true
+  }
+ },
+ "runs": [
+  {
+   "run": "seed42_pop100",
+   "events": 109893,
+   "hashes": {
+    "config": "3696e5b11f694d5f691c6c051b1a5849281a1cf74b88955f004bc3ff9289ffe5",
+    "final_state": "9619150aed85f37623fac3ff7993a8bb2290fe715750be7d4c0292cc8bb59cf6",
+    "event_head": "e81182f31a75eba42bfe5471478a1311a8eaf112b1886b93cd7ef717fbaf1a41"
+   }
+  },
+  {
+   "run": "seed42_pop30",
+   "events": 40940,
+   "hashes": {
+    "config": "43e6c2da12d2bc1b46709f6eb92d2cb659890097a3c0e25689ef1bd2e15ba5ce",
+    "final_state": "e74aa6ed3588f0e8e7aa760ffdc7eac23aab4c7bad98f0d102e33174b2913789",
+    "event_head": "36631c6138240e395a25968f0112fadc472ee81b82daf763fc34ea059e0360f2"
+   }
+  },
+  {
+   "run": "seed7_pop100",
+   "events": 106807,
+   "hashes": {
+    "config": "daacb856969a5a52aea1cd18aeb37e03a6e89968e96d71e0f1aab5b98876201a",
+    "final_state": "5e00c65c5dcf64580c4006eb3d471f6653b08b7b9f0aca1acd22383c4661c591",
+    "event_head": "9f945bee6da3b28874b10331dbd2944146ea84a172a8138aa8eb7f9baee58503"
+   }
+  },
+  {
+   "run": "seed7_pop30",
+   "events": 41475,
+   "hashes": {
+    "config": "8697596af1a203d19020b25a70cc047176241121438d1fc528b29dddde2bcc37",
+    "final_state": "84261a9b4c29a63f3efb5e63472950f34121b30dbb70642b4a517d814ccaea74",
+    "event_head": "bfdee0203149c9b05ba59903272b420438d167dd4d029811db7be99b71987033"
+   }
+  },
+  {
+   "run": "seed2026_pop100",
+   "events": 106618,
+   "hashes": {
+    "config": "f9b5d5b2e87c2bb80204afc471e973490b138af54a074756e0826fa91e261230",
+    "final_state": "f7372af0be948da4659b03c815a6ef79c4cd3a91de0a5401bbb7b1c2514ad509",
+    "event_head": "7ad59a670c5e0de44928f29dc76d6b83e6a50d399136387dca248594d8f1bfd1"
+   }
+  },
+  {
+   "run": "seed2026_pop30",
+   "events": 40476,
+   "hashes": {
+    "config": "461800f9a004b708d811ec8b748e7e3d5bab1969e9ec9100904b48ff9f2f4480",
+    "final_state": "a1ba611db308e324df2f984ef0a440f753e9b976e12031a66c9e5c37439c4167",
+    "event_head": "ee4ffea17734c85ddd053bee203090664f69834ec727bb72b03af55a88526b4a"
+   }
+  }
+ ]
+}

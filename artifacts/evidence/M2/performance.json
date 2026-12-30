@@ -1,0 +1,72 @@
+{
+ "commit": "77f6db65434db4339f8cabad6d081eba65a1f6eb",
+ "note": "3 sequential trials per population, seed 42, 720 ticks, engine and SQLite; no warm-up run; not the M5 release gate",
+ "trials": [
+  {
+   "population": 100,
+   "scope": "engine step, metrics and SQLite commit",
+   "tick_ms_median": 31.739,
+   "tick_ms_p95": 68.994,
+   "ticks_per_second": 29.3,
+   "peak_rss_mib": 39.8,
+   "final_state": "9619150aed85f37623fac3ff7993a8bb2290fe715750be7d4c0292cc8bb59cf6",
+   "events": 109893,
+   "db_bytes": 104771584
+  },
+  {
+   "population": 30,
+   "scope": "engine step, metrics and SQLite commit",
+   "tick_ms_median": 6.686,
+   "tick_ms_p95": 13.197,
+   "ticks_per_second": 122.0,
+   "peak_rss_mib": 35.2,
+   "final_state": "e74aa6ed3588f0e8e7aa760ffdc7eac23aab4c7bad98f0d102e33174b2913789",
+   "events": 40940,
+   "db_bytes": 41328640
+  },
+  {
+   "population": 100,
+   "scope": "engine step, metrics and SQLite commit",
+   "tick_ms_median": 15.147,
+   "tick_ms_p95": 36.515,
+   "ticks_per_second": 55.8,
+   "peak_rss_mib": 38.8,
+   "final_state": "9619150aed85f37623fac3ff7993a8bb2290fe715750be7d4c0292cc8bb59cf6",
+   "events": 109893,
+   "db_bytes": 104771584
+  },
+  {
+   "population": 30,
+   "scope": "engine step, metrics and SQLite commit",
+   "tick_ms_median": 6.651,
+   "tick_ms_p95": 11.975,
+   "ticks_per_second": 132.8,
+   "peak_rss_mib": 35.1,
+   "final_state": "e74aa6ed3588f0e8e7aa760ffdc7eac23aab4c7bad98f0d102e33174b2913789",
+   "events": 40940,
+   "db_bytes": 41328640
+  },
+  {
+   "population": 100,
+   "scope": "engine step, metrics and SQLite commit",
+   "tick_ms_median": 29.407,
+   "tick_ms_p95": 92.886,
+   "ticks_per_second": 27.5,
+   "peak_rss_mib": 39.4,
+   "final_state": "9619150aed85f37623fac3ff7993a8bb2290fe715750be7d4c0292cc8bb59cf6",
+   "events": 109893,
+   "db_bytes": 104771584
+  },
+  {
+   "population": 30,
+   "scope": "engine step, metrics and SQLite commit",
+   "tick_ms_median": 7.23,
+   "tick_ms_p95": 16.834,
+   "ticks_per_second": 103.0,
+   "peak_rss_mib": 34.4,
+   "final_state": "e74aa6ed3588f0e8e7aa760ffdc7eac23aab4c7bad98f0d102e33174b2913789",
+   "events": 40940,
+   "db_bytes": 41328640
+  }
+ ]
+}

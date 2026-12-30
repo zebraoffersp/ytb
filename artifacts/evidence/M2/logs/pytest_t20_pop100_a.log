@@ -1,0 +1,31 @@
+{
+ "name": "pytest_t20_pop100_a",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 100] and ([0- or [1- or [2- or [3- or [4- or [5- or [6- or [7- or [8- or [9-)\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M2\\pytest_t20_pop100_a.xml",
+ "started_utc": "2026-12-30T02:37:01+00:00",
+ "elapsed_s": 16.8,
+ "exit": 0,
+ "expected": 0
+}
+--- stdout
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\Project-Genesis-V1\Project-Genesis-V1\.venv\Scripts\python.exe
+rootdir: E:\Project-Genesis-V1\Project-Genesis-V1\backend
+configfile: pyproject.toml
+plugins: anyio-4.17.0
+collecting ... collected 77 items / 67 deselected / 10 selected
+
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[0-100] PASSED [ 10%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[1-100] PASSED [ 20%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[2-100] PASSED [ 30%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[3-100] PASSED [ 40%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[4-100] PASSED [ 50%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[5-100] PASSED [ 60%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[6-100] PASSED [ 70%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[7-100] PASSED [ 80%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[8-100] PASSED [ 90%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[9-100] PASSED [100%]
+
+- generated xml file: E:\Project-Genesis-V1\Project-Genesis-V1\artifacts\evidence\M2\pytest_t20_pop100_a.xml -
+===================== 10 passed, 67 deselected in 16.36s ======================
+
+--- stderr

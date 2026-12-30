@@ -1,0 +1,125 @@
+{
+ "commit": "77f6db65434db4339f8cabad6d081eba65a1f6eb",
+ "commands": [
+  {
+   "name": "m1_engine_version",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -c \"import genesis;print(genesis.ENGINE_VERSION,genesis.__file__)\"",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 0.06,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "package_check",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe tools/check_package.py",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 0.17,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "schema_check",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli schema-check",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 0.16,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "pytest_collect",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest backend/tests --collect-only -q -p no:cacheprovider",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 0.95,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "m1_unit",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/unit backend/tests/integration/test_migrations.py backend/tests/integration/test_smoke.py",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 2.21,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "pytest_unit",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/unit backend/tests/integration/test_migrations.py backend/tests/integration/test_smoke.py --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M2\\pytest_unit.xml",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 2.54,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "pytest_t13",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_persistence.py -k t13 --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M2\\pytest_t13.xml",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 10.96,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "frontend",
+   "command": "cmd /c \"npm.cmd --prefix frontend run build && npm.cmd --prefix frontend run smoke\"",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 12.1,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "pytest_t20_pop100_a",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 100] and ([0- or [1- or [2- or [3- or [4- or [5- or [6- or [7- or [8- or [9-)\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M2\\pytest_t20_pop100_a.xml",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 16.8,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "pytest_t20_pop100_b",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 100] and ([10- or [11- or [12- or [13- or [14- or [15- or [16- or [17- or [18- or [19-)\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M2\\pytest_t20_pop100_b.xml",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 16.86,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "m1_simulation",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"not t20_inv\"",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 17.28,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "pytest_t20_pop30",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 30]\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M2\\pytest_t20_pop30.xml",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 17.47,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "pytest_persistence",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_persistence.py -k \"not t13\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M2\\pytest_persistence.xml",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 19.92,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "pytest_simulation",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"not t20_inv\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M2\\pytest_simulation.xml",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 27.56,
+   "exit": 0,
+   "expected": 0
+  },
+  {
+   "name": "m1_t20_inv",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k t20_inv",
+   "started_utc": "2026-12-30T02:37:01+00:00",
+   "elapsed_s": 39.34,
+   "exit": 0,
+   "expected": 0
+  }
+ ]
+}

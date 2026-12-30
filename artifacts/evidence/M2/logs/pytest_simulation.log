@@ -1,0 +1,58 @@
+{
+ "name": "pytest_simulation",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"not t20_inv\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M2\\pytest_simulation.xml",
+ "started_utc": "2026-12-30T02:37:01+00:00",
+ "elapsed_s": 27.56,
+ "exit": 0,
+ "expected": 0
+}
+--- stdout
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\Project-Genesis-V1\Project-Genesis-V1\.venv\Scripts\python.exe
+rootdir: E:\Project-Genesis-V1\Project-Genesis-V1\backend
+configfile: pyproject.toml
+plugins: anyio-4.17.0
+collecting ... collected 77 items / 40 deselected / 37 selected
+
+backend\tests\integration\test_simulation.py::test_t01_initial_state[30] PASSED [  2%]
+backend\tests\integration\test_simulation.py::test_t01_initial_state[100] PASSED [  5%]
+backend\tests\integration\test_simulation.py::test_both_populations_share_the_first_30_residents PASSED [  8%]
+backend\tests\integration\test_simulation.py::test_hybrid_mode_is_refused_before_m3 PASSED [ 10%]
+backend\tests\integration\test_simulation.py::test_golden_hashes[seed42-pop100] PASSED [ 13%]
+backend\tests\integration\test_simulation.py::test_golden_hashes[seed7-pop100] PASSED [ 16%]
+backend\tests\integration\test_simulation.py::test_golden_hashes[seed2026-pop100] PASSED [ 18%]
+backend\tests\integration\test_simulation.py::test_golden_hashes[seed42-pop30] PASSED [ 21%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[0] PASSED [ 24%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[1] PASSED [ 27%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[2] PASSED [ 29%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[3] PASSED [ 32%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[4] PASSED [ 35%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[5] PASSED [ 37%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[6] PASSED [ 40%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[7] PASSED [ 43%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[8] PASSED [ 45%]
+backend\tests\integration\test_simulation.py::test_t20_random_and_illegal_intents_never_break_invariants[9] PASSED [ 48%]
+backend\tests\integration\test_simulation.py::test_t20_random_intents_in_a_crowd_reach_every_social_action PASSED [ 51%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>0] PASSED [ 54%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>1] PASSED [ 56%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>2] PASSED [ 59%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>3] PASSED [ 62%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>4] PASSED [ 64%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>5] PASSED [ 67%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>6] PASSED [ 70%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>7] PASSED [ 72%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>8] PASSED [ 75%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>9] PASSED [ 78%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>10] PASSED [ 81%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>11] PASSED [ 83%]
+backend\tests\integration\test_simulation.py::test_invariant_checks_detect_corruption[<lambda>12] PASSED [ 86%]
+backend\tests\integration\test_simulation.py::test_t07_events_alone_explain_every_state_and_resource[30] PASSED [ 89%]
+backend\tests\integration\test_simulation.py::test_t07_events_alone_explain_every_state_and_resource[100] PASSED [ 91%]
+backend\tests\integration\test_simulation.py::test_state_and_events_match_their_json_schemas PASSED [ 94%]
+backend\tests\integration\test_simulation.py::test_t10_subset_separate_processes_agree PASSED [ 97%]
+backend\tests\integration\test_simulation.py::test_cli_refuses_bad_input_and_existing_output PASSED [100%]
+
+- generated xml file: E:\Project-Genesis-V1\Project-Genesis-V1\artifacts\evidence\M2\pytest_simulation.xml -
+===================== 37 passed, 40 deselected in 27.13s ======================
+
+--- stderr

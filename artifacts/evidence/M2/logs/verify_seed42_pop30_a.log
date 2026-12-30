@@ -1,0 +1,19 @@
+{
+ "name": "verify_seed42_pop30_a",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli verify --db C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m2\\seed42_pop30_a.db --run-id 65b7a366-2012-4c61-8bca-6fe71b623f2b",
+ "started_utc": "2026-12-30T02:39:43+00:00",
+ "elapsed_s": 9.51,
+ "exit": 0,
+ "expected": 0
+}
+--- stdout
+{
+  "result": "VERIFY PASS",
+  "run_id": "65b7a366-2012-4c61-8bca-6fe71b623f2b",
+  "ticks": 720,
+  "events": 40940,
+  "final_state": "e74aa6ed3588f0e8e7aa760ffdc7eac23aab4c7bad98f0d102e33174b2913789",
+  "event_head": "36631c6138240e395a25968f0112fadc472ee81b82daf763fc34ea059e0360f2"
+}
+
+--- stderr
