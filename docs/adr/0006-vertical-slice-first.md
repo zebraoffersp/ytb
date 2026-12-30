@@ -30,7 +30,7 @@ M3 no longer precedes VS1, because stories do not need AI-driven NPCs. The popul
 
 ## Scope limits
 Debt, betrayal, theft, seasons and conflict do not exist in the specification. Each needs its own specification and ADR first.
-Audio, image, video, upload and monetization stay excluded.
+Audio, image, video, upload and monetization stay excluded. (Changed by ADR 0010: audio, image and video files are allowed in VS3.)
 
 ## Compatibility impact
 None on engine or data. AGENTS.md and docs/08 are updated; no acceptance test is removed, only reordered.

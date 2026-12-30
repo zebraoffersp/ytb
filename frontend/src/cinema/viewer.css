@@ -1,0 +1,8 @@
+body { margin: 0; background: #0b1117; color: #f3f6f8; font: 500 15px/1.4 Inter, sans-serif; }
+#controls { display: none; }
+.viewer #stage canvas { display: block; width: min(100vw, calc((100vh - 60px) * 16 / 9)); height: auto; margin: 0 auto; cursor: grab; touch-action: none; }
+.viewer #controls { display: flex; gap: 12px; align-items: center; height: 60px; padding: 0 20px; box-sizing: border-box; }
+#seek { flex: 1; accent-color: #ff7a45; }
+button, select { min-height: 36px; padding: 0 14px; border: 1px solid #4a5a68; border-radius: 8px; background: #1a252f; color: inherit; font: inherit; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #ff7a45; outline-offset: 2px; }
+#info { min-width: 250px; font-variant-numeric: tabular-nums; }

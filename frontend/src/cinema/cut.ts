@@ -1,0 +1,60 @@
+/** The cut made by backend/cinema/cut.py. This file only looks values up and interpolates between them. */
+
+export type Target = { npc?: string; tile?: [number, number] };
+type Span = { from: number; to: number };
+export type ChartSpec = Span & { fields: string[]; from_tick: number; to_tick: number; title: string };
+export type Scene = {
+  scene: number;
+  start: number;
+  end: number;
+  time: [number, number][];
+  camera: [number, Target, number][];
+  names: string[];
+  springs: (Span & { tile: [number, number]; label: string })[];
+  goal: boolean;
+  gift: number | null;
+  chart: ChartSpec | null;
+  abilities: Span | null;
+  water_left: (Span & { near_from: number; steps: number }) | null;
+  chip: (Span & { text: string }) | null;
+  light_hour: number | null;
+  fade_out: number;
+};
+export type Cut = {
+  hero: string;
+  fps: number;
+  width: number;
+  height: number;
+  seconds: number;
+  frames: number;
+  scenes: Scene[];
+  subtitles: { from: number; to: number; lines: string[] }[];
+  thumbnail: { time: number; camera: [Target, number]; text: string; tile: number };
+};
+
+export const smooth = (u: number) => u * u * (3 - 2 * u);
+export const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
+
+/** 0 outside a span, 1 inside it, with short fades that stay within it. */
+export function shown(span: Span, seconds: number, fade = 0.25): number {
+  return clamp01(Math.min((seconds - span.from) / fade + 0.0001, (span.to - seconds) / fade));
+}
+
+export function sceneAt(cut: Cut, seconds: number): Scene {
+  return cut.scenes.find((s) => seconds < s.end) ?? cut.scenes[cut.scenes.length - 1];
+}
+
+export function simTime(scene: Scene, seconds: number): number {
+  const keys = scene.time;
+  for (let i = 1; i < keys.length; i++) {
+    const [a, from] = keys[i - 1];
+    const [b, to] = keys[i];
+    if (seconds <= b) return from + (to - from) * clamp01((seconds - a) / (b - a));
+  }
+  return keys[keys.length - 1][1];
+}
+
+/** Simulated hours per second of video. */
+export function speed(scene: Scene, seconds: number): number {
+  return (simTime(scene, seconds + 0.05) - simTime(scene, seconds - 0.05)) / 0.1;
+}

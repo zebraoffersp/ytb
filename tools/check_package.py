@@ -12,7 +12,7 @@ for f in required:
     assert (ROOT/f).is_file(), f
 assert len(list((ROOT/"docs").glob("*.md"))) == 10
 skills = list((ROOT/"skills").glob("*/SKILL.md"))
-assert len(skills) == 10
+assert len(skills) == 15
 for p in skills:
     data = p.read_text(encoding="utf-8")
     assert re.match(r"^---\nname: "+re.escape(p.parent.name)+r"\ndescription: .+\n---\n",data), p

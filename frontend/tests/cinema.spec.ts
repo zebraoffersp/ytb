@@ -1,0 +1,106 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** SYNTHETIC data for the viewer controls: an 8x8 island, two residents, 48 hours. Not a simulation result. */
+function synthetic() {
+  const size = 8;
+  const terrain = Array.from({ length: 64 }, (_, i) => (i % 8 === 0 || i % 8 === 7 || i < 8 || i > 55 ? 0 : i === 27 ? 5 : 1));
+  let seq = 0;
+  const ticks = Array.from({ length: 48 }, (_, i) => {
+    const needs = { seq: ++seq, values: [[90, 10, 20, 50], [i < 10 ? 5 : 0, 40, 100, 50]] };
+    const x = 2 + (i % 2);
+    const actions = [
+      { seq: ++seq, npc: 0, type: "MOVE", ok: true, resource: "water", tile: 27, target: null, position: [x, 4], needs: [90, 10, 20, 47], moved: [] },
+      i === 5
+        ? { seq: ++seq, npc: 1, type: "GATHER", ok: true, resource: "water", tile: 27, target: null, position: [3, 3], needs: [5, 40, 100, 45], moved: [["tile", 27, "water", -1], ["npc", 1, "water", 1]] }
+        : { seq: ++seq, npc: 1, type: "REST", ok: true, resource: null, tile: null, target: null, position: [3, 3], needs: [i < 10 ? 5 : 0, 40, 100, 60], moved: [] },
+    ];
+    return { tick: i + 1, last_seq: ++seq, regen: [], needs, actions, shelters: [] };
+  });
+  const npcs = [{ id: "npc-000", start: [3, 4], needs: [90, 10, 20, 50], inventory: [0, 0, 0, 0] }, { id: "npc-001", start: [3, 3], needs: [5, 40, 100, 50], inventory: [0, 0, 0, 0] }];
+  const bundle = { run_id: "synthetic", scenario: "synthetic", last_tick: 48, last_seq: seq, size, ticks_per_day: 24, phases: [0.02, 0.7, 0.95], terrain, stock: terrain.map((t) => (t === 5 ? 3 : 0)), cap: terrain.map((t) => (t === 5 ? 20 : 0)), npcs, ticks };
+  const scene = { scene: 1, start: 0, end: 4, time: [[0, 0], [4, 12]], camera: [[0, { npc: "npc-001" }, 2], [4, { npc: "npc-001" }, 3]], names: [], springs: [], goal: false, gift: null, chart: null, abilities: null, water_left: null, chip: null, light_hour: null, fade_out: 0 };
+  const cut = { hero: "npc-001", fps: 30, width: 1920, height: 1080, seconds: 4, frames: 120, scenes: [scene], subtitles: [{ from: 0, to: 4, lines: ["Synthetic"] }], thumbnail: { time: 1, camera: [{ tile: [3, 3] }, 3], text: "A B", tile: 27 } };
+  return { bundle, cut };
+}
+
+const probe = (page: Page) => page.evaluate(() => (window as any).viewer.probe());
+
+async function open(page: Page) {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const { bundle, cut } = synthetic();
+  await page.route("**/replay-data/replay.json", (r) => r.fulfill({ json: bundle }));
+  await page.route("**/replay-data/cut.json", (r) => r.fulfill({ json: cut }));
+  await page.goto("/replay.html");
+  await page.waitForFunction(() => (window as any).viewer);
+  return errors;
+}
+
+const seek = (page: Page, tick: number) => page.locator("#seek").evaluate((e: HTMLInputElement, t) => ((e.value = String(t)), e.dispatchEvent(new Event("input"))), tick);
+
+test("seek shows the stored state of a tick", async ({ page }) => {
+  const errors = await open(page);
+  await seek(page, 5);
+  await expect.poll(async () => (await probe(page)).time).toBe(5);
+  let now = await probe(page);
+  expect(now.hud.bars).toEqual([5, 40, 100]);
+  expect(now.hud.carried).toBe("Carries: water 0, food 0");
+  expect(now.hero).toEqual([3, 3, 0]);
+  await seek(page, 30);
+  await expect.poll(async () => (await probe(page)).time).toBe(30);
+  now = await probe(page);
+  expect(now.hud.bars[0]).toBe(0);
+  expect(now.hero[2]).toBe(1);
+  expect(now.hud.day).toBe("Day 2");
+  expect(now.hud.hour).toBe("Hour 5");
+  expect(now.hud.carried).toBe("Carries: water 1, food 0");
+  expect(errors).toEqual([]);
+});
+
+test("play, pause and speed", async ({ page }) => {
+  await open(page);
+  await page.locator("#speed").selectOption("24");
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect.poll(async () => (await probe(page)).time).toBeGreaterThan(6);
+  await page.getByRole("button", { name: "Pause" }).click();
+  const stopped = (await probe(page)).time;
+  await page.waitForTimeout(300);
+  expect((await probe(page)).time).toBe(stopped);
+});
+
+test("track, zoom, pan and mark a spring", async ({ page }) => {
+  await open(page);
+  await page.locator("#track").selectOption("npc-000");
+  await expect.poll(async () => (await probe(page)).hud.name).toBe("Resident 000");
+  await page.locator("#track").selectOption("npc-001");
+  const canvas = page.locator("canvas");
+  const box = (await canvas.boundingBox())!;
+  const [cx, cy] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(cx, cy);
+  const wide = (await probe(page)).zoom;
+  await page.mouse.wheel(0, -900);
+  await expect.poll(async () => (await probe(page)).zoom).toBeGreaterThan(wide * 1.5);
+  const before = (await probe(page)).hero_on_screen;
+  await page.mouse.down();
+  await page.mouse.move(cx + 120, cy + 40, { steps: 4 });
+  await page.mouse.up();
+  const after = (await probe(page)).hero_on_screen;
+  expect(after[0] - before[0]).toBeCloseTo((120 * 1920) / box.width, 0);
+  // Resident 001 stands on the spring; click the free right side of the basin
+  const { zoom } = await probe(page);
+  const scale = box.width / 1920;
+  await page.mouse.click(box.x + (after[0] + 24 * zoom) * scale, box.y + after[1] * scale);
+  await expect.poll(async () => (await probe(page)).hud.labels).toEqual({ 27: "(3,3): 3" });
+});
+
+test("the episode plays inside the viewer", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Watch episode" }).click();
+  await expect.poll(async () => (await probe(page)).hud.subtitle).toEqual(["Synthetic"]);
+});
+
+test("missing replay data is reported", async ({ page }) => {
+  await page.route("**/replay-data/**", (r) => r.fulfill({ status: 404 }));
+  await page.goto("/replay.html");
+  await expect(page.getByRole("alert")).toContainText("is missing (HTTP 404)");
+});

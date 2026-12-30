@@ -1,0 +1,156 @@
+"""Turn the approved storyboard, the staging and sentence durations into a cut: what the renderer shows in every frame."""
+import re
+
+from story.narrative import WORDS_PER_MINUTE, spoken_words
+from story.proof import ProofError, need
+
+from .bundle import Clock
+
+FPS, WIDTH, HEIGHT = 30, 1920, 1080
+LEAD, TAIL = 0.4, 0.6  # silence around the speech of each scene; together the one second pause of ADR 0009
+GAP = 0.25  # silence between recorded sentences
+MIN_SECONDS, MAX_SECONDS = 60, 120
+LINE, CUE_LINES = 42, 2
+CUE_GAP = 2 / FPS
+
+
+def estimated(scenes: list[dict]) -> dict[str, float]:
+    return {s["sentence_id"]: spoken_words(s["en"]) / WORDS_PER_MINUTE * 60 for scene in scenes for s in scene["narration"]}
+
+
+def _wrap(text: str) -> list[str]:
+    """Break into lines; two lines are made as equal as possible, so no word is left alone."""
+    words = text.split()
+    halves = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    fitting = [h for h in halves if max(map(len, h)) <= LINE]
+    if len(text) > LINE and fitting:
+        return list(min(fitting, key=lambda h: abs(len(h[0]) - len(h[1]))))
+    lines = [""]
+    for word in text.split():
+        if lines[-1] and len(lines[-1]) + 1 + len(word) > LINE:
+            lines.append("")
+        lines[-1] = f"{lines[-1]} {word}".strip()
+    return lines
+
+
+def _pieces(text: str) -> list[str]:
+    """Split a sentence into cues of at most two lines, at a comma when there is one, otherwise near the middle."""
+    if len(_wrap(text)) <= CUE_LINES:
+        return [text]
+    words = text.split()
+    middle = len(text) / 2
+    cuts = [(abs(len(" ".join(words[:i])) - middle) - (30 if words[i - 1][-1] in ",." else 0), i) for i in range(1, len(words))]
+    _, i = min(cuts)
+    return _pieces(" ".join(words[:i])) + _pieces(" ".join(words[i:]))
+
+
+def cues(sentence: dict, start: float, seconds: float) -> list[dict]:
+    pieces = _pieces(sentence["en"])
+    total, clock, result = sum(map(spoken_words, pieces)), start, []
+    for piece in pieces:
+        length = seconds * spoken_words(piece) / total
+        result.append({"sentence_id": sentence["sentence_id"], "from": clock, "to": clock + length - CUE_GAP, "lines": _wrap(piece)})
+        clock += length
+    return result
+
+
+def _camera(target: dict) -> dict:
+    return {k: list(v) if k == "tile" else v for k, v in target.items()}
+
+
+def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | None = None) -> dict:
+    """`seconds` holds measured speech lengths; without it the approved estimate is used and the cut is marked as silent."""
+    need(storyboard["run_id"] == bundle["run_id"], "the storyboard belongs to another run")
+    need(len(storyboard["scenes"]) == len(staging.SCENES), "every storyboard scene needs staging, and nothing else may be shown")
+    gap, seconds = (GAP if seconds else 0.0), seconds or estimated(storyboard["scenes"])
+    clock, now, scenes, subtitles, speech = Clock(bundle), 0.0, [], [], []
+    for scene, shot in zip(storyboard["scenes"], staging.SCENES):
+        start, spans = now, []
+        now += LEAD
+        for i, sentence in enumerate(scene["narration"]):
+            now += gap if i else 0.0
+            length = seconds[sentence["sentence_id"]]
+            spans.append((now, now + length))
+            speech.append({"sentence_id": sentence["sentence_id"], "from": now, "to": now + length})
+            subtitles += cues(sentence, now, length)
+            now += length
+        now += TAIL
+        end = now
+
+        def sim(value) -> float:
+            return clock.after(value[1]) if isinstance(value, tuple) else float(value)
+
+        def moment(value) -> float:
+            if value == staging.START:
+                return start
+            if value == staging.END:
+                return end
+            if value[0] == "seq":
+                return _when(times, sim(value))
+            a, b = spans[value[0]]
+            return a + (b - a) * value[1]
+
+        times = [[moment(m), sim(v)] for m, v in shot["time"]]
+        need(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(times, times[1:])), f"scene {scene['scene']}: time does not run forward")
+
+        def span(item: dict) -> dict:
+            return item | {k: moment(item[k]) for k in ("from", "near_from", "to") if k in item}
+
+        scenes.append({
+            "scene": scene["scene"], "start": start, "end": end, "time": times,
+            "camera": [[moment(m), _camera(t), z] for m, t, z in shot["camera"]],
+            "names": [f"npc-{n}" for n in shot["names"]],
+            "springs": [span(s) | {"tile": list(s["tile"])} for s in shot.get("springs", [])],
+            "goal": shot.get("goal", False),
+            "gift": shot.get("gift"),
+            "chart": span(shot["chart"]) if "chart" in shot else None,
+            "abilities": span(shot["abilities"]) if "abilities" in shot else None,
+            "water_left": span(shot["water_left"]) if "water_left" in shot else None,
+            # Scenes without a chip show the approved text on the spring labels instead.
+            "chip": {"text": scene["on_screen_text"]["en"], "from": moment(shot["chip"]), "to": moment(shot.get("chip_to", staging.END))} if "chip" in shot else None,
+            "light_hour": shot.get("light_hour"),
+            "fade_out": shot.get("fade_out", 0.0),
+        })  # fmt: skip
+    need(MIN_SECONDS <= now <= MAX_SECONDS, f"{now:.1f} s is outside the target length")
+    tile = staging.THUMBNAIL["spring"]
+    return {
+        "format": "genesis-cut-v1", "run_id": bundle["run_id"], "hero": staging.HERO, "fps": FPS, "width": WIDTH, "height": HEIGHT,
+        "seconds": now, "frames": round(now * FPS), "narration": "recorded" if gap else "silent (estimated timing)",
+        "scenes": scenes, "subtitles": subtitles, "speech": speech,
+        "thumbnail": {"time": staging.THUMBNAIL["time"], "camera": [_camera(staging.THUMBNAIL["camera"][0]), staging.THUMBNAIL["camera"][1]],
+                      "text": staging.THUMBNAIL["text"], "tile": tile[1] * bundle["size"] + tile[0]},
+    }  # fmt: skip
+
+
+def _when(times: list[list[float]], sim: float) -> float:
+    """First video moment at which the simulation clock of a scene has reached `sim`."""
+    for (a, s), (b, e) in zip(times, times[1:]):
+        if s <= sim <= e:
+            return a + (b - a) * ((sim - s) / (e - s) if e > s else 0.0)
+    raise ProofError(f"simulation time {sim} is not shown in this scene")
+
+
+def sim_time(cut: dict, seconds: float) -> tuple[dict, float]:
+    scene = next((s for s in cut["scenes"] if seconds < s["end"]), cut["scenes"][-1])
+    for (a, s), (b, e) in zip(scene["time"], scene["time"][1:]):
+        if seconds <= b:
+            return scene, s + (e - s) * max(0.0, (seconds - a) / (b - a))
+    return scene, scene["time"][-1][1]
+
+
+def _stamp(seconds: float) -> str:
+    ms = round(seconds * 1000)
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+def srt(cut: dict) -> str:
+    return "\n".join(f"{i}\n{_stamp(c['from'])} --> {_stamp(c['to'])}\n" + "\n".join(c["lines"]) + "\n" for i, c in enumerate(cut["subtitles"], start=1))
+
+
+def parse_srt(text: str) -> list[dict]:
+    result = []
+    for block in re.split(r"\n\n+", text.strip()):
+        _, times, *lines = block.split("\n")
+        start, end = (sum(float(p) * f for p, f in zip(t.replace(",", ".").split(":"), (3600, 60, 1))) for t in times.split(" --> "))
+        result.append({"from": start, "to": end, "lines": lines})
+    return result

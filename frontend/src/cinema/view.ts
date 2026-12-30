@@ -1,0 +1,90 @@
+/** One moment to draw. The cut and the interactive viewer both produce this, so both use the same drawing code. */
+import { iso } from "./art";
+import { clamp01, sceneAt, shown, simTime, smooth, speed, type ChartSpec, type Cut, type Scene, type Target } from "./cut";
+import type { Replay } from "./replay";
+
+export type View = {
+  time: number; // simulated hours; an integer is the committed state after that tick
+  seconds: number; // drives water and walking motion only
+  camera: { x: number; y: number; zoom: number };
+  hero: number;
+  names: string[];
+  springs: { tile: number; label: string; alpha: number }[];
+  goal: boolean;
+  gift: number | null;
+  chart: { spec: ChartSpec; alpha: number } | null;
+  abilities: number;
+  waterLeft: { alpha: number; near: number; steps: number } | null;
+  chip: { text: string; alpha: number } | null;
+  subtitle: string[] | null;
+  lightHour: number | null;
+  speed: number;
+  fade: number;
+  headline: string | null; // thumbnail only
+};
+
+const CAMERA_WINDOW = 0.7; // seconds; hides the stop at every hour when following a resident
+
+function point(replay: Replay, target: Target, times: number[]) {
+  const parts: [number, number][] = [];
+  if (target.tile) parts.push(target.tile);
+  if (target.npc) {
+    const npc = Number(target.npc.slice(4));
+    const places = times.map((t) => replay.place(npc, t));
+    parts.push([places.reduce((s, p) => s + p.x, 0) / places.length, places.reduce((s, p) => s + p.y, 0) / places.length]);
+  }
+  return iso(parts.reduce((s, p) => s + p[0], 0) / parts.length, parts.reduce((s, p) => s + p[1], 0) / parts.length);
+}
+
+function cameraAt(replay: Replay, scene: Scene, seconds: number) {
+  const times = Array.from({ length: 15 }, (_, i) => {
+    const at = seconds + ((i - 7) / 7) * CAMERA_WINDOW;
+    return simTime(scene, Math.min(scene.end, Math.max(scene.start, at)));
+  });
+  const keys = scene.camera;
+  const next = Math.max(1, keys.findIndex(([s]) => s >= seconds) === -1 ? keys.length - 1 : keys.findIndex(([s]) => s >= seconds));
+  const [a, from, zoomA] = keys[next - 1];
+  const [b, to, zoomB] = keys[next];
+  const u = smooth(clamp01((seconds - a) / (b - a)));
+  const p = point(replay, from, times);
+  const q = point(replay, to, times);
+  const zoom = Math.exp(Math.log(zoomA) + (Math.log(zoomB) - Math.log(zoomA)) * u);
+  // Move the centre in step with the zoom, so the target does not drift out of the frame while the view widens.
+  const w = Math.abs(zoomA - zoomB) < 0.01 ? u : (1 / zoom - 1 / zoomA) / (1 / zoomB - 1 / zoomA);
+  return { x: p.x + (q.x - p.x) * w, y: p.y + (q.y - p.y) * w, zoom };
+}
+
+export function viewAt(replay: Replay, cut: Cut, seconds: number): View {
+  const scene = sceneAt(cut, seconds);
+  const cue = cut.subtitles.find((c) => c.from <= seconds && seconds < c.to);
+  const water = scene.water_left;
+  return {
+    time: simTime(scene, seconds),
+    seconds,
+    camera: cameraAt(replay, scene, seconds),
+    hero: Number(cut.hero.slice(4)),
+    names: scene.names,
+    springs: scene.springs
+      .filter((s) => seconds >= s.from && seconds < s.to)
+      .map((s) => ({ tile: s.tile[1] * replay.bundle.size + s.tile[0], label: s.label, alpha: clamp01((seconds - s.from) / 0.25 + 0.05) })),
+    goal: scene.goal,
+    gift: scene.gift,
+    chart: scene.chart && seconds >= scene.chart.from ? { spec: scene.chart, alpha: clamp01((seconds - scene.chart.from) / 0.3) } : null,
+    abilities: scene.abilities ? shown(scene.abilities, seconds) : 0,
+    waterLeft: water && seconds >= water.from ? { alpha: clamp01((seconds - water.from) / 1.2), near: clamp01((seconds - water.near_from) / 0.6), steps: water.steps } : null,
+    chip: scene.chip && seconds >= scene.chip.from && seconds < scene.chip.to ? { text: scene.chip.text, alpha: clamp01((seconds - scene.chip.from) / 0.2 + 0.05) } : null,
+    subtitle: cue?.lines ?? null,
+    lightHour: scene.light_hour,
+    speed: speed(scene, seconds),
+    fade: scene.fade_out ? clamp01((seconds - (scene.end - scene.fade_out)) / scene.fade_out) : 0,
+    headline: null,
+  };
+}
+
+export function thumbnailView(replay: Replay, cut: Cut): View {
+  const { time, camera, text, tile } = cut.thumbnail;
+  return {
+    time, seconds: 1.5, camera: { ...point(replay, camera[0], [time]), zoom: camera[1] }, hero: Number(cut.hero.slice(4)), names: [], goal: false, gift: null,
+    springs: [{ tile, label: "", alpha: 1 }], chart: null, abilities: 0, waterLeft: null, chip: null, subtitle: null, lightHour: 17.5, speed: 0, fade: 0, headline: text,
+  };
+}

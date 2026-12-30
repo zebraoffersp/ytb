@@ -6,11 +6,12 @@
 | M2 days 8–12 | barter, shelters, memory, directed trust, event recorder, checkpoints/recovery | T06–13,T23; repeat/restart hashes, ledger, inspect state |
 | VS1 | story discovery and evidence for one 30 NPC world (ADR 0006) | every claim resolves to an event; STORY_POTENTIAL_FAIL is a valid result |
 | VS2 | narration script and storyboard draft (ADR 0006) | every sentence classified and checked |
+| VS3 | cinematic replay and pilot video from the VS2 storyboard (ADR 0010) | nine quality checks; no upload; narration only with an approved voice provider |
 | M3 days 13–16 | optional cloud LLM provider adapter, budget and replay (ADR 0003) | T14–15 always with fake provider, T21 only with user approval and budget; default no calls |
 | M4 days 17–22 | FastAPI & React/PixiJS | T16–18, end-to-end, local-only controls, build |
 | M5 days 23–30 | export, soak, verification, user review | T19,T22, benchmark gates, story potential check, clean start docs |
 
-Strict dependency M0 -> M1 -> M2 -> VS1 -> VS2 -> M3 -> M4 -> M5 (ADR 0006). M0 can include test scaffolds but not implement simulation. At each gate stop; ask user whether to proceed. If failed, fix only current scope. No hardware purchase required by default.
+Strict dependency M0 -> M1 -> M2 -> VS1 -> VS2 -> VS3 -> M3 -> M4 -> M5 (ADR 0006, ADR 0010). M0 can include test scaffolds but not implement simulation. At each gate stop; ask user whether to proceed. If failed, fix only current scope. No hardware purchase required by default.
 ## Definition of done
 A fresh operator can bootstrap on Windows, execute headless seeded run, reproduce final hashes with evidence, recover and inspect individual events, launch dashboard, export verified bundle. No paid keys needed. Hybrid optional but validated fake adapter/replay. No V2 features. Do not claim YouTube results.
 ## ADR template
