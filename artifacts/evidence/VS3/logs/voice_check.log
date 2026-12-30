@@ -1,0 +1,13 @@
+{
+ "status": "BLOCKED",
+ "sentences": 28,
+ "characters": 1396,
+ "reasons": [
+  "voice is disabled in the settings",
+  "no provider is chosen",
+  "no model is chosen",
+  "no voice is chosen",
+  "environment variable GENESIS_TTS_API_KEY is not set",
+  "the budget of 0 characters is below the 1396 needed"
+ ]
+}

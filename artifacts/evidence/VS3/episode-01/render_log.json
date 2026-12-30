@@ -1,0 +1,37 @@
+{
+ "steps": [
+  {
+   "step": "verified run, replay bundle and cut",
+   "seconds": 8.6
+  },
+  {
+   "step": "replay page",
+   "seconds": 0.8
+  },
+  {
+   "step": "pictures",
+   "seconds": 653.001,
+   "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "frames": 3550
+  },
+  {
+   "step": "second render",
+   "seconds": 584.8
+  },
+  {
+   "step": "video files",
+   "seconds": 20.8
+  },
+  {
+   "step": "quality gate",
+   "seconds": 37.3
+  }
+ ],
+ "total_seconds": 1305.6,
+ "platform": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.16",
+ "node": "v24.14.0",
+ "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+ "workers": 6,
+ "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

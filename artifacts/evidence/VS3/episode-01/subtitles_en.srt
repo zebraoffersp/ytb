@@ -1,0 +1,132 @@
+1
+00:00:00,400 --> 00:00:04,057
+Resident 083 has collapsed on a spring.
+
+2
+00:00:04,124 --> 00:00:06,954
+The spring holds one unit of water.
+
+3
+00:00:07,021 --> 00:00:09,437
+This is how it got there.
+
+4
+00:00:10,503 --> 00:00:13,333
+One hundred residents share
+this simulated island.
+
+5
+00:00:13,400 --> 00:00:17,057
+For fifteen days, 083 keeps full health.
+
+6
+00:00:17,124 --> 00:00:22,023
+On day twenty, its health is
+thirty-four, and it has no water.
+
+7
+00:00:23,090 --> 00:00:26,333
+It heads for the nearest
+spring with water.
+
+8
+00:00:26,400 --> 00:00:28,402
+Someone else empties it first.
+
+9
+00:00:29,469 --> 00:00:32,299
+It turns to a second spring. Emptied.
+
+10
+00:00:32,366 --> 00:00:33,540
+A third. Emptied.
+
+11
+00:00:33,607 --> 00:00:37,678
+A fourth. Resident 030
+takes the last unit.
+
+12
+00:00:38,745 --> 00:00:40,333
+It reaches a fifth.
+
+13
+00:00:40,400 --> 00:00:44,471
+In that same hour, Resident 097 drains it.
+
+14
+00:00:45,538 --> 00:00:48,368
+Three hours later, its health is zero.
+
+15
+00:00:48,434 --> 00:00:52,920
+It can rest, eat and drink,
+but not walk or gather.
+
+16
+00:00:53,986 --> 00:00:56,816
+Five hours on, Resident 030,
+
+17
+00:00:56,883 --> 00:01:01,368
+who emptied the fourth spring,
+gives it one unit of water.
+
+18
+00:01:02,434 --> 00:01:04,023
+It drinks, then rests.
+
+19
+00:01:04,090 --> 00:01:08,575
+Its health goes from zero
+to four, and it walks again.
+
+20
+00:01:09,641 --> 00:01:14,954
+At another spring it gathers one unit,
+collapses, drinks, and gets up again.
+
+21
+00:01:16,021 --> 00:01:18,851
+Then it reaches a spring with water.
+
+22
+00:01:18,917 --> 00:01:22,989
+One hour later, before gathering
+any, its health is zero.
+
+23
+00:01:23,055 --> 00:01:25,885
+Resident 060 takes the water.
+
+24
+00:01:26,952 --> 00:01:33,506
+After one hundred thirty hours down,
+Resident 086 gives it one unit of water.
+
+25
+00:01:33,572 --> 00:01:36,816
+It drinks, but hunger is at one hundred,
+
+26
+00:01:36,883 --> 00:01:40,540
+and rest heals only
+when both needs are low.
+
+27
+00:01:41,607 --> 00:01:44,023
+On day thirty, the simulation ends.
+
+28
+00:01:44,090 --> 00:01:48,575
+083 is still on the
+spring, at zero health.
+
+29
+00:01:48,641 --> 00:01:53,540
+The island still holds five thousand
+six hundred thirteen units of water.
+
+30
+00:01:53,607 --> 00:01:57,678
+Within ten steps of 083, there are twenty.

@@ -1,0 +1,590 @@
+{
+ "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+ "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+ "state_hash": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+ "event_head_hash": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec",
+ "engine_version": "0.3.0-vs1",
+ "sentences": [
+  {
+   "sentence_id": "S01-1",
+   "classification": "OBSERVED",
+   "scene": 1,
+   "from": 0.4,
+   "to": 4.124,
+   "frames": [
+    12,
+    124
+   ],
+   "events_on_screen": [
+    82140,
+    82140
+   ],
+   "cited_shown_in_scene": [
+    82140
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    82121,
+    82222
+   ]
+  },
+  {
+   "sentence_id": "S01-2",
+   "classification": "OBSERVED",
+   "scene": 1,
+   "from": 4.124,
+   "to": 7.021,
+   "frames": [
+    124,
+    211
+   ],
+   "events_on_screen": [
+    82140,
+    82140
+   ],
+   "cited_shown_in_scene": [
+    82140
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S01-3",
+   "classification": "DRAMATIZED",
+   "scene": 1,
+   "from": 7.021,
+   "to": 9.503,
+   "frames": [
+    211,
+    285
+   ],
+   "events_on_screen": [
+    82140,
+    82140
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S02-1",
+   "classification": "OBSERVED",
+   "scene": 2,
+   "from": 10.503,
+   "to": 13.4,
+   "frames": [
+    315,
+    402
+   ],
+   "events_on_screen": [
+    1,
+    2075
+   ],
+   "cited_shown_in_scene": [
+    1
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S02-2",
+   "classification": "OBSERVED",
+   "scene": 2,
+   "from": 13.4,
+   "to": 17.124,
+   "frames": [
+    402,
+    514
+   ],
+   "events_on_screen": [
+    1,
+    63789
+   ],
+   "cited_shown_in_scene": [
+    85,
+    62976
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S02-3",
+   "classification": "OBSERVED",
+   "scene": 2,
+   "from": 17.124,
+   "to": 22.09,
+   "frames": [
+    514,
+    663
+   ],
+   "events_on_screen": [
+    1,
+    76941
+   ],
+   "cited_shown_in_scene": [
+    76856
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S03-1",
+   "classification": "INFERRED",
+   "scene": 3,
+   "from": 23.09,
+   "to": 26.4,
+   "frames": [
+    693,
+    792
+   ],
+   "events_on_screen": [
+    76941,
+    77043
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [
+    76856
+   ]
+  },
+  {
+   "sentence_id": "S03-2",
+   "classification": "OBSERVED",
+   "scene": 3,
+   "from": 26.4,
+   "to": 28.469,
+   "frames": [
+    792,
+    854
+   ],
+   "events_on_screen": [
+    76941,
+    77145
+   ],
+   "cited_shown_in_scene": [
+    77066,
+    77134
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    76856
+   ]
+  },
+  {
+   "sentence_id": "S04-1",
+   "classification": "INFERRED",
+   "scene": 4,
+   "from": 29.469,
+   "to": 32.366,
+   "frames": [
+    884,
+    971
+   ],
+   "events_on_screen": [
+    77145,
+    77357
+   ],
+   "cited_shown_in_scene": [
+    77167,
+    77352
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    76856,
+    77066,
+    77134
+   ]
+  },
+  {
+   "sentence_id": "S04-2",
+   "classification": "INFERRED",
+   "scene": 4,
+   "from": 32.366,
+   "to": 33.607,
+   "frames": [
+    971,
+    1008
+   ],
+   "events_on_screen": [
+    77145,
+    77770
+   ],
+   "cited_shown_in_scene": [
+    77167,
+    77352,
+    77377,
+    77762
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    76856
+   ]
+  },
+  {
+   "sentence_id": "S04-3",
+   "classification": "INFERRED",
+   "scene": 4,
+   "from": 33.607,
+   "to": 37.745,
+   "frames": [
+    1008,
+    1132
+   ],
+   "events_on_screen": [
+    77145,
+    78193
+   ],
+   "cited_shown_in_scene": [
+    77377,
+    77762,
+    77786,
+    78150
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    76856
+   ]
+  },
+  {
+   "sentence_id": "S05-1",
+   "classification": "OBSERVED",
+   "scene": 5,
+   "from": 38.745,
+   "to": 40.4,
+   "frames": [
+    1162,
+    1212
+   ],
+   "events_on_screen": [
+    78194,
+    78509
+   ],
+   "cited_shown_in_scene": [
+    78509
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    76856
+   ]
+  },
+  {
+   "sentence_id": "S05-2",
+   "classification": "OBSERVED",
+   "scene": 5,
+   "from": 40.4,
+   "to": 44.538,
+   "frames": [
+    1212,
+    1336
+   ],
+   "events_on_screen": [
+    78194,
+    78602
+   ],
+   "cited_shown_in_scene": [
+    78509,
+    78523
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S06-1",
+   "classification": "OBSERVED",
+   "scene": 6,
+   "from": 45.538,
+   "to": 48.434,
+   "frames": [
+    1366,
+    1453
+   ],
+   "events_on_screen": [
+    78603,
+    78810
+   ],
+   "cited_shown_in_scene": [
+    78810
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    78523
+   ]
+  },
+  {
+   "sentence_id": "S06-2",
+   "classification": "INFERRED",
+   "scene": 6,
+   "from": 48.434,
+   "to": 52.986,
+   "frames": [
+    1453,
+    1590
+   ],
+   "events_on_screen": [
+    78603,
+    79957
+   ],
+   "cited_shown_in_scene": [
+    78815
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    80574
+   ]
+  },
+  {
+   "sentence_id": "S07-1",
+   "classification": "OBSERVED",
+   "scene": 7,
+   "from": 53.986,
+   "to": 61.434,
+   "frames": [
+    1620,
+    1843
+   ],
+   "events_on_screen": [
+    80059,
+    80372
+   ],
+   "cited_shown_in_scene": [
+    80312,
+    80366
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    76856,
+    77786,
+    78150,
+    78810
+   ]
+  },
+  {
+   "sentence_id": "S08-1",
+   "classification": "OBSERVED",
+   "scene": 8,
+   "from": 62.434,
+   "to": 64.09,
+   "frames": [
+    1873,
+    1923
+   ],
+   "events_on_screen": [
+    80373,
+    80574
+   ],
+   "cited_shown_in_scene": [
+    80472,
+    80574
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    80312
+   ]
+  },
+  {
+   "sentence_id": "S08-2",
+   "classification": "OBSERVED",
+   "scene": 8,
+   "from": 64.09,
+   "to": 68.641,
+   "frames": [
+    1923,
+    2059
+   ],
+   "events_on_screen": [
+    80373,
+    80682
+   ],
+   "cited_shown_in_scene": [
+    80574,
+    80677
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S09-1",
+   "classification": "OBSERVED",
+   "scene": 9,
+   "from": 69.641,
+   "to": 75.021,
+   "frames": [
+    2089,
+    2251
+   ],
+   "events_on_screen": [
+    80682,
+    81407
+   ],
+   "cited_shown_in_scene": [
+    81184,
+    81203,
+    81294,
+    81395
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S10-1",
+   "classification": "OBSERVED",
+   "scene": 10,
+   "from": 76.021,
+   "to": 78.917,
+   "frames": [
+    2281,
+    2368
+   ],
+   "events_on_screen": [
+    81407,
+    82139
+   ],
+   "cited_shown_in_scene": [
+    82121
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S10-2",
+   "classification": "OBSERVED",
+   "scene": 10,
+   "from": 78.917,
+   "to": 83.055,
+   "frames": [
+    2368,
+    2492
+   ],
+   "events_on_screen": [
+    81407,
+    82140
+   ],
+   "cited_shown_in_scene": [
+    82121,
+    82140
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S10-3",
+   "classification": "OBSERVED",
+   "scene": 10,
+   "from": 83.055,
+   "to": 85.952,
+   "frames": [
+    2492,
+    2579
+   ],
+   "events_on_screen": [
+    81407,
+    82234
+   ],
+   "cited_shown_in_scene": [
+    82140,
+    82199
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S11-1",
+   "classification": "OBSERVED",
+   "scene": 11,
+   "from": 86.952,
+   "to": 93.572,
+   "frames": [
+    2609,
+    2807
+   ],
+   "events_on_screen": [
+    82242,
+    99312
+   ],
+   "cited_shown_in_scene": [
+    99253,
+    99256
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    82140,
+    82222
+   ]
+  },
+  {
+   "sentence_id": "S11-2",
+   "classification": "INFERRED",
+   "scene": 11,
+   "from": 93.572,
+   "to": 100.607,
+   "frames": [
+    2807,
+    3018
+   ],
+   "events_on_screen": [
+    82242,
+    99623
+   ],
+   "cited_shown_in_scene": [
+    99363,
+    99464
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S12-1",
+   "classification": "OBSERVED",
+   "scene": 12,
+   "from": 101.607,
+   "to": 104.09,
+   "frames": [
+    3048,
+    3123
+   ],
+   "events_on_screen": [
+    99725,
+    109756
+   ],
+   "cited_shown_in_scene": [
+    109720
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S12-2",
+   "classification": "OBSERVED",
+   "scene": 12,
+   "from": 104.09,
+   "to": 108.641,
+   "frames": [
+    3123,
+    3259
+   ],
+   "events_on_screen": [
+    99725,
+    109756
+   ],
+   "cited_shown_in_scene": [
+    109720
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    82222
+   ]
+  },
+  {
+   "sentence_id": "S12-3",
+   "classification": "OBSERVED",
+   "scene": 12,
+   "from": 108.641,
+   "to": 113.607,
+   "frames": [
+    3259,
+    3408
+   ],
+   "events_on_screen": [
+    99725,
+    109756
+   ],
+   "cited_shown_in_scene": [
+    109720
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  },
+  {
+   "sentence_id": "S12-4",
+   "classification": "OBSERVED",
+   "scene": 12,
+   "from": 113.607,
+   "to": 117.745,
+   "frames": [
+    3408,
+    3532
+   ],
+   "events_on_screen": [
+    99725,
+    109756
+   ],
+   "cited_shown_in_scene": [
+    109720
+   ],
+   "cited_from_other_scenes_or_not_shown": []
+  }
+ ]
+}

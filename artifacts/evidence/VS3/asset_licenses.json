@@ -1,0 +1,16 @@
+{
+ "rule": "No asset from a commercial game, a YouTube channel, a stock library or an image model is used.",
+ "in_the_video": [
+  {"asset": "Island, trees, rocks, crops, springs, houses, residents, drops, icons, charts, HUD", "origin": "Drawn by code written for this project", "files": ["frontend/src/cinema/art.ts", "frontend/src/cinema/world.ts", "frontend/src/cinema/hud.ts"], "license": "Project's own work"},
+  {"asset": "Inter typeface, weights 500, 600, 700", "origin": "@fontsource/inter 6.0.1, The Inter Project Authors", "license": "SIL Open Font License 1.1", "note": "Text set in the font may be used in videos; the font files are not redistributed with the video."},
+  {"asset": "ambience.wav (surf and wind)", "origin": "Generated from noise by FFmpeg filters, backend/cinema/compose.py", "license": "Project's own work"},
+  {"asset": "Narration text", "origin": "VS2 storyboard, approved by the user", "license": "Project's own work"},
+  {"asset": "Narration voice", "origin": "None: not recorded", "license": "To be checked with the provider the user chooses"},
+  {"asset": "Music", "origin": "None"}
+ ],
+ "tools_not_visible_in_the_video": [
+  {"tool": "PixiJS 8.24.0", "license": "MIT"},
+  {"tool": "FFmpeg 8.1.2 full build by gyan.dev, already on this machine", "license": "GPL-3.0", "note": "Used as a program; does not affect the licence of the output. H.264 and AAC are patent-encumbered formats; commercial distribution terms were not examined."},
+  {"tool": "Playwright 1.66.1 with the installed Microsoft Edge", "license": "Apache-2.0"}
+ ]
+}

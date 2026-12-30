@@ -1,18 +1,18 @@
 # Project Genesis V1 — Engineering handoff
-Version 1.0 | 2026-12-29 | Windows-first | VS2: checked narration and storyboard from one VS1 run; no AI, audio, video or dashboard yet
+Version 1.0 | 2026-12-29 | Windows-first | VS3: silent pilot video from one verified run; no narration recording, AI or dashboard yet
 
 ## Mục tiêu
-Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng luật mô phỏng, có kinh tế hàng đổi hàng, ký ức, quan hệ xã hội và nhật ký sự kiện kiểm chứng được. Hệ thống tạo dữ liệu gốc cho Story Discovery V2, không làm video hoặc đăng YouTube trong V1. Thứ tự ưu tiên hiện tại: một câu chuyện có bằng chứng trước, dashboard sau (ADR 0006).
+Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng luật mô phỏng, có kinh tế hàng đổi hàng, ký ức, quan hệ xã hội và nhật ký sự kiện kiểm chứng được. Hệ thống tạo dữ liệu gốc cho Story Discovery V2, chỉ làm video thử nghiệm trên máy ở VS3 (ADR 0010), không đăng YouTube trong V1. Thứ tự ưu tiên hiện tại: một câu chuyện có bằng chứng trước, dashboard sau (ADR 0006).
 
 ## Bắt đầu trên Windows
 1. Giải nén vào C:\AI\Project-Genesis-V1 (không cần quyền administrator).
 2. Mở thư mục trong VS Code bằng Codex hoặc Claude Code. Kiểm tra Git, Python 3.12 x64, Node LTS, npm, dung lượng đĩa. Không cài hệ thống hoặc nâng cấp driver khi chưa xin phép.
 3. Copy nội dung prompts/START_V1.md vào chat agent. Yêu cầu chỉ triển khai M0 rồi M1 trước.
 4. Mở AGENTS.md, docs/01-ARCHITECTURE.md, docs/02-SIMULATION.md, docs/08-ROADMAP.md. Các skill là tài liệu quy trình nội bộ; AGENTS.md quy định cách gọi, không cần cài skill toàn cục.
-5. Dùng các lệnh trong mục "Trạng thái hiện tại (VS2)" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
+5. Dùng các lệnh trong mục "Trạng thái hiện tại (VS3)" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
 6. Chỉ chuyển milestone sau khi xem artifacts/evidence/<milestone>/report.md và log test thật.
 
-## Trạng thái hiện tại (VS2): lệnh đã chạy thật
+## Trạng thái hiện tại (VS3): lệnh đã chạy thật
 Chạy từ thư mục gốc của repo, không cần quyền administrator. Cách này không cần chạy file `.ps1`:
 ```powershell
 py -0p                                          # tìm một bản Python 3.12 x64
@@ -51,6 +51,14 @@ Kịch bản, storyboard và chẩn đoán kiệt sức (VS2, ADR 0009), chỉ �
 .\.venv\Scripts\python.exe -m story.narrative --dir data\vs1 --out data\my-story                      # dừng nếu có câu không chứng minh được
 .\.venv\Scripts\python.exe -m story.diagnosis --dir data\vs1 --out data\my-diagnosis --workers 6
 ```
+Replay điện ảnh và video (VS3, ADR 0010). Cần FFmpeg, Node và Edge; chỉ đọc database, không chạy mô phỏng:
+```powershell
+.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\VS2\story\storyboard.json --out artifacts\vs3\my-episode
+.\.venv\Scripts\python.exe -m cinema.voice --settings spec\voice.default.json --storyboard artifacts\evidence\VS2\story\storyboard.json --check   # không gửi gì ra ngoài
+npm.cmd --prefix frontend run dev               # rồi mở http://127.0.0.1:5173/replay.html
+```
+Trang replay đọc `replay.json` và `cut.json` trong `data/vs3`; chép hai file đó từ thư mục `work` của một lần sản xuất.
+Video nằm ở `artifacts/vs3/` (không đưa vào Git), báo cáo và checksum ở `artifacts/evidence/VS3/`.
 Kết quả VS2 nằm ở `artifacts/evidence/VS2/`, bản sao lưu dữ liệu ở `data/backups/vs1-2026-12-30`.
 Kết quả VS1 nằm ở `artifacts/evidence/VS1/`. Giữ lại `data/vs1`: mọi bằng chứng trích dẫn run_id trong các database đó.
 
@@ -61,7 +69,7 @@ Nếu execution policy của máy cho phép chạy script, có thể dùng `scri
 Khác biệt so với docs/09-WINDOWS.md:
 - `py -3.12` chỉ nhận bản python.org. `bootstrap.ps1` tự tìm Python 3.12 qua `py -0p`, hoặc nhận `-Python <đường dẫn>`.
 - `genesis.cli` chưa có `export` và `benchmark`: `benchmark` và `scripts\benchmark.ps1` trả mã lỗi 3 (NOT IMPLEMENTED).
-- UI chỉ hiện trạng thái kết nối API và canvas trống; API mới có `GET /api/v1/health`.
+- Trang chính chỉ hiện trạng thái kết nối API và canvas trống; API mới có `GET /api/v1/health`.
 - SHA256SUMS.txt là checksum của bộ bàn giao gốc, nên các file đã sửa theo ADR không còn khớp. Lịch sử thay đổi nằm trong Git.
 
 ## Bản đồ tài liệu
@@ -74,4 +82,4 @@ Khác biệt so với docs/09-WINDOWS.md:
 - prompts/: prompt khởi động, review và milestone.
 
 ## Quyết định phạm vi
-Python 3.12, FastAPI, SQLite WAL, React/TypeScript + PixiJS; lõi headless deterministic, CPU trước, Cloud AI tùy chọn từ M3 (ADR 0003), mặc định tắt. Không tải hoặc chạy model local, không gọi API khi chưa đặt ngân sách, không Docker bắt buộc, không multiplayer, không sinh tử/tăng dân số, không tiền tệ, không combat, không 3D. Tất cả ngưỡng benchmark là mục tiêu chưa đo trên PC của ông. Chỉ thử nghiệm khả năng tạo câu chuyện, không đảm bảo nội dung hay, doanh thu hay được YouTube chấp thuận.
+Python 3.12, FastAPI, SQLite WAL, React/TypeScript + PixiJS; lõi headless deterministic, CPU trước, Cloud AI tùy chọn từ M3 (ADR 0003), mặc định tắt. Không tải hoặc chạy model local, không gọi API khi chưa đặt ngân sách, không Docker bắt buộc, không multiplayer, không sinh tử/tăng dân số, không tiền tệ, không combat, không 3D (video VS3 là 2.5D vẽ bằng PixiJS). Tất cả ngưỡng benchmark là mục tiêu chưa đo trên PC của ông. Chỉ thử nghiệm khả năng tạo câu chuyện, không đảm bảo nội dung hay, doanh thu hay được YouTube chấp thuận.
