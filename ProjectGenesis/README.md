@@ -7,9 +7,11 @@ Version 1.0 | 2026-12-30 | Windows-first | EP001 has narration and a finished vi
 | Mô phỏng, lưu trữ, replay (M0 đến M2) | xong, đã duyệt |
 | EP001 bản V2 | kịch bản đã khóa, giọng đọc và video đã làm; người dùng duyệt về kỹ thuật |
 | EP001 hoàn thiện hình ảnh | chờ người dùng nghe, xem và duyệt xuất bản. Chưa đăng ở đâu |
-| VS4.1, pipeline chung cho nhiều tập (ADR 0012, 0014) | đã làm, chờ duyệt; báo cáo ở `artifacts/evidence/VS4.1/report.md` |
+| VS4.1, pipeline chung cho nhiều tập (ADR 0012, 0014) | đã duyệt; báo cáo ở `artifacts/evidence/VS4.1/report.md` |
 | EP002, thí nghiệm cách chọn suối (ADR 0013, VS4.2) | đã chạy đủ 38 run, giả thuyết được hỗ trợ; báo cáo ở `artifacts/evidence/EP002-EXPERIMENT/experiment_report.md`. Chưa có kịch bản hay video |
-| EP002, brief biên tập (VS4.3) | chờ duyệt: `production/episodes/EP002-one-rule/episode_brief.md`; ADR 0015 mới là đề xuất |
+| EP002, brief biên tập (VS4.3) | đã duyệt: `production/episodes/EP002-one-rule/episode_brief.md` |
+| Pipeline cho nhiều thế giới trong một tập (ADR 0015) | bước 1 đã duyệt, đang làm ở VS4.4, chưa hoàn thành; các bước sau mới là đề xuất |
+| Skill và hợp đồng agent (V1.1) | 26 skill, kiểm tra bằng `tools/check_skills.py`; báo cáo ở `artifacts/evidence/SKILLS-V1.1/report.md` |
 | M3, Cloud AI, dashboard | chưa bắt đầu |
 
 Trên GitHub, dự án nằm trong thư mục `ProjectGenesis/` của repo `zebraoffersp/ytb`. Sau khi clone, chạy mọi lệnh dưới đây từ thư mục `ytb\ProjectGenesis`.
@@ -21,7 +23,7 @@ Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng 
 ## Bắt đầu trên Windows
 1. Giải nén vào C:\AI\Project-Genesis-V1 (không cần quyền administrator).
 2. Mở thư mục trong VS Code bằng Codex hoặc Claude Code. Kiểm tra Git, Python 3.12 x64, Node LTS, npm, dung lượng đĩa. Không cài hệ thống hoặc nâng cấp driver khi chưa xin phép.
-3. Copy nội dung prompts/START_V1.md vào chat agent. Yêu cầu chỉ triển khai M0 rồi M1 trước.
+3. Với agent: AGENTS.md có bảng trạng thái; việc mới dùng prompts/NEXT_MILESTONE.md. prompts/START_V1.md chỉ còn là hồ sơ của M0.
 4. Mở AGENTS.md, docs/01-ARCHITECTURE.md, docs/02-SIMULATION.md, docs/08-ROADMAP.md. Các skill là tài liệu quy trình nội bộ; AGENTS.md quy định cách gọi, không cần cài skill toàn cục.
 5. Dùng các lệnh trong mục "Lệnh đã chạy thật" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
 6. Chỉ chuyển milestone sau khi xem artifacts/evidence/<milestone>/report.md và log test thật.
@@ -106,8 +108,8 @@ Khác biệt so với docs/09-WINDOWS.md:
 - docs/01–10: kiến trúc, thuật toán, economy/social, hybrid, persistence, API/UI, testing, roadmap, Windows, export.
 - spec/: DDL SQLite tham chiếu thực thi được, cấu hình, bố cục canonical state và hợp đồng JSON của event.
 - examples/: dữ liệu tổng hợp minh họa có nhãn, không phải kết quả chạy simulation.
-- skills/: các workflow riêng, có YAML frontmatter.
-- tools/check_package.py: kiểm tra tài liệu, DDL và ví dụ; không phải test engine.
+- skills/: các workflow riêng, có YAML frontmatter; skills/manifest.json ghi phiên bản, trạng thái và ADR của từng skill.
+- tools/check_package.py: kiểm tra tài liệu, DDL, ví dụ và hợp đồng skill (gọi tools/check_skills.py); không phải test engine.
 - prompts/: prompt khởi động, review và milestone.
 
 ## Quyết định phạm vi

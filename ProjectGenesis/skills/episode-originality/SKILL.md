@@ -12,7 +12,6 @@ Read docs/EPISODE_QUALITY_GATE.md, section Originality.
 3. New voice, colours, camera, effects, names or seed never settle a finding.
 4. Do not change labels or limits to get a better status. A new label needs a reason in ADR 0011.
 5. A score is a hint. Say what was not compared: works of other people, and how similar two videos look.
-
 6. `advisory` (ADR 0014) compares proven claims and stated causes. It changes no verdict; report semantic similarity, causal graph similarity and editorial contribution separately. None of them says anything about monetization.
 
 ## Exit gate

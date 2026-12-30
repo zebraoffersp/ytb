@@ -1,6 +1,6 @@
 ---
 name: quality-gate
-description: "Implement tests, run benchmarks, collect real evidence and judge milestone gates. Use when working on the corresponding Genesis V1 component."
+description: "Implement tests, run benchmarks, collect real evidence and judge milestone gates. Use before calling any milestone, change or document done."
 ---
 
 # quality-gate
@@ -12,5 +12,7 @@ Read docs/07-QUALITY-BENCHMARK.md, docs/08-ROADMAP.md before editing; AGENTS.md 
 3. Check all mandatory gates and distinguish skipped/blocked/fail; no fake metrics or changed assertions.
 4. Report benchmark target vs observed, known flaws, deviations and stop at boundary.
 
+5. Changed AGENTS.md, a skill or an ADR: run `python tools/check_package.py`, which includes `tools/check_skills.py`, and update skills/manifest.json. A PASS there says the files fit together, not that the rules are right.
+
 ## Exit gate
-All milestone gates. Record commands and results under artifacts/evidence; stop if mandatory gate fails.
+All mandatory gates of the milestone, with commands and results in its evidence folder.
