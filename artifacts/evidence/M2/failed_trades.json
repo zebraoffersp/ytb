@@ -1,0 +1,41 @@
+{
+ "definition": "mirror = same two NPCs, same swap in the opposite direction, already completed earlier in the same tick; counted from re-run events at commit 77f6db6, 720 ticks",
+ "runs": [
+  {
+   "seed": 42,
+   "population": 100,
+   "mirror": 273,
+   "other": 106
+  },
+  {
+   "seed": 42,
+   "population": 30,
+   "mirror": 14,
+   "other": 3
+  },
+  {
+   "seed": 7,
+   "population": 100,
+   "mirror": 268,
+   "other": 63
+  },
+  {
+   "seed": 7,
+   "population": 30,
+   "mirror": 1,
+   "other": 3
+  },
+  {
+   "seed": 2026,
+   "population": 100,
+   "mirror": 142,
+   "other": 62
+  },
+  {
+   "seed": 2026,
+   "population": 30,
+   "mirror": 3,
+   "other": 1
+  }
+ ]
+}

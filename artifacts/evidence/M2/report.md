@@ -76,11 +76,11 @@ ticks/s, p95 at most 100 ms). Linear estimate for 24000 ticks at 100 NPCs: 3.5 G
 1. Story material is thin in the unchanged scenario: no gift, no lost health, almost equal holdings. With 30 NPCs there are few trades and
    one community in three runs. This is not yet a formal STORY_POTENTIAL verdict, which belongs to VS1.
 2. Under the specified rules trust can never become negative, so rivalry or betrayal cannot be observed. Trait `risk` has no effect.
-3. Most failed trades are both partners choosing the same swap in one tick; the second intent is then out of date (reason RESERVE). They
-   are not disputes and must not be told as such.
+3. 701 of 939 failed trades (75%, failed_trades.json) are both partners choosing the same swap in one tick; the second intent is then out
+   of date. They are not disputes and must not be told as such. The other 238 were not analysed further.
 4. `verify` takes longer than the run itself, since it rebuilds and re-executes everything.
 5. A run can only be resumed or verified by the engine version that wrote it. M1 stays available through its tag.
-6. During development 6 test cases failed at first and 1 rewritten case after that. All were faults in the tests: wrong scripted situations,
+6. During development 7 test cases failed at first and 1 rewritten case after that. All were faults in the tests: wrong scripted situations,
    a missing module path, too rare random trades. The engine was not changed to make them pass.
 7. Still open: `.ps1` files blocked by this machine's policy, `httpx` deprecation warning, `.venv` relies on `C:\AI\qwen-teacher`.
 
