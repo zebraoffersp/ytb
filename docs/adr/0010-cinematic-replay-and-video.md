@@ -1,5 +1,5 @@
 # ADR 0010: VS3, cinematic replay and video production
-Status: milestone requested by the user on 2026-12-30; this text awaits review at the VS3 gate.
+Status: scope and pictures accepted by the user on 2026-12-30. Items 9, 10 and 14 were extended for the audio step and await review of the full text.
 
 ## Context
 VS2 produced a proven script and storyboard. The user now wants a first complete pilot video of Civilization Zero from run
@@ -26,16 +26,26 @@ VS2 produced a proven script and storyboard. The user now wants a first complete
    The camera is always isometric, so "straight from above" in the VS2 storyboard becomes a close isometric view.
 8. **Disclosure.** "COMPUTER SIMULATION" is visible in every frame.
 9. **Voice.** `voice.py` defines a `VoiceProvider` with two adapters (ElevenLabs, and any OpenAI-compatible speech service). Off by
-   default; `spec/voice.default.json` has no provider and a budget of 0 characters. The key comes only from an environment variable. Nothing
-   is sent before the user approves provider, model, voice and cost. No local voice model, and no imitation of a real person's voice.
-   Voices built into Windows are not used either; without a provider the narration step is BLOCKED.
-10. **Timing.** Without a recording, sentence lengths are the ADR 0009 estimate. With one, the cut is rebuilt from the measured lengths.
+   default; `spec/voice.default.json` has no provider and a budget of 0 characters. The key comes only from an environment variable. No
+   local voice model, no imitation of a real person's voice, no voices built into Windows. Without a provider the step is BLOCKED.
+   - `spec/voice.pilot.json` holds what the user approved: ElevenLabs, `eleven_multilingual_v2`, at most 5,000 characters and 0.50 USD.
+   - Every request is written to a ledger before it is sent and counts against both limits, also when it fails. Nothing is retried by
+     itself. A stored original is never requested again; it is kept with voice, model, settings, seed and checksum.
+   - Before any text is sent, including the sample, the account must report an active paid plan, enough characters left in the plan
+     (so no overage), and an American stock voice without a price of its own. A missing answer blocks. The program cannot buy or change a plan.
+   - Only the sentence, model, voice, settings and earlier request IDs are sent. The sample is the opening scene and is used in the full recording.
+10. **Timing.** Without a recording, sentence lengths are the ADR 0009 estimate. With one, the cut is rebuilt from the measured lengths, and
+   a sentence shown in two subtitles is divided at the measured start of the word. The speaking speed setting may not exceed 1.1.
 11. **Verification.** `verify.py` rebuilds the state from the database, not from the bundle, and compares it with what the display objects
     report: every resident and resource tile at all 721 ticks, and the HUD, labels, text and focal resident in every video frame.
 12. **Quality gate.** Nine checks with PASS, FAIL or BLOCKED. A check that could not be made is BLOCKED, and the milestone is then not a
     full PASS.
 13. **Files.** Videos, the bundle and frames are generated and not stored in Git; their checksums are. New dependencies, build time only:
     `@fontsource/inter` 6.0.1 (font, OFL-1.1) and `@types/node` 24.
+14. **Mix.** One gain for the whole narration, to -16 LUFS. The ambience is lowered while the narrator speaks. The gate measures clipping, level,
+    drop-outs, place of every sentence and distance to the ambience. Tone, pronunciation and feeling need a human listener and are reported
+    as pending, never as passed.
+15. **Title.** No pronoun with a gender: the simulation stores none.
 
 ## Options not taken
 - Another engine (Godot, Unity, Three.js): no need shown.

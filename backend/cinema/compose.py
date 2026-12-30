@@ -1,12 +1,15 @@
 """FFmpeg steps: ambience, narration track, H.264 video, muxing and the measurements the quality gate reads."""
 import json
+import math
 import re
 import subprocess
+from array import array
 from pathlib import Path
 
 from story.proof import need
 
-SILENT, AMBIENT, PILOT = "preview_silent.mp4", "preview_ambience.mp4", "pilot.mp4"
+SPEECH_LUFS = -16.0
+SILENT, AMBIENT, PILOT = "preview_silent.mp4", "preview_ambience.mp4", "civilization_zero_pilot_final.mp4"
 VIDEO = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30",
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"]  # fmt: skip
 EXACT = ["-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact", "-map_metadata", "-1", "-movflags", "+faststart"]
@@ -36,14 +39,31 @@ def ambience(seconds: float, out: Path) -> Path:
 
 
 def narration(cut: dict, voice: Path, out: Path) -> Path:
-    """Put every recorded sentence at its place in the cut."""
-    path, inputs, chains = out / "narration.wav", [], []
+    """Put every recorded sentence at its place in the cut. One gain for all of it, so the voice does not swell or sink."""
+    path, placed, inputs, chains = out / "narration.wav", out / "work_narration.wav", [], []
     for i, line in enumerate(cut["speech"]):
         inputs += ["-i", voice / f"{line['sentence_id']}.wav"]
         chains.append(f"[{i}]adelay={round(line['from'] * 1000)}:all=1[s{i}]")
-    mix = "".join(f"[s{i}]" for i in range(len(chains))) + f"amix=inputs={len(chains)}:normalize=0,apad,atrim=duration={cut['seconds']:.6f},loudnorm=I=-16:TP=-2:LRA=11,aresample=48000[out]"
-    ffmpeg("-n", *inputs, "-filter_complex", ";".join([*chains, mix]), "-map", "[out]", "-c:a", "pcm_s16le", "-fflags", "+bitexact", path)
+    mix = "".join(f"[s{i}]" for i in range(len(chains))) + f"amix=inputs={len(chains)}:normalize=0,apad,atrim=duration={cut['seconds']:.6f}[out]"
+    ffmpeg("-n", *inputs, "-filter_complex", ";".join([*chains, mix]), "-map", "[out]", "-c:a", "pcm_f32le", "-fflags", "+bitexact", placed)
+    gain = SPEECH_LUFS - loudness(placed)["integrated_lufs"]
+    ffmpeg("-n", "-i", placed, "-af", f"volume={gain:.3f}dB,alimiter=limit=0.75:level=0:latency=1", "-ar", "48000", "-c:a", "pcm_s16le", "-fflags", "+bitexact", path)
+    placed.unlink()
     return path
+
+
+def duck(bed: Path, speech: Path, out: Path) -> Path:
+    """Ambience that steps back while the narrator speaks."""
+    path = out / "ambience_ducked.wav"
+    ffmpeg("-n", "-i", bed, "-i", speech, "-filter_complex", "[1]aformat=channel_layouts=stereo[k];[0][k]sidechaincompress=threshold=0.015:ratio=4:attack=60:release=500[out]", "-map", "[out]", "-c:a", "pcm_s16le", "-fflags", "+bitexact", path)
+    return path
+
+
+def levels(path: Path) -> list[float]:
+    """RMS level in dBFS of every hundredth of a second, as mono."""
+    run = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True)
+    samples = array("h", run.stdout)
+    return [10 * math.log10(max(1e-9, sum(x * x for x in samples[i : i + 160]) / 160 / 32768**2)) for i in range(0, len(samples) - 159, 160)]
 
 
 def mux(video: Path, sounds: list[Path], target: Path) -> None:

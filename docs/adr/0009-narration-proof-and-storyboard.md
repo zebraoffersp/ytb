@@ -1,5 +1,5 @@
 # ADR 0009: narration proof and storyboard format
-Status: VS2 was approved by the user on 2026-12-30; the full text of this ADR is under review at the VS3 gate. No engine, database, VS1 criteria or VS1 result is changed.
+Status: accepted by the user on 2026-12-30. No engine, database, VS1 criteria or VS1 result is changed.
 
 ## Context
 VS2 turns one VS1 candidate into a narration script and a storyboard. ADR 0006 requires every factual sentence to be traceable. A list of

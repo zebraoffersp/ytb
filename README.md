@@ -55,6 +55,7 @@ Replay điện ảnh và video (VS3, ADR 0010). Cần FFmpeg, Node và Edge; ch�
 ```powershell
 .\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\VS2\story\storyboard.json --out artifacts\vs3\my-episode
 .\.venv\Scripts\python.exe -m cinema.voice --settings spec\voice.default.json --storyboard artifacts\evidence\VS2\story\storyboard.json --check   # không gửi gì ra ngoài
+# Thuyết minh: đặt GENESIS_TTS_API_KEY trước; dùng spec\voice.pilot.json; lần lượt --account (không gửi lời), --sample, --out <thư mục>; rồi thêm --voice <thư mục> vào cinema.produce
 npm.cmd --prefix frontend run dev               # rồi mở http://127.0.0.1:5173/replay.html
 ```
 Trang replay đọc `replay.json` và `cut.json` trong `data/vs3`; chép hai file đó từ thư mục `work` của một lần sản xuất.

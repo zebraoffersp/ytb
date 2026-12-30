@@ -1,0 +1,14 @@
+test_migrations.py: ........                                                                 [100%] 8 passed in 0.23s 
+test_smoke.py:  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html 7 passed, 1 warning in 0.50s 
+test_actions.py: ....................................                                     [100%] 36 passed in 0.27s 
+test_config.py: .................................                                        [100%] 33 passed in 0.02s 
+test_contracts.py: .....                                                                    [100%] 5 passed in 0.07s 
+test_economy.py: ....................................                                     [100%] 36 passed in 0.21s 
+test_policy.py: ..............                                                           [100%] 14 passed in 0.06s 
+test_story.py: .............                                                            [100%] 13 passed in 2.75s 
+test_social.py: .............                                                            [100%] 13 passed in 0.24s 
+test_world.py: ............                                                             [100%] 12 passed in 0.21s 
+test_cinema.py: ..................                                                       [100%] 18 passed in 9.56s 
+test_narrative.py: ...............                                                          [100%] 15 passed in 9.68s 
+test_persistence.py: ....................................                                     [100%] 36 passed in 20.46s 
+test_simulation.py: ........................................................................ [ 76%] ......................                                                   [100%] 94 passed in 56.78s 

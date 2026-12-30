@@ -1,1 +1,1 @@
-{"schema_version":1,"enabled":false,"provider":null,"base_url":null,"model":null,"voice":null,"style":null,"api_key_env":"GENESIS_TTS_API_KEY","timeout_seconds":60,"budget":{"max_characters":0}}
+{"schema_version":2,"enabled":false,"provider":null,"base_url":null,"model":null,"voice":null,"style":null,"output_format":"mp3_44100_128","voice_settings":{},"seed":null,"purpose":"commercial","api_key_env":"GENESIS_TTS_API_KEY","timeout_seconds":60,"budget":{"max_characters":0,"max_cost_usd":0,"usd_per_1000_characters":0.1}}

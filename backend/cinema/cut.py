@@ -5,6 +5,7 @@ from story.narrative import WORDS_PER_MINUTE, spoken_words
 from story.proof import ProofError, need
 
 from .bundle import Clock
+from .voice import spoken
 
 FPS, WIDTH, HEIGHT = 30, 1920, 1080
 LEAD, TAIL = 0.4, 0.6  # silence around the speech of each scene; together the one second pause of ADR 0009
@@ -44,22 +45,24 @@ def _pieces(text: str) -> list[str]:
     return _pieces(" ".join(words[:i])) + _pieces(" ".join(words[i:]))
 
 
-def cues(sentence: dict, start: float, seconds: float) -> list[dict]:
+def cues(sentence: dict, start: float, seconds: float, letters: list[float] | None = None) -> list[dict]:
+    """`letters` holds the measured start of every spoken character; without it a sentence is divided by its number of words."""
     pieces = _pieces(sentence["en"])
-    total, clock, result = sum(map(spoken_words, pieces)), start, []
-    for piece in pieces:
-        length = seconds * spoken_words(piece) / total
-        result.append({"sentence_id": sentence["sentence_id"], "from": clock, "to": clock + length - CUE_GAP, "lines": _wrap(piece)})
-        clock += length
-    return result
+    total = sum(map(spoken_words, pieces))
+    if letters:
+        need(len(letters) == len(spoken(sentence["en"])), f"{sentence['sentence_id']}: the measured times belong to another text")
+        starts = [0.0] + [letters[len(spoken(" ".join(pieces[:i]))) + 1] for i in range(1, len(pieces))]
+    else:
+        starts = [seconds * sum(map(spoken_words, pieces[:i])) / total for i in range(len(pieces))]
+    return [{"sentence_id": sentence["sentence_id"], "from": start + a, "to": start + b - CUE_GAP, "lines": _wrap(p)} for p, a, b in zip(pieces, starts, [*starts[1:], seconds])]
 
 
 def _camera(target: dict) -> dict:
     return {k: list(v) if k == "tile" else v for k, v in target.items()}
 
 
-def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | None = None) -> dict:
-    """`seconds` holds measured speech lengths; without it the approved estimate is used and the cut is marked as silent."""
+def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | None = None, letters: dict[str, list[float] | None] | None = None) -> dict:
+    """`seconds` holds measured speech lengths and `letters` the start of every character in them; without it the approved estimate is used and the cut is marked as silent."""
     need(storyboard["run_id"] == bundle["run_id"], "the storyboard belongs to another run")
     need(len(storyboard["scenes"]) == len(staging.SCENES), "every storyboard scene needs staging, and nothing else may be shown")
     gap, seconds = (GAP if seconds else 0.0), seconds or estimated(storyboard["scenes"])
@@ -72,7 +75,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             length = seconds[sentence["sentence_id"]]
             spans.append((now, now + length))
             speech.append({"sentence_id": sentence["sentence_id"], "from": now, "to": now + length})
-            subtitles += cues(sentence, now, length)
+            subtitles += cues(sentence, now, length, (letters or {}).get(sentence["sentence_id"]))
             now += length
         now += TAIL
         end = now

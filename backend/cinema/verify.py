@@ -54,10 +54,10 @@ class Truth:
             return 0
         if time >= tick:
             return self.committed[tick]["seq"]
-        inside = time - (tick - 1)
-        if inside < NEEDS_PHASE:
+        # Compared as absolute times, like the display does: a frame may fall exactly on an event, and subtracting first would round differently
+        if time < tick - 1 + NEEDS_PHASE:
             return self.committed[tick - 1]["seq"]
-        done = [s for i, s in enumerate(self.actions[tick]) if action_phase(i, len(self.actions[tick])) <= inside]
+        done = [s for i, s in enumerate(self.actions[tick]) if tick - 1 + action_phase(i, len(self.actions[tick])) <= time]
         return self.committed[tick]["seq"] if len(done) == len(self.actions[tick]) else done[-1] if done else self.needs[tick]
 
     @staticmethod

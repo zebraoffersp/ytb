@@ -1,6 +1,9 @@
 """The nine checks of the VS3 quality gate. BLOCKED means the check could not be made; it is never counted as a pass."""
 import json
+import math
 from pathlib import Path
+
+from story.narrative import spoken_words
 
 from . import compose, cut as cutting, verify
 
@@ -58,6 +61,40 @@ def sound(name: str, level: dict, cut: dict) -> list[str]:
     return found
 
 
+def _mean(values: list[float]) -> float:
+    return 10 * math.log10(sum(10 ** (v / 10) for v in values) / len(values))
+
+
+def speech(cut: dict, recorded: dict, speech_levels: list[float], bed: list[float], ducked: list[float], pilot: dict) -> tuple[list[str], list[str], dict]:
+    """(sound problems, timing problems, measurements) of the finished narration track. Sound quality itself needs a listener."""
+    faults, timing, rows, spoken = [], [], [], set()
+    for line in cut["speech"]:
+        name, note = line["sentence_id"], recorded["sentences"][line["sentence_id"]]
+        a, b = round(line["from"] * 100), round(line["to"] * 100)
+        spoken |= set(range(a, b))
+        loud = [i for i in range(max(0, a - 15), min(len(speech_levels), b + 15)) if speech_levels[i] > -50]
+        if not loud or abs(loud[0] - a) > 12 or abs(loud[-1] - b) > 18:
+            timing.append(f"{name}: speech is not where the cut and the subtitles place it")
+        if note["full_scale_samples"] > 2:
+            faults.append(f"{name}: the recording is clipped")
+        rows.append({"sentence_id": name, "from": round(line["from"], 2), "seconds": round(note["seconds"], 2), "words_per_minute": round(spoken_words(note["text"]) / note["seconds"] * 60),
+                     "level_db": round(_mean(speech_levels[a:b]), 1), "ends_abruptly": note["ends_abruptly"], "measured_letters": bool(note["starts"])})  # fmt: skip
+    if stray := [i for i, v in enumerate(speech_levels) if v > -50 and not any(j in spoken for j in range(i - 3, i + 4))]:
+        faults.append(f"there is speech outside the sentences, first at {stray[0] / 100} s")
+    inside = [i for i in sorted(spoken) if i < min(map(len, (speech_levels, bed, ducked)))]
+    lowered = _mean([bed[i] for i in inside]) - _mean([ducked[i] for i in inside])
+    above = _mean([speech_levels[i] for i in inside]) - _mean([ducked[i] for i in inside])
+    if lowered < 6:
+        faults.append(f"the ambience is only {lowered:.1f} dB lower under speech")
+    if above < 15:
+        faults.append(f"speech is only {above:.1f} dB above the ambience")
+    if abs(pilot["integrated_lufs"] - compose.SPEECH_LUFS) > 1.5:
+        faults.append(f"the finished sound has {pilot['integrated_lufs']} LUFS")
+    typical = sorted(r["level_db"] for r in rows)[len(rows) // 2]
+    faults += [f"{r['sentence_id']}: {r['level_db'] - typical:+.1f} dB against the usual level" for r in rows if abs(r["level_db"] - typical) > 6]
+    return faults, timing, {"sentences": rows, "ambience_lowered_db": round(lowered, 1), "speech_above_ambience_db": round(above, 1)}
+
+
 def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict], states: list[dict], out: Path, segments: Path, voice: Path | None, again: list[dict] | None) -> tuple[dict, dict, list[dict]]:
     names = [compose.SILENT, compose.AMBIENT] + ([compose.PILOT] if voice else [])
     infos = {n: compose.probe(out / n) for n in names}
@@ -72,6 +109,13 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
     if measured["ssim_against_lossless_frames"] < 0.97:
         pictures.append("the encoded video differs too much from the rendered frames")
     noises = [p for n, level in levels.items() for p in sound(n, level, cut)]
+    if voice:
+        recorded = json.loads((voice / "voice.json").read_text(encoding="utf-8"))
+        faults_heard, misplaced, measured["speech"] = speech(cut, recorded, *(compose.levels(out / n) for n in ("narration.wav", "ambience.wav", "ambience_ducked.wav")), levels[compose.PILOT])
+        noises += faults_heard
+        subtitles += misplaced
+        if infos[compose.PILOT]["streams"][0].get("nb_read_frames") != str(cut["frames"]) or [s["codec_type"] for s in infos[compose.PILOT]["streams"]] != ["video", "audio"]:
+            pictures.append("the final video does not have one full picture stream and one sound stream")
     overlaps = [f"{b['sentence_id']} starts before the previous sentence ends" for a, b in zip(cut["speech"], cut["speech"][1:]) if b["from"] < a["to"] - 1e-9]
     if infos[compose.SILENT]["streams"][1:]:
         pictures.append("the silent preview has more than a video stream")
@@ -80,7 +124,7 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
         "1_picture_matches_data": _result(drawn + shown, f"{len(states)} ticks x {len(bundle['npcs'])} residents and all resource tiles; {len(frames)} frames of HUD, labels and camera subject, compared with the database"),
         "2_narration_matches_evidence": _result(narration + scenes, "All sentences equal the approved VS2 text; cited events are on screen before the sentence ends or belong to another scene"),
         "3_nothing_invented": _result([p for p in shown if "event" in p or "text" in p] + narration, "Shown text comes only from the storyboard or from replay values; events are shown in stored order"),
-        "4_audio_clean": _result(noises + overlaps, "Peaks, drop-outs and overlaps") if voice else blocked | {"note": "No narration was recorded. The generated ambience track passes its own checks." if not noises else "Ambience has faults"},
+        "4_audio_clean": _result(noises + overlaps, "Peaks, clipping, drop-outs, overlaps, level of every sentence, and ambience under speech. Measured only: how it sounds awaits a human listener") if voice else blocked | {"note": "No narration was recorded. The generated ambience track passes its own checks." if not noises else "Ambience has faults"},
         "5_subtitles_match_audio": _result(subtitles, "Cues follow the measured sentences") if voice else {"result": FAIL if subtitles else BLOCKED, "problems": subtitles, "problem_count": len(subtitles), "note": "There is no speech to compare with. Text, order, reading speed and planned times are correct."},
         "6_no_broken_frames": _result(pictures, "Format, frame count, black, frozen, repeated and empty frames; the last 0.7 s fade out on purpose"),
         "7_consistent_look": _result([p for p in drawn if "drawn" in p], "One figure per resident ID and one drawing rule per tile for the whole run; looks are also covered by unit tests"),
@@ -89,12 +133,12 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
     }  # fmt: skip
     results = {c["result"] for c in checks.values()}
     overall = FAIL if FAIL in results else BLOCKED if BLOCKED in results else PASS
-    return {"overall": overall, "checks": checks}, measured, mapping
+    return {"overall": overall, "human_listening": "PENDING" if voice else "NOT POSSIBLE: no narration", "checks": checks}, measured, mapping
 
 
 def markdown(gate: dict) -> str:
     rows = "\n".join(f"| {name[0]} | {name[2:].replace('_', ' ')} | {c['result']} | {c['note']} |" for name, c in gate["checks"].items())
-    return f"Overall: **{gate['overall']}**\n\n| # | Check | Result | Basis |\n| --- | --- | --- | --- |\n{rows}\n"
+    return f"Overall: **{gate['overall']}**. Human listening: {gate['human_listening']}\n\n| # | Check | Result | Basis |\n| --- | --- | --- | --- |\n{rows}\n"
 
 
 def dump(value) -> str:

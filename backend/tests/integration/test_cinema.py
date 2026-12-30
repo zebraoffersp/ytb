@@ -146,6 +146,7 @@ def test_the_visible_event_is_worked_out_from_the_database(stored, truth):
     clock = bundling.Clock(stored[2])
     for tick in stored[2]["ticks"][100:104]:
         for a, b in zip(tick["actions"], tick["actions"][1:]):
+            assert truth.seq_at(clock.times[a["seq"]]) == a["seq"]  # a frame exactly on the event
             assert truth.seq_at(clock.after(a["seq"])) == a["seq"] == truth.seq_at(clock.times[b["seq"]] - 1e-6)
         assert truth.seq_at(tick["tick"]) == tick["last_seq"] == truth.seq_at(tick["tick"] + 0.01)
         assert truth.seq_at(tick["tick"] - 0.5) == tick["needs"]["seq"]
@@ -188,20 +189,29 @@ def test_staging_cannot_run_backwards_or_show_another_run(storyboard, stored):
         cutting._when([[0, 10], [2, 14]], 15)
 
 
+PILOT = json.loads((ROOT / "spec/voice.pilot.json").read_text(encoding="utf-8"))
+ACCOUNT = {"tier": "starter", "status": "active", "character_count": 0, "character_limit": 30000}
+STOCK = {"voice_id": "v", "name": "Test", "category": "premade", "labels": {"accent": "american"}, "rate": None, "fiat_rate": None}
+
+
 def test_voice_is_blocked_until_everything_is_set(storyboard, tmp_path, monkeypatch):
     default = json.loads((ROOT / "spec/voice.default.json").read_text(encoding="utf-8"))
-    monkeypatch.setattr(voice.urllib.request, "urlopen", lambda *a, **k: pytest.fail("a request was sent"))
+    monkeypatch.setattr(voice, "urlopen", lambda *a, **k: pytest.fail("a request was sent"))
     texts = voice.lines(storyboard)
     needed = sum(map(len, texts.values()))
     assert len(texts) == 28 and "zero eight three" in texts["S01-1"] and "083" not in " ".join(texts.values())
     assert len(voice.blockers(default, needed, {})) == 6
-    ready = default | {"enabled": True, "provider": "elevenlabs", "model": "m", "voice": "v", "budget": {"max_characters": needed}}
-    assert voice.blockers(ready, needed, {"GENESIS_TTS_API_KEY": "k"}) == []
-    assert voice.blockers(ready | {"budget": {"max_characters": needed - 1}}, needed, {"GENESIS_TTS_API_KEY": "k"})
+    key = {"GENESIS_TTS_API_KEY": "k"}
+    ready = PILOT | {"voice": "v"}
+    assert voice.blockers(PILOT, needed, key) == ["no voice is chosen"] and voice.blockers(ready, needed, key) == []
+    assert voice.blockers(ready | {"budget": {"max_characters": needed - 1}}, needed, key)
+    assert voice.blockers(ready | {"voice_settings": {"speed": 1.2}}, needed, key)
     monkeypatch.delenv("GENESIS_TTS_API_KEY", raising=False)
-    arguments = ["voice", "--settings", str(ROOT / "spec/voice.default.json"), "--storyboard", str(ROOT / "artifacts/evidence/VS2/story/storyboard.json"), "--out", str(tmp_path / "x")]
-    monkeypatch.setattr("sys.argv", arguments)
-    assert voice.main() == 2 and not (tmp_path / "x").exists()
+    for step in (["--check"], ["--account"], ["--sample"], ["--out", str(tmp_path / "x")]):
+        arguments = ["voice", "--settings", str(ROOT / "spec/voice.pilot.json"), "--storyboard", str(ROOT / "artifacts/evidence/VS2/story/storyboard.json"), "--store", str(tmp_path / "s"), *step]
+        monkeypatch.setattr("sys.argv", arguments)
+        assert voice.main() == 2
+    assert not (tmp_path / "x").exists() and not (tmp_path / "s").exists()
 
 
 def test_provider_errors_do_not_reveal_the_key(monkeypatch):
@@ -212,30 +222,123 @@ def test_provider_errors_do_not_reveal_the_key(monkeypatch):
         assert request.get_header("Xi-api-key") == "secret-key"
         raise urllib.error.HTTPError(request.full_url, 401, "bad key secret-key", {}, io.BytesIO(b"secret-key"))
 
-    monkeypatch.setattr(voice.urllib.request, "urlopen", refuse)
-    settings = {"base_url": None, "voice": "v", "model": "m", "timeout_seconds": 1}
+    monkeypatch.setattr(voice, "urlopen", refuse)
     with pytest.raises(voice.VoiceError) as error:
-        voice.ElevenLabs(settings, "secret-key").synthesize("Hello.")
+        voice.ElevenLabs(PILOT | {"voice": "v"}, "secret-key").synthesize("Hello.", [])
     assert "secret" not in str(error.value)
+    with pytest.raises(voice.VoiceBlocked):
+        voice.ElevenLabs(PILOT | {"voice": "v", "base_url": "http://example.test"}, "secret-key").synthesize("Hello.", [])
+
+
+def test_only_the_sentence_and_its_settings_are_sent(monkeypatch):
+    import base64
+    import contextlib
+    import types
+
+    sent = []
+
+    def answer(request, timeout):
+        sent.append((request.full_url, json.loads(request.data)))
+        reply = {"audio_base64": base64.b64encode(b"sound").decode(), "alignment": {"characters": ["H", "i"], "character_start_times_seconds": [0.0, 0.1]}}
+        return contextlib.nullcontext(types.SimpleNamespace(read=lambda: json.dumps(reply).encode(), headers={"Request-Id": "r1", "Character-Cost": "2"}))
+
+    monkeypatch.setattr(voice, "urlopen", answer)
+    speech = voice.ElevenLabs(PILOT | {"voice": "v"}, "secret-key").synthesize("Hi", ["a", "b", "c", "d"])
+    assert speech == voice.Speech(b"sound", "r1", "2", [0.0, 0.1])
+    (url, body), = sent
+    assert url == "https://api.elevenlabs.io/v1/text-to-speech/v/with-timestamps?output_format=mp3_44100_128" and "secret" not in json.dumps(body)
+    assert body == {"text": "Hi", "model_id": "eleven_multilingual_v2", "voice_settings": PILOT["voice_settings"], "seed": 2026, "previous_request_ids": ["b", "c", "d"]}
+
+
+def test_licence_quota_and_voice_are_checked_before_recording():
+    assert voice.account_blockers(ACCOUNT, STOCK, 1396, "commercial") == []
+    for change in ({"tier": "free"}, {"tier": None}, {"status": "trialing"}, {"status": "past_due"}, {"status": None}, {"character_count": 29000}, {"character_limit": None}):
+        assert voice.account_blockers(ACCOUNT | change, STOCK, 1396, "commercial"), change
+    for change in ({"category": "cloned"}, {"category": "famous"}, {"category": "generated"}, {"labels": {"accent": "british"}}, {"labels": None}, {"rate": 2.0}, {"fiat_rate": 0.2}):
+        assert voice.account_blockers(ACCOUNT, STOCK | change, 1396, "commercial"), change
+    assert voice.account_blockers(ACCOUNT, None, 1396, "commercial")
 
 
 class Tone:
     """Test provider: a tone with silence around it, 0.05 s per character. Not speech."""
 
-    def synthesize(self, text: str) -> bytes:
+    def __init__(self, broken: int = 0):
+        self.calls, self.broken = [], broken
+
+    def synthesize(self, text: str, previous: list[str]) -> voice.Speech:
+        self.calls.append((text, list(previous)))
+        if len(self.calls) == self.broken:
+            raise voice.VoiceError("the provider answered HTTP 500")
         tone = f"sine=frequency=220:duration={0.05 * len(text)},adelay=300,apad=pad_dur=0.4"
-        return subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", tone, "-f", "wav", "-"], capture_output=True, check=True).stdout
+        audio = subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", tone, "-f", "wav", "-"], capture_output=True, check=True).stdout
+        return voice.Speech(audio, f"r{len(self.calls)}", str(len(text)), [0.3 + 0.05 * i for i in range(len(text))])
 
 
-def test_recorded_sentences_are_measured_and_placed(tmp_path):
-    lengths = voice.record({"A": "x" * 20, "B": "x" * 30}, Tone(), tmp_path / "v")
-    assert lengths["A"] == pytest.approx(1.0, abs=0.15) and lengths["B"] == pytest.approx(1.5, abs=0.15)
-    cut = {"seconds": 5.0, "speech": [{"sentence_id": "A", "from": 0.5, "to": 1.5}, {"sentence_id": "B", "from": 3.0, "to": 4.5}]}
-    track = compose.narration(cut, tmp_path / "v", tmp_path)
-    assert voice.seconds_of(track) == pytest.approx(5.0, abs=0.02)
+def budget(characters: int, usd: float = 0.5) -> dict:
+    return PILOT | {"voice": "v", "budget": {"max_characters": characters, "max_cost_usd": usd, "usd_per_1000_characters": 0.1}}
+
+
+def test_every_request_counts_and_stored_audio_is_used_again(tmp_path):
+    texts = {"A": "x" * 20, "B": "y" * 30, "C": "z" * 10}
+    failing = Tone(broken=2)
+    with pytest.raises(voice.VoiceError):
+        voice.fetch(texts, failing, budget(100), tmp_path)
+    ledger = voice.Ledger(tmp_path / "ledger.jsonl", budget(100)["budget"])
+    assert ledger.characters() == 50 and not (tmp_path / "recording.lock").exists()  # the failed request counts too
+    with pytest.raises(voice.VoiceBlocked):  # B and C need 40 more
+        voice.fetch(texts, Tone(), budget(89), tmp_path)
+    with pytest.raises(voice.VoiceBlocked):
+        voice.fetch(texts, Tone(), budget(1000, usd=0.0089), tmp_path)
+    assert ledger.characters() == 50
+    second = Tone()
+    voice.fetch(texts, second, budget(90), tmp_path)
+    assert second.calls == [(texts["B"], ["r1"]), (texts["C"], ["r1", "r1"])] and ledger.characters() == 90
+    again = Tone()
+    found = voice.fetch(texts, again, budget(90), tmp_path)
+    assert again.calls == [] and ledger.characters() == 90
+    (tmp_path / found["A"]["file"]).write_bytes(b"other")
+    with pytest.raises(voice.VoiceError):
+        voice.fetch(texts, again, budget(90), tmp_path)
+    (tmp_path / "recording.lock").touch()
+    with pytest.raises(voice.VoiceBlocked):
+        voice.fetch(texts, again, budget(90), tmp_path)
+
+
+def test_recorded_sentences_are_measured_placed_and_heard_above_the_ambience(tmp_path):
+    texts = {"A": "x" * 40, "B": "y" * 60}
+    sentences = voice.prepare(voice.fetch(texts, Tone(), budget(100), tmp_path / "s"), tmp_path / "s", tmp_path / "v")
+    assert sentences["A"]["seconds"] == pytest.approx(2.1, abs=0.05) and sentences["B"]["seconds"] == pytest.approx(3.1, abs=0.05)
+    assert sentences["A"]["starts"][0] == pytest.approx(0.03, abs=0.015) and sentences["A"]["full_scale_samples"] == 0
+    a, b = sentences["A"]["seconds"], sentences["B"]["seconds"]
+    cut = {"seconds": 10.0, "speech": [{"sentence_id": "A", "from": 1.0, "to": 1.0 + a}, {"sentence_id": "B", "from": 5.0, "to": 5.0 + b}]}
+    track, bed = compose.narration(cut, tmp_path / "v", tmp_path), compose.ambience(10.0, tmp_path)
+    ducked = compose.duck(bed, track, tmp_path)
+    assert voice.seconds_of(track) == pytest.approx(10.0, abs=0.02)
     level = compose.loudness(track)
-    assert level["true_peak_dbfs"] <= -1.0
-    assert any(1.3 < t < 1.9 for t in level["silent_starts"])
+    assert level["true_peak_dbfs"] <= -1.0 and level["integrated_lufs"] == pytest.approx(-16, abs=1)
+    heard = [compose.levels(p) for p in (track, bed, ducked)]
+    faults, timing, numbers = gate.speech(cut, {"sentences": sentences}, *heard, level)
+    assert faults == timing == [] and numbers["ambience_lowered_db"] >= 6
+    late = copy.deepcopy(cut)
+    late["speech"][1]["from"] += 0.5
+    late["speech"][1]["to"] += 0.5
+    assert gate.speech(late, {"sentences": sentences}, *heard, level)[1]
+    assert gate.speech(cut, {"sentences": sentences}, heard[0], heard[1], heard[1], level)[0]
+    clipped = copy.deepcopy(sentences)
+    clipped["A"]["full_scale_samples"] = 9
+    assert gate.speech(cut, {"sentences": clipped}, *heard, level)[0]
+
+
+def test_cues_follow_the_measured_words(storyboard):
+    sentence = max((s for scene in storyboard["scenes"] for s in scene["narration"]), key=lambda s: len(s["en"]))
+    text = voice.spoken(sentence["en"])
+    letters = [0.01 * i for i in range(len(text))]
+    found = cutting.cues(sentence, 10.0, 12.0, letters)
+    assert len(found) > 1
+    first = voice.spoken(" ".join(found[0]["lines"]))
+    assert found[1]["from"] == pytest.approx(10 + 0.01 * (len(first) + 1)) and text[len(first)] == " "
+    with pytest.raises(ProofError):
+        cutting.cues(sentence, 10.0, 12.0, letters[:-1])
 
 
 def test_sound_and_picture_faults_are_found(tmp_path):

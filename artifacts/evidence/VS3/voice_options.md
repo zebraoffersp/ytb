@@ -12,3 +12,5 @@ Three takes of everything with ElevenLabs stay below $0.50. Proposed budget: 5,0
 
 Sources: https://elevenlabs.io/pricing/api , https://www.wireflow.ai/blog/elevenlabs-api-pricing , https://developer.puter.com/tutorials/elevenlabs-api-pricing/ ,
 https://cloud.google.com/text-to-speech/pricing , https://developers.openai.com/api/docs/models/gpt-4o-mini-tts
+
+Update, same day: the user approved ElevenLabs. Plan rules and the end of the Default voices are in `audio/commercial_license_record.md`.

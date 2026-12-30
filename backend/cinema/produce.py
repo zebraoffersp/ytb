@@ -59,7 +59,7 @@ def main() -> int:
     storyboard = json.loads(args.storyboard.read_text(encoding="utf-8"))
     bundle = bundling.export(args.database, storyboard["run_id"])
     recorded = json.loads((args.voice / "voice.json").read_text(encoding="utf-8")) if args.voice else None
-    cut = cutting.build(storyboard, bundle, staging, {k: v["seconds"] for k, v in recorded["sentences"].items()} if recorded else None)
+    cut = cutting.build(storyboard, bundle, staging, *([{k: v[f] for k, v in recorded["sentences"].items()} for f in ("seconds", "starts")] if recorded else []))
     bundling.write_json(work / "replay.json", bundle)
     (work / "cut.json").write_text(gate.dump(cut), encoding="utf-8", newline="\n")
     shutil.copyfile(args.storyboard, out / "storyboard.json")
@@ -90,7 +90,9 @@ def main() -> int:
     compose.encode(segments, out)
     compose.mux(out / compose.SILENT, [ambience], out / compose.AMBIENT)
     if args.voice:
-        compose.mux(out / compose.SILENT, [compose.narration(cut, args.voice, out), ambience], out / compose.PILOT)
+        spoken = compose.narration(cut, args.voice, out)
+        compose.mux(out / compose.SILENT, [spoken, compose.duck(ambience, spoken, out)], out / compose.PILOT)
+        shutil.copyfile(args.voice / "voice.json", out / "voice_config.json")
     compose.ffmpeg("-n", "-i", work / "s" / "thumbnail_1080.png", "-vf", "scale=1280:720:flags=lanczos", "-fflags", "+bitexact", out / "thumbnail.png")
     step("video files", start)
 
