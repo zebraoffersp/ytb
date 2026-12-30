@@ -257,3 +257,22 @@ def test_a_changed_file_stops_the_start(tmp_path):
     (tmp_path / "p.json").write_text(json.dumps({"locked_files": {"spec/config.default.json": "0"}}), encoding="utf-8")
     with pytest.raises(ep002.NotApproved):
         ep002.check_lock(tmp_path / "p.json")
+
+
+def test_a_vanishing_file_does_not_break_the_supervisor(tmp_path):
+    class Folder:
+        def iterdir(self):
+            (tmp_path / "there").write_bytes(b"123")
+            return [tmp_path / "there", tmp_path / "gone.db-shm"]
+
+    assert ep002._size(Folder()) == 3
+
+
+def test_going_on_never_starts_a_run_twice(tmp_path):
+    (tmp_path / "work").mkdir()
+    jobs = [{"policy": p, "seed": 1, "database": f"{p}-s1.db"} for p in "ABC"]
+    (tmp_path / "work" / "A-s1.json").write_text('{"seconds": {"verify": 2}}', encoding="utf-8")
+    (tmp_path / "A-s1.db").touch()
+    (tmp_path / "B-s1.db").touch()
+    log, rest = ep002.earlier(jobs, tmp_path, tmp_path)
+    assert [r["status"] for r in log] == ["COMPLETED", "CRASH"] and [j["policy"] for j in rest] == ["C"]

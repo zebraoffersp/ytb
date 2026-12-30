@@ -93,6 +93,8 @@ def story_potential(technical_status: str, base: dict, others: list[dict]) -> di
 def check_lock(protocol: Path = PROTOCOL) -> None:
     """The protocol names the files that make and judge the runs. A changed file stops the start."""
     locked = json.loads(protocol.read_text(encoding="utf-8"))["locked_files"]
+    if (amended := protocol.with_name("amendment.json")).is_file():  # repairs are named one by one, with the reason
+        locked |= {name: change["sha256_after"] for name, change in json.loads(amended.read_text(encoding="utf-8"))["files"].items()}
     changed = [name for name, digest in locked.items() if sha256(ROOT / name) != digest]
     if changed:
         raise NotApproved(f"changed after the protocol was locked: {', '.join(changed)}")
@@ -115,7 +117,27 @@ def one(rules: dict, item: dict, folder: Path = DATABASES) -> dict:
 
 
 def _size(folder: Path) -> int:
-    return sum(p.stat().st_size for p in folder.iterdir())
+    total = 0
+    for p in folder.iterdir():
+        try:
+            total += p.stat().st_size
+        except FileNotFoundError:  # SQLite removes its side files while this looks
+            continue
+    return total
+
+
+def earlier(jobs: list[dict], out: Path, folder: Path = DATABASES) -> tuple[list[dict], list[dict]]:
+    """After a broken supervisor: what was started is never started again. Returns the log of it and what is still to do."""
+    log, rest = [], []
+    for j in jobs:
+        made = out / "work" / f"{j['policy']}-s{j['seed']}.json"
+        if made.is_file():
+            log.append({"policy": j["policy"], "seed": j["seed"], "status": "COMPLETED", "seconds": round(sum(json.loads(made.read_text(encoding="utf-8"))["seconds"].values()), 1), "exit_code": None, "error": None, "before_the_supervisor_was_repaired": True})
+        elif (folder / j["database"]).exists():
+            log.append({"policy": j["policy"], "seed": j["seed"], "status": "CRASH", "seconds": None, "exit_code": None, "error": "started before the supervisor broke and never finished"})
+        else:
+            rest.append(j)
+    return log, rest
 
 
 def supervise(jobs: list[dict], out: Path, command, limits: dict, workers: int, folder: Path = DATABASES, pause: float = 0.5) -> tuple[list[dict], dict]:
@@ -159,14 +181,18 @@ def supervise(jobs: list[dict], out: Path, command, limits: dict, workers: int, 
     return log, {"seconds_in_all": round(time.perf_counter() - began, 1), "workers": workers, "peak_bytes": peak, "limit_reached": reached}
 
 
-def run(out: Path, workers: int) -> dict:
+def run(out: Path, workers: int, go_on: bool = False) -> dict:
     check_approval()
     check_lock()
     rules = registration()
     jobs = plan(rules)
-    DATABASES.mkdir(parents=True)
-    (out / "work").mkdir(parents=True)
-    log, usage = supervise(jobs, out, lambda j, made: [sys.executable, "-X", "utf8", "-m", "experiments.ep002", "--one", j["policy"], str(j["seed"]), "--out", str(made)], rules["limits"], workers)
+    if not go_on:
+        DATABASES.mkdir(parents=True)
+        (out / "work").mkdir(parents=True)
+    before, rest = earlier(jobs, out)
+    spent = json.loads((FOLDER / "amendment.json").read_text(encoding="utf-8"))["seconds_used_before"] if go_on else 0
+    log, usage = supervise(rest, out, lambda j, made: [sys.executable, "-X", "utf8", "-m", "experiments.ep002", "--one", j["policy"], str(j["seed"]), "--out", str(made)], rules["limits"] | {"seconds_in_all": rules["limits"]["seconds_in_all"] - spent}, workers)
+    log, usage = before + log, usage | {"seconds_used_before": spent}
     rows = [json.loads(p.read_text(encoding="utf-8")) for j in jobs if (p := out / "work" / f"{j['policy']}-s{j['seed']}.json").is_file()]
     result = conclude(rules, jobs, rows, log, usage)
     (out / "experiment_results.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -201,6 +227,7 @@ def main() -> int:
     step = parser.add_mutually_exclusive_group(required=True)
     step.add_argument("--plan", action="store_true")
     step.add_argument("--run", action="store_true")
+    step.add_argument("--continue", dest="go_on", action="store_true", help="only runs that were never started; needs amendment.json")
     step.add_argument("--one", nargs=2, metavar=("POLICY", "SEED"), help="one registered run; used by --run")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--workers", type=int, default=9)
@@ -219,7 +246,7 @@ def main() -> int:
         args.out.write_text(json.dumps(one(rules, item)), encoding="utf-8")
         return 0
     try:
-        result = run(args.out, args.workers)
+        result = run(args.out, args.workers, args.go_on)
     except NotApproved as exc:
         print(f"NOT STARTED: {exc}")
         return 1
