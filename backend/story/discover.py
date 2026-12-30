@@ -11,7 +11,7 @@ from genesis.models import State
 
 from .analysis import RunAnalysis
 from .beats import OBSERVED, BeatFinder
-from .candidates import Candidate, StoryFinder, distinct
+from .candidates import Candidate, StoryFinder, to_export
 from .claims import build_claims, check_claim
 from .supply import supply
 
@@ -106,7 +106,7 @@ def analyse(database: Path, run_id: str, name: str) -> dict:
             analysis.feed(view)
         stories = StoryFinder(finder, len(initial["npcs"]))
         candidates = stories.candidates()
-        chosen = distinct(candidates, PER_RUN)
+        chosen = to_export(candidates, PER_RUN)
 
         drafts = []
         for candidate in chosen:

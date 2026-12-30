@@ -1,5 +1,5 @@
 # Project Genesis V1 — Engineering handoff
-Version 1.0 | 2026-12-29 | Windows-first | M2 engine with SQLite, recovery and replay; no story engine, AI or dashboard yet
+Version 1.0 | 2026-12-29 | Windows-first | VS1: scenarios and rule-based story discovery on the M2 engine; no AI or dashboard yet
 
 ## Mục tiêu
 Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng luật mô phỏng, có kinh tế hàng đổi hàng, ký ức, quan hệ xã hội và nhật ký sự kiện kiểm chứng được. Hệ thống tạo dữ liệu gốc cho Story Discovery V2, không làm video hoặc đăng YouTube trong V1. Thứ tự ưu tiên hiện tại: một câu chuyện có bằng chứng trước, dashboard sau (ADR 0006).
@@ -9,10 +9,10 @@ Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng 
 2. Mở thư mục trong VS Code bằng Codex hoặc Claude Code. Kiểm tra Git, Python 3.12 x64, Node LTS, npm, dung lượng đĩa. Không cài hệ thống hoặc nâng cấp driver khi chưa xin phép.
 3. Copy nội dung prompts/START_V1.md vào chat agent. Yêu cầu chỉ triển khai M0 rồi M1 trước.
 4. Mở AGENTS.md, docs/01-ARCHITECTURE.md, docs/02-SIMULATION.md, docs/08-ROADMAP.md. Các skill là tài liệu quy trình nội bộ; AGENTS.md quy định cách gọi, không cần cài skill toàn cục.
-5. Dùng các lệnh trong mục "Trạng thái hiện tại (M2)" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
+5. Dùng các lệnh trong mục "Trạng thái hiện tại (VS1)" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
 6. Chỉ chuyển milestone sau khi xem artifacts/evidence/<milestone>/report.md và log test thật.
 
-## Trạng thái hiện tại (M2): lệnh đã chạy thật
+## Trạng thái hiện tại (VS1): lệnh đã chạy thật
 Chạy từ thư mục gốc của repo, không cần quyền administrator. Cách này không cần chạy file `.ps1`:
 ```powershell
 py -0p                                          # tìm một bản Python 3.12 x64
@@ -41,6 +41,13 @@ Chạy mô phỏng (kết quả in ra JSON). Có `--db` thì lưu vào SQLite; k
 .\.venv\Scripts\python.exe -m genesis.cli events --db data\pilot.db --run-id <RUN_ID> --actor npc-007 --limit 20
 .\.venv\Scripts\python.exe -m genesis.cli backup --db data\pilot.db --to data\pilot-backup.db
 ```
+Kịch bản và khám phá câu chuyện (ADR 0007, 0008). Chạy đơn lẻ thì thêm `--scenario island-balanced-v1` hoặc `island-scarcity-v1` vào lệnh `run`:
+```powershell
+.\.venv\Scripts\python.exe -m story.experiment --dir data\my-experiment --workers 9                      # 18 run, có verify
+.\.venv\Scripts\python.exe -m story.report --dir data\my-experiment --out data\my-export --workers 9     # thư mục --out phải mới
+```
+Kết quả VS1 nằm ở `artifacts/evidence/VS1/`. Giữ lại `data/vs1`: mọi bằng chứng trích dẫn run_id trong các database đó.
+
 `resume` chỉ chạy được khi run chưa tới `max_ticks` (mặc định 720).
 Cùng seed, cấu hình và phiên bản engine luôn cho cùng `hashes`; phần `performance` thay đổi theo máy. 
 Nếu execution policy của máy cho phép chạy script, có thể dùng `scripts\bootstrap.ps1`, `scripts\test.ps1` và `scripts\dev.ps1` thay thế. Trên máy kiểm tra M0, policy mặc định chặn file `.ps1`. Dự án không tự đổi hoặc vượt policy này.

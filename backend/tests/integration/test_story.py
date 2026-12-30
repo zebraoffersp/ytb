@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -14,7 +15,7 @@ from genesis.models import WAIT, Action, Traits
 from genesis.policy import decide
 from story.analysis import RunAnalysis
 from story.beats import INFERRED, OBSERVED, BeatFinder
-from story.candidates import StoryFinder, band, distinct
+from story.candidates import StoryFinder, band, distinct, to_export
 from story.claims import ClaimError, build_claims, check_claim
 from story.discover import _export_candidate, analyse
 from story.report import _potential_report
@@ -178,6 +179,15 @@ def test_band_and_distinct(rescue):
     assert [band(v, (1, 2, 4, 7, 14)) for v in (0, 1, 2, 4, 7, 14, 15)] == [5, 5, 4, 3, 2, 1, 0]
     candidates = StoryFinder(rescue[2], 2).candidates()
     assert len(candidates) == 2 and len(distinct(candidates, 3)) == 1  # both tell the same events
+
+
+def test_every_qualified_candidate_is_exported_even_below_the_best_scores(rescue):
+    best = StoryFinder(rescue[2], 2).candidates()[0]
+    weak = {name: 0 for name in best.scores}
+    unqualified = [replace(best, focal=f"high-{i}", beats=[], scores=weak | {"surprise": 5, "conflict_of_interest": 5}) for i in range(4)]
+    qualified = replace(best, focal="low", beats=[], scores={name: 3 for name in best.scores})
+    assert all(c.failures for c in unqualified) and not qualified.failures
+    assert [c.focal for c in to_export([*unqualified, qualified], 3)] == ["high-0", "high-1", "high-2", "low"]
 
 
 def test_supply_matches_the_abundant_parameters(raw_config):

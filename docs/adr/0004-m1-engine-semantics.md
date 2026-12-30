@@ -1,5 +1,5 @@
 # ADR 0004: M1 engine semantics and canonical state freeze
-Status: proposed, awaiting user review at the M1 gate. Engine version `0.1.0-m1`.
+Status: accepted by the user on 2026-12-30. Engine version `0.1.0-m1`.
 
 ## Context
 spec/STATE.md asks M1 to freeze the canonical layout. docs/02-SIMULATION.md leaves some details open; each choice changes hashes.

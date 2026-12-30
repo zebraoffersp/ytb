@@ -184,3 +184,9 @@ def distinct(candidates: list[Candidate], limit: int) -> list[Candidate]:
         if len(chosen) == limit:
             break
     return chosen
+
+
+def to_export(candidates: list[Candidate], limit: int) -> list[Candidate]:
+    """The best distinct candidates for context, plus every qualified one, so that none is lost before the best are chosen."""
+    context = {c.focal for c in distinct(candidates, limit)}
+    return [c for c in candidates if c.focal in context or not c.failures]
