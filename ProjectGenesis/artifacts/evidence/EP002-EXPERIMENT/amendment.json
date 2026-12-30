@@ -1,0 +1,17 @@
+{
+ "format": "genesis-experiment-amendment-v1",
+ "time": "2026-12-30 22:26 to 22:30 +07:00",
+ "what_happened": "31 seconds after the start the supervising process stopped with FileNotFoundError: it added up file sizes while SQLite removed C-s203.db-shm. Eleven runs had been started (A, B, C of seeds 201 to 203, A and B of seed 204). They are processes of their own and went on to the end.",
+ "official_run_failed": false,
+ "runs_repeated": 0,
+ "seen_before_this_repair": "File names, sizes and times. No measure of any run was opened.",
+ "changed": "The size count skips a file that has vanished. --continue starts only runs that were never started. Seconds used before count against the 90 minutes.",
+ "not_changed": "registration, protocol, seeds, policies, weights, measures, verdict, rubric, engine",
+ "seconds_used_before": 60,
+ "files": {
+  "backend/experiments/ep002.py": {
+   "sha256_before": "104d2d3534345037f0c97da36be3dfe794eabc50f561a02095f2fc8d56ce0ad7",
+   "sha256_after": "445f2a2b5e5ac787234616680ca9026a5c554b00e7b7c3e57dcd8d4285d9c5f2"
+  }
+ }
+}
