@@ -168,7 +168,6 @@ def test_the_shared_code_holds_nothing_of_one_episode():
     allowed = (
         "diagnosis.py: npc = Npc(id=\"npc-000\"",  # an invented resident of the recovery table
         "experiment.py: SEEDS, POPULATIONS, TICKS =",  # the 18 runs of VS1
-        "ep002.py: base = measure(",  # policy A of the story world, named in ADR 0013
         "produce.py: compose.ffmpeg(",  # 1280 x 720 pixels
     )
     assert [f for f in found if not f.startswith(allowed)] == []

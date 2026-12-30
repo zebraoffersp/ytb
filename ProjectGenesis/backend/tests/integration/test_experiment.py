@@ -1,5 +1,6 @@
 """Preparation of EP002 (ADR 0013): the policies on hand-made maps, the registration and the three kinds of status. No registered seed is run here."""
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -8,7 +9,9 @@ from conftest import tile
 from app.persistence.store import RunStore
 from app.services.rules import BASE, RULES, decide_of
 from app.services.simulation import IntegrityError, Session, verify
-from experiments import ep002, water
+from experiments import ep002, score, water
+from experiments.detail import detail
+from experiments.fate import first_difference, parting, trace
 from experiments.measure import measure
 from genesis import policy
 from genesis.models import Action
@@ -175,3 +178,82 @@ def test_a_missing_seed_gives_no_verdict_and_the_statuses_stay_apart():
     base, other = {"affected": ["npc-001"]}, {"rules": RESERVE, "affected": ["npc-002"]}
     assert ep002.story_potential("TECHNICAL_PASS", base, [other])["status"] == "STORY_POTENTIAL_PASS"
     assert ep002.story_potential("TECHNICAL_PASS", base, [other | base])["status"] == ep002.story_potential("TECHNICAL_BLOCKED", base, [other])["status"] == "STORY_POTENTIAL_FAIL"
+
+
+def test_further_measures_balance_with_the_ledger(runs):
+    path, made = runs
+    raw = json.loads((ROOT / "spec/config.default.json").read_text(encoding="utf-8")) | {"population": 30, "seed": 100, "scenario_version": "island-scarcity-v1"}
+    with pytest.raises(ValueError):
+        detail(path, made[BASE][0][0])  # hour 60 has no stored state
+    longer = path.parent / "longer.db"
+    with RunStore(longer, writable=True) as store:
+        session = Session.create(store, raw)
+        session.advance(72)
+    d, m = detail(longer, session.run_id), measure(longer, session.run_id)
+    assert d["recoveries"] == m["time_at_zero"]["spells_ended"] and d["gathered"]["water"] == m["water_gathered"]["units"]
+    for r, on_map in d["map"].items():
+        assert on_map["units_at_start"] + d["regrown"][r] - d["gathered"][r] == on_map["units_at_end"]
+        assert sum(on_map["units_at_start_by_quarter"].values()) == on_map["units_at_start"]
+    assert m["collapses"] - d["recoveries"] == d["end"]["at_zero_health"] == m["time_at_zero"]["still_down"]
+
+
+def test_runs_part_where_the_rules_say_so(runs):
+    path, made = runs
+    a, b = (path, made[BASE][0][0]), (path, made[RESERVE][0][0])
+    part = parting(a, b)
+    assert part["first_tick"] and part["every_stored_action_recomputed_from_the_shared_state"]
+    assert part["residents"] and all(r["same_as_recomputed"] and r["actions"][0]["resource"] == "water" for r in part["residents"])
+    who = part["residents"][0]["npc_id"]
+    left, right = trace(*a, who), trace(*b, who)
+    first = first_difference(a, b, (left["hours"], right["hours"]), who)
+    assert first["tick"] == part["first_tick"] and first["state_was_identical"] and first["each_alone_is_enough"] == ["rule"]
+    assert len(left["hours"]) == 60 and left["summary"]["hours_at_zero"] == sum(h["health"] == 0 for h in left["hours"])
+    same = (path, made[CROWD][0][0]), (path, made[CROWD][1][0])
+    assert parting(*same)["first_tick"] is None
+
+
+LIMITS = {"disk_bytes": 10**9, "seconds_per_run": 3, "seconds_in_all": 60}
+
+
+def supervised(tmp_path, code, seeds, **limits):
+    (tmp_path / "work").mkdir()
+    (tmp_path / "db").mkdir()
+    jobs = [{"policy": "A", "seed": s} for s in seeds]
+    return ep002.supervise(jobs, tmp_path, lambda j, made: [sys.executable, "-c", code, str(j["seed"]), str(made)], LIMITS | limits, 3, tmp_path / "db", 0.05)
+
+
+def test_a_crash_and_a_timeout_are_recorded_and_stop_nothing_else(tmp_path):
+    code = "import sys, time\ns = sys.argv[1]\nif s == '1': raise RuntimeError('broken')\nif s == '2': time.sleep(30)\nopen(sys.argv[2], 'w').write('{}')"
+    log, usage = supervised(tmp_path, code, [1, 2, 3, 4])
+    assert {r["seed"]: r["status"] for r in log} == {1: "CRASH", 2: "TIMEOUT", 3: "COMPLETED", 4: "COMPLETED"} and usage["limit_reached"] is None
+    assert "broken" in next(r["error"] for r in log if r["seed"] == 1)
+    assert len((tmp_path / "run_log.jsonl").read_text(encoding="utf-8").splitlines()) == 4
+
+
+def test_a_limit_for_all_stops_everything(tmp_path):
+    log, usage = supervised(tmp_path, "import time; time.sleep(30)", range(5), seconds_in_all=1)
+    assert sorted(r["status"] for r in log) == ["NOT_STARTED"] * 2 + ["STOPPED_BY_LIMIT"] * 3 and usage["limit_reached"]
+
+
+RUBRIC = {"grades": [["STRONG_PASS", 25], ["PASS", 20], ["WEAK_PASS", 15], ["FAIL", 0]], "at_least_3": ["causal_evidence", "new_analysis"]}
+
+
+@pytest.mark.parametrize(("points", "status"), [
+    ([5, 5, 5, 5, 5, 5], "STRONG_PASS"), ([4, 4, 4, 4, 4, 4], "PASS"), ([3, 3, 3, 3, 3, 0], "WEAK_PASS"), ([2, 3, 3, 3, 3, 0], "FAIL"),
+    ([5, 2, 5, 5, 5, 5], "FAIL"), ([5, 5, 5, 5, 2, 5], "FAIL"),
+    ([5, 5, 5, None, None, 5], "HUMAN_REVIEW_REQUIRED"), ([0, 3, 1, None, None, 0], "FAIL"),
+])  # fmt: skip
+def test_the_story_total_keeps_judgement_open(points, status):
+    names = ("fate_difference", "causal_evidence", "community_effect", "surprise", "new_analysis", "can_be_shown")
+    assert score.total(RUBRIC, dict(zip(names, points, strict=True)))["status"] == status
+
+
+def test_community_points_count_harm_as_much_as_help():
+    rule = {"median_change": [1, 3, 5], "seeds_one_way": 10, "great_change": 10}
+    assert [score.community(rule, x)["points"] for x in ([0] * 12, [4] * 12, [6] * 9 + [-1] * 3, [6] * 12, [-12] * 12)] == [0, 2, 3, 4, 5]
+
+
+def test_a_changed_file_stops_the_start(tmp_path):
+    (tmp_path / "p.json").write_text(json.dumps({"locked_files": {"spec/config.default.json": "0"}}), encoding="utf-8")
+    with pytest.raises(ep002.NotApproved):
+        ep002.check_lock(tmp_path / "p.json")

@@ -6,8 +6,9 @@ Usage: python -m experiments.ep002 --plan                 (what would be run; ru
 import argparse
 import json
 import shutil
+import subprocess
+import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from statistics import median
 
@@ -17,11 +18,12 @@ from cinema.bundle import sha256
 from genesis.config import RunConfig
 from genesis.engine import initial_state, state_hash
 
+from .detail import detail
 from .measure import measure
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "artifacts" / "evidence" / "EP002-EXPERIMENT"
-REGISTRATION, APPROVAL = FOLDER / "registration.json", FOLDER / "approval.json"
+REGISTRATION, APPROVAL, PROTOCOL = FOLDER / "registration.json", FOLDER / "approval.json", FOLDER / "experiment_protocol.json"
 DATABASES = ROOT / "data" / "ep002"
 
 
@@ -88,48 +90,110 @@ def story_potential(technical_status: str, base: dict, others: list[dict]) -> di
     return {"status": "STORY_POTENTIAL_PASS" if good else "STORY_POTENTIAL_FAIL", "residents_with_another_fate": changed}
 
 
-def _one(job: tuple[Path, dict, dict]) -> dict:
-    folder, rules, item = job
+def check_lock(protocol: Path = PROTOCOL) -> None:
+    """The protocol names the files that make and judge the runs. A changed file stops the start."""
+    locked = json.loads(protocol.read_text(encoding="utf-8"))["locked_files"]
+    changed = [name for name, digest in locked.items() if sha256(ROOT / name) != digest]
+    if changed:
+        raise NotApproved(f"changed after the protocol was locked: {', '.join(changed)}")
+
+
+def one(rules: dict, item: dict, folder: Path = DATABASES) -> dict:
     began, path = time.perf_counter(), folder / item["database"]
+    if path.exists():
+        raise FileExistsError(path)
     with RunStore(path, writable=True) as store:
         session = Session.create(store, config_of(rules, item["seed"]), item["rules"])
         session.advance(rules["ticks"])
-        run_id = session.run_id
+        run_id, simulated = session.run_id, time.perf_counter()
         verified = verify(store, run_id)["final_state"] == session.state_hash
-    return measure(path, run_id) | {"policy": item["policy"], "database": path.name, "database_sha256": sha256(path), "verified": verified, "seconds": round(time.perf_counter() - began, 1)}
+        start = next(store.ticks(run_id))["state_hash"]
+    checked = time.perf_counter()
+    row = measure(path, run_id) | {"detail": detail(path, run_id)}
+    seconds = {"simulate_and_store": simulated - began, "verify": checked - simulated, "measure": time.perf_counter() - checked}
+    return row | {"policy": item["policy"], "database": path.name, "database_sha256": sha256(path), "start_state_hash": start, "verified": verified, "seconds": {k: round(v, 1) for k, v in seconds.items()}}
+
+
+def _size(folder: Path) -> int:
+    return sum(p.stat().st_size for p in folder.iterdir())
+
+
+def supervise(jobs: list[dict], out: Path, command, limits: dict, workers: int, folder: Path = DATABASES, pause: float = 0.5) -> tuple[list[dict], dict]:
+    """One process per run. Crash and timeout are recorded, nothing is repeated, and a limit for all stops everything."""
+    began, waiting, busy, log, reached, peak = time.perf_counter(), list(jobs), [], [], None, 0
+    while waiting or busy:
+        while waiting and len(busy) < workers and not reached:
+            item = waiting.pop(0)
+            name = f"{item['policy']}-s{item['seed']}"
+            errors = open(out / "work" / f"{name}.err", "w+", encoding="utf-8")
+            busy.append((item, name, errors, time.perf_counter(), subprocess.Popen(command(item, out / "work" / f"{name}.json"), stdout=errors, stderr=errors)))
+        time.sleep(pause)
+        used, passed = _size(folder), time.perf_counter() - began
+        peak = max(peak, used)
+        if not reached and (used > limits["disk_bytes"] or shutil.disk_usage(folder).free < limits["disk_bytes"]):
+            reached = "the limit for the disk was reached"
+        if not reached and passed > limits["seconds_in_all"]:
+            reached = "the limit for the whole time was reached"
+        still = []
+        for item, name, errors, started, process in busy:
+            took, code = time.perf_counter() - started, process.poll()
+            late = code is None and took > limits["seconds_per_run"]
+            if code is None and not late and not reached:
+                still.append((item, name, errors, started, process))
+                continue
+            if code is None:
+                process.kill()
+                process.wait()
+            made = out / "work" / f"{name}.json"
+            errors.seek(0)
+            status = "COMPLETED" if code == 0 and made.is_file() else "TIMEOUT" if late else "STOPPED_BY_LIMIT" if code is None else "CRASH"
+            log.append({"policy": item["policy"], "seed": item["seed"], "status": status, "seconds": round(took, 1), "exit_code": code, "error": None if status == "COMPLETED" else errors.read()[-2000:]})
+            errors.close()
+            with open(out / "run_log.jsonl", "a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps(log[-1]) + "\n")
+            print(json.dumps(log[-1]), flush=True)
+        busy = still
+        if reached:
+            log += [{"policy": j["policy"], "seed": j["seed"], "status": "NOT_STARTED", "seconds": 0, "exit_code": None, "error": reached} for j in waiting]
+            waiting = []
+    return log, {"seconds_in_all": round(time.perf_counter() - began, 1), "workers": workers, "peak_bytes": peak, "limit_reached": reached}
 
 
 def run(out: Path, workers: int) -> dict:
     check_approval()
+    check_lock()
     rules = registration()
-    jobs, limits, began = plan(rules), rules["limits"], time.perf_counter()
+    jobs = plan(rules)
     DATABASES.mkdir(parents=True)
-    out.mkdir(parents=True)
-    rows, reached = [], None
-    # In groups, so that a reached limit stops the experiment before the next runs start
-    with ProcessPoolExecutor(workers) as pool:
-        for i in range(0, len(jobs), workers):
-            rows += pool.map(_one, [(DATABASES, rules, j) for j in jobs[i : i + workers]])
-            used = sum(p.stat().st_size for p in DATABASES.iterdir())
-            if max(r["seconds"] for r in rows) > limits["seconds_per_run"] or time.perf_counter() - began > limits["seconds_in_all"] or used > limits["disk_bytes"] or shutil.disk_usage(ROOT).free < limits["disk_bytes"]:
-                reached = f"a limit was reached after {len(rows)} runs"
-                break
-    starts = {}
-    for r in rows:
-        with RunStore(DATABASES / r["database"]) as store:
-            starts.setdefault(r["seed"], set()).add(next(store.ticks(r["run_id"]))["state_hash"])
-    for seed in starts:
-        starts[seed].add(state_hash(initial_state(RunConfig.from_dict(config_of(rules, seed)))))
-    result = {"registration_sha256": sha256(REGISTRATION), "technical": technical(jobs, rows, starts, reached), "hypothesis": {}, "story_potential": None, "runs": rows}
-    if result["technical"]["status"] == "TECHNICAL_PASS":
-        by = {p: {r["seed"]: r for r in rows if r["policy"] == p and r["seed"] in rules["seeds"]} for p in rules["policies"]}
-        result["hypothesis"] = {f"{b} against {a}": hypothesis(rules, by[a], by[b]) for b, a in rules["verdict"]["comparisons"]}
-        series = json.loads((ROOT / "production" / "series.json").read_text(encoding="utf-8"))
-        world = next(w for w in series["worlds"] if w["seed"] == rules["story_world"]["seed"])
-        base = measure(ROOT / "data" / "vs1" / "balanced-p100-s2026.db", world["run_id"])
-        result["story_potential"] = story_potential(result["technical"]["status"], base, [r for r in rows if r["seed"] == rules["story_world"]["seed"]])
-    (out / "result.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (out / "work").mkdir(parents=True)
+    log, usage = supervise(jobs, out, lambda j, made: [sys.executable, "-X", "utf8", "-m", "experiments.ep002", "--one", j["policy"], str(j["seed"]), "--out", str(made)], rules["limits"], workers)
+    rows = [json.loads(p.read_text(encoding="utf-8")) for j in jobs if (p := out / "work" / f"{j['policy']}-s{j['seed']}.json").is_file()]
+    result = conclude(rules, jobs, rows, log, usage)
+    (out / "experiment_results.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     return result
+
+
+def conclude(rules: dict, jobs: list[dict], rows: list[dict], log: list[dict], usage: dict) -> dict:
+    starts = {s: {state_hash(initial_state(RunConfig.from_dict(config_of(rules, s))))} for s in {j["seed"] for j in jobs}}
+    for r in rows:
+        starts[r["seed"]].add(r["start_state_hash"])
+    series = json.loads((ROOT / "production" / "series.json").read_text(encoding="utf-8"))
+    world = next(w for w in series["worlds"] if w["seed"] == rules["story_world"]["seed"])
+    archive = ROOT / json.loads(PROTOCOL.read_text(encoding="utf-8"))["story_world"]["archive"]
+    base = measure(archive, world["run_id"]) | {"detail": detail(archive, world["run_id"]), "policy": "A", "archived": True}
+    with RunStore(archive) as store:
+        base["start_state_hash"] = next(store.ticks(world["run_id"]))["state_hash"]
+    starts[base["seed"]].add(base["start_state_hash"])
+    parts = {v: ([j for j in jobs if j["verdict"] == v], [r for r in rows if (r["seed"] in rules["seeds"]) == v]) for v in (True, False)}
+    status = {v: technical(j, r, {s: h for s, h in starts.items() if (s in rules["seeds"]) == v}, usage["limit_reached"] if len(r) < len(j) else None) for v, (j, r) in parts.items()}
+    result = {"format": "genesis-experiment-result-v1", "registration_sha256": sha256(REGISTRATION), "protocol_sha256": sha256(PROTOCOL), "technical": status[True], "technical_story_world": status[False]}
+    if status[True]["status"] == "TECHNICAL_PASS":
+        by = {p: {r["seed"]: r for r in parts[True][1] if r["policy"] == p} for p in rules["policies"]}
+        result["hypothesis"] = {f"{b} against {a}": hypothesis(rules, by[a], by[b]) for b, a in rules["verdict"]["comparisons"]}
+    else:
+        result["hypothesis"] = {f"{b} against {a}": {"status": "HYPOTHESIS_INCONCLUSIVE", "finding": "the runs do not allow a verdict"} for b, a in rules["verdict"]["comparisons"]}
+    result["material_exists"] = story_potential(status[False]["status"], base, parts[False][1])
+    return result | {"start_state_hashes": {str(s): sorted(h) for s, h in sorted(starts.items())}, "usage": usage, "log": log, "story_world_policy_A": base, "runs": rows}
 
 
 def main() -> int:
@@ -137,8 +201,9 @@ def main() -> int:
     step = parser.add_mutually_exclusive_group(required=True)
     step.add_argument("--plan", action="store_true")
     step.add_argument("--run", action="store_true")
+    step.add_argument("--one", nargs=2, metavar=("POLICY", "SEED"), help="one registered run; used by --run")
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--workers", type=int, default=9)
     args = parser.parse_args()
     if args.plan:
         jobs = plan(registration())
@@ -146,12 +211,19 @@ def main() -> int:
         return 0
     if args.out is None:
         parser.error("--run needs --out")
+    if args.one:
+        check_approval()
+        check_lock()
+        rules = registration()
+        item = next(j for j in plan(rules) if [j["policy"], str(j["seed"])] == args.one)
+        args.out.write_text(json.dumps(one(rules, item)), encoding="utf-8")
+        return 0
     try:
         result = run(args.out, args.workers)
     except NotApproved as exc:
         print(f"NOT STARTED: {exc}")
         return 1
-    print(json.dumps({k: result[k] for k in ("technical", "hypothesis", "story_potential")}, indent=1))
+    print(json.dumps({k: result[k] for k in ("technical", "technical_story_world", "hypothesis", "material_exists", "usage")}, indent=1))
     return 0
 
 
