@@ -1,0 +1,736 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "DRAFT for ADR 0012. Not approved, not used by any code",
+ "$defs": {
+  "moment": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "at"
+     ],
+     "properties": {
+      "at": {
+       "enum": [
+        "start",
+        "end",
+        "closing"
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "sentence",
+      "part"
+     ],
+     "properties": {
+      "sentence": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "part": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "sentence",
+      "word"
+     ],
+     "properties": {
+      "sentence": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "word": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "event"
+     ],
+     "properties": {
+      "event": {
+       "type": "string",
+       "pattern": "^@[a-z][a-z0-9_]*$"
+      }
+     }
+    }
+   ]
+  },
+  "span": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "from",
+    "to"
+   ],
+   "properties": {
+    "from": {
+     "$ref": "#/$defs/moment"
+    },
+    "to": {
+     "$ref": "#/$defs/moment"
+    }
+   }
+  },
+  "check": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "check",
+    "args"
+   ],
+   "properties": {
+    "check": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "type": [
+       "string",
+       "integer",
+       "null",
+       "array"
+      ]
+     }
+    }
+   }
+  },
+  "sentence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "en",
+    "vi",
+    "class",
+    "checks"
+   ],
+   "properties": {
+    "en": {
+     "type": "string",
+     "minLength": 1
+    },
+    "vi": {
+     "type": "string",
+     "minLength": 1
+    },
+    "class": {
+     "enum": [
+      "OBSERVED",
+      "INFERRED",
+      "DRAMATIZED",
+      "QUESTION"
+     ]
+    },
+    "checks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/check"
+     }
+    }
+   }
+  },
+  "text": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "en",
+    "vi",
+    "class",
+    "checks"
+   ],
+   "properties": {
+    "en": {
+     "type": "string",
+     "minLength": 1
+    },
+    "vi": {
+     "type": "string",
+     "minLength": 1
+    },
+    "class": {
+     "enum": [
+      "OBSERVED",
+      "INFERRED",
+      "DRAMATIZED",
+      "QUESTION"
+     ]
+    },
+    "checks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/check"
+     }
+    }
+   }
+  },
+  "camera": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "preset",
+    "from"
+   ],
+   "properties": {
+    "preset": {
+     "enum": [
+      "island",
+      "follow",
+      "push_in",
+      "pull_back",
+      "hold",
+      "between",
+      "key"
+     ]
+    },
+    "from": {
+     "$ref": "#/$defs/moment"
+    },
+    "to": {
+     "$ref": "#/$defs/moment"
+    },
+    "target": {
+     "type": "string",
+     "pattern": "^(npc-\\d{3}|@[a-z][a-z0-9_]*)$"
+    },
+    "tile": {
+     "type": "string",
+     "pattern": "^@[a-z][a-z0-9_]*$"
+    },
+    "zoom": {
+     "type": "number",
+     "minimum": 0.3,
+     "maximum": 10
+    }
+   }
+  },
+  "overlay": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "span"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "spring_label",
+      "gauge",
+      "vitals",
+      "status_card",
+      "chart",
+      "heatmap",
+      "trail",
+      "spotlight",
+      "collapse_map",
+      "abilities",
+      "panel",
+      "chip"
+     ]
+    },
+    "span": {
+     "$ref": "#/$defs/span"
+    },
+    "tile": {
+     "type": "string",
+     "pattern": "^@[a-z][a-z0-9_]*$"
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "style": {
+     "enum": [
+      "normal",
+      "big",
+      "beside"
+     ]
+    },
+    "fields": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "health",
+       "hunger",
+       "thirst",
+       "energy"
+      ]
+     },
+     "minItems": 1
+    },
+    "panel": {
+     "enum": [
+      "compare",
+      "collapses",
+      "totals",
+      "springs",
+      "compare_runs"
+     ]
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/moment"
+     }
+    }
+   }
+  },
+  "scene": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "run",
+    "title",
+    "focus",
+    "sentences",
+    "screen",
+    "time",
+    "camera"
+   ],
+   "properties": {
+    "run": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "focus": {
+     "type": "string",
+     "pattern": "^@[a-z][a-z0-9_]*$"
+    },
+    "sentences": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/sentence"
+     },
+     "minItems": 1
+    },
+    "screen": {
+     "$ref": "#/$defs/text"
+    },
+    "time": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+       {
+        "$ref": "#/$defs/moment"
+       },
+       {
+        "anyOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^@[a-z][a-z0-9_]*$"
+         }
+        ]
+       }
+      ]
+     },
+     "minItems": 2
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/camera"
+     },
+     "minItems": 1
+    },
+    "names": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^npc-\\d{3}$"
+     }
+    },
+    "show": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "clock",
+       "status",
+       "timeline"
+      ]
+     }
+    },
+    "overlays": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/overlay"
+     }
+    },
+    "sounds": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "event"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "drain",
+         "gift",
+         "fall"
+        ]
+       },
+       "event": {
+        "type": "string",
+        "pattern": "^@[a-z][a-z0-9_]*$"
+       }
+      }
+     }
+    },
+    "quiet": {
+     "$ref": "#/$defs/span"
+    },
+    "light_hour": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 24
+    }
+   }
+  }
+ },
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "episode_id",
+  "revision",
+  "brief",
+  "runs",
+  "hero",
+  "cast",
+  "events",
+  "tiles",
+  "scenes",
+  "titles",
+  "thumbnail",
+  "voice",
+  "gate"
+ ],
+ "properties": {
+  "format": {
+   "const": "genesis-episode-manifest-v1"
+  },
+  "episode_id": {
+   "type": "string",
+   "pattern": "^(EP|TEST)\\d{3}$"
+  },
+  "revision": {
+   "type": "string",
+   "pattern": "^V\\d+$"
+  },
+  "brief": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "path",
+      "sha256"
+     ],
+     "properties": {
+      "path": {
+       "type": "string",
+       "minLength": 1
+      },
+      "sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "runs": {
+   "type": "object",
+   "minProperties": 1,
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9_]*$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "run_id",
+     "database",
+     "database_sha256",
+     "state_hash",
+     "event_head_hash",
+     "rules"
+    ],
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "database": {
+      "type": "string",
+      "minLength": 1
+     },
+     "database_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "state_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "event_head_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "rules": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "hero": {
+   "type": "string",
+   "pattern": "^npc-\\d{3}$"
+  },
+  "cast": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "npc",
+     "role"
+    ],
+    "properties": {
+     "npc": {
+      "type": "string",
+      "pattern": "^npc-\\d{3}$"
+     },
+     "role": {
+      "type": "string",
+      "minLength": 1
+     },
+     "colour": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "events": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9_]*$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "run",
+     "seq"
+    ],
+    "properties": {
+     "run": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "seq": {
+      "type": "integer",
+      "minimum": 1
+     }
+    }
+   }
+  },
+  "tiles": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9_]*$"
+   },
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "scenes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/scene"
+   },
+   "minItems": 8,
+   "maxItems": 12
+  },
+  "titles": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 1
+  },
+  "thumbnail": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "run",
+    "event",
+    "text",
+    "camera",
+    "claims"
+   ],
+   "properties": {
+    "run": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "event": {
+     "type": "string",
+     "pattern": "^@[a-z][a-z0-9_]*$"
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "camera": {
+     "$ref": "#/$defs/camera"
+    },
+    "claims": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/check"
+     },
+     "minItems": 1
+    }
+   }
+  },
+  "voice": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "settings"
+     ],
+     "properties": {
+      "settings": {
+       "type": "string",
+       "minLength": 1
+      },
+      "recording_sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "gate": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [],
+   "properties": {
+    "extra_checks": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "min_seconds": {
+     "type": "integer",
+     "minimum": 60
+    },
+    "max_seconds": {
+     "type": "integer",
+     "maximum": 120
+    }
+   }
+  },
+  "figures": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "file",
+     "sha256"
+    ],
+    "properties": {
+     "file": {
+      "type": "string",
+      "minLength": 1
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "closing": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "seconds",
+    "texts"
+   ],
+   "properties": {
+    "seconds": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 5
+    },
+    "texts": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1,
+     "maxItems": 2
+    }
+   }
+  }
+ }
+}

@@ -1,18 +1,30 @@
 # Project Genesis V1 — Engineering handoff
-Version 1.0 | 2026-12-29 | Windows-first | VS3: silent pilot video from one verified run; no narration recording, AI or dashboard yet
+Version 1.0 | 2026-12-30 | Windows-first | EP001 has narration and a finished video, not published; no AI in the simulation, no dashboard yet
+
+## Tình trạng ngày 2026-12-30
+| Phần | Tình trạng |
+|---|---|
+| Mô phỏng, lưu trữ, replay (M0 đến M2) | xong, đã duyệt |
+| EP001 bản V2 | kịch bản đã khóa, giọng đọc và video đã làm; người dùng duyệt về kỹ thuật |
+| EP001 hoàn thiện hình ảnh | chờ người dùng nghe, xem và duyệt xuất bản. Chưa đăng ở đâu |
+| VS4, pipeline chung cho nhiều tập | mới có audit và đề xuất: ADR 0012, 0013, 0014, chờ duyệt |
+| M3, Cloud AI, dashboard | chưa bắt đầu |
+
+Trên GitHub, dự án nằm trong thư mục `ProjectGenesis/` của repo `zebraoffersp/ytb`. Sau khi clone, chạy mọi lệnh dưới đây từ thư mục `ytb\ProjectGenesis`.
+Repo không chứa database (`data/`), video và file giọng đọc (`artifacts/vs3/`). Thiếu chúng thì vẫn chạy được mô phỏng và test đơn vị, nhưng không dựng lại được EP001.
 
 ## Mục tiêu
-Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng luật mô phỏng, có kinh tế hàng đổi hàng, ký ức, quan hệ xã hội và nhật ký sự kiện kiểm chứng được. Hệ thống tạo dữ liệu gốc cho Story Discovery V2, chỉ làm video thử nghiệm trên máy ở VS3 (ADR 0010), không đăng YouTube trong V1. Thứ tự ưu tiên hiện tại: một câu chuyện có bằng chứng trước, dashboard sau (ADR 0006).
+Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng luật mô phỏng, có kinh tế hàng đổi hàng, ký ức, quan hệ xã hội và nhật ký sự kiện kiểm chứng được. Hệ thống tạo dữ liệu gốc cho Story Discovery V2, chỉ làm video trên máy (ADR 0010, 0011), không tự đăng YouTube trong V1. Thứ tự ưu tiên hiện tại: một câu chuyện có bằng chứng trước, dashboard sau (ADR 0006).
 
 ## Bắt đầu trên Windows
 1. Giải nén vào C:\AI\Project-Genesis-V1 (không cần quyền administrator).
 2. Mở thư mục trong VS Code bằng Codex hoặc Claude Code. Kiểm tra Git, Python 3.12 x64, Node LTS, npm, dung lượng đĩa. Không cài hệ thống hoặc nâng cấp driver khi chưa xin phép.
 3. Copy nội dung prompts/START_V1.md vào chat agent. Yêu cầu chỉ triển khai M0 rồi M1 trước.
 4. Mở AGENTS.md, docs/01-ARCHITECTURE.md, docs/02-SIMULATION.md, docs/08-ROADMAP.md. Các skill là tài liệu quy trình nội bộ; AGENTS.md quy định cách gọi, không cần cài skill toàn cục.
-5. Dùng các lệnh trong mục "Trạng thái hiện tại (VS3)" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
+5. Dùng các lệnh trong mục "Lệnh đã chạy thật" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
 6. Chỉ chuyển milestone sau khi xem artifacts/evidence/<milestone>/report.md và log test thật.
 
-## Trạng thái hiện tại (VS3): lệnh đã chạy thật
+## Lệnh đã chạy thật
 Chạy từ thư mục gốc của repo, không cần quyền administrator. Cách này không cần chạy file `.ps1`:
 ```powershell
 py -0p                                          # tìm một bản Python 3.12 x64
@@ -54,8 +66,8 @@ Kịch bản, storyboard và chẩn đoán kiệt sức (VS2, ADR 0009), chỉ �
 Replay điện ảnh và video (VS3, ADR 0010). Cần FFmpeg, Node và Edge; chỉ đọc database, không chạy mô phỏng:
 ```powershell
 .\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\VS2\story\storyboard.json --out artifacts\vs3\my-episode
-# EP001 bản V2 (kịch bản đã khóa, chờ giọng đọc)
-.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\EP001-FINAL\story\storyboard.json --staging shots_083_v2 --out artifacts\vs3\my-ep001
+# EP001 bản V2, đã hoàn thiện hình ảnh; --staging shots_083_v2 dựng lại bản baseline
+.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\EP001-FINAL\story\storyboard.json --staging shots_083_polish --voice artifacts\vs3\voice\ep001_v2_darian --out artifacts\vs3\my-ep001
 .\.venv\Scripts\python.exe -m cinema.voice --settings spec\voice.default.json --storyboard artifacts\evidence\VS2\story\storyboard.json --check   # không gửi gì ra ngoài
 # Thuyết minh: đặt GENESIS_TTS_API_KEY trước; dùng spec\voice.pilot.json; lần lượt --account (không gửi lời), --sample, --out <thư mục>; rồi thêm --voice <thư mục> vào cinema.produce
 npm.cmd --prefix frontend run dev               # rồi mở http://127.0.0.1:5173/replay.html

@@ -1,0 +1,174 @@
+{
+ "format": "genesis-episode-manifest-v1",
+ "episode_id": "TEST001",
+ "revision": "V1",
+ "brief": null,
+ "runs": {
+  "island": {
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "database": "data/vs1/balanced-p100-s2026.db",
+   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "state_hash": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+   "event_head_hash": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec",
+   "rules": "0.3.0-vs1"
+  }
+ },
+ "hero": "npc-083",
+ "cast": [
+  {
+   "npc": "npc-083",
+   "role": "focal resident",
+   "colour": "#ff7a45"
+  }
+ ],
+ "events": {
+  "collapse_on_spring": {
+   "run": "island",
+   "seq": 82140
+  }
+ },
+ "tiles": {
+  "last_spring": [
+   53,
+   16
+  ]
+ },
+ "scenes": [
+  {
+   "run": "island",
+   "title": "Mặt nước",
+   "focus": "@collapse_on_spring",
+   "sentences": [
+    {
+     "en": "Resident 083 has collapsed on a spring.",
+     "vi": "Cư dân 083 gục ngay trên một ô suối.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "collapse",
+       "args": [
+        "@collapse_on_spring",
+        "npc-083"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "Why can't 083 drink it?",
+     "vi": "Điều gì khiến 083 không uống được chỗ nước đó?",
+     "class": "QUESTION",
+     "checks": []
+    }
+   ],
+   "screen": {
+    "en": "Health 0",
+    "vi": "Máu 0",
+    "class": "OBSERVED",
+    "checks": []
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     502.2
+    ],
+    [
+     {
+      "at": "end"
+     },
+     502.45
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": "npc-083",
+     "zoom": 6.0
+    }
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "show": [],
+   "overlays": [
+    {
+     "kind": "vitals",
+     "span": {
+      "from": {
+       "at": "start"
+      },
+      "to": {
+       "at": "end"
+      }
+     }
+    },
+    {
+     "kind": "spring_label",
+     "tile": "@last_spring",
+     "label": "Spring water",
+     "style": "big",
+     "span": {
+      "from": {
+       "at": "start"
+      },
+      "to": {
+       "at": "end"
+      }
+     }
+    }
+   ],
+   "quiet": {
+    "from": {
+     "sentence": 1,
+     "part": 1.0
+    },
+    "to": {
+     "at": "end"
+    }
+   },
+   "light_hour": 17.5
+  }
+ ],
+ "titles": [
+  "Example only"
+ ],
+ "thumbnail": {
+  "run": "island",
+  "event": "@collapse_on_spring",
+  "text": "1 UNIT LEFT",
+  "camera": {
+   "preset": "hold",
+   "from": {
+    "at": "start"
+   },
+   "target": "npc-083",
+   "zoom": 8.4
+  },
+  "claims": [
+   {
+    "check": "value",
+    "args": [
+     "health",
+     "@collapse_on_spring",
+     "after.npc-083.needs.health"
+    ]
+   }
+  ]
+ },
+ "voice": null,
+ "gate": {},
+ "closing": {
+  "seconds": 2.8,
+  "texts": [
+   "CIVILIZATION ZERO"
+  ]
+ },
+ "_note": "Shape only: one of at least eight scenes is shown, so the scene count and this note are the two things the schema refuses."
+}
