@@ -1,0 +1,65 @@
+tick 461 pos 54 16 nearest 5 [(52, 13, 2), (54, 21, 1)] full nearest [(13, 53, 28), (14, 43, 13), (14, 51, 27)] >=5: [(9, 54, 25, 14), (11, 54, 27, 7), (12, 55, 27, 15)] >=2 [(5, 52, 13, 2), (9, 54, 25, 14), (11, 54, 27, 7), (12, 55, 27, 15)] max 20 nfull 175
+  goal 52 13 stock 2 heading [] standing []
+  goal 50 11 stock 1 heading [] standing []
+  goal 50 19 stock 1 heading [] standing []
+  goal 54 21 stock 1 heading [] standing []
+  goal 54 22 stock 1 heading [] standing []
+tick 462 pos 54 15 nearest 4 [(52, 13, 2)] full nearest [(13, 43, 13), (14, 53, 28), (15, 43, 11)] >=5: [(10, 54, 25, 14), (12, 43, 14, 15), (12, 54, 27, 5)] >=2 [(4, 52, 13, 2), (10, 54, 25, 14), (12, 43, 14, 15), (12, 44, 13, 3)] max 20 nfull 175
+  goal 52 13 stock 2 heading ['npc-083', 'npc-051'] standing []
+  goal 50 11 stock 1 heading [] standing []
+  goal 50 19 stock 1 heading [] standing []
+  goal 54 21 stock 1 heading [] standing []
+  goal 54 22 stock 1 heading [] standing []
+tick 464 pos 53 14 nearest 6 [(50, 11, 1)] full nearest [(11, 43, 13), (13, 43, 11), (13, 45, 9)] >=5: [(10, 43, 14, 15), (11, 43, 13, 20), (12, 42, 13, 13)] >=2 [(10, 43, 14, 15), (10, 44, 13, 3), (11, 43, 13, 20), (12, 42, 13, 13)] max 20 nfull 175
+  goal 52 13 stock 0 heading ['npc-083', 'npc-035'] standing ['npc-051']
+  goal 50 11 stock 1 heading ['npc-063'] standing []
+  goal 50 19 stock 1 heading [] standing []
+  goal 54 21 stock 1 heading [] standing []
+  goal 54 22 stock 1 heading [] standing []
+tick 466 pos 52 14 nearest 7 [(50, 19, 1)] full nearest [(10, 43, 13), (12, 43, 11), (12, 45, 9)] >=5: [(9, 43, 14, 15), (10, 43, 13, 20), (11, 42, 13, 13)] >=2 [(9, 43, 14, 15), (9, 44, 13, 3), (10, 43, 13, 20), (11, 42, 13, 13)] max 20 nfull 175
+  goal 52 13 stock 0 heading [] standing ['npc-051']
+  goal 50 11 stock 0 heading ['npc-083', 'npc-035'] standing ['npc-063']
+  goal 50 19 stock 1 heading ['npc-060'] standing []
+  goal 54 21 stock 1 heading [] standing []
+  goal 54 22 stock 1 heading [] standing []
+tick 470 pos 52 18 nearest 5 [(54, 21, 1)] full nearest [(10, 51, 27), (11, 53, 28), (12, 52, 30)] >=5: [(9, 52, 27, 13), (9, 54, 25, 14), (10, 51, 27, 20)] >=2 [(9, 52, 27, 13), (9, 54, 25, 14), (10, 51, 27, 20), (11, 53, 28, 20)] max 20 nfull 171
+  goal 52 13 stock 0 heading [] standing []
+  goal 50 11 stock 0 heading [] standing []
+  goal 50 19 stock 0 heading ['npc-083', 'npc-035'] standing ['npc-060']
+  goal 54 21 stock 1 heading [] standing []
+  goal 54 22 stock 1 heading [] standing []
+tick 474 pos 54 19 nearest 3 [(54, 22, 1)] full nearest [(10, 53, 28), (11, 51, 27), (11, 53, 29)] >=5: [(6, 54, 25, 14), (8, 54, 27, 5), (9, 55, 27, 13)] >=2 [(6, 54, 25, 14), (8, 54, 27, 5), (9, 55, 27, 13), (9, 57, 25, 5)] max 20 nfull 168
+  goal 52 13 stock 0 heading [] standing []
+  goal 50 11 stock 0 heading [] standing []
+  goal 50 19 stock 0 heading [] standing []
+  goal 54 21 stock 0 heading ['npc-083', 'npc-035', 'npc-097'] standing ['npc-030']
+  goal 54 22 stock 1 heading [] standing []
+54 events 51 residents; down at end 51 multi ['npc-014', 'npc-083']
+stock at collapse moment 18 ever 32 residents ever 31 ever while needing (>=70) 31
+at collapse & needing 17 no stock at collapse but later 14
+on a food/water tile at collapse 34
+083 [(480, 1526, 1, 8, 480), (494, 1336, 0, 0, None), (503, 1077, 1, 106, 503)]
+end tick 720 water 5613 full 217 caps {20} springs 436 empty 75 carried 111
+collapse days Counter({18: 7, 19: 6, 20: 6, 15: 4, 17: 4, 21: 4, 24: 4, 27: 4, 13: 2, 16: 2, 25: 2, 30: 2, 9: 1, 12: 1, 14: 1, 22: 1, 26: 1, 28: 1, 29: 1})
+=====
+440 {'health': 18, 'hunger': 46, 'thirst': 80, 'energy': 26} {'food': 1, 'stone': 2, 'water': 1, 'wood': 6}
+450 {'health': 22, 'hunger': 51, 'thirst': 85, 'energy': 13} {'food': 3, 'stone': 2, 'water': 1, 'wood': 6}
+455 {'health': 30, 'hunger': 71, 'thirst': 65, 'energy': 41} {'food': 3, 'stone': 2, 'water': 0, 'wood': 6}
+461 {'health': 34, 'hunger': 60, 'thirst': 50, 'energy': 42} {'food': 4, 'stone': 2, 'water': 0, 'wood': 6}
+before 76856 tick 461 npc-083 MOVE 884 heading/there: ['npc-083']
+before 77134 tick 463 npc-051 GATHER 884 heading/there: ['npc-035', 'npc-051', 'npc-083']
+before 77352 tick 465 npc-063 GATHER 754 heading/there: ['npc-035', 'npc-063']
+before 77762 tick 469 npc-060 GATHER 1266 heading/there: ['npc-035', 'npc-060', 'npc-083']
+470 {'health': 28, 'hunger': 61, 'thirst': 95, 'energy': 16} {'food': 3, 'stone': 2, 'water': 0, 'wood': 6}
+before 78150 tick 473 npc-030 GATHER 1398 heading/there: ['npc-030', 'npc-083', 'npc-097']
+before 78523 tick 477 npc-097 GATHER 1462 heading/there: ['npc-035', 'npc-083', 'npc-097']
+478 {'health': 4, 'hunger': 58, 'thirst': 100, 'energy': 14} {'food': 2, 'stone': 2, 'water': 0, 'wood': 6}
+479 {'health': 1, 'hunger': 62, 'thirst': 100, 'energy': 32} {'food': 2, 'stone': 2, 'water': 0, 'wood': 6}
+480 {'health': 0, 'hunger': 66, 'thirst': 100, 'energy': 29} {'food': 2, 'stone': 2, 'water': 0, 'wood': 6}
+494 {'health': 0, 'hunger': 52, 'thirst': 95, 'energy': 78} {'food': 0, 'stone': 2, 'water': 1, 'wood': 6}
+501 {'health': 4, 'hunger': 80, 'thirst': 85, 'energy': 79} {'food': 0, 'stone': 2, 'water': 0, 'wood': 6}
+502 {'health': 1, 'hunger': 84, 'thirst': 90, 'energy': 76} {'food': 0, 'stone': 2, 'water': 0, 'wood': 6}
+503 {'health': 0, 'hunger': 88, 'thirst': 95, 'energy': 73} {'food': 0, 'stone': 2, 'water': 0, 'wood': 6}
+633 {'health': 0, 'hunger': 100, 'thirst': 100, 'energy': 98} {'food': 0, 'stone': 2, 'water': 0, 'wood': 6}
+634 {'health': 0, 'hunger': 100, 'thirst': 100, 'energy': 98} {'food': 0, 'stone': 2, 'water': 1, 'wood': 6}
+720 {'health': 0, 'hunger': 100, 'thirst': 100, 'energy': 98} {'food': 0, 'stone': 2, 'water': 0, 'wood': 6}

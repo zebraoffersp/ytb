@@ -55,6 +55,8 @@
     "episode_brief: not decided",
     "hook: not decided",
     "editorial_value: not decided",
+    "script: not decided",
+    "storyboard: not decided",
     "final_video: not decided",
     "title_and_thumbnail: not decided",
     "rights_and_policy: not decided"
@@ -70,10 +72,11 @@
   "note": "",
   "human_total": null,
   "threshold": 85,
-  "ai_review_points": 36.0,
-  "ai_review_possible": 55,
+  "ai_review_points": 28.0,
+  "ai_review_possible": 35,
   "ai_review_not_scored": [
    "originality",
+   "story",
    "voice_and_sound",
    "audience_retention"
   ],
@@ -82,31 +85,31 @@
     "max": 20,
     "ai_review": null,
     "human": null,
-    "basis": "No earlier episode to compare with"
+    "basis": "No earlier episode. The comparison with the V1 baseline is in the originality report; a person decides"
    },
    "story": {
     "max": 20,
-    "ai_review": 14.0,
+    "ai_review": null,
     "human": null,
-    "basis": "Clear question, five attempts, a turn that returns to the opening picture. Two recoveries slow the middle, and the end adds numbers instead of an answer."
+    "basis": "Whether the story works needs people who watch it. Not scored"
    },
    "editorial_value": {
     "max": 15,
-    "ai_review": 8.0,
+    "ai_review": 12.0,
     "human": null,
-    "basis": "Two mechanisms are explained in passing. The video never says why the nearest spring was chosen, never joins the collapse rule to the opening question, and does not say whether 083 is an exception."
+    "basis": "Checked against the script: the nearest-spring rule, competition, thirst damage, the ban on gathering and the healing rule are stated with proof, the opening question is answered in scene 8, and scene 10 places 083 among all collapses. Points off: 'full' and 'fixed rules' are not explained further, and no other run is compared."
    },
    "visual_storytelling": {
     "max": 15,
-    "ai_review": 10.0,
+    "ai_review": 12.0,
     "human": null,
-    "basis": "Every picture belongs to its sentence and to stored data. No heatmap, map of collapses or before/after view, so the analysis is only spoken."
+    "basis": "Checked in the frames: heatmap, compared springs, walked route, stock gauges, spotlight, collapse map and value panels all show stored values. Points off: the gauges are small, and the collapse map is dense in the north-east."
    },
    "voice_and_sound": {
     "max": 15,
     "ai_review": null,
     "human": null,
-    "basis": "No narration. One ambience for all scenes, no sounds of actions and no planned silence."
+    "basis": "No narration. One ambience for all scenes; the sounds noted in the storyboard are not made"
    },
    "audience_retention": {
     "max": 10,
@@ -118,18 +121,18 @@
     "max": 5,
     "ai_review": 4.0,
     "human": null,
-    "basis": "One run, fixed colours, one map. The narrator voice is not chosen."
+    "basis": "Same run, map, colours and disclosure as V1. The narrator voice is not chosen."
    }
   }
  },
  "approval_checksums": {
-  "episode_brief": "4ee781233f5ab4533a225e46af519128cc69d694cad46258322580f4a4a138c3",
-  "hook": "3a0d8c98cb6d76b9b90df8c3272e98bcc1f9816c656266cb83deba22d8d8c94d",
-  "editorial_value": "4ee781233f5ab4533a225e46af519128cc69d694cad46258322580f4a4a138c3",
-  "script": "3a0d8c98cb6d76b9b90df8c3272e98bcc1f9816c656266cb83deba22d8d8c94d",
-  "storyboard": "3a0d8c98cb6d76b9b90df8c3272e98bcc1f9816c656266cb83deba22d8d8c94d",
+  "episode_brief": "9b7afe55eb595537f508d59e52aef97c279165d043ded35c64868f1559e369f3",
+  "hook": "f5d94372dc9c387cd44603e7e8e37b7eb59af0c166837855f9347b3e4795d0bc",
+  "editorial_value": "9b7afe55eb595537f508d59e52aef97c279165d043ded35c64868f1559e369f3",
+  "script": "f5d94372dc9c387cd44603e7e8e37b7eb59af0c166837855f9347b3e4795d0bc",
+  "storyboard": "f5d94372dc9c387cd44603e7e8e37b7eb59af0c166837855f9347b3e4795d0bc",
   "final_video": null,
   "title_and_thumbnail": "b9315fa773db14b85f295b8b2506b181c6632759a0586595968da79bc6c913fe",
-  "rights_and_policy": "107a830cbb72a8b4d680e90ccacd69b040212f9b532246f0b18f6be0bef35231"
+  "rights_and_policy": "7f9b0d8035780dac9148f2ffbddffc75fc7c36f2d2b1208ad70aa412d35e83b4"
  }
 }

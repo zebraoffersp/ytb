@@ -1,8 +1,9 @@
 """Make the episode from the verified run and the approved storyboard: replay, cut, pictures, sound, video and quality gate.
 
-Usage: python -m cinema.produce --database <run.db> --storyboard <storyboard.json> --out <new folder> [--voice <recorded folder>] [--check-again] [--draft]
+Usage: python -m cinema.produce --database <run.db> --storyboard <storyboard.json> --out <new folder> [--staging shots_083] [--voice <recorded folder>] [--check-again] [--draft]
 """
 import argparse
+import importlib
 import json
 import os
 import platform
@@ -14,7 +15,7 @@ from pathlib import Path
 
 from story.proof import need
 
-from . import bundle as bundling, compose, cut as cutting, gate, shots_083 as staging, verify
+from . import bundle as bundling, compose, cut as cutting, gate, verify
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend"
@@ -40,12 +41,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="cinema.produce")
     parser.add_argument("--database", type=Path, required=True)
     parser.add_argument("--storyboard", type=Path, required=True)
+    parser.add_argument("--staging", default="shots_083", help="module in cinema that says how the storyboard is shown")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--voice", type=Path, help="folder made by cinema.voice")
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--check-again", action="store_true", help="render everything twice and compare")
     parser.add_argument("--draft", action="store_true", help="draw on the graphics card: fast, but a second render may differ in a few pixels")
     args = parser.parse_args()
+    staging = importlib.import_module(f"cinema.{args.staging}")
     card = ["--gpu"] if args.draft else []
     out, work = args.out, args.out / "work"
     work.mkdir(parents=True)
@@ -123,7 +126,7 @@ def main() -> int:
     files = sorted(p.name for p in out.iterdir() if p.is_file())
     (out / "replay_manifest.json").write_text(gate.dump({"format": "genesis-episode-v1", **head, "storyboard_sha256": bundling.sha256(args.storyboard), "replay_bundle_sha256": bundling.sha256(work / "replay.json"),
         "cut_sha256": bundling.sha256(work / "cut.json"), "frames": cut["frames"], "fps": cut["fps"], "seconds": round(cut["seconds"], 3), "narration": recorded and {k: recorded[k] for k in ("provider", "model", "voice")} or "BLOCKED: not recorded",
-        "command": "python -m cinema.produce --database data/vs1/balanced-p100-s2026.db --storyboard artifacts/evidence/VS2/story/storyboard.json --out <new folder>",
+        "command": "python -m cinema.produce --database data/vs1/balanced-p100-s2026.db --storyboard " + args.storyboard.as_posix() + f" --staging {args.staging} --out <new folder>",
         "sources": [{"path": p.relative_to(ROOT).as_posix(), "sha256": bundling.sha256(p)} for p in sources], "files": _manifest(out, files)}), encoding="utf-8", newline="\n")  # fmt: skip
     print(gate.markdown(result))
     for name, check in result["checks"].items():

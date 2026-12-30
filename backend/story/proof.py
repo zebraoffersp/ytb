@@ -34,7 +34,8 @@ class Run:
             check_stored(store, run_id)
             row = store.run(run_id)
             self.run_id, self.last_tick = run_id, row["last_tick"]
-            scenario = RunConfig.from_dict(json.loads(row["config_json"])).scenario
+            config = json.loads(row["config_json"])
+            self.mode, scenario = config["mode"], RunConfig.from_dict(config).scenario
             initial = json.loads(next(store.checkpoints(run_id))["state_json"])
             cores = [event_core(r) for r in store.events(run_id)]
         decision_ticks = {core["tick"] for core in cores if core["seq"] in decision_seqs}
@@ -56,8 +57,14 @@ class Run:
                 if view["kind"] in ("action_completed", "action_rejected") and view["actor_id"] in people:
                     self.actions[view["actor_id"]].append(view)
         projection, self.decisions = Projection(initial), {}
+        self.collapses: list[tuple[int, str, int]] = []  # event, resident, tile; everyone in the run
         for core in cores:
             projection.apply(core)
+            if core["kind"] == "metabolism_changed":
+                for change in core["payload"]["changes"]:
+                    if change["before"]["health"] > 0 == change["after"]["health"]:
+                        fallen = projection.people[change["npc_id"]]
+                        self.collapses.append((core["seq"], fallen["id"], fallen["y"] * self.size + fallen["x"]))
             if core["kind"] == "metabolism_changed" and core["tick"] in decision_ticks:
                 self.decisions[core["tick"]] = State.from_canonical(copy.deepcopy(projection.state), scenario)
             elif core["kind"] == "tick_state":
@@ -195,6 +202,23 @@ class Proof:
         view = self.run.view(seq)
         need(view["before"][npc]["needs"]["health"] < view["after"][npc]["needs"]["health"], f"event {seq} does not heal")
 
+    def _fixed_rules(self) -> None:
+        need(self.run.mode == "rule", "the run is not rule-only")
+        self.rules.append("fixed_rules")
+
+    def _thirst_drains(self, seq: int, npc: str) -> None:
+        """Health fell in an hour in which only thirst was at 90 or more."""
+        self._fact(seq, "kind", "metabolism_changed")
+        before, after = (self.run.view(seq)[side][npc]["needs"] for side in ("before", "after"))
+        need(after["thirst"] >= 90 > after["hunger"] and after["health"] == max(0, before["health"] - 3) < before["health"], f"event {seq}: thirst alone does not explain {before} to {after}")
+        self.rules.append("needs_drain_health")
+
+    def _drinks_own_water(self, seq: int, npc: str) -> None:
+        """The water that was drunk came from what the resident carried, not from the ground."""
+        self._act(seq, npc, "DRINK")
+        taken = [(c["location"], c["id"], c["resource"]) for c in self.run.view(seq)["resource_changes"] if c["delta"] < 0]
+        need(taken == [("npc", npc, "water")], f"event {seq} takes water from {taken}")
+
     # --- numbers; a template can only state a number through one of these
     def _resident(self, slot: str, npc: str) -> None:
         need(npc in self.run.history, f"{npc} is not in the cast")
@@ -215,6 +239,43 @@ class Proof:
     def _hours(self, slot: str, a: int, b: int) -> None:
         self._before(a, b)
         self.slots[slot] = ("number", self.run.view(b)["tick"] - self.run.view(a)["tick"])
+
+    def _steps(self, slot: str, npc: str, tick: int, tile: int, seq: int) -> None:
+        """Walking distance from where the resident stood after `tick`; `seq` is a later event of the same hour of decision."""
+        self.cite(seq)
+        state = self.run.history[npc][tick]
+        reached = layer = {state["y"] * self.run.size + state["x"]}
+        steps = 0
+        while tile not in reached:
+            layer = {n for t in layer for n in self.run.world.neighbors[t]} - reached
+            need(bool(layer), f"tile {tile} cannot be reached")
+            reached, steps = reached | layer, steps + 1
+        self.methods.append(f"Số bước đi ngắn nhất từ vị trí của {npc} sau tick {tick} tới ô {tile}.")
+        self.slots[slot] = ("number", steps)
+
+    def _heading_there(self, slot: str, tile: int, before: int, others: tuple[str, ...]) -> None:
+        """Residents whose latest action before event `before` was a MOVE towards this tile."""
+        for npc in others:
+            latest = [v for v in self.run.actions[npc] if v["seq"] < before][-1]
+            need(latest["action"]["type"] == "MOVE" and latest["action"]["target_tile"] == tile, f"{npc} was not heading for tile {tile}")
+            self.cite(latest["seq"])
+        self.slots[slot] = ("number", len(others))
+
+    def _collapse_count(self, times: str | None, people: str | None, stocked: str | None) -> None:
+        """Collapses of everyone in the run. `stocked`: food or water was on the tile at the very moment of the collapse."""
+        fallen = self.run.collapses
+        on_stock = [c for c in fallen if self.run.resources[c[2]] in ("food", "water") and self.run.stock(c[2], c[0]) > 0]
+        self.cite(fallen[0][0], fallen[-1][0])
+        self.methods.append("Mỗi lần gục là một lần máu của một cư dân đi từ trên 0 về 0; đếm mọi cư dân trong cả run. Tồn kho của ô lấy ngay sau chính sự kiện đó. Hai sự kiện được dẫn là lần đầu và lần cuối.")
+        for slot, value in ((times, len(fallen)), (people, len({c[1] for c in fallen})), (stocked, len(on_stock))):
+            if slot:
+                self.slots[slot] = ("number", value)
+
+    def _full_tiles(self, slot: str, resource: str, seq: int) -> None:
+        """Tiles whose stock equals their limit after the last event of the run."""
+        self._run_ends(seq)
+        self.methods.append("Ô đầy: tồn kho bằng đúng giới hạn của ô, sau sự kiện cuối cùng của run.")
+        self.slots[slot] = ("number", sum(level[-1][1] == self.run.world.cap[t] for t, level in self.run.levels.items() if self.run.resources[t] == resource))
 
     def _day(self, slot: str, seq: int) -> None:
         self.cite(seq)
@@ -284,5 +345,7 @@ RULES = {
     "nearest_stocked_goal": "Luật chọn mục tiêu: đi tới ô gần nhất còn tài nguyên. Đã tính lại trên trạng thái lúc NPC quyết định.",
     "goal_emptied": "NPC đổi mục tiêu vì ô cũ đã cạn. Đã chạy lại hàm quyết định: nếu ô cũ còn 1 đơn vị thì NPC vẫn chọn ô đó.",
     "incapacitated_actions": "Luật engine: khi máu bằng 0, chỉ được DRINK, EAT, REST, WAIT.",
+    "fixed_rules": "Run ở chế độ rule: mọi hành động do hàm quyết định cố định chọn, không có mô hình AI.",
+    "needs_drain_health": "Luật engine: mỗi giờ mất 3 máu khi khát từ 90, và thêm 3 khi đói từ 90.",
     "rest_heals_below_70": "Luật engine: REST chỉ hồi máu khi cả đói và khát đều dưới 70.",
 }

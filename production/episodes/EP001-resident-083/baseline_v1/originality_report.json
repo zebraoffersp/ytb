@@ -1,0 +1,11 @@
+{
+ "episode_id": "EP001",
+ "status": "REVIEW_REQUIRED",
+ "note": "There is no earlier episode, so nothing could be compared. A person has to decide. Videos, books and channels of others are not searched. A low similarity is not proof of originality.",
+ "thresholds": {
+  "review": 0.35,
+  "reject": 0.8,
+  "basis": "judgement, not measured"
+ },
+ "compared": []
+}

@@ -54,6 +54,8 @@ Kịch bản, storyboard và chẩn đoán kiệt sức (VS2, ADR 0009), chỉ �
 Replay điện ảnh và video (VS3, ADR 0010). Cần FFmpeg, Node và Edge; chỉ đọc database, không chạy mô phỏng:
 ```powershell
 .\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\VS2\story\storyboard.json --out artifacts\vs3\my-episode
+# Pilot V2 (kịch bản chờ duyệt)
+.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\PILOT-V2\story\storyboard.json --staging shots_083_v2 --out artifacts\vs3\my-pilot-v2
 .\.venv\Scripts\python.exe -m cinema.voice --settings spec\voice.default.json --storyboard artifacts\evidence\VS2\story\storyboard.json --check   # không gửi gì ra ngoài
 # Thuyết minh: đặt GENESIS_TTS_API_KEY trước; dùng spec\voice.pilot.json; lần lượt --account (không gửi lời), --sample, --out <thư mục>; rồi thêm --voice <thư mục> vào cinema.produce
 npm.cmd --prefix frontend run dev               # rồi mở http://127.0.0.1:5173/replay.html

@@ -3,6 +3,8 @@
 export type Target = { npc?: string; tile?: [number, number] };
 type Span = { from: number; to: number };
 export type ChartSpec = Span & { fields: string[]; from_tick: number; to_tick: number; title: string };
+/** Large values in the corner. `tiles`: two springs to compare, seen from where the followed resident stood after `tick`. */
+export type PanelSpec = Span & { kind: "compare" | "collapses" | "springs"; tiles?: [number, number][]; tick?: number; second_from?: number };
 export type Scene = {
   scene: number;
   start: number;
@@ -10,7 +12,7 @@ export type Scene = {
   time: [number, number][];
   camera: [number, Target, number][];
   names: string[];
-  springs: (Span & { tile: [number, number]; label: string })[];
+  springs: (Span & { tile: [number, number]; label: string; gauge?: boolean; beside?: boolean })[];
   goal: boolean;
   gift: number | null;
   chart: ChartSpec | null;
@@ -19,6 +21,12 @@ export type Scene = {
   chip: (Span & { text: string }) | null;
   light_hour: number | null;
   fade_out: number;
+  // Present only in cuts that use them (pilot V2)
+  heatmap?: Span;
+  trail?: number; // tick from which the walked route is drawn
+  focus?: Span;
+  collapses?: Span & { stocked_from: number };
+  panel?: PanelSpec;
 };
 export type Cut = {
   hero: string;

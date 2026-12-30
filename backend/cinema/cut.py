@@ -97,7 +97,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
         need(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(times, times[1:])), f"scene {scene['scene']}: time does not run forward")
 
         def span(item: dict) -> dict:
-            return item | {k: moment(item[k]) for k in ("from", "near_from", "to") if k in item}
+            return item | {k: moment(item[k]) for k in ("from", "near_from", "second_from", "stocked_from", "to") if k in item}
 
         scenes.append({
             "scene": scene["scene"], "start": start, "end": end, "time": times,
@@ -113,6 +113,9 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             "chip": {"text": scene["on_screen_text"]["en"], "from": moment(shot["chip"]), "to": moment(shot.get("chip_to", staging.END))} if "chip" in shot else None,
             "light_hour": shot.get("light_hour"),
             "fade_out": shot.get("fade_out", 0.0),
+            # Written only when used, so the cut of the first pilot stays as it was
+            **{k: span(shot[k]) for k in ("heatmap", "focus", "collapses", "panel") if k in shot},
+            **({"trail": shot["trail"]} if "trail" in shot else {}),
         })  # fmt: skip
     need(MIN_SECONDS <= now <= MAX_SECONDS, f"{now:.1f} s is outside the target length")
     tile = staging.THUMBNAIL["spring"]

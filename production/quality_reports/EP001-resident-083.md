@@ -10,17 +10,17 @@ Status: **IN_REVIEW**. Overall: **BLOCKED**. A score never outweighs a hard gate
 | originality | BLOCKED | REVIEW_REQUIRED; originality: not decided |
 | policy | BLOCKED | inauthentic_content: REVIEW_REQUIRED<br>commercial_usage_rights: REVIEW_REQUIRED<br>synthetic_content_disclosure: REVIEW_REQUIRED<br>advertiser_friendly: NOT_CHECKED |
 | series continuity | BLOCKED | the series has no narrator voice yet |
-| human approval | BLOCKED | episode_brief: not decided<br>hook: not decided<br>editorial_value: not decided<br>final_video: not decided<br>title_and_thumbnail: not decided<br>rights_and_policy: not decided |
+| human approval | BLOCKED | episode_brief: not decided<br>hook: not decided<br>editorial_value: not decided<br>script: not decided<br>storyboard: not decided<br>final_video: not decided<br>title_and_thumbnail: not decided<br>rights_and_policy: not decided |
 
 ## Scores
-Human total: not given (needs 85 of 100): **BLOCKED**. AI review, advice only: 36 of 55 points that could be judged.
+Human total: not given (needs 85 of 100): **BLOCKED**. AI review, advice only: 28 of 35 points that could be judged.
 
 | Criterion | Max | AI review | Human | Basis |
 |---|---|---|---|---|
-| originality | 20 | - | - | No earlier episode to compare with |
-| story | 20 | 14.0 | - | Clear question, five attempts, a turn that returns to the opening picture. Two recoveries slow the middle, and the end adds numbers instead of an answer. |
-| editorial value | 15 | 8.0 | - | Two mechanisms are explained in passing. The video never says why the nearest spring was chosen, never joins the collapse rule to the opening question, and does not say whether 083 is an exception. |
-| visual storytelling | 15 | 10.0 | - | Every picture belongs to its sentence and to stored data. No heatmap, map of collapses or before/after view, so the analysis is only spoken. |
-| voice and sound | 15 | - | - | No narration. One ambience for all scenes, no sounds of actions and no planned silence. |
+| originality | 20 | - | - | No earlier episode. The comparison with the V1 baseline is in the originality report; a person decides |
+| story | 20 | - | - | Whether the story works needs people who watch it. Not scored |
+| editorial value | 15 | 12.0 | - | Checked against the script: the nearest-spring rule, competition, thirst damage, the ban on gathering and the healing rule are stated with proof, the opening question is answered in scene 8, and scene 10 places 083 among all collapses. Points off: 'full' and 'fixed rules' are not explained further, and no other run is compared. |
+| visual storytelling | 15 | 12.0 | - | Checked in the frames: heatmap, compared springs, walked route, stock gauges, spotlight, collapse map and value panels all show stored values. Points off: the gauges are small, and the collapse map is dense in the north-east. |
+| voice and sound | 15 | - | - | No narration. One ambience for all scenes; the sounds noted in the storyboard are not made |
 | audience retention | 10 | - | - | No viewers yet; not guessed |
-| series continuity | 5 | 4.0 | - | One run, fixed colours, one map. The narrator voice is not chosen. |
+| series continuity | 5 | 4.0 | - | Same run, map, colours and disclosure as V1. The narrator voice is not chosen. |

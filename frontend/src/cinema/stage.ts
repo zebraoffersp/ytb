@@ -3,7 +3,7 @@ import { fromIso, iso } from "./art";
 import { Hud } from "./hud";
 import type { Replay } from "./replay";
 import type { View } from "./view";
-import { glowTexture, World } from "./world";
+import { glowTexture, spotlight, World } from "./world";
 
 const SEA = 0x1c6478;
 /** Light by hour of the simulated day. The simulation has hours but no light, so this is staging. */
@@ -24,6 +24,7 @@ export class Stage {
   private readonly scene = new Container();
   private readonly light = new Graphics();
   private readonly fade = new Graphics();
+  private readonly focus = new Sprite(spotlight());
   private view: View | null = null;
 
   constructor(readonly replay: Replay, readonly width: number, readonly height: number) {}
@@ -42,7 +43,9 @@ export class Stage {
     vignette.position.set(this.width / 2, this.height / 2);
     vignette.setSize(this.width * 1.3, this.height * 1.42);
     this.fade.rect(0, 0, this.width, this.height).fill(0x000000);
-    this.app.stage.addChild(this.scene, this.light, vignette, this.hud, this.fade);
+    this.focus.anchor.set(0.5);
+    this.focus.setSize(4 * this.width);
+    this.app.stage.addChild(this.scene, this.light, vignette, this.focus, this.hud, this.fade);
   }
 
   draw(view: View) {
@@ -54,6 +57,12 @@ export class Stage {
     this.scene.scale.set(zoom);
     this.scene.position.set(this.width / 2 - x * zoom, this.height / 2 - lift - y * zoom);
     this.world.draw(view, seq);
+    this.focus.visible = !!view.focus;
+    if (view.focus) {
+      const feet = this.world.feet(view.hero);
+      this.focus.alpha = view.focus;
+      this.focus.position.set(this.scene.x + feet.x * zoom, this.scene.y + (feet.y - 14) * zoom);
+    }
     this.light.tint = lightAt(view.lightHour ?? view.time % 24);
     const { size } = this.replay.bundle;
     this.hud.draw(view, seq, (px, py) => ({ x: this.scene.x + px * zoom, y: this.scene.y + py * zoom }), (npc) => this.world.feet(npc), (tile) => iso(tile % size, Math.floor(tile / size)));
@@ -77,6 +86,10 @@ export class Stage {
       hero_on_screen: [this.scene.x + feet.x * view!.camera.zoom, this.scene.y + feet.y * view!.camera.zoom],
       zoom: view!.camera.zoom,
       hud: this.hud.shownValues,
+      ...(this.focus.visible ? { focus: [this.focus.x, this.focus.y] } : {}),
+      ...(world.heat ? { heat: world.heat } : {}),
+      ...(world.trail ? { trail: world.trail } : {}),
+      ...(world.fallen ? { fallen: world.fallen } : {}),
       ...(full ? { people, levels: [...world.levels].sort((a, b) => a[0] - b[0]) } : {}),
     };
   }

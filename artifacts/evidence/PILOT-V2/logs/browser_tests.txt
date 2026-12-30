@@ -1,0 +1,3 @@
+[32m✓ built in 259ms[39m
+  ok 2 tests\smoke.spec.ts:3:1 › built page reaches the real local API and starts PixiJS (391ms)
+  8 passed (6.7s)

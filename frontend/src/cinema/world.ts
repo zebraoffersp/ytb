@@ -23,7 +23,31 @@ export function glowTexture(inner: string, outer: string, from = 0): Texture {
   return Texture.from(canvas);
 }
 
+/** Dark everywhere except around the centre. */
+export function spotlight(): Texture {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 2048;
+  const c = canvas.getContext("2d")!;
+  const gradient = c.createRadialGradient(1024, 1024, 0, 1024, 1024, 1024);
+  for (const [at, alpha] of [[0, 0], [0.045, 0], [0.11, 0.62], [1, 0.62]]) gradient.addColorStop(at, `rgba(4,12,20,${alpha})`);
+  c.fillStyle = gradient;
+  c.fillRect(0, 0, 2048, 2048);
+  return Texture.from(canvas);
+}
+
+/** Water on a spring tile in five steps of one hue; the first is an empty tile. */
+export const HEAT = [0x0b1117, 0x1f5fae, 0x3f8fe6, 0x86bdf5, 0xe2f1ff];
+export const heatStep = (stock: number, cap: number) => Math.ceil((4 * stock) / cap);
+export const FALLEN = { empty: 0xff7a45, stocked: 0x7fdcff };
+
 export class World extends Container {
+  /** Read by the probe: what the extra layers show, or null when they are hidden. */
+  heat: string | null = null;
+  trail: number[] | null = null;
+  fallen: [number, number][] | null = null;
+  private readonly heatLayer = new Graphics();
+  private readonly trailLayer = new Graphics();
+  private readonly fallenLayer = new Graphics();
   readonly figures: Figure[];
   readonly offsets: [number, number][];
   readonly levels = new Map<number, number>();
@@ -58,14 +82,14 @@ export class World extends Container {
     }
     const flat = new Container();
     this.ground = drawGround(bundle.terrain, bundle.size);
-    this.addChild(sea, this.ground, flat, this.region, this.ring, this.path, this.marks);
+    this.addChild(sea, this.ground, flat, this.region, this.trailLayer, this.ring, this.path, this.marks);
     for (let d = 0; d < 2 * bundle.size; d++) {
       const row = new Container();
       row.sortableChildren = true;
       this.rows.push(row);
       this.addChild(row);
     }
-    this.addChild(this.sparks);
+    this.addChild(this.heatLayer, this.fallenLayer, this.sparks);
     bundle.terrain.forEach((terrain, tile) => {
       if (terrain < 2) return;
       const [x, y] = [tile % bundle.size, Math.floor(tile / bundle.size)];
@@ -188,7 +212,7 @@ export class World extends Container {
       for (const k of [0, 1] as const) offset[k] = from[npc][k] + (to[npc][k] - from[npc][k]) * u;
       const c = iso(place.x, place.y);
       figure.position.set(c.x + offset[0], c.y + offset[1]);
-      figure.zIndex = figure.y;
+      figure.zIndex = figure.y + (npc + 1) * 1e-6; // equal depths are settled by number, not by which frame was drawn before
       const row = this.rows[Math.round(place.x + place.y)];
       if (figure.parent !== row) row.addChild(figure);
       figure.pose(this.posture(npc, view.time, seq), place.walking && view.speed < 12, view.seconds * 9 + npc, scale * (npc === view.hero && zoom < 1 ? 1.25 : 1));
@@ -200,6 +224,78 @@ export class World extends Container {
     this.drawGlows(view, seq);
     this.drawRegion(view);
     this.drawEffects(view, seq);
+    this.drawTrail(view);
+    this.drawHeat(view, seq);
+    this.drawFallen(view, seq);
+  }
+
+  private diamond(g: Graphics, tile: number, size: number): Graphics {
+    const c = iso(tile % this.replay.bundle.size, Math.floor(tile / this.replay.bundle.size));
+    const [w, h] = [(TILE_W / 2) * size, (TILE_H / 2) * size];
+    return g.poly([c.x, c.y - h, c.x + w, c.y, c.x, c.y + h, c.x - w, c.y]);
+  }
+
+  /** The route walked since a chosen hour, tile by tile, up to where the figure is now. */
+  private drawTrail(view: View) {
+    const g = this.trailLayer.clear();
+    this.trail = null;
+    if (view.trail === undefined) return;
+    const { size } = this.replay.bundle;
+    const tiles: number[] = [];
+    for (let t = view.trail; t <= Math.floor(view.time); t++) {
+      const [x, y] = this.replay.tileAt(view.hero, t);
+      if (tiles[tiles.length - 1] !== y * size + x) tiles.push(y * size + x);
+    }
+    this.trail = tiles;
+    const now = this.replay.place(view.hero, view.time);
+    const points = [...tiles.map((t) => iso(t % size, Math.floor(t / size))), iso(now.x, now.y)];
+    for (const [width, color, alpha] of [[9, 0x101820, 0.45], [4, 0xffd27a, 0.95]]) {
+      points.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
+      g.stroke({ width, color, alpha, join: "round", cap: "round" });
+    }
+    for (const p of points.slice(0, -1)) g.ellipse(p.x, p.y, 6, 3.5).fill(0xffd27a);
+  }
+
+  private drawHeat(view: View, seq: number) {
+    const g = this.heatLayer.clear();
+    this.heat = null;
+    if (!view.heatmap) return;
+    const { terrain, cap } = this.replay.bundle;
+    g.rect(-6000, -4000, 12000, 12000).fill({ color: 0x0b1117, alpha: 0.6 });
+    let heat = "";
+    terrain.forEach((t, tile) => {
+      if (t !== 5) return;
+      const step = heatStep(this.replay.stock[tile].at(seq), cap[tile]);
+      heat += step;
+      this.diamond(g, tile, 0.9).fill(HEAT[step]);
+      if (!step) this.diamond(g, tile, 0.84).stroke({ width: 3, color: 0x7d8b97 });
+    });
+    this.heat = heat;
+    g.alpha = view.heatmap;
+  }
+
+  /** A mark on the tile of every collapse so far; those with food or water on the tile change shape and colour when asked. */
+  private drawFallen(view: View, seq: number) {
+    const g = this.fallenLayer.clear();
+    this.fallen = null;
+    if (!view.collapses) return;
+    g.alpha = view.collapses.alpha;
+    g.rect(-6000, -4000, 12000, 12000).fill({ color: 0x0b1117, alpha: 0.5 });
+    this.fallen = [];
+    const { size } = this.replay.bundle;
+    const count = new Map<number, number>();
+    const r = 9 / view.camera.zoom;
+    for (const { seq: at, tile, stocked } of this.replay.collapses) {
+      if (at > seq) continue;
+      const n = count.get(tile) ?? 0;
+      count.set(tile, n + 1);
+      const c = iso(tile % size, Math.floor(tile / size));
+      const [x, y] = [c.x + n * r * 1.5, c.y];
+      const marked = stocked && view.collapses.stocked > 0;
+      if (marked) g.poly([x, y - 1.35 * r, x + 1.35 * r, y, x, y + 1.35 * r, x - 1.35 * r, y]).fill(FALLEN.stocked).stroke({ width: r / 4, color: 0x0b1117 });
+      else g.circle(x, y, r).fill(FALLEN.empty).stroke({ width: r / 4, color: 0x0b1117 });
+      this.fallen.push([tile, marked ? 1 : 0]);
+    }
   }
 
   private drawRing(view: View, scale: number) {

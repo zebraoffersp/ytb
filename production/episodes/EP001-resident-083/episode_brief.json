@@ -2,7 +2,7 @@
  "episode_id": "EP001",
  "title": "Why Did This Islander Collapse on a Spring That Still Had Water?",
  "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
- "storyboard": "artifacts/evidence/VS2/story/storyboard.json",
+ "storyboard": "artifacts/evidence/PILOT-V2/story/storyboard.json",
  "central_question": {
   "text": "Vì sao 083 gục ngay trên một ô suối vẫn còn nước?",
   "classification": "QUESTION"
@@ -24,7 +24,14 @@
    ]
   },
   {
-   "text": "097 lấy cạn suối thứ năm ngay trong giờ 083 tới nơi.",
+   "text": "Suối cách 5 bước có 2 đơn vị; suối cách 9 bước có 14.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S03-1"
+   ]
+  },
+  {
+   "text": "Suối thứ năm bị lấy cạn ngay trong giờ 083 tới nơi.",
    "classification": "OBSERVED",
    "sentences": [
     "S05-1",
@@ -32,32 +39,31 @@
    ]
   },
   {
-   "text": "030 đưa cho 083 1 đơn vị nước, và 083 đi lại được.",
+   "text": "Cả run có 54 lần gục ở 51 cư dân.",
    "classification": "OBSERVED",
    "sentences": [
-    "S07-1",
-    "S08-2"
-   ]
-  },
-  {
-   "text": "086 đưa nước lần hai, nhưng máu của 083 vẫn bằng 0 tới cuối run.",
-   "classification": "OBSERVED",
-   "sentences": [
-    "S11-1",
-    "S12-2"
+    "S10-1"
    ]
   }
  ],
  "causal_chain": [
   {
-   "text": "083 đi tới suối gần nhất còn nước.",
+   "text": "083 đi tới suối gần nhất còn nước, không phải suối nhiều nước nhất.",
    "classification": "INFERRED",
    "sentences": [
-    "S03-1"
+    "S03-2"
    ]
   },
   {
-   "text": "Bốn suối đầu bị người khác lấy cạn, nên 083 đổi hướng.",
+   "text": "2 cư dân khác cũng đi tới suối đó, và một trong số họ lấy cạn trước.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S03-3",
+    "S03-4"
+   ]
+  },
+  {
+   "text": "Các suối tiếp theo cũng bị lấy cạn, nên 083 đổi hướng.",
    "classification": "INFERRED",
    "sentences": [
     "S04-1",
@@ -66,18 +72,19 @@
    ]
   },
   {
-   "text": "Khi máu về 0, 083 không thể đi hay thu thập.",
+   "text": "Khát cao làm mất máu; máu về 0 thì không đi và không thu thập được.",
    "classification": "INFERRED",
    "sentences": [
     "S06-1",
-    "S06-2"
+    "S06-2",
+    "S06-3"
    ]
   },
   {
-   "text": "Khát đã giảm nhưng đói đang là 100, nên nghỉ không hồi máu.",
+   "text": "Nghỉ chỉ hồi máu khi cả đói và khát đều thấp.",
    "classification": "INFERRED",
    "sentences": [
-    "S11-2"
+    "S09-2"
    ]
   }
  ],
@@ -85,28 +92,49 @@
   "text": "083 tới được ô suối còn nước, nhưng máu về 0 trước khi kịp lấy.",
   "classification": "OBSERVED",
   "sentences": [
-   "S10-1",
-   "S10-2"
+   "S08-1",
+   "S08-2"
   ]
  },
  "outcome": {
-  "text": "Cuối run, 083 vẫn nằm trên ô suối; cả đảo còn 5.613 đơn vị nước.",
+  "text": "Cuối run, 083 vẫn gục; các suối còn 5.613 đơn vị nước và 217 suối đầy.",
   "classification": "OBSERVED",
   "sentences": [
-   "S12-2",
-   "S12-3"
+   "S11-1",
+   "S11-2"
   ]
  },
- "entertainment_value": "Một nghịch lý nhìn thấy ngay: nằm trên nước mà không có nước. Người xem theo một nhân vật qua năm con suối, hai lần đứng dậy và một lần không.",
+ "entertainment_value": "Một nghịch lý nhìn thấy ngay: nằm trên nước mà không lấy được nước. Người xem theo một nhân vật qua năm con suối, thấy luật chọn suối trên bản đồ, rồi thấy chuyện này không chỉ xảy ra với 083.",
  "analytical_value": [
+  {
+   "kind": "analyses_decision",
+   "statement": {
+    "text": "Quyết định đầu tiên của 083 được mở ra bằng số: suối cách 5 bước có 2 đơn vị, suối cách 9 bước có 14; luật chỉ xét khoảng cách.",
+    "classification": "INFERRED",
+    "sentences": [
+     "S03-1",
+     "S03-2"
+    ]
+   }
+  },
   {
    "kind": "explains_mechanism",
    "statement": {
-    "text": "Cư dân đã gục không thể đi hay thu thập, và nghỉ chỉ hồi máu khi cả đói và khát đều thấp.",
+    "text": "Muốn uống phải thu thập trước, mà cư dân đã gục thì không thu thập được: đó là câu trả lời cho câu hỏi mở đầu.",
     "classification": "INFERRED",
     "sentences": [
-     "S06-2",
-     "S11-2"
+     "S08-3"
+    ]
+   }
+  },
+  {
+   "kind": "community_analysis",
+   "statement": {
+    "text": "083 không phải ngoại lệ: 18 trong 54 lần gục xảy ra khi ngay ô bên dưới có thức ăn hoặc nước.",
+    "classification": "OBSERVED",
+    "sentences": [
+     "S10-1",
+     "S10-2"
     ]
    }
   }
@@ -114,11 +142,11 @@
  "difference_from_previous": "Tập đầu tiên của series, chưa có tập nào để so.",
  "why_watch": "Để biết điều gì chặn 083 lấy chỗ nước ngay dưới mình.",
  "audience_takeaway": {
-  "text": "Có đủ nước trên đảo không có nghĩa là có nước quanh 083: 5.613 đơn vị trên cả đảo, 20 đơn vị trong vòng 10 bước.",
-  "classification": "OBSERVED",
+  "text": "Còn nhiều nước trên đảo không có nghĩa là một cư dân lấy được nước: cư dân đã gục thì không thể thu thập.",
+  "classification": "INFERRED",
   "sentences": [
-   "S12-3",
-   "S12-4"
+   "S08-3",
+   "S11-2"
   ]
  },
  "signature": {

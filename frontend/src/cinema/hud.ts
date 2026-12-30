@@ -3,6 +3,7 @@ import { Container, Graphics, Text } from "pixi.js";
 import { clothOf, shade } from "./art";
 import type { Replay } from "./replay";
 import type { View } from "./view";
+import { FALLEN, HEAT, heatStep } from "./world";
 
 const FONT = "Inter";
 const INK = 0xf3f6f8;
@@ -74,6 +75,13 @@ export class Hud extends Container {
   private readonly subtitleBack = new Graphics();
   private readonly subtitleTexts = [label(40, "600"), label(40, "600")];
   private readonly headline = new Container();
+  private readonly gauges = new Graphics();
+  private readonly panel = new Container();
+  private readonly panelArt = new Graphics();
+  private readonly panelTexts = [0, 1, 2].flatMap(() => [label(50, "700"), label(22, "500", SOFT)]);
+  private readonly legend = new Container();
+  private readonly legendArt = new Graphics();
+  private readonly legendTexts: Text[] = [];
   shownValues: Record<string, unknown> = {};
 
   constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number) {
@@ -116,7 +124,10 @@ export class Hud extends Container {
     this.stats.position.set(w - 490, h - 346);
     this.subtitleTexts.forEach((t) => t.anchor.set(0.5));
     this.subtitle.addChild(this.subtitleBack, ...this.subtitleTexts);
-    this.addChild(this.anchored, this.fixed, this.chart, this.abilities, this.stats, this.chip, this.subtitle, this.headline);
+    this.panel.addChild(this.panelArt, ...this.panelTexts);
+    this.legend.addChild(this.legendArt);
+    this.legend.position.set(40, 104);
+    this.addChild(this.anchored, this.gauges, this.fixed, this.legend, this.chart, this.panel, this.abilities, this.stats, this.chip, this.subtitle, this.headline);
   }
 
   private timeX = (tick: number) => 40 + ((this.w - 80) * tick) / this.replay.bundle.last_tick;
@@ -180,10 +191,12 @@ export class Hud extends Container {
       for (const id of new Set([hero.id, ...view.names])) {
         const p = feet(Number(id.slice(4)));
         const s = project(p.x, p.y - 44 * Math.min(2.1, Math.max(1, 1.05 / view.camera.zoom)));
-        const tag = this.tag(id, view.camera.zoom < 1 ? 22 : 26);
+        const tag = this.tag(id, 26); // one size: a tag is made once, so a size by zoom would depend on the frame drawn first
         tag.set(id.slice(4), clothOf(id));
         tag.position.set(s.x, s.y - 18);
       }
+    this.gauges.clear();
+    const gauges: Record<string, number> = {};
     for (const spring of view.springs) {
       if (!spring.label) continue;
       const c = tileCentre(spring.tile);
@@ -195,6 +208,16 @@ export class Hud extends Container {
       tag.set(labels[spring.tile], 0x46aeda);
       tag.alpha = spring.alpha;
       tag.position.set(s.x, s.y + (above ? -26 : 26));
+      if (spring.beside) {
+        const p = project(c.x, c.y);
+        tag.position.set(p.x + 52 * view.camera.zoom + tag.width / 2, p.y);
+      }
+      if (spring.gauge) {
+        const [stock, cap] = [replay.stock[spring.tile].at(seq), replay.bundle.cap[spring.tile]];
+        gauges[spring.tile] = (160 * stock) / cap;
+        const top = spring.beside ? tag.y + 28 : s.y + (above ? -68 : 54);
+        this.bar(this.gauges, tag.x - 80, top, 160, gauges[spring.tile], HEAT[heatStep(stock, cap)]);
+      }
     }
     this.drawChart(view, seq);
     this.chip.visible = !!view.chip;
@@ -205,6 +228,8 @@ export class Hud extends Container {
     this.abilities.visible = view.abilities > 0;
     this.abilities.alpha = view.abilities;
     this.drawStats(view, seq);
+    const panel = this.drawPanel(view, seq);
+    const legend = this.drawLegend(view);
     this.drawSubtitle(view);
     this.drawHeadline(view);
     this.shownValues = {
@@ -212,6 +237,7 @@ export class Hud extends Container {
       chip: view.chip && this.chip.text.text, subtitle: this.subtitle.visible ? this.subtitleTexts.filter((t) => t.visible).map((t) => t.text) : null,
       stats: this.stats.visible ? this.statTexts.map((t) => t.text) : null,
       disclosure: this.fixed.visible && this.disclosure.text.text,
+      ...(panel ? { panel } : {}), ...(legend ? { legend } : {}), ...(Object.keys(gauges).length ? { gauges } : {}),
     };
   }
 
@@ -314,6 +340,88 @@ export class Hud extends Container {
     write(this.statTexts[2], number(this.replay.total(5, seq, near)));
     write(this.statTexts[3], `within ${view.waterLeft.steps} steps of ${this.replay.bundle.npcs[view.hero].id.slice(4)}`);
     this.statTexts[2].alpha = this.statTexts[3].alpha = view.waterLeft.near;
+  }
+
+  private bar(g: Graphics, x: number, y: number, width: number, filled: number, color: number) {
+    g.roundRect(x - 3, y - 3, width + 6, 18, 7).fill({ color: PANEL, alpha: 0.9 }).roundRect(x, y, width, 12, 4).fill(0x33424f);
+    if (filled) g.roundRect(x, y, filled, 12, Math.min(4, filled / 2)).fill(color);
+  }
+
+  /** Two or three large values with their meaning. Returns the texts as shown. */
+  private drawPanel(view: View, seq: number): string[] | null {
+    this.panel.visible = !!view.panel;
+    if (!view.panel) return null;
+    const { spec, alpha, second } = view.panel;
+    const { replay } = this;
+    const { bundle } = replay;
+    const rows: { value: string; note: string; ink: number; share?: number; picked?: boolean }[] = [];
+    if (spec.kind === "compare")
+      spec.tiles!.forEach(([x, y], i) => {
+        const tile = y * bundle.size + x;
+        const steps = replay.steps(...replay.tileAt(view.hero, spec.tick!), tile);
+        const stock = replay.stock[tile].at(seq);
+        const picked = second && i === 0;
+        rows.push({ value: `${stock} of ${bundle.cap[tile]} units`, note: `${steps} steps away${picked ? " · the rule picks this one" : ""}`, ink: INK, share: stock / bundle.cap[tile], picked });
+      });
+    if (spec.kind === "collapses") {
+      const fallen = replay.collapses.filter((c) => c.seq <= seq);
+      rows.push({ value: number(fallen.length), note: "collapses so far", ink: FALLEN.empty }, { value: number(new Set(fallen.map((c) => c.npc)).size), note: "different residents", ink: INK });
+      if (second) rows.push({ value: number(fallen.filter((c) => c.stocked).length), note: "on a tile that held food or water", ink: FALLEN.stocked });
+    }
+    if (spec.kind === "springs") {
+      const springs = replay.stock.filter((_, tile) => bundle.terrain[tile] === 5);
+      const full = springs.filter((s, i) => s.at(seq) === bundle.cap[bundle.terrain.map((t, tile) => (t === 5 ? tile : -1)).filter((t) => t >= 0)[i]]).length;
+      rows.push({ value: number(replay.total(5, seq)), note: "units of water in the springs", ink: INK }, { value: `${full} of ${springs.length}`, note: "springs are full", ink: 0x86bdf5 });
+    }
+    const step = spec.kind === "compare" ? 118 : 88;
+    const height = 28 + rows.length * step;
+    const [left, top] = [this.w - 490, this.h - 84 - height];
+    this.panel.alpha = alpha;
+    const g = this.panelArt.clear().roundRect(left, top, 450, height, 16).fill({ color: PANEL, alpha: 0.9 });
+    this.panelTexts.forEach((t) => (t.visible = false));
+    rows.forEach((row, i) => {
+      const y = top + 16 + i * step;
+      const [value, note] = [this.panelTexts[2 * i], this.panelTexts[2 * i + 1]];
+      if (row.picked) g.roundRect(left + 10, y - 4, 430, step - 2, 12).stroke({ width: 3, color: 0xffd27a });
+      write(value, row.value);
+      value.style.fill = row.ink;
+      write(note, row.note);
+      value.position.set(left + 28, y);
+      note.position.set(left + 28, y + (row.share === undefined ? 58 : 78));
+      if (row.share !== undefined) this.bar(g, left + 28, y + 60, 394, 394 * row.share, 0x3f8fe6);
+      value.visible = note.visible = true;
+    });
+    return this.panelTexts.filter((t) => t.visible).map((t) => t.text);
+  }
+
+  private drawLegend(view: View): string[] | null {
+    this.legend.visible = !!view.heatmap || !!view.collapses;
+    if (!this.legend.visible) return null;
+    const spring = this.replay.bundle.cap[this.replay.bundle.terrain.indexOf(5)];
+    const texts = view.heatmap
+      ? ["Water per spring", "empty", ...[1, 2, 3, 4].map((n) => `${Math.floor(((n - 1) * spring) / 4) + 1}–${Math.floor((n * spring) / 4)} units`)]
+      : ["Where residents collapsed", "no food or water on the tile", "food or water on the tile"].slice(0, view.collapses!.stocked > 0 ? 3 : 1);
+    const g = this.legendArt.clear().roundRect(0, 0, 330, 58 + (texts.length - 1) * 34, 16).fill({ color: PANEL, alpha: 0.86 });
+    while (this.legendTexts.length < texts.length) {
+      const t = label(20, "500", INK);
+      this.legendTexts.push(t);
+      this.legend.addChild(t);
+    }
+    this.legendTexts.forEach((t, i) => {
+      t.visible = i < texts.length;
+      if (!t.visible) return;
+      write(t, texts[i]);
+      t.position.set(i ? 62 : 20, i ? 16 + i * 34 : 14);
+      if (!i) return;
+      const y = 29 + i * 34;
+      if (view.heatmap) {
+        g.poly([22, y, 36, y - 9, 50, y, 36, y + 9]).fill(HEAT[i - 1]);
+        if (i === 1) g.poly([22, y, 36, y - 9, 50, y, 36, y + 9]).stroke({ width: 2, color: 0x7d8b97 });
+      } else if (i === 1) g.circle(36, y, 9).fill(FALLEN.empty);
+      else g.poly([36, y - 12, 48, y, 36, y + 12, 24, y]).fill(FALLEN.stocked);
+    });
+    this.legend.alpha = view.heatmap ?? view.collapses!.alpha;
+    return texts;
   }
 
   private drawSubtitle(view: View) {

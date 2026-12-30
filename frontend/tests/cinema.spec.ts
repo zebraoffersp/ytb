@@ -25,10 +25,11 @@ function synthetic() {
 
 const probe = (page: Page) => page.evaluate(() => (window as any).viewer.probe());
 
-async function open(page: Page) {
+async function open(page: Page, added: object = {}) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const { bundle, cut } = synthetic();
+  Object.assign(cut.scenes[0], added);
   await page.route("**/replay-data/replay.json", (r) => r.fulfill({ json: bundle }));
   await page.route("**/replay-data/cut.json", (r) => r.fulfill({ json: cut }));
   await page.goto("/replay.html");
@@ -97,6 +98,22 @@ test("the episode plays inside the viewer", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "Watch episode" }).click();
   await expect.poll(async () => (await probe(page)).hud.subtitle).toEqual(["Synthetic"]);
+});
+
+test("added layers show stored values", async ({ page }) => {
+  const errors = await open(page, {
+    time: [[0, 11.5], [4, 12]], heatmap: { from: 0, to: 9 }, trail: 2, focus: { from: 0, to: 9 }, collapses: { from: 0, to: 9, stocked_from: 0 },
+    panel: { kind: "collapses", from: 0, to: 9, second_from: 0 }, springs: [{ tile: [3, 3], label: "Spring", from: 0, to: 9, gauge: true }],
+  });
+  await page.getByRole("button", { name: "Watch episode" }).click();
+  await expect.poll(async () => (await probe(page)).fallen).toEqual([[27, 1]]);
+  const now = await probe(page);
+  expect(now.heat).toBe("1"); // 2 of 20 units
+  expect(now.trail).toEqual([27]);
+  expect(now.focus[0]).toBeCloseTo(now.hero_on_screen[0], 3);
+  expect(now.hud.gauges).toEqual({ 27: 16 });
+  expect(now.hud.panel).toEqual(["1", "collapses so far", "1", "different residents", "1", "on a tile that held food or water"]);
+  expect(errors).toEqual([]);
 });
 
 test("missing replay data is reported", async ({ page }) => {

@@ -28,7 +28,7 @@
   {
    "name": "Narration text",
    "kind": "text",
-   "origin": "VS2 script, templates of this project",
+   "origin": "Pilot V2 script, templates of this project (backend/story/resident_083_v2.py)",
    "license": "Project's own work",
    "license_source": "artifacts/evidence/VS3/asset_licenses.json",
    "commercial_use": "yes"

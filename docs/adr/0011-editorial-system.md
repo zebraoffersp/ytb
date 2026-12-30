@@ -1,5 +1,5 @@
 # ADR 0011: editorial system V1
-Status: ordered by the user on 2026-12-30; the full text awaits review.
+Status: technical part and scope approved by the user on 2026-12-30. The full text was sent with the Pilot V2 report.
 
 ## Context
 The project can make a video from a verified run. That alone does not make an episode worth watching, and a series of near-identical episodes would be poor work and a policy risk.
@@ -22,6 +22,12 @@ The user gave editorial rules and a task for a registry, an originality check, a
 
 ## Not built here
 Heatmap, relationship graph, before/after view, analysis view, kinetic typography, action sounds, planned silence, music. They wait for an approved script (skills/evidence-visualization, skills/sound-design).
+
+## Addition of 2026-12-30: Pilot V2
+The user chose the proposed direction and ordered seven kinds of pictures. Built: spring heatmap, walked route, stock gauge, spotlight, collapse map, value panel, and the comparison of two springs.
+They exist only in cuts that ask for them, report through `Stage.probe`, and are compared with the database in `verify.py`. The first pilot keeps its script, staging, pictures and evidence.
+Six new proofs in `story/proof.py` support the new sentences. The originality thresholds are unchanged; three new proof names were given to existing or new event labels.
+Still not built: relationship graph, before/after view, kinetic typography, action sounds, planned silence, music.
 
 ## Compatibility impact
 None on engine, database, golden hashes, VS1, VS2 or VS3 evidence. `story.narrative` gains `--script`. tools/check_package.py expects 15 documents and 24 skills. No new dependency.

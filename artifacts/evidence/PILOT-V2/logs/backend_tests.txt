@@ -1,0 +1,15 @@
+test_migrations.py: 8 passed in 0.14s
+test_editorial.py: 19 passed in 0.40s
+test_smoke.py: 7 passed, 1 warning in 0.63s
+test_actions.py: 36 passed in 0.27s
+test_config.py: 33 passed in 0.02s
+test_story.py: 13 passed in 1.83s
+test_contracts.py: 5 passed in 0.20s
+test_policy.py: 14 passed in 0.11s
+test_economy.py: 36 passed in 0.24s
+test_social.py: 13 passed in 0.22s
+test_world.py: 12 passed in 0.18s
+test_cinema.py: 20 passed in 11.55s
+test_narrative.py: 17 passed in 16.19s
+test_persistence.py: 36 passed in 28.96s
+test_simulation.py: 94 passed in 113.33s (0:01:53)

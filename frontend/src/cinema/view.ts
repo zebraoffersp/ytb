@@ -1,6 +1,6 @@
 /** One moment to draw. The cut and the interactive viewer both produce this, so both use the same drawing code. */
 import { iso } from "./art";
-import { clamp01, sceneAt, shown, simTime, smooth, speed, type ChartSpec, type Cut, type Scene, type Target } from "./cut";
+import { clamp01, sceneAt, shown, simTime, smooth, speed, type ChartSpec, type Cut, type PanelSpec, type Scene, type Target } from "./cut";
 import type { Replay } from "./replay";
 
 export type View = {
@@ -9,7 +9,7 @@ export type View = {
   camera: { x: number; y: number; zoom: number };
   hero: number;
   names: string[];
-  springs: { tile: number; label: string; alpha: number }[];
+  springs: { tile: number; label: string; alpha: number; gauge?: boolean; beside?: boolean }[];
   goal: boolean;
   gift: number | null;
   chart: { spec: ChartSpec; alpha: number } | null;
@@ -21,7 +21,14 @@ export type View = {
   speed: number;
   fade: number;
   headline: string | null; // thumbnail only
+  heatmap?: number;
+  trail?: number;
+  focus?: number;
+  collapses?: { alpha: number; stocked: number };
+  panel?: { spec: PanelSpec; alpha: number; second: boolean };
 };
+
+const inside = (span: { from: number; to: number }, seconds: number) => seconds >= span.from && seconds < span.to;
 
 const CAMERA_WINDOW = 0.7; // seconds; hides the stop at every hour when following a resident
 
@@ -66,7 +73,7 @@ export function viewAt(replay: Replay, cut: Cut, seconds: number): View {
     names: scene.names,
     springs: scene.springs
       .filter((s) => seconds >= s.from && seconds < s.to)
-      .map((s) => ({ tile: s.tile[1] * replay.bundle.size + s.tile[0], label: s.label, alpha: clamp01((seconds - s.from) / 0.25 + 0.05) })),
+      .map((s) => ({ tile: s.tile[1] * replay.bundle.size + s.tile[0], label: s.label, alpha: clamp01((seconds - s.from) / 0.25 + 0.05), gauge: s.gauge, beside: s.beside })),
     goal: scene.goal,
     gift: scene.gift,
     chart: scene.chart && seconds >= scene.chart.from ? { spec: scene.chart, alpha: clamp01((seconds - scene.chart.from) / 0.3) } : null,
@@ -78,6 +85,11 @@ export function viewAt(replay: Replay, cut: Cut, seconds: number): View {
     speed: speed(scene, seconds),
     fade: scene.fade_out ? clamp01((seconds - (scene.end - scene.fade_out)) / scene.fade_out) : 0,
     headline: null,
+    heatmap: scene.heatmap && inside(scene.heatmap, seconds) ? shown(scene.heatmap, seconds, 0.6) : undefined,
+    trail: scene.trail,
+    focus: scene.focus && inside(scene.focus, seconds) ? shown(scene.focus, seconds, 0.6) : undefined,
+    collapses: scene.collapses && inside(scene.collapses, seconds) ? { alpha: shown(scene.collapses, seconds), stocked: clamp01((seconds - scene.collapses.stocked_from) / 0.4) } : undefined,
+    panel: scene.panel && inside(scene.panel, seconds) ? { spec: scene.panel, alpha: shown(scene.panel, seconds, 0.3), second: seconds >= (scene.panel.second_from ?? Infinity) } : undefined,
   };
 }
 

@@ -101,7 +101,7 @@ def spoken_words(text: str) -> int:
 
 def build_scene(run: Run, number: int, scene: dict) -> dict:
     sentences = [build_sentence(run, f"S{number:02d}-{i}", s) for i, s in enumerate(scene["sentences"], start=1)]
-    en, vi, checks = scene["screen"]
+    en, vi, checks, *kind = scene["screen"]  # a fourth item replaces the class OBSERVED
     screen = prove(run, checks)
     focus = run.view(scene["focus"])
     seqs = sorted({e["event_seq"] for s in sentences for e in s["evidence"]} | set(screen.evidence))
@@ -122,7 +122,7 @@ def build_scene(run: Run, number: int, scene: dict) -> dict:
         "location": {"focus_event": where, "terrain_resource": run.resources.get(where[1] * run.size + where[0])},
         "event_seq": {"focus": scene["focus"], "cited": seqs},
         "narration": sentences,
-        "on_screen_text": {"en": render(en, screen.slots, "en", True), "vi": render(vi, screen.slots, "vi", True), "classification": OBSERVED,
+        "on_screen_text": {"en": render(en, screen.slots, "en", True), "vi": render(vi, screen.slots, "vi", True), "classification": kind[0] if kind else OBSERVED,
                            "evidence_seq": sorted(screen.evidence)},
         "visual_direction": scene["visual"],
         "camera_direction": scene["camera"],
@@ -236,7 +236,7 @@ Hình ảnh, góc máy, ánh sáng và ngoại hình là dàn dựng, nên luôn
 - **Sự kiện chính:** event_seq {s["event_seq"]["focus"]}
 - **Hình ảnh (DRAMATIZED):** {s["visual_direction"]}
 - **Máy quay (DRAMATIZED):** {s["camera_direction"]}
-{"".join(f"- **{n} (DRAMATIZED):** {s[k]}" + chr(10) for n, k in (("Góc nhìn", "view"), ("Âm thanh", "sound")) if k in s)}- **Chữ trên hình (OBSERVED):** {s["on_screen_text"]["en"]} / {s["on_screen_text"]["vi"]}
+{"".join(f"- **{n} (DRAMATIZED):** {s[k]}" + chr(10) for n, k in (("Góc nhìn", "view"), ("Âm thanh", "sound")) if k in s)}- **Chữ trên hình ({s["on_screen_text"]["classification"]}):** {s["on_screen_text"]["en"]} / {s["on_screen_text"]["vi"]}
 
 {_table(["Câu", "Narration", "Bản dịch", "Phân loại", "event_seq"], rows)}
 """

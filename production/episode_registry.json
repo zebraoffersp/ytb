@@ -26,6 +26,7 @@
     "introduction",
     "move",
     "rule_nearest",
+    "competition",
     "resource_emptied",
     "goal_lost",
     "resource_emptied",
@@ -37,44 +38,62 @@
     "resource_emptied",
     "collapse",
     "rule_down",
-    "resource_emptied",
     "gift",
-    "drink",
     "recovery",
-    "move",
-    "gather",
     "collapse",
-    "drink",
     "recovery",
     "move",
     "collapse",
+    "rule_down",
     "resource_emptied",
-    "long_state",
     "gift",
     "drink",
     "rule_no_healing",
+    "whole_run",
     "end",
     "long_state",
-    "whole_island",
-    "surroundings"
+    "whole_island"
    ],
    "editorial_contribution": [
     {
-     "kind": "explains_mechanism",
+     "kind": "analyses_decision",
      "statement": {
-      "text": "Cư dân đã gục không thể đi hay thu thập, và nghỉ chỉ hồi máu khi cả đói và khát đều thấp.",
+      "text": "Quyết định đầu tiên của 083 được mở ra bằng số: suối cách 5 bước có 2 đơn vị, suối cách 9 bước có 14; luật chỉ xét khoảng cách.",
       "classification": "INFERRED",
       "sentences": [
-       "S06-2",
-       "S11-2"
+       "S03-1",
+       "S03-2"
+      ],
+      "figures": []
+     }
+    },
+    {
+     "kind": "explains_mechanism",
+     "statement": {
+      "text": "Muốn uống phải thu thập trước, mà cư dân đã gục thì không thu thập được: đó là câu trả lời cho câu hỏi mở đầu.",
+      "classification": "INFERRED",
+      "sentences": [
+       "S08-3"
+      ],
+      "figures": []
+     }
+    },
+    {
+     "kind": "community_analysis",
+     "statement": {
+      "text": "083 không phải ngoại lệ: 18 trong 54 lần gục xảy ra khi ngay ô bên dưới có thức ăn hoặc nước.",
+      "classification": "OBSERVED",
+      "sentences": [
+       "S10-1",
+       "S10-2"
       ],
       "figures": []
      }
     }
    ],
-   "storyboard": "artifacts/evidence/VS2/story/storyboard.json",
-   "script_fingerprint": "4db048dd27058bbc239da511e520c7548c998b126746e5ea452de7f8d299455a",
-   "story_signature": "141e57d153ad1cb7dc875a9e1d38330816ddd2be2b0262d49a953808aab08d03",
+   "storyboard": "artifacts/evidence/PILOT-V2/story/storyboard.json",
+   "script_fingerprint": "5fd61d9943c9d1ba288c4893e59477f82637f0a74ccadb7e561e294fd2305cba",
+   "story_signature": "750f468e35dcca909ff337d2934b93c26809048eac8e1044e86e811a5824955e",
    "video_fingerprint": null,
    "assets": "production/episodes/EP001-resident-083/assets.json"
   }

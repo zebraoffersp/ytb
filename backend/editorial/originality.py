@@ -13,7 +13,7 @@ PASS, REVIEW, REJECTED = "ORIGINALITY_PASS", "REVIEW_REQUIRED", "EPISODE_REJECTE
 REJECT_AT, REVIEW_AT = 0.8, 0.35
 NUMBER = re.compile(rf"\b(\d[\d.,]*|({'|'.join(UNITS + TENS[2:] + ORDINALS[1:])}|hundred|thousand)(-\w+)?)\b", re.I)
 BEATS = {"collapse": "collapse", "heals": "recovery", "takes_last": "resource_emptied", "redirected": "goal_lost", "nearest": "rule_nearest", "nearest_not_fullest": "rule_nearest",
-         "cannot_walk_or_gather": "rule_down", "rest_blocked_by": "rule_no_healing", "steady": "long_state", "island": "whole_island", "near": "surroundings", "figure": "whole_run", "population": "introduction", "run_ends": "end"}  # fmt: skip
+         "cannot_walk_or_gather": "rule_down", "rest_blocked_by": "rule_no_healing", "steady": "long_state", "island": "whole_island", "near": "surroundings", "figure": "whole_run", "collapse_count": "whole_run", "full_tiles": "whole_island", "heading_there": "competition", "population": "introduction", "run_ends": "end"}  # fmt: skip
 
 
 def script(storyboard: dict) -> str:

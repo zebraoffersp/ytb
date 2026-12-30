@@ -28,10 +28,12 @@ class Truth:
     def __init__(self, database: Path, run_id: str, seqs: set[int]):
         self.states, self.tick_of, self.committed = {}, {}, {}
         self.needs, self.actions = {}, {}  # tick -> event numbers
+        self.collapses = []  # (event, resident, tile, food or water on that tile) each time a health reached zero
         with RunStore(database) as store:
             initial = json.loads(next(store.checkpoints(run_id))["state_json"])
             projection = Projection(initial)
             self.size, self.terrain = initial["width"], [t["terrain"] for t in initial["tiles"]]
+            self.caps, self._distances = [t["cap"] for t in initial["tiles"]], {}
             self.states[0] = self.committed[0] = self._copy(projection)
             for row in store.events(run_id):
                 core = event_core(row)
@@ -41,6 +43,11 @@ class Truth:
                     self.states[seq], self.tick_of[seq] = self._copy(projection), core["tick"]
                 if core["kind"] == "metabolism_changed":
                     self.needs[core["tick"]] = seq
+                    for change in core["payload"]["changes"]:
+                        if change["after"]["health"] == 0 != change["before"]["health"]:
+                            fallen = projection.people[change["npc_id"]]
+                            ground = projection.state["tiles"][fallen["y"] * self.size + fallen["x"]]
+                            self.collapses.append((seq, fallen["id"], fallen["y"] * self.size + fallen["x"], ground["terrain"] in ("fertile", "spring") and ground["stock"] > 0))
                 elif core["kind"] in ("action_completed", "action_rejected"):
                     self.actions.setdefault(core["tick"], []).append(seq)
                 elif core["kind"] == "tick_state":
@@ -59,6 +66,12 @@ class Truth:
             return self.committed[tick - 1]["seq"]
         done = [s for i, s in enumerate(self.actions[tick]) if tick - 1 + action_phase(i, len(self.actions[tick])) <= time]
         return self.committed[tick]["seq"] if len(done) == len(self.actions[tick]) else done[-1] if done else self.needs[tick]
+
+    def steps(self, start: tuple[int, int], tile: int) -> int:
+        """Fewest walking steps from a place to a tile."""
+        if (start, tile) not in self._distances:
+            self._distances[start, tile] = next(n for n in range(2 * self.size) if tile in _near(self.terrain, self.size, *start, n))
+        return self._distances[start, tile]
 
     @staticmethod
     def _copy(projection: Projection) -> dict:
@@ -144,6 +157,58 @@ def check_frame(truth: Truth, cut: dict, storyboard: dict, frame: dict, places: 
         expect("water left", [hud["stats"][0], hud["stats"][2]], totals)
     else:
         expect("water left", hud["stats"], None)
+    return found + check_layers(truth, scene, frame, seconds, time, hero, stock)
+
+
+def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: float, hero: int, stock: list[int]) -> list[str]:
+    """Heatmap, walked route, spotlight, collapse map, gauges and value panel; each must be there exactly when the cut asks for it."""
+    found, hud, seq = [], frame["hud"], frame["hud"]["seq"]
+
+    def on(item: dict | None) -> bool:
+        return bool(item) and item["from"] <= seconds < item["to"]
+
+    def expect(name: str, shown, value) -> None:
+        if shown != value:
+            found.append(f"frame {frame['frame']}: {name} shows {shown!r}, stored {value!r}")
+
+    springs = [i for i, t in enumerate(truth.terrain) if t == "spring"]
+    cap = truth.caps
+    expect("heatmap", frame.get("heat"), "".join(str(-(-4 * stock[i] // cap[i])) for i in springs) if on(scene.get("heatmap")) else None)
+    route = None
+    if "trail" in scene:
+        places = [truth.committed[t]["people"][hero][:2] for t in range(scene["trail"], int(time) + 1)]
+        route = [y * truth.size + x for i, (x, y) in enumerate(places) if not i or places[i - 1] != (x, y)]
+    expect("walked route", frame.get("trail"), route)
+    if (frame.get("focus") is not None) != on(scene.get("focus")):
+        found.append(f"frame {frame['frame']}: the spotlight is missing or not in the cut")
+    elif frame.get("focus") and abs(frame["focus"][0] - frame["hero_on_screen"][0]) + abs(frame["focus"][1] - frame["hero_on_screen"][1]) > 15 * frame["zoom"]:
+        found.append(f"frame {frame['frame']}: the spotlight is not on the resident")
+    fallen, layer = [c for c in truth.collapses if c[0] <= seq], scene.get("collapses")
+    marked = bool(layer) and seconds > layer["stocked_from"]
+    expect("collapse map", frame.get("fallen"), [[c[2], int(c[3] and marked)] for c in fallen] if on(layer) else None)
+    gauges = {str(s["tile"][1] * truth.size + s["tile"][0]) for s in scene["springs"] if s.get("gauge") and s["from"] <= seconds < s["to"]}
+    expect("gauges", hud.get("gauges"), {t: 160 * stock[int(t)] / cap[int(t)] for t in gauges} or None)
+    panel, texts = scene.get("panel"), None
+    if on(panel):
+        second = "second_from" in panel and seconds >= panel["second_from"]
+        if panel["kind"] == "compare":
+            home, texts = truth.committed[panel["tick"]]["people"][hero][:2], []
+            for i, (x, y) in enumerate(panel["tiles"]):
+                tile = y * truth.size + x
+                texts += [f"{stock[tile]} of {cap[tile]} units", f"{truth.steps(home, tile)} steps away" + (" · the rule picks this one" if second and not i else "")]
+        elif panel["kind"] == "collapses":
+            texts = [str(len(fallen)), "collapses so far", str(len({c[1] for c in fallen})), "different residents"]
+            texts += [str(sum(c[3] for c in fallen)), "on a tile that held food or water"] if second else []
+        else:
+            texts = [f"{sum(stock[i] for i in springs):,}", "units of water in the springs", f"{sum(stock[i] == cap[i] for i in springs)} of {len(springs)}", "springs are full"]
+    expect("value panel", hud.get("panel"), texts)
+    legend = None
+    if on(scene.get("heatmap")):
+        limit = cap[springs[0]]
+        legend = ["Water per spring", "empty", *(f"{(n - 1) * limit // 4 + 1}–{n * limit // 4} units" for n in (1, 2, 3, 4))]
+    elif on(layer):
+        legend = ["Where residents collapsed", *(["no food or water on the tile", "food or water on the tile"] if marked else [])]
+    expect("legend", hud.get("legend"), legend)
     return found
 
 

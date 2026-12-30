@@ -73,6 +73,8 @@ export class Replay {
   readonly inventory: History<number[]>[];
   readonly stock: History<number>[];
   readonly shelters: [number, number, number][] = [];
+  /** Every time the health of a resident reached zero; `stocked`: food or water lay on the tile right after that event. */
+  readonly collapses: { seq: number; npc: number; tile: number; stocked: boolean }[] = [];
   private readonly positions: [number, number][][];
   private readonly byNpc: Action[][] = [];
   private readonly times = new Map<number, number>();
@@ -88,8 +90,15 @@ export class Replay {
 
   private reduce(tick: Tick) {
     for (const [seq, tile, after] of tick.regen) this.stock[tile].add(seq, after);
-    tick.needs.values.forEach((value, npc) => value && this.needs[npc].add(tick.needs.seq, value));
     const places = [...this.positions[this.positions.length - 1]];
+    tick.needs.values.forEach((value, npc) => {
+      if (!value) return;
+      if (value[0] === 0 && this.needs[npc].last[0] > 0) {
+        const tile = places[npc][1] * this.bundle.size + places[npc][0];
+        this.collapses.push({ seq: tick.needs.seq, npc, tile, stocked: [4, 5].includes(this.bundle.terrain[tile]) && this.stock[tile].last > 0 });
+      }
+      this.needs[npc].add(tick.needs.seq, value);
+    });
     const acts: Action[] = [];
     tick.actions.forEach((action, i) => {
       acts[action.npc] = action;
@@ -196,6 +205,12 @@ export class Replay {
       layer = next;
     }
     return reached;
+  }
+
+  /** Fewest walking steps between two tiles. */
+  steps(x: number, y: number, tile: number): number {
+    for (let n = 0; n < 2 * this.bundle.size; n++) if (this.within(x, y, n).has(tile)) return n;
+    return NaN;
   }
 
   day(time: number): number {

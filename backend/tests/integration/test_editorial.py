@@ -56,8 +56,8 @@ def test_schemas_and_records_agree():
         MODELS[name].model_validate(value)
 
 
-@pytest.mark.parametrize("folder", ["", "proposal_v2/"])
-def test_the_pilot_and_the_proposal_have_proof_for_every_statement(folder):
+@pytest.mark.parametrize("folder", ["", "baseline_v1/", "proposal_v2/"])
+def test_every_version_of_the_pilot_has_proof_for_every_statement(folder):
     text = load(f"{folder}episode_brief.json")
     assert problems(text, json.loads((ROOT / text["storyboard"]).read_text(encoding="utf-8"))) == []
 
@@ -119,9 +119,9 @@ def test_a_story_with_other_names_and_seed_is_rejected(brief, board):
 
 def test_a_similar_story_needs_a_person_and_a_new_one_passes(brief, board):
     first = registered(brief, board)
-    proposal = load("proposal_v2/episode_brief.json") | {"episode_id": "EP002"}
-    text = json.loads((ROOT / proposal["storyboard"]).read_text(encoding="utf-8"))
-    assert originality.judge(Brief.model_validate(proposal), text, [(first, board)])["status"] == "REVIEW_REQUIRED"
+    baseline = load("baseline_v1/episode_brief.json")
+    old = json.loads((ROOT / baseline["storyboard"]).read_text(encoding="utf-8"))
+    assert originality.judge(Brief.model_validate(brief | {"episode_id": "EP002"}), board, [(registered(baseline, old), old)])["status"] == "REVIEW_REQUIRED"
     assert originality.judge(Brief.model_validate(brief), board, [])["status"] == "REVIEW_REQUIRED"  # nothing to compare with is not a pass
     new = copy.deepcopy(board)
     new["scenes"] = new["scenes"][:1]
@@ -199,7 +199,8 @@ def finished(tmp_path, brief, series):
     """An invented episode in which everything is recorded, approved and licensed. Test data only."""
     folder, made = tmp_path / "EP001", tmp_path / "made"
     shutil.copytree(EPISODE, folder)
-    shutil.copytree(ROOT / "artifacts/evidence/VS3/episode-01", made)
+    shutil.copytree(ROOT / "artifacts/evidence/PILOT-V2/production", made)
+    shutil.copyfile(ROOT / "artifacts/evidence/PILOT-V2/pilot_v2_thumbnail.png", made / "thumbnail.png")
     video = "a" * 64
 
     def save(path, value):

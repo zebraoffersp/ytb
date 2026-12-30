@@ -13,7 +13,10 @@ Read skills/cinematic-replay and skills/visual-identity; their rules apply. Use 
 | Character View | one resident, bars, tracking | built |
 | Evidence View | spring labels with stock, path to the goal, event chip | built |
 | Timeline, need charts | change over days | built |
-| Analysis View, resource heatmap | where stock is and is not | **not built** |
+| Spring heatmap (`heatmap`) | where water is and is not | built |
+| Walked route (`trail`), spotlight (`focus`), stock gauge (`gauge`) | who, where from, how much is left | built |
+| Collapse map (`collapses`) | where it happened to everyone | built |
+| Value panel (`panel`) | two springs compared, or two or three totals | built |
 | Relationship graph | gifts, trades, trust over time | **not built** |
 | Before/after | two moments of one run, or two runs, clearly named | **not built** |
 | Kinetic typography, stressed words in subtitles | one number or word that matters | **not built** |

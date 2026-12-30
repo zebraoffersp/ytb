@@ -122,13 +122,13 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
     blocked = {"result": BLOCKED, "problems": noises, "problem_count": len(noises)}
     checks = {
         "1_picture_matches_data": _result(drawn + shown, f"{len(states)} ticks x {len(bundle['npcs'])} residents and all resource tiles; {len(frames)} frames of HUD, labels and camera subject, compared with the database"),
-        "2_narration_matches_evidence": _result(narration + scenes, "All sentences equal the approved VS2 text; cited events are on screen before the sentence ends or belong to another scene"),
+        "2_narration_matches_evidence": _result(narration + scenes, "All sentences equal the text of the storyboard; cited events are on screen before the sentence ends or belong to another scene"),
         "3_nothing_invented": _result([p for p in shown if "event" in p or "text" in p] + narration, "Shown text comes only from the storyboard or from replay values; events are shown in stored order"),
         "4_audio_clean": _result(noises + overlaps, "Peaks, clipping, drop-outs, overlaps, level of every sentence, and ambience under speech. Measured only: how it sounds awaits a human listener") if voice else blocked | {"note": "No narration was recorded. The generated ambience track passes its own checks." if not noises else "Ambience has faults"},
         "5_subtitles_match_audio": _result(subtitles, "Cues follow the measured sentences") if voice else {"result": FAIL if subtitles else BLOCKED, "problems": subtitles, "problem_count": len(subtitles), "note": "There is no speech to compare with. Text, order, reading speed and planned times are correct."},
         "6_no_broken_frames": _result(pictures, "Format, frame count, black, frozen, repeated and empty frames; the last 0.7 s fade out on purpose"),
         "7_consistent_look": _result([p for p in drawn if "drawn" in p], "One figure per resident ID and one drawing rule per tile for the whole run; looks are also covered by unit tests"),
-        "8_simulation_disclosed": _result([f"frame {f['frame']}: no notice" for f in frames if f["hud"]["disclosure"] != "COMPUTER SIMULATION"], "The notice is visible in every frame; the narration says 'simulated island' and 'the simulation ends'"),
+        "8_simulation_disclosed": _result([f"frame {f['frame']}: no notice" for f in frames if f["hud"]["disclosure"] != "COMPUTER SIMULATION"], "The notice is visible in every frame; the narration says 'simulated island'"),
         "9_can_be_rendered_again": _result([f"frame {a['frame']} differs" for a, b in zip(frames, again) if a["png_sha256"] != b["png_sha256"]] + ([] if len(again) == len(frames) else ["another number of frames"]), "A second full render gave the same picture hashes") if again else {"result": BLOCKED, "note": "No second render was made", "problems": [], "problem_count": 0},
     }  # fmt: skip
     results = {c["result"] for c in checks.values()}

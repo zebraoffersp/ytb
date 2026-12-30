@@ -8,7 +8,7 @@ import pytest
 
 from app.persistence.store import RunStore
 from app.services.simulation import IntegrityError, Session
-from cinema import bundle as bundling, compose, cut as cutting, gate, shots_083, verify, voice
+from cinema import bundle as bundling, compose, cut as cutting, gate, shots_083, shots_083_v2, verify, voice
 from story.proof import ProofError
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -140,6 +140,69 @@ def test_displayed_frame_is_compared_with_the_database(stored, truth):
     assert verify.check_frames(truth, cut, board, [good | {"hero": [x + 2, y, 0]}])
     assert verify.check_frames(truth, cut, board, [good | {"time": time - 0.1}])
     assert verify.check_frames(truth, cut, board, [])
+
+
+def test_added_layers_are_compared_with_the_database(stored, truth):
+    """Pilot V2: every layer must show stored values, and must be there exactly when the cut asks for it."""
+    tick, hero = 102, 5
+    seq, state = truth.committed[tick]["seq"], truth.committed[tick]
+    springs = [i for i, t in enumerate(truth.terrain) if t == "spring"]
+    tile, stock = springs[0], state["stock"]
+    assert truth.caps[tile] == 10
+    place = (springs[0] % 64, springs[0] // 64)
+    route = []
+    for t in range(90, tick + 1):
+        x, y = truth.committed[t]["people"][hero][:2]
+        route += [y * 64 + x] if not route or route[-1] != y * 64 + x else []
+    truth.collapses[:] = [(1, "npc-001", 70, True), (2, "npc-001", 71, False), (3, "npc-002", 72, True), (seq + 1, "npc-003", 73, True)]
+    span = {"from": 0, "to": 9}
+    scene = {"springs": [{"tile": list(place), "label": "Spring", "gauge": True} | span], "heatmap": span, "trail": 90, "focus": span,
+             "collapses": span | {"stocked_from": 0.5}, "panel": span | {"kind": "collapses", "second_from": 0.5}}  # fmt: skip
+    good = {"frame": 30, "zoom": 2, "hero_on_screen": [500, 400], "focus": [500, 372], "trail": route, "fallen": [[70, 1], [71, 0], [72, 1]],
+            "heat": "".join("0" if not stock[i] else str(1 + (4 * stock[i] - 1) // truth.caps[i]) for i in springs),
+            "hud": {"seq": seq, "gauges": {str(tile): 160 * stock[tile] / truth.caps[tile]}, "panel": ["3", "collapses so far", "2", "different residents", "2", "on a tile that held food or water"],
+                    "legend": ["Water per spring", "empty", "1–2 units", "3–5 units", "6–7 units", "8–10 units"]}}  # fmt: skip
+
+    def found(frame, scene=scene, seconds=1.0):
+        return verify.check_layers(truth, scene, frame, seconds, tick, hero, stock)
+
+    assert found(good) == []
+    wrong = {"heat": good["heat"][:-1] + "9", "trail": [*route, 1], "focus": [560, 372], "fallen": [[70, 1], [71, 1], [72, 1]]}
+    for key, value in wrong.items():
+        assert found(good | {key: value}), key
+        assert found({k: v for k, v in good.items() if k != key}), f"{key} missing"
+    for key, value in {"gauges": {str(tile): 1.0}, "panel": ["4", *good["hud"]["panel"][1:]], "legend": ["Water per spring"]}.items():
+        assert found(good | {"hud": good["hud"] | {key: value}}), key
+    assert len(found(good, {"springs": []})) == 7  # nothing was asked for, so all seven are too much
+    assert found(good, seconds=0.2)  # the tile colours came too early
+    full = f"{sum(stock[i] == truth.caps[i] for i in springs)} of {len(springs)}"
+    for panel, texts in (
+        ({"kind": "springs"}, [f"{sum(stock[i] for i in springs):,}", "units of water in the springs", full, "springs are full"]),
+        ({"kind": "compare", "tick": 100, "tiles": [list(place)], "second_from": 0}, [f"{stock[tile]} of {truth.caps[tile]} units", f"{_walk(truth, truth.committed[100]['people'][hero][:2], tile)} steps away · the rule picks this one"]),
+    ):
+        frame = {"frame": 30, "hud": {"seq": seq, "panel": texts}}
+        assert found(frame, {"springs": [], "panel": span | panel}) == []
+        assert found(frame | {"hud": {"seq": seq, "panel": ["1", *texts[1:]]}}, {"springs": [], "panel": span | panel})
+
+
+def _walk(truth, start, tile):
+    """Breadth-first search with a queue, written apart from the checker."""
+    queue, seen = [(start, 0)], {start}
+    for (x, y), steps in queue:
+        if y * 64 + x == tile:
+            return steps
+        for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= a < 64 and 0 <= b < 64 and truth.terrain[b * 64 + a] != "water" and (a, b) not in seen:
+                seen.add((a, b))
+                queue.append(((a, b), steps + 1))
+
+
+def test_the_second_pilot_has_staging_for_every_scene_and_leaves_the_first_alone():
+    board = json.loads((ROOT / "artifacts/evidence/PILOT-V2/story/storyboard.json").read_text(encoding="utf-8"))
+    assert len(board["scenes"]) == len(shots_083_v2.SCENES) and shots_083_v2.THUMBNAIL is shots_083.THUMBNAIL
+    added = {"heatmap", "trail", "focus", "collapses", "panel"}
+    assert not any(added & scene.keys() for scene in shots_083.SCENES)
+    assert added == set().union(*(added & scene.keys() for scene in shots_083_v2.SCENES))
 
 
 def test_the_visible_event_is_worked_out_from_the_database(stored, truth):
