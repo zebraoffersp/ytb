@@ -1,6 +1,6 @@
 """Make the episode from the verified run and the approved storyboard: replay, cut, pictures, sound, video and quality gate.
 
-Usage: python -m cinema.produce --database <run.db> --storyboard <storyboard.json> --out <new folder> [--voice <recorded folder>] [--check-again]
+Usage: python -m cinema.produce --database <run.db> --storyboard <storyboard.json> --out <new folder> [--voice <recorded folder>] [--check-again] [--draft]
 """
 import argparse
 import json
@@ -18,7 +18,7 @@ from . import bundle as bundling, compose, cut as cutting, gate, shots_083 as st
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend"
-NODE_LIMIT = 900
+NODE_LIMIT = 3600
 
 
 def _render(replay: Path, folder: Path, port: int, *options: str) -> dict:
@@ -44,7 +44,9 @@ def main() -> int:
     parser.add_argument("--voice", type=Path, help="folder made by cinema.voice")
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--check-again", action="store_true", help="render everything twice and compare")
+    parser.add_argument("--draft", action="store_true", help="draw on the graphics card: fast, but a second render may differ in a few pixels")
     args = parser.parse_args()
+    card = ["--gpu"] if args.draft else []
     out, work = args.out, args.out / "work"
     work.mkdir(parents=True)
     log, began = [], time.perf_counter()
@@ -70,8 +72,8 @@ def main() -> int:
 
     start = time.perf_counter()
     with ThreadPoolExecutor() as pool:
-        video = pool.submit(_render, work, work / "a", 5199, "--video", "--workers", str(args.workers))
-        states = pool.submit(_render, work, work / "s", 5198, "--states", "--thumbnail")
+        video = pool.submit(_render, work, work / "a", 5199, "--video", "--workers", str(args.workers), *card)
+        states = pool.submit(_render, work, work / "s", 5198, "--states", "--thumbnail", *card)
         sound = pool.submit(compose.ambience, cut["seconds"], out)
         rendered, _, ambience = video.result(), states.result(), sound.result()
     step("pictures", start, **rendered)
@@ -80,7 +82,7 @@ def main() -> int:
     if args.check_again:
         start = time.perf_counter()
         # Another number of workers, so the result may not depend on how the frames were divided
-        _render(work, work / "b", 5199, "--video", "--workers", str(args.workers - 1))
+        _render(work, work / "b", 5199, "--video", "--workers", str(args.workers - 1), *card)
         again = verify.read_lines(work / "b" / "frames.ndjson")
         step("second render", start)
 

@@ -10,8 +10,10 @@ VS2 produced a proven script and storyboard. The user now wants a first complete
    publishing and monetization stay excluded.
 2. **Source.** `backend/cinema/bundle.py` opens the database read-only, verifies the hash chain and exports the stored events as a replay
    bundle. No simulation runs. The renderer reduces the bundle; it contains no rule that chooses an action.
-3. **Renderer.** The existing PixiJS 8, in the installed Edge, driven frame by frame (frame i always shows second i / 30). It drew
-   2,472 land tiles and 100 residents at 1920x1080 at about 50 frames per second with six pages, so no other engine is proposed.
+3. **Renderer.** The existing PixiJS 8, in the installed Edge, driven frame by frame (frame i always shows second i / 30). It draws
+   2,472 land tiles and 100 residents at 1920x1080 at about 50 frames per second on the graphics card, so no other engine is proposed.
+   The card rounded one to six pixels per frame differently between two runs. Final files are therefore drawn on the processor
+   (SwiftShader, part of Edge), about 5 frames per second, which repeats exactly. `--draft` uses the card.
 4. **Time inside an hour.** A tick stores an order, not minutes. The needs change is shown at 0.02 of the hour and the actions, in stored
    order, from 0.70 to 0.95. Display time T is exactly the committed state after tick T.
 5. **Interpolation.** Between two hours a figure glides from its stored tile to the next and arrives when its own event happens. Lying

@@ -33,6 +33,7 @@ export class World extends Container {
   private readonly faded: Graphics[] = [];
   private readonly glints: { art: Graphics; phase: number; rate: number }[] = [];
   private readonly marks = new Container();
+  private readonly ground: Container;
   private readonly sparks = new Container();
   private readonly glows: Sprite[] = [];
   private readonly glow = glowTexture("rgba(140,225,255,0.95)", "rgba(60,170,255,0)");
@@ -56,7 +57,8 @@ export class World extends Container {
       sea.addChild(art);
     }
     const flat = new Container();
-    this.addChild(sea, drawGround(bundle.terrain, bundle.size), flat, this.region, this.ring, this.path, this.marks);
+    this.ground = drawGround(bundle.terrain, bundle.size);
+    this.addChild(sea, this.ground, flat, this.region, this.ring, this.path, this.marks);
     for (let d = 0; d < 2 * bundle.size; d++) {
       const row = new Container();
       row.sortableChildren = true;
@@ -121,6 +123,17 @@ export class World extends Container {
     return 1 - clamp01((time - done) / (tick - done));
   }
 
+  /** Leave out what lies wholly outside the frame. Margins are larger than any drawing, so the picture stays the same. */
+  private skipOutside(view: View, scale: number) {
+    const { x, y, zoom } = view.camera;
+    const [w, h] = [960 / zoom + 110, 640 / zoom + 110];
+    const inside = (o: { x: number; y: number }, extra = 0) => Math.abs(o.x - x) < w + extra && Math.abs(o.y - y) < h + extra;
+    for (const g of this.objects.values()) g.visible = inside(g);
+    for (const { art } of this.houses) art.visible &&= inside(art);
+    for (const figure of this.figures) figure.visible = inside(figure, 60 * scale);
+    for (const row of this.ground.children) if (row.label && row.y === 0) row.visible = Math.abs(Number(row.label) - y) < h;
+  }
+
   /** Trees and houses standing in front of a named resident become transparent in close-ups. */
   private reveal(view: View) {
     for (const g of this.faded) g.alpha = 1;
@@ -180,6 +193,7 @@ export class World extends Container {
       if (figure.parent !== row) row.addChild(figure);
       figure.pose(this.posture(npc, view.time, seq), place.walking && view.speed < 12, view.seconds * 9 + npc, scale * (npc === view.hero && zoom < 1 ? 1.25 : 1));
     });
+    this.skipOutside(view, scale);
     this.reveal(view);
     this.drawRing(view, scale);
     this.drawPath(view, seq);

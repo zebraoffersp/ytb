@@ -1,10 +1,12 @@
 /** Renders the replay page frame by frame in the installed Edge, without a clock: frame i always shows second i / fps.
  *
- *  node scripts/render.mjs --out <folder> [--workers 4] [--video] [--states] [--thumbnail] [--stills 1.5,30]
+ *  node scripts/render.mjs --out <folder> [--workers 4] [--video] [--states] [--thumbnail] [--stills 1.5,30] [--frames 0-90] [--gpu]
  *
  *  --video      every frame to lossless segments, plus frames.ndjson (what each frame shows, and its hash)
  *  --states     states.ndjson: what is on screen at every whole tick
- *  --stills     single frames as PNG, by second */
+ *  --stills     single frames as PNG, by second
+ *  --gpu        faster, but the graphics card may round a few pixels differently each time;
+ *               without it the picture is drawn on the processor and repeats exactly */
 import { chromium } from "@playwright/test";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -15,7 +17,7 @@ import { parseArgs } from "node:util";
 import { preview } from "vite";
 
 const { values: options } = parseArgs({
-  options: { out: { type: "string" }, workers: { type: "string", default: "4" }, port: { type: "string", default: "5199" }, video: { type: "boolean" }, states: { type: "boolean" }, thumbnail: { type: "boolean" }, stills: { type: "string" } },
+  options: { out: { type: "string" }, workers: { type: "string", default: "4" }, port: { type: "string", default: "5199" }, video: { type: "boolean" }, states: { type: "boolean" }, thumbnail: { type: "boolean" }, stills: { type: "string" }, frames: { type: "string" }, gpu: { type: "boolean" } },
 });
 if (!options.out) throw new Error("--out is required");
 const out = resolve(options.out);
@@ -27,7 +29,7 @@ const save = (name, content) => {
 };
 
 const server = await preview({ preview: { host: "127.0.0.1", port: Number(options.port), strictPort: true } });
-const browser = await chromium.launch({ channel: "msedge", args: ["--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({ channel: "msedge", args: options.gpu ? ["--ignore-gpu-blocklist"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const errors = [];
 
 async function open() {
@@ -86,8 +88,9 @@ try {
   await page.close();
   if (options.video) {
     const workers = Number(options.workers);
-    const cuts = Array.from({ length: workers + 1 }, (_, i) => Math.round((frames * i) / workers));
-    const parts = await Promise.all(cuts.slice(1).map((last, i) => segment(i, cuts[i], last)));
+    const [first, last] = options.frames?.split("-").map(Number) ?? [0, frames];
+    const cuts = Array.from({ length: workers + 1 }, (_, i) => first + Math.round(((last - first) * i) / workers));
+    const parts = await Promise.all(cuts.slice(1).map((end, i) => segment(i, cuts[i], end)));
     save("frames.ndjson", `${parts.flat().join("\n")}\n`);
     save("segments.txt", cuts.slice(1).map((_, i) => `file 'segment_${String(i).padStart(2, "0")}.mkv'\n`).join(""));
     result.frames = frames;

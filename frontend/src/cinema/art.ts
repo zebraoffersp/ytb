@@ -41,6 +41,7 @@ export function drawGround(terrain: number[], size: number): Container {
   layer.addChild(shallows);
   for (let d = 0; d < 2 * size - 1; d++) {
     const row = new Graphics();
+    row.label = String(d * (TILE_H / 2)); // height of this row on the map, for skipping rows outside the frame
     for (let x = Math.max(0, d - size + 1); x <= Math.min(d, size - 1); x++) {
       const y = d - x;
       if (!land(x, y)) continue;
