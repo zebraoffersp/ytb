@@ -1,0 +1,1277 @@
+{
+ "residents_affected": {
+  "A": {
+   "median": 50.0,
+   "min": 44,
+   "max": 57
+  },
+  "B": {
+   "median": 13.0,
+   "min": 0,
+   "max": 28
+  },
+  "C": {
+   "median": 17.0,
+   "min": 1,
+   "max": 27
+  },
+  "B minus A": {
+   "median": -35.5,
+   "min": -57,
+   "max": -16,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -32.0,
+   "min": -56,
+   "max": -17,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "collapses": {
+  "A": {
+   "median": 52.0,
+   "min": 45,
+   "max": 59
+  },
+  "B": {
+   "median": 14.0,
+   "min": 0,
+   "max": 28
+  },
+  "C": {
+   "median": 18.5,
+   "min": 1,
+   "max": 27
+  },
+  "B minus A": {
+   "median": -36.5,
+   "min": -59,
+   "max": -17,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -32.0,
+   "min": -58,
+   "max": -18,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "collapses_thirst_only": {
+  "A": {
+   "median": 13.5,
+   "min": 9,
+   "max": 19
+  },
+  "B": {
+   "median": 3.0,
+   "min": 0,
+   "max": 8
+  },
+  "C": {
+   "median": 4.0,
+   "min": 0,
+   "max": 6
+  },
+  "B minus A": {
+   "median": -10.0,
+   "min": -19,
+   "max": -5,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -10.0,
+   "min": -19,
+   "max": -4,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "collapses_hunger_only": {
+  "A": {
+   "median": 24.0,
+   "min": 16,
+   "max": 33
+  },
+  "B": {
+   "median": 7.5,
+   "min": 0,
+   "max": 19
+  },
+  "C": {
+   "median": 10.5,
+   "min": 0,
+   "max": 16
+  },
+  "B minus A": {
+   "median": -13.5,
+   "min": -26,
+   "max": -2,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -13.5,
+   "min": -29,
+   "max": -2,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "collapses_both": {
+  "A": {
+   "median": 15.5,
+   "min": 11,
+   "max": 23
+  },
+  "B": {
+   "median": 3.0,
+   "min": 0,
+   "max": 10
+  },
+  "C": {
+   "median": 5.5,
+   "min": 1,
+   "max": 10
+  },
+  "B minus A": {
+   "median": -12.5,
+   "min": -22,
+   "max": -5,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -11.0,
+   "min": -22,
+   "max": -4,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "resident_hours_at_zero": {
+  "A": {
+   "median": 13254.5,
+   "min": 9856,
+   "max": 16057
+  },
+  "B": {
+   "median": 2764.0,
+   "min": 0,
+   "max": 8208
+  },
+  "C": {
+   "median": 3650.5,
+   "min": 72,
+   "max": 6854
+  },
+  "B minus A": {
+   "median": -11379.5,
+   "min": -13334,
+   "max": -1648,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -9537.0,
+   "min": -13262,
+   "max": -3002,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "share_of_time_at_zero": {
+  "A": {
+   "median": 0.18409027777777776,
+   "min": 0.1368888888888889,
+   "max": 0.2230138888888889
+  },
+  "B": {
+   "median": 0.03838888888888889,
+   "min": 0.0,
+   "max": 0.114
+  },
+  "C": {
+   "median": 0.05070138888888889,
+   "min": 0.001,
+   "max": 0.09519444444444444
+  },
+  "B minus A": {
+   "median": -0.15804861111111113,
+   "min": -0.18519444444444444,
+   "max": -0.02288888888888889,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -0.13245833333333334,
+   "min": -0.18419444444444444,
+   "max": -0.04169444444444445,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "median_spell_hours": {
+  "A": {
+   "median": 244.0,
+   "min": 191,
+   "max": 341
+  },
+  "B": {
+   "median": 171.5,
+   "min": 98.0,
+   "max": 356.0,
+   "seeds_without_value": 1
+  },
+  "C": {
+   "median": 254.75,
+   "min": 72,
+   "max": 303.5
+  },
+  "B minus A": {
+   "median": -61,
+   "min": -224,
+   "max": 165.0,
+   "seeds_without_value": 1,
+   "seeds_lower": 9,
+   "seeds_higher": 2
+  },
+  "C minus A": {
+   "median": -28.75,
+   "min": -173.0,
+   "max": 69,
+   "seeds_lower": 7,
+   "seeds_higher": 5
+  }
+ },
+ "longest_spell_hours": {
+  "A": {
+   "median": 470.5,
+   "min": 353,
+   "max": 521
+  },
+  "B": {
+   "median": 371,
+   "min": 205,
+   "max": 522,
+   "seeds_without_value": 1
+  },
+  "C": {
+   "median": 421.5,
+   "min": 72,
+   "max": 467
+  },
+  "B minus A": {
+   "median": -50,
+   "min": -297,
+   "max": 18,
+   "seeds_without_value": 1,
+   "seeds_lower": 8,
+   "seeds_higher": 3
+  },
+  "C minus A": {
+   "median": -58.0,
+   "min": -386,
+   "max": 13,
+   "seeds_lower": 11,
+   "seeds_higher": 1
+  }
+ },
+ "recoveries": {
+  "A": {
+   "median": 2.0,
+   "min": 0,
+   "max": 7
+  },
+  "B": {
+   "median": 1.0,
+   "min": 0,
+   "max": 4
+  },
+  "C": {
+   "median": 1.0,
+   "min": 0,
+   "max": 2
+  },
+  "B minus A": {
+   "median": -1.5,
+   "min": -6,
+   "max": 4,
+   "seeds_lower": 7,
+   "seeds_higher": 4
+  },
+  "C minus A": {
+   "median": -1.0,
+   "min": -6,
+   "max": 1,
+   "seeds_lower": 8,
+   "seeds_higher": 3
+  }
+ },
+ "at_zero_at_the_end": {
+  "A": {
+   "median": 50.0,
+   "min": 44,
+   "max": 57
+  },
+  "B": {
+   "median": 12.5,
+   "min": 0,
+   "max": 28
+  },
+  "C": {
+   "median": 17.0,
+   "min": 1,
+   "max": 27
+  },
+  "B minus A": {
+   "median": -36.0,
+   "min": -57,
+   "max": -16,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -32.5,
+   "min": -56,
+   "max": -17,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "health_at_the_end_mean": {
+  "A": {
+   "median": 47.785,
+   "min": 40.87,
+   "max": 53.69
+  },
+  "B": {
+   "median": 84.755,
+   "min": 68.62,
+   "max": 99.68
+  },
+  "C": {
+   "median": 82.53999999999999,
+   "min": 69.8,
+   "max": 98.62
+  },
+  "B minus A": {
+   "median": 35.505,
+   "min": 14.930000000000007,
+   "max": 58.81000000000001,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 33.7,
+   "min": 16.11,
+   "max": 57.75000000000001,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "health_at_the_end_median": {
+  "A": {
+   "median": 4.0,
+   "min": 0.0,
+   "max": 88.0
+  },
+  "B": {
+   "median": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "C": {
+   "median": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  "B minus A": {
+   "median": 96.0,
+   "min": 12.0,
+   "max": 100.0,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 96.0,
+   "min": 12.0,
+   "max": 100.0,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "mean_health": {
+  "A": {
+   "median": 78.7315,
+   "min": 75.298,
+   "max": 83.911
+  },
+  "B": {
+   "median": 94.9635,
+   "min": 86.788,
+   "max": 99.934
+  },
+  "C": {
+   "median": 93.57650000000001,
+   "min": 89.237,
+   "max": 99.441
+  },
+  "B minus A": {
+   "median": 16.769499999999994,
+   "min": 3.1739999999999924,
+   "max": 21.093000000000004,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 13.923999999999992,
+   "min": 5.6229999999999905,
+   "max": 20.60000000000001,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "steps": {
+  "A": {
+   "median": 22655.0,
+   "min": 21356,
+   "max": 23920
+  },
+  "B": {
+   "median": 26266.0,
+   "min": 24686,
+   "max": 27675
+  },
+  "C": {
+   "median": 25837.5,
+   "min": 25128,
+   "max": 27193
+  },
+  "B minus A": {
+   "median": 3698.0,
+   "min": 792,
+   "max": 5395,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 3758.0,
+   "min": 1208,
+   "max": 4913,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "steps_for_water": {
+  "A": {
+   "median": 10246.0,
+   "min": 8309,
+   "max": 11960
+  },
+  "B": {
+   "median": 11251.5,
+   "min": 9932,
+   "max": 12158
+  },
+  "C": {
+   "median": 11276.0,
+   "min": 10131,
+   "max": 12220
+  },
+  "B minus A": {
+   "median": 1169.5,
+   "min": 77,
+   "max": 2017,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 1094.0,
+   "min": 131,
+   "max": 1887,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "steps_for_food": {
+  "A": {
+   "median": 11247.0,
+   "min": 9956,
+   "max": 13495
+  },
+  "B": {
+   "median": 13726.5,
+   "min": 13305,
+   "max": 15536
+  },
+  "C": {
+   "median": 13749.0,
+   "min": 12919,
+   "max": 14932
+  },
+  "B minus A": {
+   "median": 2343.0,
+   "min": 89,
+   "max": 4361,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 1897.0,
+   "min": 385,
+   "max": 3926,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "water_gathered": {
+  "A": {
+   "median": 8051.0,
+   "min": 7783,
+   "max": 8640
+  },
+  "B": {
+   "median": 10010.5,
+   "min": 9214,
+   "max": 10825
+  },
+  "C": {
+   "median": 9843.5,
+   "min": 9470,
+   "max": 10706
+  },
+  "B minus A": {
+   "median": 1901.0,
+   "min": 634,
+   "max": 2880,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 1764.0,
+   "min": 905,
+   "max": 2737,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "food_gathered": {
+  "A": {
+   "median": 7612.5,
+   "min": 7328,
+   "max": 8140
+  },
+  "B": {
+   "median": 9537.5,
+   "min": 8685,
+   "max": 10235
+  },
+  "C": {
+   "median": 9370.5,
+   "min": 8951,
+   "max": 10189
+  },
+  "B minus A": {
+   "median": 1843.0,
+   "min": 545,
+   "max": 2634,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 1720.5,
+   "min": 811,
+   "max": 2571,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "wood_gathered": {
+  "A": {
+   "median": 984.0,
+   "min": 962,
+   "max": 998
+  },
+  "B": {
+   "median": 994.0,
+   "min": 980,
+   "max": 1000
+  },
+  "C": {
+   "median": 996.0,
+   "min": 978,
+   "max": 1000
+  },
+  "B minus A": {
+   "median": 9.0,
+   "min": -4,
+   "max": 30,
+   "seeds_lower": 2,
+   "seeds_higher": 9
+  },
+  "C minus A": {
+   "median": 8.0,
+   "min": -4,
+   "max": 22,
+   "seeds_lower": 1,
+   "seeds_higher": 9
+  }
+ },
+ "stone_gathered": {
+  "A": {
+   "median": 388.0,
+   "min": 374,
+   "max": 394
+  },
+  "B": {
+   "median": 394.0,
+   "min": 388,
+   "max": 400
+  },
+  "C": {
+   "median": 396.0,
+   "min": 388,
+   "max": 400
+  },
+  "B minus A": {
+   "median": 6.0,
+   "min": 0,
+   "max": 20,
+   "seeds_lower": 0,
+   "seeds_higher": 10
+  },
+  "C minus A": {
+   "median": 8.0,
+   "min": 0,
+   "max": 14,
+   "seeds_lower": 0,
+   "seeds_higher": 11
+  }
+ },
+ "water_consumed": {
+  "A": {
+   "median": 8220.0,
+   "min": 7969,
+   "max": 8814
+  },
+  "B": {
+   "median": 10074.0,
+   "min": 9316,
+   "max": 10836
+  },
+  "C": {
+   "median": 9902.5,
+   "min": 9563,
+   "max": 10717
+  },
+  "B minus A": {
+   "median": 1785.0,
+   "min": 575,
+   "max": 2696,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 1665.0,
+   "min": 833,
+   "max": 2552,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "food_consumed": {
+  "A": {
+   "median": 7795.5,
+   "min": 7510,
+   "max": 8317
+  },
+  "B": {
+   "median": 9603.5,
+   "min": 8796,
+   "max": 10240
+  },
+  "C": {
+   "median": 9438.5,
+   "min": 9075,
+   "max": 10222
+  },
+  "B minus A": {
+   "median": 1744.5,
+   "min": 479,
+   "max": 2447,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 1626.0,
+   "min": 758,
+   "max": 2407,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "water_per_gather": {
+  "A": {
+   "median": 1.6615,
+   "min": 1.595,
+   "max": 1.744
+  },
+  "B": {
+   "median": 1.952,
+   "min": 1.942,
+   "max": 1.961
+  },
+  "C": {
+   "median": 1.948,
+   "min": 1.941,
+   "max": 1.964
+  },
+  "B minus A": {
+   "median": 0.2855,
+   "min": 0.21700000000000008,
+   "max": 0.3560000000000001,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 0.28500000000000003,
+   "min": 0.21999999999999997,
+   "max": 0.347,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "springs_emptied_before_arrival": {
+  "A": {
+   "median": 431.0,
+   "min": 214,
+   "max": 780
+  },
+  "B": {
+   "median": 0.0,
+   "min": 0,
+   "max": 3
+  },
+  "C": {
+   "median": 0.0,
+   "min": 0,
+   "max": 2
+  },
+  "B minus A": {
+   "median": -431.0,
+   "min": -777,
+   "max": -214,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -431.0,
+   "min": -779,
+   "max": -214,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "food_emptied_before_arrival": {
+  "A": {
+   "median": 720.5,
+   "min": 458,
+   "max": 961
+  },
+  "B": {
+   "median": 796.5,
+   "min": 567,
+   "max": 971
+  },
+  "C": {
+   "median": 724.5,
+   "min": 482,
+   "max": 964
+  },
+  "B minus A": {
+   "median": 59.0,
+   "min": -141,
+   "max": 372,
+   "seeds_lower": 4,
+   "seeds_higher": 8
+  },
+  "C minus A": {
+   "median": -46.5,
+   "min": -180,
+   "max": 260,
+   "seeds_lower": 8,
+   "seeds_higher": 4
+  }
+ },
+ "gathers_refused_for_conflict": {
+  "A": {
+   "median": 215.5,
+   "min": 198,
+   "max": 272
+  },
+  "B": {
+   "median": 169.5,
+   "min": 139,
+   "max": 214
+  },
+  "C": {
+   "median": 135.5,
+   "min": 109,
+   "max": 170
+  },
+  "B minus A": {
+   "median": -43.5,
+   "min": -123,
+   "max": -13,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -83.0,
+   "min": -137,
+   "max": -37,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "residents_per_water_goal": {
+  "A": {
+   "median": 1.162,
+   "min": 1.073,
+   "max": 1.239
+  },
+  "B": {
+   "median": 1.164,
+   "min": 1.13,
+   "max": 1.272
+  },
+  "C": {
+   "median": 1.084,
+   "min": 1.068,
+   "max": 1.127
+  },
+  "B minus A": {
+   "median": 0.0050000000000000044,
+   "min": -0.07500000000000018,
+   "max": 0.16900000000000004,
+   "seeds_lower": 6,
+   "seeds_higher": 6
+  },
+  "C minus A": {
+   "median": -0.057499999999999996,
+   "min": -0.16800000000000015,
+   "max": 0.02100000000000013,
+   "seeds_lower": 11,
+   "seeds_higher": 1
+  }
+ },
+ "steps_to_nearest_water": {
+  "A": {
+   "median": 1.56,
+   "min": 1.21,
+   "max": 1.91
+  },
+  "B": {
+   "median": 0.95,
+   "min": 0.9,
+   "max": 1.02
+  },
+  "C": {
+   "median": 0.945,
+   "min": 0.9,
+   "max": 1.02
+  },
+  "B minus A": {
+   "median": -0.5900000000000001,
+   "min": -0.9799999999999999,
+   "max": -0.27,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -0.5900000000000001,
+   "min": -0.97,
+   "max": -0.2899999999999999,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "steps_to_nearest_food": {
+  "A": {
+   "median": 1.98,
+   "min": 1.59,
+   "max": 2.23
+  },
+  "B": {
+   "median": 1.8050000000000002,
+   "min": 1.55,
+   "max": 2.07
+  },
+  "C": {
+   "median": 1.81,
+   "min": 1.61,
+   "max": 2.04
+  },
+  "B minus A": {
+   "median": -0.16999999999999982,
+   "min": -0.32000000000000006,
+   "max": 0.05999999999999983,
+   "seeds_lower": 10,
+   "seeds_higher": 2
+  },
+  "C minus A": {
+   "median": -0.19499999999999984,
+   "min": -0.30000000000000004,
+   "max": 0.10999999999999988,
+   "seeds_lower": 9,
+   "seeds_higher": 3
+  }
+ },
+ "springs": {
+  "A": {
+   "median": 416.0,
+   "min": 397,
+   "max": 464
+  },
+  "B": {
+   "median": 416.0,
+   "min": 397,
+   "max": 464
+  },
+  "C": {
+   "median": 416.0,
+   "min": 397,
+   "max": 464
+  },
+  "B minus A": {
+   "median": 0.0,
+   "min": 0,
+   "max": 0,
+   "seeds_lower": 0,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": 0.0,
+   "min": 0,
+   "max": 0,
+   "seeds_lower": 0,
+   "seeds_higher": 0
+  }
+ },
+ "springs_used": {
+  "A": {
+   "median": 332.0,
+   "min": 311,
+   "max": 375
+  },
+  "B": {
+   "median": 409.0,
+   "min": 388,
+   "max": 452
+  },
+  "C": {
+   "median": 407.5,
+   "min": 393,
+   "max": 456
+  },
+  "B minus A": {
+   "median": 79.0,
+   "min": 58,
+   "max": 100,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 79.5,
+   "min": 58,
+   "max": 95,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ },
+ "water_on_map_at_start": {
+  "A": {
+   "median": 4160.0,
+   "min": 3970,
+   "max": 4640
+  },
+  "B": {
+   "median": 4160.0,
+   "min": 3970,
+   "max": 4640
+  },
+  "C": {
+   "median": 4160.0,
+   "min": 3970,
+   "max": 4640
+  },
+  "B minus A": {
+   "median": 0.0,
+   "min": 0,
+   "max": 0,
+   "seeds_lower": 0,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": 0.0,
+   "min": 0,
+   "max": 0,
+   "seeds_lower": 0,
+   "seeds_higher": 0
+  }
+ },
+ "water_on_map_at_end": {
+  "A": {
+   "median": 5282.0,
+   "min": 4642,
+   "max": 6248
+  },
+  "B": {
+   "median": 5261.5,
+   "min": 4453,
+   "max": 7130
+  },
+  "C": {
+   "median": 5384.0,
+   "min": 4448,
+   "max": 7034
+  },
+  "B minus A": {
+   "median": 149.5,
+   "min": -413,
+   "max": 1120,
+   "seeds_lower": 4,
+   "seeds_higher": 8
+  },
+  "C minus A": {
+   "median": 263.0,
+   "min": -428,
+   "max": 1089,
+   "seeds_lower": 4,
+   "seeds_higher": 8
+  }
+ },
+ "food_on_map_at_start": {
+  "A": {
+   "median": 2508.0,
+   "min": 2172,
+   "max": 2646
+  },
+  "B": {
+   "median": 2508.0,
+   "min": 2172,
+   "max": 2646
+  },
+  "C": {
+   "median": 2508.0,
+   "min": 2172,
+   "max": 2646
+  },
+  "B minus A": {
+   "median": 0.0,
+   "min": 0,
+   "max": 0,
+   "seeds_lower": 0,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": 0.0,
+   "min": 0,
+   "max": 0,
+   "seeds_lower": 0,
+   "seeds_higher": 0
+  }
+ },
+ "food_on_map_at_end": {
+  "A": {
+   "median": 3098.0,
+   "min": 2570,
+   "max": 3530
+  },
+  "B": {
+   "median": 2313.0,
+   "min": 1568,
+   "max": 2629
+  },
+  "C": {
+   "median": 2289.0,
+   "min": 1577,
+   "max": 2656
+  },
+  "B minus A": {
+   "median": -895.5,
+   "min": -1280,
+   "max": -293,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -811.0,
+   "min": -1323,
+   "max": -359,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "share_of_springs_empty": {
+  "A": {
+   "median": 0.1614,
+   "min": 0.1154,
+   "max": 0.1892
+  },
+  "B": {
+   "median": 0.033299999999999996,
+   "min": 0.0225,
+   "max": 0.0404
+  },
+  "C": {
+   "median": 0.03455,
+   "min": 0.0238,
+   "max": 0.0437
+  },
+  "B minus A": {
+   "median": -0.12915,
+   "min": -0.1543,
+   "max": -0.09290000000000001,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -0.12664999999999998,
+   "min": -0.151,
+   "max": -0.0916,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "share_of_water_from_5_busiest": {
+  "A": {
+   "median": 0.0242,
+   "min": 0.0226,
+   "max": 0.0251
+  },
+  "B": {
+   "median": 0.0195,
+   "min": 0.018,
+   "max": 0.0212
+  },
+  "C": {
+   "median": 0.019799999999999998,
+   "min": 0.0182,
+   "max": 0.0206
+  },
+  "B minus A": {
+   "median": -0.004750000000000001,
+   "min": -0.006500000000000002,
+   "max": -0.0015000000000000013,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  },
+  "C minus A": {
+   "median": -0.00455,
+   "min": -0.006200000000000001,
+   "max": -0.002100000000000001,
+   "seeds_lower": 12,
+   "seeds_higher": 0
+  }
+ },
+ "gifts": {
+  "A": {
+   "median": 29.5,
+   "min": 12,
+   "max": 49
+  },
+  "B": {
+   "median": 24.5,
+   "min": 2,
+   "max": 40
+  },
+  "C": {
+   "median": 22.0,
+   "min": 13,
+   "max": 38
+  },
+  "B minus A": {
+   "median": -3.0,
+   "min": -40,
+   "max": 19,
+   "seeds_lower": 7,
+   "seeds_higher": 5
+  },
+  "C minus A": {
+   "median": -1.5,
+   "min": -35,
+   "max": 15,
+   "seeds_lower": 6,
+   "seeds_higher": 6
+  }
+ },
+ "trades": {
+  "A": {
+   "median": 85.0,
+   "min": 50,
+   "max": 118
+  },
+  "B": {
+   "median": 115.0,
+   "min": 57,
+   "max": 137
+  },
+  "C": {
+   "median": 87.0,
+   "min": 51,
+   "max": 120
+  },
+  "B minus A": {
+   "median": 17.0,
+   "min": -20,
+   "max": 73,
+   "seeds_lower": 2,
+   "seeds_higher": 10
+  },
+  "C minus A": {
+   "median": -11.5,
+   "min": -46,
+   "max": 70,
+   "seeds_lower": 8,
+   "seeds_higher": 4
+  }
+ },
+ "database_bytes": {
+  "A": {
+   "median": 98797568.0,
+   "min": 97738752,
+   "max": 99774464
+  },
+  "B": {
+   "median": 101394432.0,
+   "min": 99954688,
+   "max": 103202816
+  },
+  "C": {
+   "median": 100511744.0,
+   "min": 99737600,
+   "max": 101703680
+  },
+  "B minus A": {
+   "median": 2420736.0,
+   "min": 798720,
+   "max": 5464064,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  },
+  "C minus A": {
+   "median": 1613824.0,
+   "min": 577536,
+   "max": 3358720,
+   "seeds_lower": 0,
+   "seeds_higher": 12
+  }
+ }
+}

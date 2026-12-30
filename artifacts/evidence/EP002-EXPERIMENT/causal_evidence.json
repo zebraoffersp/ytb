@@ -1,0 +1,2292 @@
+{
+ "format": "genesis-causal-evidence-v1",
+ "labels": {
+  "PROVEN_BY_DESIGN": "Same start state, same deterministic engine, only the rule for springs differs. So every difference between two runs of a seed is an effect of the rule, but this does not say by which path.",
+  "RECOMPUTED": "The decision was made again on the stored state, and one changed input alone gave the other action.",
+  "STORED_EVENT": "Read from an event with its number.",
+  "OBSERVED_ASSOCIATION": "Seen together. Not tested, and not to be told as a cause."
+ },
+ "items": [
+  {
+   "claim": "seed 201: B parts from A in hour 8",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 8,
+   "ticks_alike": 7,
+   "residents": [
+    {
+     "npc_id": "npc-044",
+     "tile": 3412,
+     "needs": {
+      "health": 100,
+      "hunger": 17,
+      "thirst": 15,
+      "energy": 63
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3348,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3347,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 3348,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 3347,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-049",
+     "tile": 3349,
+     "needs": {
+      "health": 100,
+      "hunger": 17,
+      "thirst": 15,
+      "energy": 63
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3348,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3347,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 3348,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 3347,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-071",
+     "tile": 1357,
+     "needs": {
+      "health": 100,
+      "hunger": 17,
+      "thirst": 15,
+      "energy": 65
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1293,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1358,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1293,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 1358,
+       "stock": 10,
+       "straight_distance": 1
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 201: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-039",
+     "tile": 3472,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 78
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3280,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3406,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 3280,
+       "stock": 10,
+       "straight_distance": 3
+      },
+      {
+       "tile": 3406,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 202: B parts from A in hour 7",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 7,
+   "ticks_alike": 6,
+   "residents": [
+    {
+     "npc_id": "npc-052",
+     "tile": 1198,
+     "needs": {
+      "health": 100,
+      "hunger": 13,
+      "thirst": 10,
+      "energy": 66
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1261,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1006,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1261,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1006,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 202: C parts from A in hour 3",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 3,
+   "ticks_alike": 2,
+   "residents": [
+    {
+     "npc_id": "npc-001",
+     "tile": 3545,
+     "needs": {
+      "health": 100,
+      "hunger": 32,
+      "thirst": 5,
+      "energy": 83
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3417,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3548,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 3417,
+       "stock": 10,
+       "straight_distance": 2
+      },
+      {
+       "tile": 3548,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 203: B parts from A in hour 6",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 6,
+   "ticks_alike": 5,
+   "residents": [
+    {
+     "npc_id": "npc-019",
+     "tile": 739,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 738,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 804,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 738,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 804,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-024",
+     "tile": 1944,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1816,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1947,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1816,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1947,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-049",
+     "tile": 3023,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3024,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3025,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 3024,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 3025,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-082",
+     "tile": 1881,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 73
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1816,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1689,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1816,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1689,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-085",
+     "tile": 2578,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2574,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2769,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 2574,
+       "stock": 8,
+       "straight_distance": 4
+      },
+      {
+       "tile": 2769,
+       "stock": 10,
+       "straight_distance": 4
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 203: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-002",
+     "tile": 1482,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 76
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1483,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1354,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1483,
+       "stock": 10,
+       "straight_distance": 1
+      },
+      {
+       "tile": 1354,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-018",
+     "tile": 1817,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 10,
+      "energy": 80
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1816,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1689,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1816,
+       "stock": 10,
+       "straight_distance": 1
+      },
+      {
+       "tile": 1689,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 204: B parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-033",
+     "tile": 781,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 78
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 719,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 973,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 719,
+       "stock": 8,
+       "straight_distance": 3
+      },
+      {
+       "tile": 973,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 204: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-028",
+     "tile": 1300,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 80
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1364,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1237,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1364,
+       "stock": 10,
+       "straight_distance": 1
+      },
+      {
+       "tile": 1237,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-033",
+     "tile": 781,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 78
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 719,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 973,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 719,
+       "stock": 8,
+       "straight_distance": 3
+      },
+      {
+       "tile": 973,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 205: B parts from A in hour 5",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 5,
+   "ticks_alike": 4,
+   "residents": [
+    {
+     "npc_id": "npc-049",
+     "tile": 2969,
+     "needs": {
+      "health": 100,
+      "hunger": 40,
+      "thirst": 10,
+      "energy": 75
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2968,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2841,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 2968,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 2841,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 205: C parts from A in hour 3",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 3,
+   "ticks_alike": 2,
+   "residents": [
+    {
+     "npc_id": "npc-072",
+     "tile": 1394,
+     "needs": {
+      "health": 100,
+      "hunger": 32,
+      "thirst": 5,
+      "energy": 83
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1396,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1328,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1396,
+       "stock": 10,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1328,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 206: B parts from A in hour 6",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 6,
+   "ticks_alike": 5,
+   "residents": [
+    {
+     "npc_id": "npc-037",
+     "tile": 1976,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1785,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2043,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1785,
+       "stock": 8,
+       "straight_distance": 4
+      },
+      {
+       "tile": 2043,
+       "stock": 10,
+       "straight_distance": 4
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-062",
+     "tile": 1949,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 75
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1884,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1883,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1884,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1883,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 206: C parts from A in hour 3",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 3,
+   "ticks_alike": 2,
+   "residents": [
+    {
+     "npc_id": "npc-060",
+     "tile": 1897,
+     "needs": {
+      "health": 100,
+      "hunger": 32,
+      "thirst": 5,
+      "energy": 83
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1834,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1768,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1834,
+       "stock": 10,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1768,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 207: B parts from A in hour 6",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 6,
+   "ticks_alike": 5,
+   "residents": [
+    {
+     "npc_id": "npc-007",
+     "tile": 554,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 73
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 618,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 489,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 618,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 489,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 207: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-027",
+     "tile": 747,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 78
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 618,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 685,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 618,
+       "stock": 10,
+       "straight_distance": 3
+      },
+      {
+       "tile": 685,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 208: B parts from A in hour 5",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 5,
+   "ticks_alike": 4,
+   "residents": [
+    {
+     "npc_id": "npc-053",
+     "tile": 1910,
+     "needs": {
+      "health": 100,
+      "hunger": 40,
+      "thirst": 10,
+      "energy": 77
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1908,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1781,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1908,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1781,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-056",
+     "tile": 1910,
+     "needs": {
+      "health": 100,
+      "hunger": 40,
+      "thirst": 10,
+      "energy": 73
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1908,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1781,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1908,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1781,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 208: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-053",
+     "tile": 1974,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 80
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1908,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1781,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1908,
+       "stock": 10,
+       "straight_distance": 3
+      },
+      {
+       "tile": 1781,
+       "stock": 10,
+       "straight_distance": 4
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-056",
+     "tile": 1974,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 76
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1908,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1781,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1908,
+       "stock": 10,
+       "straight_distance": 3
+      },
+      {
+       "tile": 1781,
+       "stock": 10,
+       "straight_distance": 4
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 209: B parts from A in hour 7",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 7,
+   "ticks_alike": 6,
+   "residents": [
+    {
+     "npc_id": "npc-025",
+     "tile": 2894,
+     "needs": {
+      "health": 100,
+      "hunger": 13,
+      "thirst": 10,
+      "energy": 66
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2892,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3022,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 2892,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 3022,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 209: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-043",
+     "tile": 357,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 76
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 355,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 354,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 355,
+       "stock": 10,
+       "straight_distance": 2
+      },
+      {
+       "tile": 354,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 210: B parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-038",
+     "tile": 1308,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 78
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1307,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1243,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1307,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 1243,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 210: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-038",
+     "tile": 1308,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 78
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1307,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1243,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1307,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 1243,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 211: B parts from A in hour 6",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 6,
+   "ticks_alike": 5,
+   "residents": [
+    {
+     "npc_id": "npc-082",
+     "tile": 600,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 602,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 534,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 602,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 534,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-085",
+     "tile": 1494,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1429,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1431,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1429,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1431,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 211: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-046",
+     "tile": 982,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 78
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 983,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 917,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 983,
+       "stock": 10,
+       "straight_distance": 1
+      },
+      {
+       "tile": 917,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 212: B parts from A in hour 6",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 6,
+   "ticks_alike": 5,
+   "residents": [
+    {
+     "npc_id": "npc-023",
+     "tile": 2930,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2868,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2927,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 2868,
+       "stock": 8,
+       "straight_distance": 3
+      },
+      {
+       "tile": 2927,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-060",
+     "tile": 1994,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1929,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2059,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1929,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 2059,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-091",
+     "tile": 2673,
+     "needs": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 10,
+      "energy": 71
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2674,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 2610,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 2674,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 2610,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 212: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-059",
+     "tile": 1482,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 80
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1417,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 1547,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 1417,
+       "stock": 10,
+       "straight_distance": 2
+      },
+      {
+       "tile": 1547,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 2026: B parts from A in hour 7",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-reserve-v1"
+   ],
+   "first_tick": 7,
+   "ticks_alike": 6,
+   "residents": [
+    {
+     "npc_id": "npc-063",
+     "tile": 3036,
+     "needs": {
+      "health": 100,
+      "hunger": 13,
+      "thirst": 15,
+      "energy": 70
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3035,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3164,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 3035,
+       "stock": 8,
+       "straight_distance": 1
+      },
+      {
+       "tile": 3164,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    },
+    {
+     "npc_id": "npc-089",
+     "tile": 288,
+     "needs": {
+      "health": 100,
+      "hunger": 13,
+      "thirst": 10,
+      "energy": 68
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 286,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 353,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 286,
+       "stock": 8,
+       "straight_distance": 2
+      },
+      {
+       "tile": 353,
+       "stock": 10,
+       "straight_distance": 2
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "seed 2026: C parts from A in hour 4",
+   "label": "RECOMPUTED",
+   "rules": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1"
+   ],
+   "first_tick": 4,
+   "ticks_alike": 3,
+   "residents": [
+    {
+     "npc_id": "npc-092",
+     "tile": 3486,
+     "needs": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "energy": 80
+     },
+     "actions": [
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3423,
+       "type": "MOVE"
+      },
+      {
+       "give": null,
+       "resource": "water",
+       "take": null,
+       "target_npc": null,
+       "target_tile": 3548,
+       "type": "MOVE"
+      }
+     ],
+     "same_as_recomputed": true,
+     "goals": [
+      {
+       "tile": 3423,
+       "stock": 10,
+       "straight_distance": 2
+      },
+      {
+       "tile": 3548,
+       "stock": 10,
+       "straight_distance": 3
+      }
+     ]
+    }
+   ],
+   "every_stored_action_recomputed_from_the_shared_state": true
+  },
+  {
+   "claim": "npc-083 first acts otherwise under B in hour 50",
+   "label": "RECOMPUTED",
+   "tick": 50,
+   "actions": [
+    {
+     "type": "MOVE",
+     "target_tile": 2004,
+     "target_npc": null,
+     "resource": "water",
+     "give": null,
+     "take": null
+    },
+    {
+     "type": "MOVE",
+     "target_tile": 2070,
+     "target_npc": null,
+     "resource": "water",
+     "give": null,
+     "take": null
+    }
+   ],
+   "decision_differs": true,
+   "each_alone_is_enough": [
+    "rule"
+   ],
+   "needs": [
+    {
+     "health": 100,
+     "hunger": 16,
+     "thirst": 5,
+     "energy": 86
+    },
+    {
+     "health": 100,
+     "hunger": 16,
+     "thirst": 5,
+     "energy": 86
+    }
+   ],
+   "tiles": [
+    2068,
+    2068
+   ],
+   "state_was_identical": false,
+   "stocks_of_the_goals": [
+    {
+     "tile": 2004,
+     "stock": [
+      10,
+      10
+     ]
+    },
+    {
+     "tile": 2070,
+     "stock": [
+      12,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "npc-083 first acts otherwise under C in hour 50",
+   "label": "RECOMPUTED",
+   "tick": 50,
+   "actions": [
+    {
+     "type": "MOVE",
+     "target_tile": 2004,
+     "target_npc": null,
+     "resource": "water",
+     "give": null,
+     "take": null
+    },
+    {
+     "type": "MOVE",
+     "target_tile": 2070,
+     "target_npc": null,
+     "resource": "water",
+     "give": null,
+     "take": null
+    }
+   ],
+   "decision_differs": true,
+   "each_alone_is_enough": [
+    "rule"
+   ],
+   "needs": [
+    {
+     "health": 100,
+     "hunger": 16,
+     "thirst": 5,
+     "energy": 86
+    },
+    {
+     "health": 100,
+     "hunger": 16,
+     "thirst": 5,
+     "energy": 86
+    }
+   ],
+   "tiles": [
+    2068,
+    2068
+   ],
+   "state_was_identical": false,
+   "stocks_of_the_goals": [
+    {
+     "tile": 2004,
+     "stock": [
+      10,
+      10
+     ]
+    },
+    {
+     "tile": 2070,
+     "stock": [
+      12,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "npc-083 reaches zero health under A: thirst_only",
+   "label": "STORED_EVENT",
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "tick": 480,
+   "seq": 78810,
+   "cause": "thirst_only",
+   "needs": {
+    "health": 0,
+    "hunger": 66,
+    "thirst": 100,
+    "energy": 29
+   },
+   "at": [
+    54,
+    23
+   ],
+   "inventory": {
+    "food": 2,
+    "water": 0,
+    "wood": 6,
+    "stone": 2
+   }
+  },
+  {
+   "claim": "npc-083 reaches zero health under A: thirst_only",
+   "label": "STORED_EVENT",
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "tick": 494,
+   "seq": 81203,
+   "cause": "thirst_only",
+   "needs": {
+    "health": 0,
+    "hunger": 52,
+    "thirst": 95,
+    "energy": 78
+   },
+   "at": [
+    56,
+    20
+   ],
+   "inventory": {
+    "food": 0,
+    "water": 1,
+    "wood": 6,
+    "stone": 2
+   }
+  },
+  {
+   "claim": "npc-083 reaches zero health under A: thirst_only",
+   "label": "STORED_EVENT",
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "tick": 503,
+   "seq": 82140,
+   "cause": "thirst_only",
+   "needs": {
+    "health": 0,
+    "hunger": 88,
+    "thirst": 95,
+    "energy": 73
+   },
+   "at": [
+    53,
+    16
+   ],
+   "inventory": {
+    "food": 0,
+    "water": 0,
+    "wood": 6,
+    "stone": 2
+   }
+  },
+  {
+   "claim": "npc-083 is above zero again under A",
+   "label": "STORED_EVENT",
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "from": 480,
+   "to": 487,
+   "hours": 7,
+   "ended_by": "REST",
+   "seq": 80574
+  },
+  {
+   "claim": "npc-083 is above zero again under A",
+   "label": "STORED_EVENT",
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "from": 494,
+   "to": 495,
+   "hours": 1,
+   "ended_by": "REST",
+   "seq": 81395
+  },
+  {
+   "claim": "the record of npc-083 under A and B",
+   "label": "PROVEN_BY_DESIGN",
+   "A_and_other": {
+    "ever_at_zero": [
+     true,
+     false
+    ],
+    "collapses": [
+     3,
+     0
+    ],
+    "hours_at_zero": [
+     226,
+     0
+    ],
+    "at_zero_at_the_end": [
+     true,
+     false
+    ]
+   },
+   "path_from_first_other_action_to_the_end": "OBSERVED_ASSOCIATION"
+  },
+  {
+   "claim": "the record of npc-083 under A and C",
+   "label": "PROVEN_BY_DESIGN",
+   "A_and_other": {
+    "ever_at_zero": [
+     true,
+     false
+    ],
+    "collapses": [
+     3,
+     0
+    ],
+    "hours_at_zero": [
+     226,
+     0
+    ],
+    "at_zero_at_the_end": [
+     true,
+     false
+    ]
+   },
+   "path_from_first_other_action_to_the_end": "OBSERVED_ASSOCIATION"
+  }
+ ]
+}

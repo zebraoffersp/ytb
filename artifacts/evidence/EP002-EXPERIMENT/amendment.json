@@ -12,6 +12,12 @@
   "backend/experiments/ep002.py": {
    "sha256_before": "104d2d3534345037f0c97da36be3dfe794eabc50f561a02095f2fc8d56ce0ad7",
    "sha256_after": "445f2a2b5e5ac787234616680ca9026a5c554b00e7b7c3e57dcd8d4285d9c5f2"
+  },
+  "backend/experiments/analyse.py": {
+   "sha256_before": "ae1f1d7080285d9698753ac81be6787d6a5c19c0e8ceb30171fa24fcac25bc05",
+   "sha256_after": "b3d6ce784a38180adee384beb1ea0d5ef2100070379565df567d379778814901",
+   "when": "after the 38 runs, results known",
+   "why": "summary table failed: a seed without any collapse has no length of a collapse (null). Such seeds are now counted as without a value. No measure, verdict or rubric step changed."
   }
  }
 }
