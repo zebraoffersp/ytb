@@ -112,10 +112,12 @@ def _potential_report(runs: list[dict], top: list[dict], claims: dict[str, dict]
     for number, c in enumerate(top, start=1):
         rows = [[SCORE_NAMES[k], f"{v}/5", c["score_reasons"][k]] for k, v in c["scores"].items()]
         own = [claims[i] for i in c["claim_ids"]]
-        events = [[x["tick"], x["statement"], x["classification"], ", ".join(str(e["event_seq"]) for e in x["evidence"])] for x in own if not x["link"]]
+        events = [
+            [x["evidence"][0]["tick"], x["statement"], x["classification"], ", ".join(str(e["event_seq"]) for e in x["evidence"])]
+            for x in own
+            if not x["link"]
+        ]
         links = [[f"{x['link']['cause_seq']} → {x['link']['effect_seq']}", x["rule"], x["rule_text"]] for x in own if x["link"]]
-        for row, claim in zip(events, [x for x in own if not x["link"]]):
-            row[0] = claim["evidence"][0]["tick"]
         text += f"""
 ## Ứng viên {number}: {c["focal_character"]} trong {names[c["run_id"]]} ({c["total_score"]}/30)
 run_id `{c["run_id"]}`. Nhân vật: {", ".join(p["npc_id"] for p in c["cast"])}.

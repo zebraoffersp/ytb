@@ -16,7 +16,8 @@ from story.analysis import RunAnalysis
 from story.beats import INFERRED, OBSERVED, BeatFinder
 from story.candidates import StoryFinder, band, distinct
 from story.claims import ClaimError, build_claims, check_claim
-from story.discover import analyse
+from story.discover import _export_candidate, analyse
+from story.report import _potential_report
 from story.supply import supply
 
 
@@ -77,6 +78,17 @@ def test_every_claim_is_cited_classified_and_verifiable(rescue):
         assert (claim["rule"] is not None) == (claim["classification"] == INFERRED)
         assert claim["facts"] or claim["link"]
     json.dumps(claims)
+
+
+def test_report_lists_every_claim_of_a_presented_candidate(rescue):
+    claims, _ = rescue_claims(rescue)
+    candidate = next(c for c in StoryFinder(rescue[2], 2).candidates() if c.focal == "npc-000")
+    exported = _export_candidate("run", "x", candidate, claims)
+    counts = {"candidates_considered": 1, "candidates_qualified": 1, "failed_criteria_counts": {}}
+    text = _potential_report([{"run_id": "run", "name": "scripted", "stories": counts}], [exported], {c["claim_id"]: c for c in claims})
+    assert "STORY_POTENTIAL_PASS" in text
+    assert all((claim["rule_text"] if claim["link"] else claim["statement"]) in text for claim in claims)
+    assert "STORY_POTENTIAL_FAIL" in _potential_report([], [], {})
 
 
 def test_altered_claims_are_rejected(rescue):
