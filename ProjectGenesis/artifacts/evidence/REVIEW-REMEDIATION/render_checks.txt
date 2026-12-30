@@ -1,0 +1,80 @@
+== exact render of frames 1500-1560 of the approved EP001 data, one and two workers
+{"graphics":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","frames":3367,"seconds":10.498}
+{"graphics":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","frames":3367,"seconds":9.762}
+60 frames; one worker = two workers: True ; = approved video: True
+== produce with one worker and a second render (TEST001, silent, graphics card)
+verified run, replay bundle and cut: 4.6 s
+replay page: 0.7 s
+pictures: 167.857 s
+second render: 95.2 s
+video files: 16.4 s
+quality gate: 26.4 s
+Overall: **FAIL**. Human listening: NOT POSSIBLE: no narration
+
+| # | Check | Result | Basis |
+| --- | --- | --- | --- |
+| 1 | picture matches data | PASS | 721 ticks x 30 residents and all resource tiles; 3054 frames of HUD, labels and camera subject, compared with the database |
+| 2 | narration matches evidence | PASS | All sentences equal the text of the storyboard; cited events are on screen before the sentence ends or belong to another scene |
+| 3 | nothing invented | PASS | Shown text comes only from the storyboard or from replay values; events are shown in stored order |
+| 4 | audio clean | BLOCKED | No narration was recorded. The generated ambience and event sounds pass their own checks. |
+| 5 | subtitles match audio | BLOCKED | There is no speech to compare with. Text, order, reading speed and planned times are correct. |
+| 6 | no broken frames | PASS | Format, frame count, black, frozen, repeated and empty frames; the last 0.7 s fade out on purpose |
+| 7 | consistent look | PASS | One figure per resident ID and one drawing rule per tile for the whole run; looks are also covered by unit tests |
+| 8 | simulation disclosed | PASS | The notice is visible in every frame; the narration says 'simulated island' |
+| 9 | can be rendered again | FAIL | A second full render gave the same picture hashes |
+
+  9_can_be_rendered_again: frame 10 differs
+  9_can_be_rendered_again: frame 31 differs
+  9_can_be_rendered_again: frame 47 differs
+  9_can_be_rendered_again: frame 48 differs
+  9_can_be_rendered_again: frame 53 differs
+  9_can_be_rendered_again: frame 54 differs
+  9_can_be_rendered_again: frame 56 differs
+  9_can_be_rendered_again: frame 61 differs
+  9_can_be_rendered_again: frame 65 differs
+  9_can_be_rendered_again: frame 67 differs
+  9_can_be_rendered_again: frame 73 differs
+  9_can_be_rendered_again: frame 78 differs
+  9_can_be_rendered_again: frame 79 differs
+  9_can_be_rendered_again: frame 83 differs
+  9_can_be_rendered_again: frame 85 differs
+  9_can_be_rendered_again: frame 89 differs
+  9_can_be_rendered_again: frame 93 differs
+  9_can_be_rendered_again: frame 103 differs
+  9_can_be_rendered_again: frame 108 differs
+  9_can_be_rendered_again: frame 115 differs
+exit 1
+== EP001 with its recorded voice under the old file name (graphics card)
+verified run, replay bundle and cut: 8.6 s
+replay page: 0.8 s
+pictures: 69.293 s
+video files: 22.5 s
+quality gate: 47.1 s
+Overall: **BLOCKED**. Human listening: PENDING
+
+| # | Check | Result | Basis |
+| --- | --- | --- | --- |
+| 1 | picture matches data | PASS | 721 ticks x 100 residents and all resource tiles; 3367 frames of HUD, labels and camera subject, compared with the database |
+| 2 | narration matches evidence | PASS | All sentences equal the text of the storyboard; cited events are on screen before the sentence ends or belong to another scene |
+| 3 | nothing invented | PASS | Shown text comes only from the storyboard or from replay values; events are shown in stored order |
+| 4 | audio clean | PASS | Peaks, clipping, drop-outs, overlaps, level of every sentence, and ambience under speech. Measured only: how it sounds awaits a human listener |
+| 5 | subtitles match audio | PASS | Cues follow the measured sentences |
+| 6 | no broken frames | PASS | Format, frame count, black, frozen, repeated and empty frames; the last 0.7 s fade out on purpose |
+| 7 | consistent look | PASS | One figure per resident ID and one drawing rule per tile for the whole run; looks are also covered by unit tests |
+| 8 | simulation disclosed | PASS | The notice is visible in every frame; the narration says 'simulated island' |
+| 9 | can be rendered again | BLOCKED | No second render was made |
+
+IDENTICAL work/cut.json
+IDENTICAL work/replay.json
+IDENTICAL storyboard.json
+IDENTICAL subtitles_en.srt
+IDENTICAL voice_config.json
+IDENTICAL evidence_mapping.json
+IDENTICAL narration.wav
+IDENTICAL ambience.wav
+IDENTICAL bed.wav
+IDENTICAL effects.wav
+DIFFERENT ambience_ducked.wav
+IDENTICAL everything reported as visible, 3367 frames
+final: True ; approved file still 0f3f4f447efea033556c90930e7ce2d71f3b961b28bfb89ad9a51625d5611029
+sources 59 version 2

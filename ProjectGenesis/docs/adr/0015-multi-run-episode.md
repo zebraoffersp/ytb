@@ -1,5 +1,6 @@
 # ADR 0015: one episode, several runs
-Status: **proposed**, nothing implemented. Needs the user's approval. Extends step VS4c of ADR 0012.
+Status: step 1 **approved by the user** on 2026-12-30 (message "APPROVAL — VS4.3 & VS4.4"), **not implemented** yet. Steps 2 to 4 **proposed**, not approved. Extends step VS4c of ADR 0012.
+The same message approves up to 180 s for EP002 only (point 11), asks for a hard change of world instead of a split screen, and allows a technical preview of 20 to 30 s. The text below is as it was proposed.
 
 ## Context
 EP002 compares three stored runs of one island and figures of twelve other seeds. Manifest, proofs, renderer and gate each know exactly one run (production/episodes/EP002-one-rule/multi_run_renderer_gap_report.md). ADR 0012 point 9 also says that a scene never mixes two runs, so a split screen contradicts it.

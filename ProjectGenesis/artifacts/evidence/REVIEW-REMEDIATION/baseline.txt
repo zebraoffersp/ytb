@@ -1,0 +1,9 @@
+HEAD 731107e4dd8b896c5bbea94d5afe809fbe122468
+731107e Skill Alignment V1.1: 26 skills, state table in AGENTS.md, skill contract check; no engine, ADR or evidence change
+84e64f0 VS4.3: editorial brief of EP002, evidence inventory, renderer gaps, ADR 0015 proposed (nothing implemented)
+9c78762 VS4.2: 38 runs of the spring experiment, all completed; both hypotheses supported; reports and evidence
+?? REVIEW.md
+?? artifacts/evidence/REVIEW-REMEDIATION/
+?? artifacts/evidence/VS4.4/
+REVIEW.md 214d942acc99f3cb10cdc2e6818f4497d40220a0e6cfc23695beee1b260dc013 *REVIEW.md
+pipeline diff since vs4.4-baseline:

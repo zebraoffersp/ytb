@@ -10,7 +10,8 @@ Version 1.0 | 2026-12-30 | Windows-first | EP001 has narration and a finished vi
 | VS4.1, pipeline chung cho nhiều tập (ADR 0012, 0014) | đã duyệt; báo cáo ở `artifacts/evidence/VS4.1/report.md` |
 | EP002, thí nghiệm cách chọn suối (ADR 0013, VS4.2) | đã chạy đủ 38 run, giả thuyết được hỗ trợ; báo cáo ở `artifacts/evidence/EP002-EXPERIMENT/experiment_report.md`. Chưa có kịch bản hay video |
 | EP002, brief biên tập (VS4.3) | đã duyệt: `production/episodes/EP002-one-rule/episode_brief.md` |
-| Pipeline cho nhiều thế giới trong một tập (ADR 0015) | bước 1 đã duyệt, đang làm ở VS4.4, chưa hoàn thành; các bước sau mới là đề xuất |
+| Pipeline cho nhiều thế giới trong một tập (ADR 0015) | bước 1 đã duyệt, chưa triển khai; các bước sau mới là đề xuất. VS4.4 tạm dừng ở bước sao lưu |
+| Xử lý review độc lập | `REVIEW.md` và `REVIEW_RESPONSE.md`; chờ review lại trước khi gộp. ADR 0016 (khóa thí nghiệm) là đề xuất |
 | Skill và hợp đồng agent (V1.1) | 26 skill, kiểm tra bằng `tools/check_skills.py`; báo cáo ở `artifacts/evidence/SKILLS-V1.1/report.md` |
 | M3, Cloud AI, dashboard | chưa bắt đầu |
 
@@ -71,7 +72,7 @@ Replay điện ảnh và video (VS3, ADR 0010). Cần FFmpeg, Node và Edge; ch�
 ```powershell
 .\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\VS2\story\storyboard.json --staging shots_083 --out artifacts\vs3\my-episode
 # EP001 bản V2, đã hoàn thiện hình ảnh; --staging shots_083_v2 dựng lại bản baseline
-.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\EP001-FINAL\story\storyboard.json --staging shots_083_polish --voice artifacts\vs3\voice\ep001_v2_darian --out artifacts\vs3\my-ep001
+.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\EP001-FINAL\story\storyboard.json --staging shots_083_polish --voice artifacts\vs3\voice\ep001_v2_darian --out artifacts\vs3\my-ep001 --name civilization_zero_pilot_final.mp4
 .\.venv\Scripts\python.exe -m cinema.voice --settings spec\voice.default.json --storyboard artifacts\evidence\VS2\story\storyboard.json --check   # không gửi gì ra ngoài
 # Thuyết minh: đặt GENESIS_TTS_API_KEY trước; dùng spec\voice.pilot.json; lần lượt --account (không gửi lời), --sample, --out <thư mục>; rồi thêm --voice <thư mục> vào cinema.produce
 npm.cmd --prefix frontend run dev               # rồi mở http://127.0.0.1:5173/replay.html
@@ -82,6 +83,7 @@ Tập mới chỉ cần một file `manifest.json` (ADR 0012), không cần vi�
 .\.venv\Scripts\python.exe -m story.narrative --manifest <manifest.json> --out <thư mục mới>
 .\.venv\Scripts\python.exe -m cinema.produce --manifest <manifest.json> --storyboard <storyboard.json> --out <thư mục mới> --draft
 .\.venv\Scripts\python.exe -m experiments.ep002 --plan                                      # chỉ in kế hoạch EP002, không chạy
+.\.venv\Scripts\python.exe -m experiments.lock --check artifacts\evidence\EP002-EXPERIMENT    # hồ sơ EP002 còn đúng bản đã khóa không
 ```
 Trang replay đọc `replay.json` và `cut.json` trong `data/vs3`; chép hai file đó từ thư mục `work` của một lần sản xuất.
 Biên tập (ADR 0011): brief, so trùng lặp và Quality Gate V2. Không gửi gì ra ngoài:

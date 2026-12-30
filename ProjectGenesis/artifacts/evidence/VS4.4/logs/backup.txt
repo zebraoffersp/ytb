@@ -1,0 +1,1 @@
+{'format': 'genesis-backup-v1', 'folder': 'D:/ProjectGenesis-backup/ep002-2026-12-30', 'result': 'PASS', 'databases': 39, 'other_files': 112, 'bytes': 3911859165, 'same_as_the_checksums_of_the_experiment': True}

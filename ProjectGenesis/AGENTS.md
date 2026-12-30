@@ -7,7 +7,7 @@ Working code, not only a specification. This list says what exists; an ADR or a 
 |---|---|
 | Implemented | Simulation, persistence, replay and verification (M0 to M2); story discovery, proven scripts, cinematic replay and video (VS1 to VS3); editorial gate (ADR 0011); one manifest per episode with one run (ADR 0012); water policy experiment, 38 runs (ADR 0013); originality by claim and cause, advisory only (ADR 0014) |
 | Approved, not implemented | ADR 0015 step 1: several runs in one episode, one world per scene, up to 180 s for EP002. Cloud AI adapter for residents (ADR 0003, M3) |
-| Proposed, not approved | ADR 0015 steps 2 to 4: comparison panels, split screen, draft of EP002 |
+| Proposed, not approved | ADR 0015 steps 2 to 4: comparison panels, split screen, draft of EP002. ADR 0016: format 2 of experiment protocols (its check exists and guards the closed record of EP002) |
 | Not started | M3, M4 dashboard, M5 export bundle, script of EP002, publishing |
 
 States by ADR and by skill are in skills/manifest.json. Change them only together with the code and evidence that make them true.

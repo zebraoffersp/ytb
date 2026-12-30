@@ -4,7 +4,7 @@ description: "Plan, lock, run and judge a comparison between simulation runs. Us
 ---
 
 # experiment-design
-Read ADR 0013 (the first experiment, as example), docs/EDITORIAL_RULES.md section 5 and skills/quality-gate; AGENTS.md is binding.
+Read ADR 0013 (the first experiment, as example), ADR 0016, docs/EDITORIAL_RULES.md section 5 and skills/quality-gate; AGENTS.md is binding.
 
 ## 1. Before the lock
 1. **Research question.** One sentence that the runs can answer. Say why the stored runs cannot answer it.
@@ -17,13 +17,13 @@ Read ADR 0013 (the first experiment, as example), docs/EDITORIAL_RULES.md sectio
 8. **Budget.** Runs, time per run and in all, disk, money, workers. Say what happens at a limit: stop and report BLOCKED, never fewer seeds.
 
 ## 2. Lock
-Write question, variables, seeds, measures, verdict, rubric, budget and the checksums of every file that decides a result into one protocol. Get the user's approval, commit, then run. The tool must refuse to run when a locked file has changed.
+Write question, variables, seeds, measures, verdict, rubric, budget and the checksums of every file that decides a result into one protocol. Give every locked file its role (ADR 0016), lock what those files import as well, get the user's approval, commit, then run. `python -m experiments.lock --check <folder>` must pass before a start, and the tool must refuse to run otherwise.
 
 ## 3. Run
 1. **Smoke runs** use an invented map or a seed outside the registration, their own folder, and report time and validity only. Count and report them all.
 2. **No peeking.** While registered runs are going, look at progress, errors, time and disk. Read no measure before all runs are finished and verified.
-3. **Failure.** Keep the log of every failed run. Classify it first: tool, machine or rule. A repair of the tool must not touch a locked file. Continue only runs that never started; repeat a broken run from the start with the same seed. Report both.
-4. **Amendments.** Every departure from the protocol gets an entry with time, reason and what was known at that moment, committed before any result is read. The protocol itself stays as it was.
+3. **Failure.** Keep the log of every failed run. Classify it first: tool, machine or rule. Only a supervisor or a report may be repaired. Policy, engine, metrics, thresholds, seeds and hypothesis may not: they need a new protocol. Continue only runs that never started; repeat a broken run from the start with the same seed. Report both.
+4. **Amendments.** Every departure from the protocol gets an entry with time, reason and what was known at that moment, approved by the user and committed before any result is read. It names the checksum before and after and the record it follows. The protocol itself stays as it was.
 
 ## 4. Judge
 1. Verify every run (hashes, event chain, replay), then compute the measures with the locked code.
@@ -33,6 +33,7 @@ Write question, variables, seeds, measures, verdict, rubric, budget and the chec
 
 ## State
 Example: `backend/experiments/ep002.py` with `--plan`, `--run`, `--continue`, and `python -m experiments.analyse --out <new folder>`; records in artifacts/evidence/EP002-EXPERIMENT/.
+`backend/experiments/lock.py` checks a record; the record of the first experiment is closed and takes no further amendment. Protocol format 2 is proposed in ADR 0016 and used by no experiment yet.
 **Not built:** a runner that takes any protocol. A new experiment needs its own registered module, approved first.
 
 ## Exit gate

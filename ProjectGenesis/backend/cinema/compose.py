@@ -9,7 +9,7 @@ from pathlib import Path
 from story.proof import need
 
 SPEECH_LUFS = -16.0
-SILENT, AMBIENT, PILOT = "preview_silent.mp4", "preview_ambience.mp4", "civilization_zero_pilot_final.mp4"
+SILENT, AMBIENT = "preview_silent.mp4", "preview_ambience.mp4"  # the finished video is named by the episode, see cinema.produce
 VIDEO = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30",
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"]  # fmt: skip
 EXACT = ["-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact", "-map_metadata", "-1", "-movflags", "+faststart"]
