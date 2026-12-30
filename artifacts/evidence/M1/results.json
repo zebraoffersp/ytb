@@ -1,0 +1,240 @@
+[
+ {
+  "name": "timing_pop100_1",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\timing_pop100_1",
+  "started_utc": "2026-12-30T02:11:50+00:00",
+  "elapsed_s": 6.58,
+  "exit": 0
+ },
+ {
+  "name": "timing_pop30_1",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 30 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\timing_pop30_1",
+  "started_utc": "2026-12-30T02:11:56+00:00",
+  "elapsed_s": 3.95,
+  "exit": 0
+ },
+ {
+  "name": "timing_pop100_2",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\timing_pop100_2",
+  "started_utc": "2026-12-30T02:12:00+00:00",
+  "elapsed_s": 6.31,
+  "exit": 0
+ },
+ {
+  "name": "timing_pop30_2",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 30 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\timing_pop30_2",
+  "started_utc": "2026-12-30T02:12:07+00:00",
+  "elapsed_s": 4.14,
+  "exit": 0
+ },
+ {
+  "name": "timing_pop100_3",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\timing_pop100_3",
+  "started_utc": "2026-12-30T02:12:11+00:00",
+  "elapsed_s": 6.58,
+  "exit": 0
+ },
+ {
+  "name": "timing_pop30_3",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 30 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\timing_pop30_3",
+  "started_utc": "2026-12-30T02:12:18+00:00",
+  "elapsed_s": 4.0,
+  "exit": 0
+ },
+ {
+  "name": "package_check",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe tools/check_package.py",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 0.07,
+  "exit": 0
+ },
+ {
+  "name": "schema_check",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli schema-check",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 0.15,
+  "exit": 0
+ },
+ {
+  "name": "pytest_collect",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest backend/tests --collect-only -q -p no:cacheprovider",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 1.09,
+  "exit": 0
+ },
+ {
+  "name": "pytest_unit",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/unit backend/tests/integration/test_migrations.py backend/tests/integration/test_smoke.py --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M1\\pytest_unit.xml",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 2.21,
+  "exit": 0
+ },
+ {
+  "name": "frontend",
+  "command": "cmd /c \"npm.cmd --prefix frontend run build && npm.cmd --prefix frontend run smoke\"",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 5.25,
+  "exit": 0
+ },
+ {
+  "name": "seed42_pop30_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 30 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed42_pop30_a",
+  "started_utc": "2026-12-30T02:12:23+00:00",
+  "elapsed_s": 4.59,
+  "exit": 0
+ },
+ {
+  "name": "seed42_pop30_b",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 30 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed42_pop30_b",
+  "started_utc": "2026-12-30T02:12:24+00:00",
+  "elapsed_s": 4.37,
+  "exit": 0
+ },
+ {
+  "name": "seed42_pop100_b",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed42_pop100_b",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 7.2,
+  "exit": 0
+ },
+ {
+  "name": "seed42_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed42_pop100_a",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 7.3,
+  "exit": 0
+ },
+ {
+  "name": "seed7_pop30_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 7 --population 30 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed7_pop30_a",
+  "started_utc": "2026-12-30T02:12:28+00:00",
+  "elapsed_s": 4.13,
+  "exit": 0
+ },
+ {
+  "name": "seed7_pop30_b",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 7 --population 30 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed7_pop30_b",
+  "started_utc": "2026-12-30T02:12:29+00:00",
+  "elapsed_s": 4.2,
+  "exit": 0
+ },
+ {
+  "name": "seed7_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 7 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed7_pop100_a",
+  "started_utc": "2026-12-30T02:12:27+00:00",
+  "elapsed_s": 6.4,
+  "exit": 0
+ },
+ {
+  "name": "seed7_pop100_b",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 7 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed7_pop100_b",
+  "started_utc": "2026-12-30T02:12:27+00:00",
+  "elapsed_s": 6.52,
+  "exit": 0
+ },
+ {
+  "name": "seed2026_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 2026 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed2026_pop100_a",
+  "started_utc": "2026-12-30T02:12:29+00:00",
+  "elapsed_s": 6.56,
+  "exit": 0
+ },
+ {
+  "name": "seed2026_pop30_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 2026 --population 30 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed2026_pop30_a",
+  "started_utc": "2026-12-30T02:12:33+00:00",
+  "elapsed_s": 4.08,
+  "exit": 0
+ },
+ {
+  "name": "seed2026_pop30_b",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 2026 --population 30 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed2026_pop30_b",
+  "started_utc": "2026-12-30T02:12:33+00:00",
+  "elapsed_s": 4.04,
+  "exit": 0
+ },
+ {
+  "name": "pytest_t20_pop30",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 30]\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M1\\pytest_t20_pop30.xml",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 15.79,
+  "exit": 0
+ },
+ {
+  "name": "seed2026_pop100_b",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 2026 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed2026_pop100_b",
+  "started_utc": "2026-12-30T02:12:32+00:00",
+  "elapsed_s": 6.4,
+  "exit": 0
+ },
+ {
+  "name": "pytest_simulation",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"not t20_inv\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M1\\pytest_simulation.xml",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 17.74,
+  "exit": 0
+ },
+ {
+  "name": "seed0_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 0 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed0_pop100_a",
+  "started_utc": "2026-12-30T02:12:34+00:00",
+  "elapsed_s": 6.32,
+  "exit": 0
+ },
+ {
+  "name": "seed1_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 1 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed1_pop100_a",
+  "started_utc": "2026-12-30T02:12:35+00:00",
+  "elapsed_s": 6.32,
+  "exit": 0
+ },
+ {
+  "name": "seed2_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 2 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed2_pop100_a",
+  "started_utc": "2026-12-30T02:12:37+00:00",
+  "elapsed_s": 6.43,
+  "exit": 0
+ },
+ {
+  "name": "seed4_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 4 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed4_pop100_a",
+  "started_utc": "2026-12-30T02:12:37+00:00",
+  "elapsed_s": 6.39,
+  "exit": 0
+ },
+ {
+  "name": "seed3_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 3 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed3_pop100_a",
+  "started_utc": "2026-12-30T02:12:37+00:00",
+  "elapsed_s": 6.45,
+  "exit": 0
+ },
+ {
+  "name": "pytest_t20_pop100",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 100]\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\M1\\pytest_t20_pop100.xml",
+  "started_utc": "2026-12-30T02:12:22+00:00",
+  "elapsed_s": 23.01,
+  "exit": 0
+ },
+ {
+  "name": "seed5_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 5 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed5_pop100_a",
+  "started_utc": "2026-12-30T02:12:39+00:00",
+  "elapsed_s": 6.35,
+  "exit": 0
+ },
+ {
+  "name": "seed43_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 43 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed43_pop100_a",
+  "started_utc": "2026-12-30T02:12:39+00:00",
+  "elapsed_s": 6.32,
+  "exit": 0
+ },
+ {
+  "name": "seed4294967295_pop100_a",
+  "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 4294967295 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed4294967295_pop100_a",
+  "started_utc": "2026-12-30T02:12:40+00:00",
+  "elapsed_s": 6.42,
+  "exit": 0
+ }
+]

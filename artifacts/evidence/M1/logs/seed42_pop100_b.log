@@ -1,0 +1,209 @@
+{
+ "name": "seed42_pop100_b",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli run --config spec/config.default.json --ticks 720 --seed 42 --population 100 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\m1runs\\seed42_pop100_b",
+ "started_utc": "2026-12-30T02:12:22+00:00",
+ "elapsed_s": 7.2,
+ "exit": 0
+}
+--- stdout
+{
+  "engine_version": "0.1.0-m1",
+  "schema_version": 1,
+  "rng_algorithm": "python312-mt19937-v1",
+  "python": "3.12.16",
+  "seed": 42,
+  "population": 100,
+  "ticks": 720,
+  "hashes": {
+    "config": "3696e5b11f694d5f691c6c051b1a5849281a1cf74b88955f004bc3ff9289ffe5",
+    "initial_state": "3df2fc21fc12a77b1c5fec62b28e6bfc5c85345a29a4c2114563e0255cf7181d",
+    "final_state": "da3c96199af1ee19313aa10d3214b4bbe15586619860277d4475fe6ecf6b1985",
+    "event_head": "7d1f53e36925163e8e76b8ea0f3e238ba589190431947a66570bdbb55d37f552",
+    "all_ticks": "13d3f84482e7098ba702cfd844f00302e266ecb04e6c01435f633b4f27fa0f73"
+  },
+  "events": 92149,
+  "observed": {
+    "min_active": 100,
+    "actions_completed": {
+      "DRINK": 13378,
+      "EAT": 13261,
+      "GATHER": 13627,
+      "MOVE": 20490,
+      "REST": 11178
+    },
+    "actions_rejected": {
+      "GATHER:CONFLICT": 66
+    },
+    "initial": {
+      "tick": 0,
+      "alive": 100,
+      "incapacitated": 0,
+      "needs": {
+        "health": {
+          "min": 100,
+          "median": 100,
+          "max": 100,
+          "sum": 10000
+        },
+        "hunger": {
+          "min": 20,
+          "median": 20,
+          "max": 20,
+          "sum": 2000
+        },
+        "thirst": {
+          "min": 20,
+          "median": 20,
+          "max": 20,
+          "sum": 2000
+        },
+        "energy": {
+          "min": 90,
+          "median": 90,
+          "max": 90,
+          "sum": 9000
+        }
+      },
+      "inventory": {
+        "food": {
+          "min": 3,
+          "median": 3,
+          "max": 3,
+          "sum": 300
+        },
+        "water": {
+          "min": 3,
+          "median": 3,
+          "max": 3,
+          "sum": 300
+        },
+        "wood": {
+          "min": 2,
+          "median": 2,
+          "max": 2,
+          "sum": 200
+        },
+        "stone": {
+          "min": 0,
+          "median": 0,
+          "max": 0,
+          "sum": 0
+        }
+      },
+      "world_stock": {
+        "food": 4536,
+        "water": 10760,
+        "wood": 9860,
+        "stone": 6840
+      },
+      "regen": {
+        "food": 0,
+        "water": 0,
+        "wood": 0,
+        "stone": 0
+      },
+      "consumed": {
+        "food": 0,
+        "water": 0,
+        "wood": 0,
+        "stone": 0
+      },
+      "construction": {
+        "food": 0,
+        "water": 0,
+        "wood": 0,
+        "stone": 0
+      }
+    },
+    "final": {
+      "tick": 720,
+      "alive": 100,
+      "incapacitated": 0,
+      "needs": {
+        "health": {
+          "min": 100,
+          "median": 100,
+          "max": 100,
+          "sum": 10000
+        },
+        "hunger": {
+          "min": 0,
+          "median": 8,
+          "max": 36,
+          "sum": 1097
+        },
+        "thirst": {
+          "min": 0,
+          "median": 15,
+          "max": 30,
+          "sum": 1240
+        },
+        "energy": {
+          "min": 60,
+          "median": 90,
+          "max": 100,
+          "sum": 8812
+        }
+      },
+      "inventory": {
+        "food": {
+          "min": 2,
+          "median": 3,
+          "max": 4,
+          "sum": 309
+        },
+        "water": {
+          "min": 2,
+          "median": 3,
+          "max": 4,
+          "sum": 306
+        },
+        "wood": {
+          "min": 6,
+          "median": 6,
+          "max": 6,
+          "sum": 600
+        },
+        "stone": {
+          "min": 2,
+          "median": 2,
+          "max": 2,
+          "sum": 200
+        }
+      },
+      "world_stock": {
+        "food": 7090,
+        "water": 21074,
+        "wood": 19720,
+        "stone": 13680
+      },
+      "regen": {
+        "food": 15824,
+        "water": 23698,
+        "wood": 10260,
+        "stone": 7040
+      },
+      "consumed": {
+        "food": 13261,
+        "water": 13378,
+        "wood": 0,
+        "stone": 0
+      },
+      "construction": {
+        "food": 0,
+        "water": 0,
+        "wood": 0,
+        "stone": 0
+      }
+    }
+  },
+  "performance": {
+    "scope": "engine step incl. invariants and hashing; no database",
+    "tick_ms_median": 10.175,
+    "tick_ms_p95": 13.487,
+    "ticks_per_second": 106.1,
+    "peak_rss_mib": 30.2
+  }
+}
+
+--- stderr

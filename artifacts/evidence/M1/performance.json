@@ -1,0 +1,54 @@
+{
+ "commit": "b26c418aa6d7a37b00eef7792640c71ea344d80c",
+ "note": "3 sequential 720-tick runs per population, seed 42, no database; not the docs/07 engine+DB gate",
+ "trials": [
+  {
+   "population": 100,
+   "scope": "engine step incl. invariants and hashing; no database",
+   "tick_ms_median": 6.134,
+   "tick_ms_p95": 15.949,
+   "ticks_per_second": 114.7,
+   "peak_rss_mib": 30.0
+  },
+  {
+   "population": 30,
+   "scope": "engine step incl. invariants and hashing; no database",
+   "tick_ms_median": 4.417,
+   "tick_ms_p95": 8.766,
+   "ticks_per_second": 193.3,
+   "peak_rss_mib": 29.4
+  },
+  {
+   "population": 100,
+   "scope": "engine step incl. invariants and hashing; no database",
+   "tick_ms_median": 6.133,
+   "tick_ms_p95": 13.698,
+   "ticks_per_second": 119.9,
+   "peak_rss_mib": 30.7
+  },
+  {
+   "population": 30,
+   "scope": "engine step incl. invariants and hashing; no database",
+   "tick_ms_median": 4.447,
+   "tick_ms_p95": 10.204,
+   "ticks_per_second": 184.4,
+   "peak_rss_mib": 29.4
+  },
+  {
+   "population": 100,
+   "scope": "engine step incl. invariants and hashing; no database",
+   "tick_ms_median": 6.156,
+   "tick_ms_p95": 14.71,
+   "ticks_per_second": 114.7,
+   "peak_rss_mib": 30.0
+  },
+  {
+   "population": 30,
+   "scope": "engine step incl. invariants and hashing; no database",
+   "tick_ms_median": 4.444,
+   "tick_ms_p95": 8.803,
+   "ticks_per_second": 191.3,
+   "peak_rss_mib": 29.3
+  }
+ ]
+}

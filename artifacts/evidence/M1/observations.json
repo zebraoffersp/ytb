@@ -1,0 +1,2525 @@
+{
+ "commit": "b26c418aa6d7a37b00eef7792640c71ea344d80c",
+ "runs": [
+  {
+   "run": "seed42_pop100_a",
+   "seed": 42,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 13378,
+     "EAT": 13261,
+     "GATHER": 13627,
+     "MOVE": 20490,
+     "REST": 11178
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 66
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4536,
+      "water": 10760,
+      "wood": 9860,
+      "stone": 6840
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 8,
+       "max": 36,
+       "sum": 1097
+      },
+      "thirst": {
+       "min": 0,
+       "median": 15,
+       "max": 30,
+       "sum": 1240
+      },
+      "energy": {
+       "min": 60,
+       "median": 90,
+       "max": 100,
+       "sum": 8812
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 309
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 306
+      },
+      "wood": {
+       "min": 6,
+       "median": 6,
+       "max": 6,
+       "sum": 600
+      },
+      "stone": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      }
+     },
+     "world_stock": {
+      "food": 7090,
+      "water": 21074,
+      "wood": 19720,
+      "stone": 13680
+     },
+     "regen": {
+      "food": 15824,
+      "water": 23698,
+      "wood": 10260,
+      "stone": 7040
+     },
+     "consumed": {
+      "food": 13261,
+      "water": 13378,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed42_pop30_a",
+   "seed": 42,
+   "population": 30,
+   "observed": {
+    "min_active": 30,
+    "actions_completed": {
+     "DRINK": 4239,
+     "EAT": 4204,
+     "GATHER": 4315,
+     "MOVE": 5423,
+     "REST": 3415
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 4
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 30,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 3000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 600
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 600
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 2700
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 90
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 90
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 60
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4536,
+      "water": 10760,
+      "wood": 9860,
+      "stone": 6840
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 30,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 3000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 8,
+       "max": 24,
+       "sum": 288
+      },
+      "thirst": {
+       "min": 0,
+       "median": 15,
+       "max": 25,
+       "sum": 330
+      },
+      "energy": {
+       "min": 78,
+       "median": 92,
+       "max": 100,
+       "sum": 2699
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 92
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 95
+      },
+      "wood": {
+       "min": 6,
+       "median": 6,
+       "max": 6,
+       "sum": 180
+      },
+      "stone": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 60
+      }
+     },
+     "world_stock": {
+      "food": 8496,
+      "water": 21376,
+      "wood": 19720,
+      "stone": 13680
+     },
+     "regen": {
+      "food": 8166,
+      "water": 14860,
+      "wood": 9980,
+      "stone": 6900
+     },
+     "consumed": {
+      "food": 4204,
+      "water": 4239,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed7_pop100_a",
+   "seed": 7,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 12770,
+     "EAT": 12645,
+     "GATHER": 13012,
+     "MOVE": 22318,
+     "REST": 11209
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 46
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4116,
+      "water": 10120,
+      "wood": 10460,
+      "stone": 7900
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 12,
+       "max": 44,
+       "sum": 1342
+      },
+      "thirst": {
+       "min": 0,
+       "median": 15,
+       "max": 35,
+       "sum": 1285
+      },
+      "energy": {
+       "min": 60,
+       "median": 88,
+       "max": 100,
+       "sum": 8574
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 309
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 304
+      },
+      "wood": {
+       "min": 4,
+       "median": 6,
+       "max": 6,
+       "sum": 598
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 198
+      }
+     },
+     "world_stock": {
+      "food": 6334,
+      "water": 19812,
+      "wood": 20920,
+      "stone": 15795
+     },
+     "regen": {
+      "food": 14872,
+      "water": 22466,
+      "wood": 10858,
+      "stone": 8093
+     },
+     "consumed": {
+      "food": 12645,
+      "water": 12770,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed7_pop30_a",
+   "seed": 7,
+   "population": 30,
+   "observed": {
+    "min_active": 30,
+    "actions_completed": {
+     "DRINK": 4023,
+     "EAT": 3990,
+     "GATHER": 4095,
+     "MOVE": 6084,
+     "REST": 3407
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 1
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 30,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 3000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 600
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 600
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 2700
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 90
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 90
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 60
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4116,
+      "water": 10120,
+      "wood": 10460,
+      "stone": 7900
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 30,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 3000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 8,
+       "max": 24,
+       "sum": 245
+      },
+      "thirst": {
+       "min": 0,
+       "median": 10,
+       "max": 40,
+       "sum": 370
+      },
+      "energy": {
+       "min": 70,
+       "median": 90,
+       "max": 100,
+       "sum": 2645
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 88
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 95
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6,
+       "sum": 176
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 58
+      }
+     },
+     "world_stock": {
+      "food": 7702,
+      "water": 20100,
+      "wood": 20920,
+      "stone": 15800
+     },
+     "regen": {
+      "food": 7574,
+      "water": 14008,
+      "wood": 10576,
+      "stone": 7958
+     },
+     "consumed": {
+      "food": 3990,
+      "water": 4023,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed2026_pop100_a",
+   "seed": 2026,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 13085,
+     "EAT": 12949,
+     "GATHER": 13329,
+     "MOVE": 21352,
+     "REST": 11207
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 78
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4272,
+      "water": 10320,
+      "wood": 10200,
+      "stone": 7180
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 9,
+       "max": 48,
+       "sum": 1225
+      },
+      "thirst": {
+       "min": 0,
+       "median": 15,
+       "max": 25,
+       "sum": 1235
+      },
+      "energy": {
+       "min": 60,
+       "median": 88,
+       "max": 100,
+       "sum": 8618
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 313
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 313
+      },
+      "wood": {
+       "min": 6,
+       "median": 6,
+       "max": 6,
+       "sum": 600
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 198
+      }
+     },
+     "world_stock": {
+      "food": 6520,
+      "water": 20154,
+      "wood": 20400,
+      "stone": 14360
+     },
+     "regen": {
+      "food": 15210,
+      "water": 22932,
+      "wood": 10600,
+      "stone": 7378
+     },
+     "consumed": {
+      "food": 12949,
+      "water": 13085,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed2026_pop30_a",
+   "seed": 2026,
+   "population": 30,
+   "observed": {
+    "min_active": 30,
+    "actions_completed": {
+     "DRINK": 4087,
+     "EAT": 4046,
+     "GATHER": 4151,
+     "MOVE": 5933,
+     "REST": 3381
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 2
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 30,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 3000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 600
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 600
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 2700
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 90
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 90
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 60
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4272,
+      "water": 10320,
+      "wood": 10200,
+      "stone": 7180
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 30,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 3000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 8,
+       "max": 32,
+       "sum": 296
+      },
+      "thirst": {
+       "min": 0,
+       "median": 10,
+       "max": 25,
+       "sum": 305
+      },
+      "energy": {
+       "min": 67,
+       "median": 89,
+       "max": 100,
+       "sum": 2607
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 88
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 87
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6,
+       "sum": 176
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 58
+      }
+     },
+     "world_stock": {
+      "food": 7960,
+      "water": 20512,
+      "wood": 20400,
+      "stone": 14360
+     },
+     "regen": {
+      "food": 7732,
+      "water": 14276,
+      "wood": 10316,
+      "stone": 7238
+     },
+     "consumed": {
+      "food": 4046,
+      "water": 4087,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed0_pop100_a",
+   "seed": 0,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 13215,
+     "EAT": 13104,
+     "GATHER": 13462,
+     "MOVE": 20984,
+     "REST": 11173
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 62
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4608,
+      "water": 9840,
+      "wood": 10740,
+      "stone": 6780
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 8,
+       "max": 48,
+       "sum": 1107
+      },
+      "thirst": {
+       "min": 0,
+       "median": 15,
+       "max": 35,
+       "sum": 1295
+      },
+      "energy": {
+       "min": 55,
+       "median": 89,
+       "max": 100,
+       "sum": 8690
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 306
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 307
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6,
+       "sum": 596
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 196
+      }
+     },
+     "world_stock": {
+      "food": 7300,
+      "water": 19236,
+      "wood": 21480,
+      "stone": 13560
+     },
+     "regen": {
+      "food": 15802,
+      "water": 22618,
+      "wood": 11136,
+      "stone": 6976
+     },
+     "consumed": {
+      "food": 13104,
+      "water": 13215,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed1_pop100_a",
+   "seed": 1,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 13030,
+     "EAT": 12891,
+     "GATHER": 13271,
+     "MOVE": 21576,
+     "REST": 11170
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 62
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4236,
+      "water": 9680,
+      "wood": 9660,
+      "stone": 7480
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 12,
+       "max": 40,
+       "sum": 1253
+      },
+      "thirst": {
+       "min": 0,
+       "median": 10,
+       "max": 35,
+       "sum": 1145
+      },
+      "energy": {
+       "min": 63,
+       "median": 86,
+       "max": 100,
+       "sum": 8555
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 319
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 302
+      },
+      "wood": {
+       "min": 6,
+       "median": 6,
+       "max": 6,
+       "sum": 600
+      },
+      "stone": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      }
+     },
+     "world_stock": {
+      "food": 6478,
+      "water": 18924,
+      "wood": 19320,
+      "stone": 14960
+     },
+     "regen": {
+      "food": 15152,
+      "water": 22276,
+      "wood": 10060,
+      "stone": 7680
+     },
+     "consumed": {
+      "food": 12891,
+      "water": 13030,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed2_pop100_a",
+   "seed": 2,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 12961,
+     "EAT": 12852,
+     "GATHER": 13212,
+     "MOVE": 21719,
+     "REST": 11167
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 89
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4008,
+      "water": 10600,
+      "wood": 10040,
+      "stone": 7700
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 12,
+       "max": 32,
+       "sum": 1258
+      },
+      "thirst": {
+       "min": 0,
+       "median": 10,
+       "max": 35,
+       "sum": 1105
+      },
+      "energy": {
+       "min": 66,
+       "median": 88,
+       "max": 100,
+       "sum": 8596
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 320
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 299
+      },
+      "wood": {
+       "min": 4,
+       "median": 6,
+       "max": 6,
+       "sum": 598
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 194
+      }
+     },
+     "world_stock": {
+      "food": 6014,
+      "water": 20766,
+      "wood": 20080,
+      "stone": 15400
+     },
+     "regen": {
+      "food": 14878,
+      "water": 23126,
+      "wood": 10438,
+      "stone": 7894
+     },
+     "consumed": {
+      "food": 12852,
+      "water": 12961,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed3_pop100_a",
+   "seed": 3,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 13224,
+     "EAT": 13111,
+     "GATHER": 13473,
+     "MOVE": 20953,
+     "REST": 11184
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 55
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4668,
+      "water": 10400,
+      "wood": 9800,
+      "stone": 7460
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 12,
+       "max": 32,
+       "sum": 1265
+      },
+      "thirst": {
+       "min": 0,
+       "median": 15,
+       "max": 40,
+       "sum": 1475
+      },
+      "energy": {
+       "min": 58,
+       "median": 87,
+       "max": 100,
+       "sum": 8600
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 315
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 302
+      },
+      "wood": {
+       "min": 6,
+       "median": 6,
+       "max": 6,
+       "sum": 600
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 194
+      }
+     },
+     "world_stock": {
+      "food": 7348,
+      "water": 20354,
+      "wood": 19600,
+      "stone": 14920
+     },
+     "regen": {
+      "food": 15806,
+      "water": 23180,
+      "wood": 10200,
+      "stone": 7654
+     },
+     "consumed": {
+      "food": 13111,
+      "water": 13224,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed4_pop100_a",
+   "seed": 4,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 13075,
+     "EAT": 12954,
+     "GATHER": 13311,
+     "MOVE": 21583,
+     "REST": 11006
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 71
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4464,
+      "water": 9120,
+      "wood": 9240,
+      "stone": 8080
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 12,
+       "max": 32,
+       "sum": 1281
+      },
+      "thirst": {
+       "min": 0,
+       "median": 15,
+       "max": 35,
+       "sum": 1425
+      },
+      "energy": {
+       "min": 52,
+       "median": 86,
+       "max": 100,
+       "sum": 8405
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 318
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 301
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6,
+       "sum": 586
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 188
+      }
+     },
+     "world_stock": {
+      "food": 6952,
+      "water": 17816,
+      "wood": 18480,
+      "stone": 16160
+     },
+     "regen": {
+      "food": 15460,
+      "water": 21772,
+      "wood": 9626,
+      "stone": 8268
+     },
+     "consumed": {
+      "food": 12954,
+      "water": 13075,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed5_pop100_a",
+   "seed": 5,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 13170,
+     "EAT": 13069,
+     "GATHER": 13419,
+     "MOVE": 21134,
+     "REST": 11117
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 91
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4776,
+      "water": 10120,
+      "wood": 10460,
+      "stone": 6860
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 8,
+       "max": 36,
+       "sum": 1029
+      },
+      "thirst": {
+       "min": 0,
+       "median": 10,
+       "max": 35,
+       "sum": 1165
+      },
+      "energy": {
+       "min": 51,
+       "median": 88,
+       "max": 100,
+       "sum": 8557
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 299
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 306
+      },
+      "wood": {
+       "min": 4,
+       "median": 6,
+       "max": 6,
+       "sum": 598
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 196
+      }
+     },
+     "world_stock": {
+      "food": 7478,
+      "water": 19800,
+      "wood": 20920,
+      "stone": 13720
+     },
+     "regen": {
+      "food": 15770,
+      "water": 22856,
+      "wood": 10858,
+      "stone": 7056
+     },
+     "consumed": {
+      "food": 13069,
+      "water": 13170,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed43_pop100_a",
+   "seed": 43,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 13460,
+     "EAT": 13359,
+     "GATHER": 13707,
+     "MOVE": 20221,
+     "REST": 11163
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 90
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4680,
+      "water": 10080,
+      "wood": 10020,
+      "stone": 7020
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 8,
+       "max": 28,
+       "sum": 897
+      },
+      "thirst": {
+       "min": 0,
+       "median": 15,
+       "max": 35,
+       "sum": 1300
+      },
+      "energy": {
+       "min": 58,
+       "median": 90,
+       "max": 100,
+       "sum": 8795
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 299
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 306
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6,
+       "sum": 594
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2,
+       "sum": 196
+      }
+     },
+     "world_stock": {
+      "food": 7324,
+      "water": 19690,
+      "wood": 20040,
+      "stone": 14040
+     },
+     "regen": {
+      "food": 16002,
+      "water": 23076,
+      "wood": 10414,
+      "stone": 7216
+     },
+     "consumed": {
+      "food": 13359,
+      "water": 13460,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "seed4294967295_pop100_a",
+   "seed": 4294967295,
+   "population": 100,
+   "observed": {
+    "min_active": 100,
+    "actions_completed": {
+     "DRINK": 13185,
+     "EAT": 13067,
+     "GATHER": 13439,
+     "MOVE": 21045,
+     "REST": 11173
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 91
+    },
+    "initial": {
+     "tick": 0,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "thirst": {
+       "min": 20,
+       "median": 20,
+       "max": 20,
+       "sum": 2000
+      },
+      "energy": {
+       "min": 90,
+       "median": 90,
+       "max": 90,
+       "sum": 9000
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "water": {
+       "min": 3,
+       "median": 3,
+       "max": 3,
+       "sum": 300
+      },
+      "wood": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 0,
+       "sum": 0
+      }
+     },
+     "world_stock": {
+      "food": 4476,
+      "water": 9960,
+      "wood": 9700,
+      "stone": 7320
+     },
+     "regen": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "consumed": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    },
+    "final": {
+     "tick": 720,
+     "alive": 100,
+     "incapacitated": 0,
+     "needs": {
+      "health": {
+       "min": 100,
+       "median": 100,
+       "max": 100,
+       "sum": 10000
+      },
+      "hunger": {
+       "min": 0,
+       "median": 12,
+       "max": 48,
+       "sum": 1454
+      },
+      "thirst": {
+       "min": 0,
+       "median": 10,
+       "max": 30,
+       "sum": 1005
+      },
+      "energy": {
+       "min": 57,
+       "median": 87,
+       "max": 100,
+       "sum": 8550
+      }
+     },
+     "inventory": {
+      "food": {
+       "min": 2,
+       "median": 4,
+       "max": 4,
+       "sum": 335
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4,
+       "sum": 291
+      },
+      "wood": {
+       "min": 6,
+       "median": 6,
+       "max": 6,
+       "sum": 600
+      },
+      "stone": {
+       "min": 2,
+       "median": 2,
+       "max": 2,
+       "sum": 200
+      }
+     },
+     "world_stock": {
+      "food": 6998,
+      "water": 19484,
+      "wood": 19400,
+      "stone": 14640
+     },
+     "regen": {
+      "food": 15624,
+      "water": 22700,
+      "wood": 10100,
+      "stone": 7520
+     },
+     "consumed": {
+      "food": 13067,
+      "water": 13185,
+      "wood": 0,
+      "stone": 0
+     },
+     "construction": {
+      "food": 0,
+      "water": 0,
+      "wood": 0,
+      "stone": 0
+     }
+    }
+   }
+  }
+ ]
+}
