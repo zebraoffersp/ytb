@@ -184,8 +184,8 @@ def test_band_and_distinct(rescue):
 def test_every_qualified_candidate_is_exported_even_below_the_best_scores(rescue):
     best = StoryFinder(rescue[2], 2).candidates()[0]
     weak = {name: 0 for name in best.scores}
-    unqualified = [replace(best, focal=f"high-{i}", beats=[], scores=weak | {"surprise": 5, "conflict_of_interest": 5}) for i in range(4)]
-    qualified = replace(best, focal="low", beats=[], scores={name: 3 for name in best.scores})
+    unqualified = [replace(best, focal=f"high-{i}", beats=best.beats[i : i + 1], scores=weak | {"surprise": 5, "conflict_of_interest": 5}) for i in range(4)]
+    qualified = replace(best, focal="low", beats=best.beats[4:5], scores={name: 3 for name in best.scores})
     assert all(c.failures for c in unqualified) and not qualified.failures
     assert [c.focal for c in to_export([*unqualified, qualified], 3)] == ["high-0", "high-1", "high-2", "low"]
 
