@@ -20,6 +20,8 @@ const { values: options } = parseArgs({
   options: { out: { type: "string" }, workers: { type: "string", default: "4" }, port: { type: "string", default: "5199" }, video: { type: "boolean" }, states: { type: "boolean" }, thumbnail: { type: "boolean" }, stills: { type: "string" }, frames: { type: "string" }, gpu: { type: "boolean" } },
 });
 if (!options.out) throw new Error("--out is required");
+const workers = Number(options.workers);
+if (!Number.isInteger(workers) || workers < 1) throw new Error(`--workers must be a whole number from 1, not ${options.workers}`);
 const out = resolve(options.out);
 mkdirSync(out, { recursive: true });
 const started = Date.now();
@@ -88,9 +90,10 @@ try {
   }
   await page.close();
   if (options.video) {
-    const workers = Number(options.workers);
     const [first, last] = options.frames?.split("-").map(Number) ?? [0, frames];
-    const cuts = Array.from({ length: workers + 1 }, (_, i) => first + Math.round(((last - first) * i) / workers));
+    if (!(Number.isInteger(first) && Number.isInteger(last) && 0 <= first && first < last && last <= frames)) throw new Error(`--frames ${options.frames} is not a part of 0-${frames}`);
+    const pieces = Math.min(workers, last - first); // no segment may be empty
+    const cuts = Array.from({ length: pieces + 1 }, (_, i) => first + Math.round(((last - first) * i) / pieces));
     const parts = await Promise.all(cuts.slice(1).map((end, i) => segment(i, cuts[i], end)));
     save("frames.ndjson", `${parts.flat().join("\n")}\n`);
     save("segments.txt", cuts.slice(1).map((_, i) => `file 'segment_${String(i).padStart(2, "0")}.mkv'\n`).join(""));

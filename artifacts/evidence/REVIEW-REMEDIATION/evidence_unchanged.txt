@@ -1,0 +1,17 @@
+EP002: every checksum of the experiment still matches (149 lines, 38 databases)
+== files of EP001, the engine and all evidence listed in VS4.1/baseline_after.sha256: only lines that do not match
+772
+== changed since vs4.4-baseline in engine, spec, experiments, evidence, production
+artifacts/evidence/REVIEW-REMEDIATION/audit_lock.py
+artifacts/evidence/REVIEW-REMEDIATION/audit_lock.txt
+artifacts/evidence/REVIEW-REMEDIATION/backend_tests.txt
+artifacts/evidence/REVIEW-REMEDIATION/backup_check.txt
+artifacts/evidence/REVIEW-REMEDIATION/baseline.txt
+artifacts/evidence/REVIEW-REMEDIATION/evidence_unchanged.txt
+artifacts/evidence/REVIEW-REMEDIATION/package_checks.txt
+artifacts/evidence/REVIEW-REMEDIATION/render_checks.sh
+artifacts/evidence/REVIEW-REMEDIATION/render_checks.txt
+artifacts/evidence/VS4.4/backup.py
+artifacts/evidence/VS4.4/backup_manifest.json
+artifacts/evidence/VS4.4/logs/backup.txt
+backend/experiments/lock.py

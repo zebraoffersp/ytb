@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ("AGENTS.md", "CLAUDE.md", "README.md")
 STATES = {"implemented", "partly_implemented", "approved_not_implemented", "process"}  # process: work of a person, no code of its own
-ADR_STATES = {"implemented", "partly_implemented", "approved_not_implemented", "proposed"}
+ADR_STATES = {"proposed", "approved", "partly_implemented", "implemented_and_verified"}
 TOP = "docs|spec|skills|production|backend|frontend|tools|scripts|prompts|examples|artifacts/evidence"
 SOURCE = (".py", ".ts", ".mjs", ".ps1")
 OUTSIDE = {"venv", "pip", "pytest", "uvicorn"}  # python -m <package> that is not ours
@@ -116,9 +116,11 @@ def structure(root: Path) -> list[str]:
         status = next((line for line in read(files[number]).splitlines() if line.startswith("Status:")), "") if number in files else ""
         if entry.get("state") not in ADR_STATES or not status:
             problems.append(f"ADR {number}: unknown state or no Status line")
-        elif not re.search(r"accepted|approved by|approved in|criteria fixed", status.split(". ")[0]) and entry["state"] != "proposed" and not entry.get("approval"):
-            problems.append(f"ADR {number}: is {entry['state']} here, but its own status is not approved, and no approval is named")
-        elif entry["state"] != "implemented" and not entry.get("note"):
+        elif not re.search(r"accepted|approved by|approved in|criteria fixed", status.split(". ")[0]) and entry["state"] != "proposed":
+            problems.append(f"ADR {number}: is {entry['state']} here, but its own status is not approved")
+        elif entry["state"] == "implemented_and_verified" and not (root / entry.get("evidence", "")).is_file():
+            problems.append(f"ADR {number}: is called verified without a report")
+        elif entry["state"] != "implemented_and_verified" and not entry.get("note"):
             problems.append(f"ADR {number}: is {entry['state']}, and nothing says what is open")
     return problems
 

@@ -1,0 +1,956 @@
+{
+ "format": "genesis-backup-v1",
+ "folder": "D:/ProjectGenesis-backup/ep002-2026-12-30",
+ "result": "PASS",
+ "databases": 39,
+ "other_files": 112,
+ "bytes": 3911859165,
+ "same_as_the_checksums_of_the_experiment": true,
+ "files": [
+  {
+   "path": "data/ep002/A-s201.db",
+   "bytes": 99160064,
+   "sha256": "367812936c515e64a11417f18885230f26ea1fca6a7f476f4f934f9fd911b7d0",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s202.db",
+   "bytes": 99672064,
+   "sha256": "76681353434fba900e050b10c84d9644ba9b30c7b011bf2a6011e1b3fab3ca8a",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s203.db",
+   "bytes": 98390016,
+   "sha256": "583fd2a3f82c6f7f58600621764cb7897025aaf7e8d5986c9ff54cfffb394b31",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s204.db",
+   "bytes": 98349056,
+   "sha256": "e8ea374ed264e02ba2981f7f0b37b589603d9ddebaf8814a0621fb15e7e6424a",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s205.db",
+   "bytes": 99774464,
+   "sha256": "587f7fdfb32de6f3f2cca5a4f4d6fa5b95b97902eda5a6b171761aa5cc79b533",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s206.db",
+   "bytes": 97976320,
+   "sha256": "1b0713c35d80ed2bc230267d2aca86546db7e31c07ca783d30132584279affde",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s207.db",
+   "bytes": 98963456,
+   "sha256": "a12b1fdc87ae4439627cedc65b523ffb05771238f199794cac41d575ecff0788",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s208.db",
+   "bytes": 99045376,
+   "sha256": "d83c6a17dcb1eb575f651d71ea6dba43efee25867174abfec9d923845fb17e1b",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s209.db",
+   "bytes": 98426880,
+   "sha256": "a539f577ebba9c13029dcf7ed301f701a633e7cb64d9441a218c283ec33cf407",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s210.db",
+   "bytes": 98631680,
+   "sha256": "589dcacee4024e9ecbbd3fbcd7946052f0d95e5bf031ee5a3dd4f2d8c1b5b90b",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s211.db",
+   "bytes": 99348480,
+   "sha256": "11003dee36fc13cecc51f302a07dc9c5c76ed25ca513ee8f88334d1e68df6840",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/A-s212.db",
+   "bytes": 97738752,
+   "sha256": "c10f0091ef3f2ab44c023dbfd942775a71da36134b3a0dffe86ee3f740b81467",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s201.db",
+   "bytes": 99958784,
+   "sha256": "55c62d39e9e2b14aec9de7bfd61cd25a52c445942d521106586012dd29d14b42",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s202.db",
+   "bytes": 102563840,
+   "sha256": "49a30a003dc3ebb37eb4fc96857d7e15749e306a0e803aff21dfdbbaa1597e0a",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s2026.db",
+   "bytes": 101175296,
+   "sha256": "7bb6c092c5c332e2f7572c8d068fb661e2fb151ce3c2fa58124555ad928b2c50",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s203.db",
+   "bytes": 101666816,
+   "sha256": "1a379f7a429aae38e8fd32f9293a0f8c5e135fbe0ef556a4763fecad16f7d064",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s204.db",
+   "bytes": 100474880,
+   "sha256": "9b67ab47368541ee1d002404181b39d4b21fd1e3a93d1c0bdf4182c4326bdf6e",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s205.db",
+   "bytes": 102457344,
+   "sha256": "1765225d9103dccc9e7176b88cf34a8c00d180d603f049b9956b5bb1c5d51477",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s206.db",
+   "bytes": 101900288,
+   "sha256": "a49c2bd1bdbff8015996416489592a97310aa774bcd9737cbfd04ede8879344b",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s207.db",
+   "bytes": 101122048,
+   "sha256": "6c3e645a26edb98ae76b93611bc7bfc5395867b8f19e366317f7c7f9c61ab099",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s208.db",
+   "bytes": 100839424,
+   "sha256": "31783f337f7f389d957ad420d8c774ef39f46584181d3d5438f42a37dcfa0b0e",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s209.db",
+   "bytes": 100511744,
+   "sha256": "a8725619f4acd4a317e9b259624894377fd5700afff08e91381f8049f721620f",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s210.db",
+   "bytes": 99954688,
+   "sha256": "1b7ff7649efe108870db58fd4c321ed1b7515bbc7842d6291b9c63a2d037da4f",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s211.db",
+   "bytes": 102887424,
+   "sha256": "4446cb7ac420142c6a3642409f46043b8e9dd4f2f296bb94d06e2cfae8638199",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/B-s212.db",
+   "bytes": 103202816,
+   "sha256": "8dbd3f69d725ebdcb3dd2fa0e12483bf6a3f5610ea332fa902f51bc9b1fb119b",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s201.db",
+   "bytes": 99737600,
+   "sha256": "2ee75fc49a22dc177d06bfdbfc461b4ab5cf2b0cfd33e0e01b3bed274fbbacb8",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s202.db",
+   "bytes": 100827136,
+   "sha256": "0672c8d1339c8934930f0d29465f74997a9542ee799b5893ebab8fa20eb4dc01",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s2026.db",
+   "bytes": 99954688,
+   "sha256": "7265799c9326bafc3c4e9ba04e42ebdd22faa85365cae37d63034bffdb65d9db",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s203.db",
+   "bytes": 100618240,
+   "sha256": "87439b55b36856d67485824b090d31f1b3ced8adf0e91eab7f89ac7130dc728d",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s204.db",
+   "bytes": 100306944,
+   "sha256": "ce1f64dfe6975b4f83ceef3aa21feb8a2cafd56c610c3fe356d3152f99c2fd19",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s205.db",
+   "bytes": 100741120,
+   "sha256": "8af80f2186c5d5e650c8a42514ebb8d828e080476c70febebad3445d6175edf7",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s206.db",
+   "bytes": 100569088,
+   "sha256": "d5d4b8362c55da2a5f8681fe1241863275f666f63f8fbb0e48f72498d14dba36",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s207.db",
+   "bytes": 100130816,
+   "sha256": "c4620b845d5c5f5f997a7f22a32a982165c57b1322a309b203262afdf0bbeba9",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s208.db",
+   "bytes": 100454400,
+   "sha256": "b12b2e03380c8144df659fb5815747a9c5cc9775124b50dab87fabf8ee64800c",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s209.db",
+   "bytes": 100245504,
+   "sha256": "9b408c248549e116ab986dca33f2df3fa78dbcd815f73fc8b705a4384392f2e1",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s210.db",
+   "bytes": 99917824,
+   "sha256": "abfecd5322fdaa85f6c4c10c3c9bf823083f5a673acf7d614583c883956c7b0e",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s211.db",
+   "bytes": 101703680,
+   "sha256": "b31a83b91af267eb156fcd3d5bc3417ea70c2581edc6e2f39b54fb37442ed5d5",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/ep002/C-s212.db",
+   "bytes": 101097472,
+   "sha256": "630c62eb26f1cdbd3915e41cf85c2e0783021be55899345b9e64f413e262d4dd",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "data/vs1/balanced-p100-s2026.db",
+   "bytes": 99852288,
+   "sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "same_as_original": true,
+   "opened": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/amendment.json",
+   "bytes": 1520,
+   "sha256": "6c2e63445baa6f9b2e4a35dd3b2533a8c3a50a54969bf8a7d31fdfdf1ce4557a",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/approval.json",
+   "bytes": 374,
+   "sha256": "e78a1474289e60e535bda102abf9cb4041f3a4df5da3cb7314f937986d9730cb",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/benchmark_report.md",
+   "bytes": 3235,
+   "sha256": "86abba9b82fe4ab73fcdb123752ea559e0dcc72b352cde75547b3167ce8c42f9",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/causal_evidence.json",
+   "bytes": 42750,
+   "sha256": "36dbd4e16e89c363b0cff5447c5966ada59e1ab47ca491f9b93269601816536d",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/checksums.sha256",
+   "bytes": 12962,
+   "sha256": "e1bf44acc6fa0a5ce9a0cf4113f0cb477f98d83a4119919a9980cdd82e84a630",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/cross_check.py",
+   "bytes": 2516,
+   "sha256": "e432066e600bc8af399acd9c9fcdc11a0d4711ef58bb078f3f70a311676ba5b1",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/cross_check.txt",
+   "bytes": 276,
+   "sha256": "0b53ae289a92699357c5618488a3a4ff86b2de12af100f883794a071413ca2d9",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/ep001_after.sha256",
+   "bytes": 94897,
+   "sha256": "a31f65fb54f7a2e9c243b60897cb94dafc1c841a4541a570bb3cb1c1eb56281b",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/experiment_protocol.json",
+   "bytes": 14091,
+   "sha256": "a31ae4d4eb883e5d65f9ddbe5a92f6c61f2537a013134b66e560180465185176",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/experiment_report.md",
+   "bytes": 16418,
+   "sha256": "e8a10e2a493e3b74c2a4f84cd1eef2bc1f7ba0636a5ca7555136ed9f741575c0",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+   "bytes": 191597,
+   "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/lock_protocol.py",
+   "bytes": 8412,
+   "sha256": "6e3fa272070024a2654c4cf668c47798bd96004bb8bbe72def6743eedef87c98",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_cinema.txt",
+   "bytes": 102,
+   "sha256": "0711e173d8bd136fd42e1d6d10bccb7b9544def7dd8769c0901e77551dbdae84",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_editorial.txt",
+   "bytes": 101,
+   "sha256": "5bff63dd61b6cc089c17c9ea30f5aa934c53f8b45380ebbf4cace58b3ab68f3c",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_episode_1.txt",
+   "bytes": 116,
+   "sha256": "58e0169e11340219921c2a5288b02d442002a28217bd6c80108586a2768ffb9d",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_episode_2.txt",
+   "bytes": 101,
+   "sha256": "d52be2f4b0a1a9510f5c7e706f5be02e3bef6035f75fa1e8230278ef16fed075",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_episode_3.txt",
+   "bytes": 101,
+   "sha256": "5e09cd694bd3720e6795148fe0e316c5aa537a84c66d7cf1293b7afb44905359",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_episode_4.txt",
+   "bytes": 101,
+   "sha256": "a533997000155d71923f8652978b8b9e8b384148917bf259b0e1e3fabe537e9d",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_episode_5.txt",
+   "bytes": 101,
+   "sha256": "db01f3ff11380900c3100712dbf2b7a2e8410214932e84ef4c7aa27bdbe4dd6d",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_experiment.txt",
+   "bytes": 102,
+   "sha256": "9417271933258451f1b3e888e700eda3642c2314db72d879a7cb85d6c14f13e6",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_migrations.txt",
+   "bytes": 100,
+   "sha256": "b2bc16342fb503f6b5f84be812a9c87003dbaa2dcf79f436e5694308b43b92a4",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_narrative.txt",
+   "bytes": 102,
+   "sha256": "37d3bdda4ab68078166ae3b67b3fb854f742fabbc43a60bcbfec2c6c32962871",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_persistence.txt",
+   "bytes": 102,
+   "sha256": "c7e4997e583421f7e3ff0e9a78faf7ce77a7c6e00eebdf454c4ce0d719c2987a",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_simulation.txt",
+   "bytes": 183,
+   "sha256": "a4eac99741b4de3085e1dedc70a28d7f0213a893c666f56d7a8866be1f1f783a",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_smoke.txt",
+   "bytes": 595,
+   "sha256": "6dd2950dbcdeb65f9d7879a56b85743f823afff8402ce5f4075c11788fbdac7d",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_story.txt",
+   "bytes": 101,
+   "sha256": "140f2fa822938d30686891ae67cb5bb551d926a38da3acc829a8b1d0e3fa5988",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/logs/test_unit.txt",
+   "bytes": 264,
+   "sha256": "12f6d836c29e7584a7cdcbd01be7ad04c2337d1e42690bfeb2fcc74278eba74c",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/per_seed_comparison.csv",
+   "bytes": 11088,
+   "sha256": "7bb5b6c49a14ffa2c89e910aea2c255b768048c2067e26f77d7667d73c5575c8",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/registration.json",
+   "bytes": 2908,
+   "sha256": "e850e19bd711d721f4a8c858eb008933679c21c8026bd35118c2ddb82f747a8d",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+   "bytes": 904670,
+   "sha256": "2b0bbaea5e0d93b30e9e560b5b49180d78d4c01f41ff7a14b90d322026a163bb",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/run_log.jsonl",
+   "bytes": 2902,
+   "sha256": "995071667cfa79cb15c72ebc3ffc37bd98acfa7a06c94cbabd3c0aa0268e32a6",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/story_potential.json",
+   "bytes": 18780,
+   "sha256": "bd873d61db329fe347f2ffeac14a8502aced867e428c78a072d9574df2e54893",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/story_potential_report.md",
+   "bytes": 3294,
+   "sha256": "b5c2e2294d373a61ff4fd8ee8e8af6ecad28552db00bd44b2f7ef63b4343d844",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+   "bytes": 19433,
+   "sha256": "f26c0e47e2e05fbd352162a44f2416184195ce6ec5d38b2499aa644e9a0e26f3",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/tables.py",
+   "bytes": 5335,
+   "sha256": "b0d43f09e2c46bb4b2e6befeee69093e4f70f286aa92cef7c71c7e8b2856f8f4",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s201.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s201.json",
+   "bytes": 3784,
+   "sha256": "b8d0ef99061e4770c2f2b55aa41ef58b0c9c72e3ea1ea4cb9a2906acc905e99c",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s202.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s202.json",
+   "bytes": 3857,
+   "sha256": "5c813b0cc21215d8bd12a8ea78bcda004a0ac603d741c03578320119a11b979a",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s203.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s203.json",
+   "bytes": 3877,
+   "sha256": "c5a739116cc44cdd4c233a8276ec488ec8dd4be4c490c5c6cb0b13c66101a7aa",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s204.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s204.json",
+   "bytes": 3827,
+   "sha256": "356e733ecbde8da22d8908776fd7515bd7e2d9af47f55937195d96ba7a384a83",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s205.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s205.json",
+   "bytes": 3846,
+   "sha256": "6e3f4436ed3740734761ab5abb34889cefb326a5e906a8cd6b79cd67ad2f4c05",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s206.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s206.json",
+   "bytes": 3834,
+   "sha256": "ee30c1d44a31a520da66433d416c74526d8156145bd317df4646f98f15a6ca93",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s207.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s207.json",
+   "bytes": 3922,
+   "sha256": "9fd330b39c5fdbdfafd6d87584ad4dafafdf4c9bc74ec8cd9faf4a7a7a7d713c",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s208.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s208.json",
+   "bytes": 3879,
+   "sha256": "b1c287c2cf03ff525ed92a5f4e51d8b2b4fecc833506af94f7d579d36cacd46c",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s209.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s209.json",
+   "bytes": 3816,
+   "sha256": "7d3d6d6c84c271cd35b74762601c8e91bcdf1dea69a4d2609b3657e0f46ae439",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s210.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s210.json",
+   "bytes": 3863,
+   "sha256": "2f538bd09323ff600e242a119d7e63a3dd2e72befe82b0a5773f2da5791b8c1e",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s211.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s211.json",
+   "bytes": 3849,
+   "sha256": "20313833b2b071b60041fc8057a7b13659d9826c208603ae12ab4146b35066f0",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s212.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/A-s212.json",
+   "bytes": 3933,
+   "sha256": "01bb671c5a056edae5ee9524779cacc9453b21f839c30feff3f3a75515555175",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s201.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s201.json",
+   "bytes": 3613,
+   "sha256": "e98e7f86a13547363a75f2f4f69992c6986ef8b5f1212583625ee2336e215058",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s202.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s202.json",
+   "bytes": 3444,
+   "sha256": "992c0cf11f9fc77358b31b3d9001cb5c69593c1976cd69059a58895c493ac2a7",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s2026.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s2026.json",
+   "bytes": 3659,
+   "sha256": "61d5b2d9b216314142e18253e388a2ac0409f6d0dc20d25a89522c24ab104059",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s203.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s203.json",
+   "bytes": 3528,
+   "sha256": "df252d5433dad1ae6d54535fc1e5f1f8e1343c3a6d4dcf6283b48a632a2f2765",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s204.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s204.json",
+   "bytes": 3543,
+   "sha256": "34c4f32081c3f5408a82a1f84013f3f22a06a7114f7b8fdb1a9111f38dacf121",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s205.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s205.json",
+   "bytes": 3452,
+   "sha256": "800fb10638586eb0379c2a7fa83d9a164e039a5a20580ddf70f17f5b605a1aa5",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s206.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s206.json",
+   "bytes": 3426,
+   "sha256": "97428e1d8b1b3eba419c1efd10a9641d738f537c8225b0510c2d02b6ac4e6482",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s207.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s207.json",
+   "bytes": 3440,
+   "sha256": "7db625e3c5b71b80b5e68d3e72bfcd77ff117124255b3102032a82697f412e2e",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s208.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s208.json",
+   "bytes": 3551,
+   "sha256": "979b5e2832b8a162f860c8341c05d8e61f3a93f75c8082b70d522533121e6915",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s209.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s209.json",
+   "bytes": 3474,
+   "sha256": "983a12ac59fafed69e0f5a0c61d4cf0771a60c78fac695e3e67afc1eba1b41e1",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s210.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s210.json",
+   "bytes": 3596,
+   "sha256": "91266c1de5db6f6f34c75448df90e6d9c2c0e0fb04401112f49285ce4872b0d6",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s211.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s211.json",
+   "bytes": 3371,
+   "sha256": "015a7c63b800039a287395b3d274c20781adbce404efcc5d67d81f254d204354",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s212.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/B-s212.json",
+   "bytes": 3301,
+   "sha256": "8301d9c24053a7264eecefde5223ca6df5b430885c69239bf959e20d5510d4c1",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s201.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s201.json",
+   "bytes": 3611,
+   "sha256": "c37fba98b129d1e17d0f5a49c890c3c1cc30ebdd246db45f3b6e79c0ea4f17ca",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s202.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s202.json",
+   "bytes": 3485,
+   "sha256": "97c8238cdc5c5b020632631944abf5b47e4b724b4d88fff88e9f5b18680bfb7b",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s2026.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s2026.json",
+   "bytes": 3676,
+   "sha256": "9c1a2d4c32efdfd53d20907c91d349260ecba7d8b6377c86c494eeb132cc923f",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s203.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s203.json",
+   "bytes": 3603,
+   "sha256": "e7e65e8ec30857935b0c311e2f199da63d0fdfc8c62bdb1d3ba78b70f589e8f3",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s204.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s204.json",
+   "bytes": 3575,
+   "sha256": "873836ac8ca62932a1230ca0912cc78e1363e1138a8cd43e8784f4d1c1551d7a",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s205.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s205.json",
+   "bytes": 3473,
+   "sha256": "4595ebb6d68d5fabd0b4dc329893a8c9b8a08109c369c1a4dd1fcbd6af11446f",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s206.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s206.json",
+   "bytes": 3461,
+   "sha256": "6771178c184e535f1a125ad4761f561808b7cf2de75935bd681138b49af3e5a5",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s207.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s207.json",
+   "bytes": 3472,
+   "sha256": "59c6b8769f79a7d16ee562f9b5557b8cae7cba978bd7587483b95c1b02e85e93",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s208.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s208.json",
+   "bytes": 3596,
+   "sha256": "f1e19325afdebb6743162754c385d5e57675206c1ddb8ae6c4fd00c067e0cd0b",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s209.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s209.json",
+   "bytes": 3527,
+   "sha256": "ce1481aff9bee3ff0264d95b2358c5b1241728b34c45d9041d7cdd1985a43ba2",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s210.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s210.json",
+   "bytes": 3558,
+   "sha256": "86daca7e8bad30eefa180926de6484d8392df561edab6cee37c61c93a2b0b4b0",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s211.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s211.json",
+   "bytes": 3342,
+   "sha256": "7ca18ed11ea1636f390f724242fd96af0ddc59b9bac1fee38c28ad2364a0f81f",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s212.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/work/C-s212.json",
+   "bytes": 3317,
+   "sha256": "207c0d27fea192fcfe1c77ce98258ffb9e581eeb2112a11851cd7ca7b90af98a",
+   "same_as_original": true
+  },
+  {
+   "path": "artifacts/evidence/EP002-EXPERIMENT/write_reports.py",
+   "bytes": 13254,
+   "sha256": "119cea7d06f002a4a2938b37bd86ac7f77a8f9b7421f99ddfe7adf4380fd8192",
+   "same_as_original": true
+  }
+ ]
+}

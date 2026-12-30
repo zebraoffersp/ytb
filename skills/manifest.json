@@ -1,6 +1,6 @@
 {
  "format": "genesis-skill-manifest-v1",
- "about": "State of every skill and ADR. Checked by tools/check_skills.py. process: work of a person, no code of its own.",
+ "about": "State of every skill and ADR. Checked by tools/check_skills.py. Skills: process means work of a person, no code of its own. ADRs: proposed; approved (nothing built); partly_implemented; implemented_and_verified (with its report).",
  "count": 26,
  "skills": {
   "api-dashboard": {
@@ -135,12 +135,14 @@
    ]
   },
   "experiment-design": {
-   "version": "1.0",
+   "version": "1.1",
    "state": "partly_implemented",
    "adrs": [
-    "0013"
+    "0013",
+    "0016"
    ],
    "code": [
+    "backend/experiments/lock.py",
     "backend/experiments/ep002.py",
     "backend/experiments/analyse.py"
    ],
@@ -232,7 +234,7 @@
    "not_built": []
   },
   "video-composer": {
-   "version": "1.1",
+   "version": "1.2",
    "state": "partly_implemented",
    "adrs": [
     "0009",
@@ -275,7 +277,7 @@
    "not_built": []
   },
   "windows-dev": {
-   "version": "1.1",
+   "version": "1.2",
    "state": "implemented",
    "adrs": [],
    "code": [
@@ -321,35 +323,44 @@
  },
  "adrs": {
   "0001": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/M0/report.md"
   },
   "0002": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/M1/report.md"
   },
   "0003": {
-   "state": "approved_not_implemented",
+   "state": "approved",
    "note": "belongs to M3; no adapter code exists"
   },
   "0004": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/M1/report.md"
   },
   "0005": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/M2/report.md"
   },
   "0006": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/VS1/report.md"
   },
   "0007": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/VS1/report.md"
   },
   "0008": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/VS1/report.md"
   },
   "0009": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/VS2/report.md"
   },
   "0010": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/VS3/report.md"
   },
   "0011": {
    "state": "partly_implemented",
@@ -360,16 +371,21 @@
    "note": "steps VS4a and VS4b are built; step VS4c (several runs) continues as ADR 0015"
   },
   "0013": {
-   "state": "implemented"
+   "state": "implemented_and_verified",
+   "evidence": "artifacts/evidence/EP002-EXPERIMENT/experiment_report.md"
   },
   "0014": {
-   "state": "implemented",
-   "note": "advisory only; it changes no verdict"
+   "state": "implemented_and_verified",
+   "note": "advisory only; it changes no verdict",
+   "evidence": "artifacts/evidence/VS4.1/report.md"
   },
   "0015": {
-   "state": "approved_not_implemented",
-   "approval": "step 1, by the user, 2026-12-30, message for VS4.4; the ADR text is updated with that milestone",
-   "note": "steps 2 to 4 are proposed, not approved"
+   "state": "approved",
+   "note": "only step 1 is approved and nothing of it is built yet; steps 2 to 4 are proposed"
+  },
+  "0016": {
+   "state": "proposed",
+   "note": "the check exists in backend/experiments/lock.py and guards the closed record of EP002; format 2 waits for approval"
   }
  }
 }

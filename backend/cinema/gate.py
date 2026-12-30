@@ -95,8 +95,8 @@ def speech(cut: dict, recorded: dict, speech_levels: list[float], bed: list[floa
     return faults, timing, {"sentences": rows, "ambience_lowered_db": round(lowered, 1), "speech_above_ambience_db": round(above, 1)}
 
 
-def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict], states: list[dict], out: Path, segments: Path, voice: Path | None, again: list[dict] | None) -> tuple[dict, dict, list[dict]]:
-    names = [compose.SILENT, compose.AMBIENT] + ([compose.PILOT] if voice else [])
+def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict], states: list[dict], out: Path, segments: Path, voice: Path | None, again: list[dict] | None, final: str) -> tuple[dict, dict, list[dict]]:
+    names = [compose.SILENT, compose.AMBIENT] + ([final] if voice else [])
     infos = {n: compose.probe(out / n) for n in names}
     faults = compose.picture_faults(out / compose.SILENT)
     levels = {n: compose.loudness(out / n) for n in names[1:]}
@@ -114,10 +114,10 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
         noises += verify.check_sounds(truth, cut, frames, compose.levels(out / "effects.wav"))
     if voice:
         recorded = json.loads((voice / "voice.json").read_text(encoding="utf-8"))
-        faults_heard, misplaced, measured["speech"] = speech(cut, recorded, *(compose.levels(out / n) for n in ("narration.wav", bed, "ambience_ducked.wav")), levels[compose.PILOT])
+        faults_heard, misplaced, measured["speech"] = speech(cut, recorded, *(compose.levels(out / n) for n in ("narration.wav", bed, "ambience_ducked.wav")), levels[final])
         noises += faults_heard
         subtitles += misplaced
-        if infos[compose.PILOT]["streams"][0].get("nb_read_frames") != str(cut["frames"]) or [s["codec_type"] for s in infos[compose.PILOT]["streams"]] != ["video", "audio"]:
+        if infos[final]["streams"][0].get("nb_read_frames") != str(cut["frames"]) or [s["codec_type"] for s in infos[final]["streams"]] != ["video", "audio"]:
             pictures.append("the final video does not have one full picture stream and one sound stream")
     overlaps = [f"{b['sentence_id']} starts before the previous sentence ends" for a, b in zip(cut["speech"], cut["speech"][1:]) if b["from"] < a["to"] - 1e-9]
     if infos[compose.SILENT]["streams"][1:]:
