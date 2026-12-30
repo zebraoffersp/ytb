@@ -161,6 +161,13 @@
      "minLength": 1,
      "title": "Assets",
      "type": "string"
+    },
+    "revisions": {
+     "items": {
+      "$ref": "#/$defs/Revision"
+     },
+     "title": "Revisions",
+     "type": "array"
     }
    },
    "required": [
@@ -181,6 +188,43 @@
     "assets"
    ],
    "title": "RegistryEntry",
+   "type": "object"
+  },
+  "Revision": {
+   "additionalProperties": false,
+   "description": "One version of the same episode. Revisions are not separate episodes; only the release candidate may be published.",
+   "properties": {
+    "revision": {
+     "pattern": "^V\\d+$",
+     "title": "Revision",
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "baseline",
+      "release_candidate"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "storyboard": {
+     "minLength": 1,
+     "title": "Storyboard",
+     "type": "string"
+    },
+    "script_fingerprint": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Script Fingerprint",
+     "type": "string"
+    }
+   },
+   "required": [
+    "revision",
+    "role",
+    "storyboard",
+    "script_fingerprint"
+   ],
+   "title": "Revision",
    "type": "object"
   },
   "Signature": {

@@ -1,0 +1,26 @@
+{
+ "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+ "scenario": "island-balanced-v1",
+ "population": 100,
+ "seed": 2026,
+ "scenes": 11,
+ "sentences": 31,
+ "words": 247,
+ "spoken_words": 259,
+ "seconds_at_145_wpm_with_pauses": 118.1,
+ "seconds_at_130_and_160_wpm_with_pauses": [
+  130.5,
+  108.1
+ ],
+ "by_classification": {
+  "OBSERVED": 20,
+  "INFERRED": 9,
+  "DRAMATIZED": 0,
+  "QUESTION": 2
+ },
+ "factual_sentences_without_evidence": 0,
+ "evidence_items": 64,
+ "distinct_events": 35,
+ "longest_sentence_words": 18,
+ "repeated_three_word_phrases_percent": 2.9
+}

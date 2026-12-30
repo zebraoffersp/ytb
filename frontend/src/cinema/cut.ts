@@ -33,6 +33,7 @@ export type Cut = {
   fps: number;
   width: number;
   height: number;
+  hud?: "large"; // sizes for a phone
   seconds: number;
   frames: number;
   scenes: Scene[];

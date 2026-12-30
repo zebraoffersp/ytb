@@ -1,0 +1,35 @@
+{
+ "as_registered": {
+  "episode_id": "EP001",
+  "status": "REVIEW_REQUIRED",
+  "note": "There is no earlier episode, so nothing could be compared. A person has to decide. Videos, books and channels of others are not searched. A low similarity is not proof of originality.",
+  "thresholds": {
+   "review": 0.35,
+   "reject": 0.8,
+   "basis": "judgement, not measured"
+  },
+  "compared": []
+ },
+ "against_v1_baseline": {
+  "episode_id": "EP001 V1 (baseline)",
+  "status": "REVIEW_REQUIRED",
+  "similarity": {
+   "script": 0.269,
+   "story_beats": 0.848,
+   "same_events": 0.824,
+   "editorial_contribution": 0.1
+  },
+  "same_labels": [
+   "conflict",
+   "cause",
+   "turning_point",
+   "outcome"
+  ],
+  "reasons": [
+   "the events follow each other in nearly the same order",
+   "it tells events that were told before",
+   "same conflict, cause, turning_point, outcome"
+  ]
+ },
+ "note": "V1 and V2 are two revisions of EP001. Thresholds were not changed."
+}

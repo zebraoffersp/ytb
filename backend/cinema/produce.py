@@ -15,7 +15,7 @@ from pathlib import Path
 
 from story.proof import need
 
-from . import bundle as bundling, compose, cut as cutting, gate, verify
+from . import bundle as bundling, compose, cut as cutting, gate, sound as sounds, verify
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend"
@@ -91,6 +91,8 @@ def main() -> int:
 
     start, segments = time.perf_counter(), work / "a" / "segments.txt"
     compose.encode(segments, out)
+    if any("sounds" in s or "quiet" in s for s in cut["scenes"]):
+        ambience = sounds.bed(cut, ambience, out)
     compose.mux(out / compose.SILENT, [ambience], out / compose.AMBIENT)
     if args.voice:
         spoken = compose.narration(cut, args.voice, out)

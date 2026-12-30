@@ -1,0 +1,1409 @@
+{
+ "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+ "scenario": "island-balanced-v1",
+ "population": 100,
+ "seed": 2026,
+ "sentences": [
+  {
+   "scene": 1,
+   "sentence_id": "S01-1",
+   "en": "Resident 083 has collapsed on a spring.",
+   "vi": "Cư dân 083 gục ngay trên một ô suối.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 502,
+     "event_seq": 82121,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82121"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82222,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82222"
+    }
+   ],
+   "checks": [
+    {
+     "check": "resident",
+     "arguments": [
+      "hero",
+      "npc-083"
+     ]
+    },
+    {
+     "check": "collapse",
+     "arguments": [
+      82140,
+      "npc-083"
+     ]
+    },
+    {
+     "check": "at",
+     "arguments": [
+      "npc-083",
+      502,
+      1077
+     ]
+    },
+    {
+     "check": "at",
+     "arguments": [
+      "npc-083",
+      503,
+      1077
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 1,
+   "sentence_id": "S01-2",
+   "en": "The spring still holds one unit of water.",
+   "vi": "Ô suối vẫn còn 1 đơn vị nước.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
+    }
+   ],
+   "checks": [
+    {
+     "check": "units",
+     "arguments": [
+      "units",
+      1077,
+      82140
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 1,
+   "sentence_id": "S01-3",
+   "en": "Why can't 083 drink it?",
+   "vi": "Điều gì khiến 083 không uống được chỗ nước đó?",
+   "classification": "QUESTION",
+   "rules": [],
+   "methods": [],
+   "evidence": [],
+   "checks": []
+  },
+  {
+   "scene": 2,
+   "sentence_id": "S02-1",
+   "en": "One hundred residents share this simulated island.",
+   "vi": "100 cư dân cùng sống trên hòn đảo mô phỏng này.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [
+    "Đếm NPC trong checkpoint tick 0; sự kiện được dẫn liệt kê đủ mọi NPC."
+   ],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 1,
+     "event_seq": 1,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:1"
+    }
+   ],
+   "checks": [
+    {
+     "check": "population",
+     "arguments": [
+      "people"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "sentence_id": "S02-2",
+   "en": "They follow fixed rules.",
+   "vi": "Họ hành động theo luật cố định.",
+   "classification": "INFERRED",
+   "rules": [
+    {
+     "rule": "fixed_rules",
+     "text": "Run ở chế độ rule: mọi hành động do hàm quyết định cố định chọn, không có mô hình AI."
+    }
+   ],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 1,
+     "event_seq": 85,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:85"
+    }
+   ],
+   "checks": [
+    {
+     "check": "fixed_rules",
+     "arguments": []
+    },
+    {
+     "check": "fact",
+     "arguments": [
+      85,
+      "kind",
+      "action_completed"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "sentence_id": "S02-3",
+   "en": "On day twenty, 083 is down to thirty-four health, with no water.",
+   "vi": "Ngày thứ 20, 083 còn 34 máu và không mang theo chút nước nào.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76832,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:76832"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76856,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:76856"
+    }
+   ],
+   "checks": [
+    {
+     "check": "day",
+     "arguments": [
+      "day",
+      76832
+     ]
+    },
+    {
+     "check": "value",
+     "arguments": [
+      "health",
+      76832,
+      "after.npc-083.needs.health"
+     ]
+    },
+    {
+     "check": "fact",
+     "arguments": [
+      76856,
+      "before.npc-083.inventory.water",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 3,
+   "sentence_id": "S03-1",
+   "en": "One spring, five steps away, holds two units. Another, nine steps away, holds fourteen.",
+   "vi": "Một suối cách 5 bước có 2 đơn vị. Một suối khác, cách 9 bước, có 14.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [
+    "Số bước đi ngắn nhất từ vị trí của npc-083 sau tick 460 tới ô 884.",
+    "Số bước đi ngắn nhất từ vị trí của npc-083 sau tick 460 tới ô 1654."
+   ],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76832,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:76832"
+    }
+   ],
+   "checks": [
+    {
+     "check": "steps",
+     "arguments": [
+      "s1",
+      "npc-083",
+      460,
+      884,
+      76832
+     ]
+    },
+    {
+     "check": "units",
+     "arguments": [
+      "u1",
+      884,
+      76832
+     ]
+    },
+    {
+     "check": "steps",
+     "arguments": [
+      "s2",
+      "npc-083",
+      460,
+      1654,
+      76832
+     ]
+    },
+    {
+     "check": "units",
+     "arguments": [
+      "u2",
+      1654,
+      76832
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 3,
+   "sentence_id": "S03-2",
+   "en": "The rule: go to the nearest spring with water, not the fullest.",
+   "vi": "Luật là: đi tới suối gần nhất còn nước, không phải suối nhiều nước nhất.",
+   "classification": "INFERRED",
+   "rules": [
+    {
+     "rule": "nearest_stocked_goal",
+     "text": "Luật chọn mục tiêu: đi tới ô gần nhất còn tài nguyên. Đã tính lại trên trạng thái lúc NPC quyết định."
+    }
+   ],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76856,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:76856"
+    }
+   ],
+   "checks": [
+    {
+     "check": "act",
+     "arguments": [
+      76856,
+      "npc-083",
+      "MOVE",
+      null,
+      "water"
+     ]
+    },
+    {
+     "check": "fact",
+     "arguments": [
+      76856,
+      "action.target_tile",
+      884
+     ]
+    },
+    {
+     "check": "nearest_not_fullest",
+     "arguments": [
+      76856
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 3,
+   "sentence_id": "S03-3",
+   "en": "Two others head there too.",
+   "vi": "Có 2 cư dân khác cũng đi tới đó.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 462,
+     "event_seq": 77033,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77033"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 463,
+     "event_seq": 77118,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77118"
+    }
+   ],
+   "checks": [
+    {
+     "check": "heading_there",
+     "arguments": [
+      "n",
+      884,
+      77134,
+      [
+       "npc-051",
+       "npc-035"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 3,
+   "sentence_id": "S03-4",
+   "en": "One of them empties it first.",
+   "vi": "Một trong số họ lấy cạn trước.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76856,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:76856"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 462,
+     "event_seq": 77033,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77033"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 463,
+     "event_seq": 77134,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77134"
+    }
+   ],
+   "checks": [
+    {
+     "check": "takes_last",
+     "arguments": [
+      77134,
+      "npc-051",
+      884
+     ]
+    },
+    {
+     "check": "before",
+     "arguments": [
+      76856,
+      77033,
+      77134
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 4,
+   "sentence_id": "S04-1",
+   "en": "It heads for a second spring. Emptied.",
+   "vi": "Nó đi về suối thứ hai. Bị lấy cạn.",
+   "classification": "INFERRED",
+   "rules": [
+    {
+     "rule": "goal_emptied",
+     "text": "NPC đổi mục tiêu vì ô cũ đã cạn. Đã chạy lại hàm quyết định: nếu ô cũ còn 1 đơn vị thì NPC vẫn chọn ô đó."
+    }
+   ],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76856,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:76856"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 463,
+     "event_seq": 77066,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77066"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 463,
+     "event_seq": 77134,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77134"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 464,
+     "event_seq": 77167,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77167"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 465,
+     "event_seq": 77352,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77352"
+    }
+   ],
+   "checks": [
+    {
+     "check": "goal_number",
+     "arguments": [
+      "n2",
+      76856,
+      77167
+     ]
+    },
+    {
+     "check": "redirected",
+     "arguments": [
+      77066,
+      77134,
+      77167
+     ]
+    },
+    {
+     "check": "takes_last",
+     "arguments": [
+      77352,
+      "npc-063",
+      754
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 4,
+   "sentence_id": "S04-2",
+   "en": "A third. Emptied.",
+   "vi": "Suối thứ ba. Bị lấy cạn.",
+   "classification": "INFERRED",
+   "rules": [
+    {
+     "rule": "goal_emptied",
+     "text": "NPC đổi mục tiêu vì ô cũ đã cạn. Đã chạy lại hàm quyết định: nếu ô cũ còn 1 đơn vị thì NPC vẫn chọn ô đó."
+    }
+   ],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76856,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:76856"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 464,
+     "event_seq": 77167,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77167"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 465,
+     "event_seq": 77352,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77352"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 466,
+     "event_seq": 77377,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77377"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 469,
+     "event_seq": 77762,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77762"
+    }
+   ],
+   "checks": [
+    {
+     "check": "goal_number",
+     "arguments": [
+      "n3",
+      76856,
+      77377
+     ]
+    },
+    {
+     "check": "redirected",
+     "arguments": [
+      77167,
+      77352,
+      77377
+     ]
+    },
+    {
+     "check": "takes_last",
+     "arguments": [
+      77762,
+      "npc-060",
+      1266
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 4,
+   "sentence_id": "S04-3",
+   "en": "A fourth. Emptied.",
+   "vi": "Suối thứ tư. Bị lấy cạn.",
+   "classification": "INFERRED",
+   "rules": [
+    {
+     "rule": "goal_emptied",
+     "text": "NPC đổi mục tiêu vì ô cũ đã cạn. Đã chạy lại hàm quyết định: nếu ô cũ còn 1 đơn vị thì NPC vẫn chọn ô đó."
+    }
+   ],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76856,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:76856"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 466,
+     "event_seq": 77377,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77377"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 469,
+     "event_seq": 77762,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77762"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 470,
+     "event_seq": 77786,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:77786"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 473,
+     "event_seq": 78150,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78150"
+    }
+   ],
+   "checks": [
+    {
+     "check": "goal_number",
+     "arguments": [
+      "n4",
+      76856,
+      77786
+     ]
+    },
+    {
+     "check": "redirected",
+     "arguments": [
+      77377,
+      77762,
+      77786
+     ]
+    },
+    {
+     "check": "takes_last",
+     "arguments": [
+      78150,
+      "npc-030",
+      1398
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 5,
+   "sentence_id": "S05-1",
+   "en": "It reaches a fifth.",
+   "vi": "Nó tới được suối thứ năm.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76856,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:76856"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 477,
+     "event_seq": 78509,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78509"
+    }
+   ],
+   "checks": [
+    {
+     "check": "goal_number",
+     "arguments": [
+      "n5",
+      76856,
+      78509
+     ]
+    },
+    {
+     "check": "at",
+     "arguments": [
+      "npc-083",
+      477,
+      1462
+     ]
+    },
+    {
+     "check": "act",
+     "arguments": [
+      78509,
+      "npc-083",
+      "MOVE",
+      null,
+      "water"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 5,
+   "sentence_id": "S05-2",
+   "en": "Someone drains it that same hour.",
+   "vi": "Có cư dân lấy cạn nó ngay trong giờ đó.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 477,
+     "event_seq": 78509,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78509"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 477,
+     "event_seq": 78523,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78523"
+    }
+   ],
+   "checks": [
+    {
+     "check": "takes_last",
+     "arguments": [
+      78523,
+      "npc-097",
+      1462
+     ]
+    },
+    {
+     "check": "same_hour",
+     "arguments": [
+      78509,
+      78523
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 6,
+   "sentence_id": "S06-1",
+   "en": "Severe thirst drains its health.",
+   "vi": "Khát nặng làm máu của nó giảm dần.",
+   "classification": "INFERRED",
+   "rules": [
+    {
+     "rule": "needs_drain_health",
+     "text": "Luật engine: mỗi giờ mất 3 máu khi khát từ 90, và thêm 3 khi đói từ 90."
+    }
+   ],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 478,
+     "event_seq": 78603,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78603"
+    }
+   ],
+   "checks": [
+    {
+     "check": "thirst_drains",
+     "arguments": [
+      78603,
+      "npc-083"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 6,
+   "sentence_id": "S06-2",
+   "en": "Three hours later, its health hits zero.",
+   "vi": "3 giờ sau, máu của nó về 0.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 477,
+     "event_seq": 78523,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78523"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 480,
+     "event_seq": 78810,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78810"
+    }
+   ],
+   "checks": [
+    {
+     "check": "hours",
+     "arguments": [
+      "hours",
+      78523,
+      78810
+     ]
+    },
+    {
+     "check": "collapse",
+     "arguments": [
+      78810,
+      "npc-083"
+     ]
+    },
+    {
+     "check": "value",
+     "arguments": [
+      "health",
+      78810,
+      "after.npc-083.needs.health"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 6,
+   "sentence_id": "S06-3",
+   "en": "Now it can't walk or gather water.",
+   "vi": "Giờ nó không thể đi hay thu thập nước.",
+   "classification": "INFERRED",
+   "rules": [
+    {
+     "rule": "incapacitated_actions",
+     "text": "Luật engine: khi máu bằng 0, chỉ được DRINK, EAT, REST, WAIT."
+    }
+   ],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 480,
+     "event_seq": 78815,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78815"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 487,
+     "event_seq": 80574,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:80574"
+    }
+   ],
+   "checks": [
+    {
+     "check": "cannot_walk_or_gather",
+     "arguments": [
+      "npc-083",
+      480,
+      487
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 7,
+   "sentence_id": "S07-1",
+   "en": "Resident 030 gives it one unit of water.",
+   "vi": "Cư dân 030 đưa cho nó 1 đơn vị nước.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 485,
+     "event_seq": 80312,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:80312"
+    }
+   ],
+   "checks": [
+    {
+     "check": "resident",
+     "arguments": [
+      "giver",
+      "npc-030"
+     ]
+    },
+    {
+     "check": "act",
+     "arguments": [
+      80312,
+      "npc-030",
+      "GIFT",
+      "npc-083",
+      "water"
+     ]
+    },
+    {
+     "check": "received",
+     "arguments": [
+      "units",
+      80312,
+      "npc-083"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 7,
+   "sentence_id": "S07-2",
+   "en": "It gets up, collapses, and gets up again.",
+   "vi": "Nó đứng dậy, gục xuống, rồi lại đứng dậy.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 485,
+     "event_seq": 80312,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:80312"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 487,
+     "event_seq": 80574,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:80574"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 494,
+     "event_seq": 81203,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:81203"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 495,
+     "event_seq": 81395,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:81395"
+    }
+   ],
+   "checks": [
+    {
+     "check": "heals",
+     "arguments": [
+      80574,
+      "npc-083"
+     ]
+    },
+    {
+     "check": "collapse",
+     "arguments": [
+      81203,
+      "npc-083"
+     ]
+    },
+    {
+     "check": "heals",
+     "arguments": [
+      81395,
+      "npc-083"
+     ]
+    },
+    {
+     "check": "before",
+     "arguments": [
+      80312,
+      80574,
+      81203,
+      81395
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 8,
+   "sentence_id": "S08-1",
+   "en": "Then it reaches a spring with water.",
+   "vi": "Rồi nó bước lên một ô suối vẫn còn nước.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 502,
+     "event_seq": 82121,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82121"
+    }
+   ],
+   "checks": [
+    {
+     "check": "act",
+     "arguments": [
+      82121,
+      "npc-083",
+      "MOVE",
+      null,
+      "water"
+     ]
+    },
+    {
+     "check": "at",
+     "arguments": [
+      "npc-083",
+      502,
+      1077
+     ]
+    },
+    {
+     "check": "stock",
+     "arguments": [
+      1077,
+      82121,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 8,
+   "sentence_id": "S08-2",
+   "en": "Before it can gather any, its health hits zero.",
+   "vi": "Khi chưa kịp lấy chút nào, máu của nó về 0.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 502,
+     "event_seq": 82121,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82121"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
+    }
+   ],
+   "checks": [
+    {
+     "check": "before",
+     "arguments": [
+      82121,
+      82140
+     ]
+    },
+    {
+     "check": "collapse",
+     "arguments": [
+      82140,
+      "npc-083"
+     ]
+    },
+    {
+     "check": "value",
+     "arguments": [
+      "health",
+      82140,
+      "after.npc-083.needs.health"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 8,
+   "sentence_id": "S08-3",
+   "en": "To drink this water, it has to gather it first. A collapsed resident can't.",
+   "vi": "Để uống nước này, nó phải thu thập trước. Cư dân đã gục thì không thể.",
+   "classification": "INFERRED",
+   "rules": [
+    {
+     "rule": "incapacitated_actions",
+     "text": "Luật engine: khi máu bằng 0, chỉ được DRINK, EAT, REST, WAIT."
+    }
+   ],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 494,
+     "event_seq": 81294,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:81294"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 504,
+     "event_seq": 82323,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82323"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 720,
+     "event_seq": 109720,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:109720"
+    }
+   ],
+   "checks": [
+    {
+     "check": "drinks_own_water",
+     "arguments": [
+      81294,
+      "npc-083"
+     ]
+    },
+    {
+     "check": "cannot_walk_or_gather",
+     "arguments": [
+      "npc-083",
+      504,
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 8,
+   "sentence_id": "S08-4",
+   "en": "Someone else takes the last unit.",
+   "vi": "Một cư dân khác lấy đơn vị cuối cùng.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82199,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82199"
+    }
+   ],
+   "checks": [
+    {
+     "check": "takes_last",
+     "arguments": [
+      82199,
+      "npc-060",
+      1077
+     ]
+    },
+    {
+     "check": "same_hour",
+     "arguments": [
+      82140,
+      82199
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 9,
+   "sentence_id": "S09-1",
+   "en": "Later, Resident 086 gives it water.",
+   "vi": "Về sau, Cư dân 086 đưa nước cho nó.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 633,
+     "event_seq": 99256,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:99256"
+    }
+   ],
+   "checks": [
+    {
+     "check": "before",
+     "arguments": [
+      82140,
+      99256
+     ]
+    },
+    {
+     "check": "resident",
+     "arguments": [
+      "helper",
+      "npc-086"
+     ]
+    },
+    {
+     "check": "act",
+     "arguments": [
+      99256,
+      "npc-086",
+      "GIFT",
+      "npc-083",
+      "water"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 9,
+   "sentence_id": "S09-2",
+   "en": "It drinks, but rest only heals when hunger and thirst are both low.",
+   "vi": "Nó uống, nhưng nghỉ ngơi chỉ hồi máu khi cả đói và khát đều thấp.",
+   "classification": "INFERRED",
+   "rules": [
+    {
+     "rule": "rest_heals_below_70",
+     "text": "Luật engine: REST chỉ hồi máu khi cả đói và khát đều dưới 70."
+    }
+   ],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 633,
+     "event_seq": 99256,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:99256"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 634,
+     "event_seq": 99363,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:99363"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 635,
+     "event_seq": 99464,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:99464"
+    }
+   ],
+   "checks": [
+    {
+     "check": "act",
+     "arguments": [
+      99363,
+      "npc-083",
+      "DRINK"
+     ]
+    },
+    {
+     "check": "before",
+     "arguments": [
+      99256,
+      99363,
+      99464
+     ]
+    },
+    {
+     "check": "rest_blocked_by",
+     "arguments": [
+      99464,
+      "npc-083",
+      "hunger"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 10,
+   "sentence_id": "S10-1",
+   "en": "By day thirty, fifty-one residents have collapsed, fifty-four times in all.",
+   "vi": "Tới ngày thứ 30, đã có 51 cư dân gục, tổng cộng 54 lần.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [
+    "Mỗi lần gục là một lần máu của một cư dân đi từ trên 0 về 0; đếm mọi cư dân trong cả run. Tồn kho của ô lấy ngay sau chính sự kiện đó. Hai sự kiện được dẫn là lần đầu và lần cuối."
+   ],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 194,
+     "event_seq": 35308,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:35308"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 698,
+     "event_seq": 107385,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:107385"
+    }
+   ],
+   "checks": [
+    {
+     "check": "collapse_count",
+     "arguments": [
+      "times",
+      "people",
+      null
+     ]
+    },
+    {
+     "check": "day",
+     "arguments": [
+      "day",
+      107385
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 10,
+   "sentence_id": "S10-2",
+   "en": "Eighteen of those times, food or water was right beneath them.",
+   "vi": "Trong 18 lần gục đó, ngay bên dưới họ có thức ăn hoặc nước.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [
+    "Mỗi lần gục là một lần máu của một cư dân đi từ trên 0 về 0; đếm mọi cư dân trong cả run. Tồn kho của ô lấy ngay sau chính sự kiện đó. Hai sự kiện được dẫn là lần đầu và lần cuối."
+   ],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 194,
+     "event_seq": 35308,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:35308"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 698,
+     "event_seq": 107385,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:107385"
+    }
+   ],
+   "checks": [
+    {
+     "check": "collapse_count",
+     "arguments": [
+      null,
+      null,
+      "stocked"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 11,
+   "sentence_id": "S11-1",
+   "en": "On day thirty, 083 is still down.",
+   "vi": "Ngày thứ 30, 083 vẫn chưa đứng dậy.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 504,
+     "event_seq": 82323,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82323"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 720,
+     "event_seq": 109720,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:109720"
+    }
+   ],
+   "checks": [
+    {
+     "check": "day",
+     "arguments": [
+      "day",
+      109720
+     ]
+    },
+    {
+     "check": "run_ends",
+     "arguments": [
+      109720
+     ]
+    },
+    {
+     "check": "steady",
+     "arguments": [
+      "npc-083",
+      "health",
+      0,
+      504,
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 11,
+   "sentence_id": "S11-2",
+   "en": "The springs still hold five thousand six hundred thirteen units of water, and two hundred seventeen are full.",
+   "vi": "Các suối vẫn còn 5.613 đơn vị nước, và 217 suối đang đầy.",
+   "classification": "OBSERVED",
+   "rules": [],
+   "methods": [
+    "Cộng tồn kho mọi ô sau sự kiện cuối cùng của run (checkpoint tick cuối).",
+    "Ô đầy: tồn kho bằng đúng giới hạn của ô, sau sự kiện cuối cùng của run."
+   ],
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 720,
+     "event_seq": 109720,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:109720"
+    }
+   ],
+   "checks": [
+    {
+     "check": "island",
+     "arguments": [
+      "water",
+      "water",
+      109720
+     ]
+    },
+    {
+     "check": "full_tiles",
+     "arguments": [
+      "full",
+      "water",
+      109720
+     ]
+    }
+   ]
+  },
+  {
+   "scene": 11,
+   "sentence_id": "S11-3",
+   "en": "What if residents chose fuller springs instead?",
+   "vi": "Nếu cư dân chọn những suối nhiều nước hơn thì sao?",
+   "classification": "QUESTION",
+   "rules": [],
+   "methods": [],
+   "evidence": [],
+   "checks": []
+  }
+ ]
+}

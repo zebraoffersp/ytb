@@ -109,9 +109,12 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
     if measured["ssim_against_lossless_frames"] < 0.97:
         pictures.append("the encoded video differs too much from the rendered frames")
     noises = [p for n, level in levels.items() for p in sound(n, level, cut)]
+    bed = "bed.wav" if (out / "bed.wav").exists() else "ambience.wav"
+    if (out / "effects.wav").exists():
+        noises += verify.check_sounds(truth, cut, frames, compose.levels(out / "effects.wav"))
     if voice:
         recorded = json.loads((voice / "voice.json").read_text(encoding="utf-8"))
-        faults_heard, misplaced, measured["speech"] = speech(cut, recorded, *(compose.levels(out / n) for n in ("narration.wav", "ambience.wav", "ambience_ducked.wav")), levels[compose.PILOT])
+        faults_heard, misplaced, measured["speech"] = speech(cut, recorded, *(compose.levels(out / n) for n in ("narration.wav", bed, "ambience_ducked.wav")), levels[compose.PILOT])
         noises += faults_heard
         subtitles += misplaced
         if infos[compose.PILOT]["streams"][0].get("nb_read_frames") != str(cut["frames"]) or [s["codec_type"] for s in infos[compose.PILOT]["streams"]] != ["video", "audio"]:
@@ -124,7 +127,7 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
         "1_picture_matches_data": _result(drawn + shown, f"{len(states)} ticks x {len(bundle['npcs'])} residents and all resource tiles; {len(frames)} frames of HUD, labels and camera subject, compared with the database"),
         "2_narration_matches_evidence": _result(narration + scenes, "All sentences equal the text of the storyboard; cited events are on screen before the sentence ends or belong to another scene"),
         "3_nothing_invented": _result([p for p in shown if "event" in p or "text" in p] + narration, "Shown text comes only from the storyboard or from replay values; events are shown in stored order"),
-        "4_audio_clean": _result(noises + overlaps, "Peaks, clipping, drop-outs, overlaps, level of every sentence, and ambience under speech. Measured only: how it sounds awaits a human listener") if voice else blocked | {"note": "No narration was recorded. The generated ambience track passes its own checks." if not noises else "Ambience has faults"},
+        "4_audio_clean": _result(noises + overlaps, "Peaks, clipping, drop-outs, overlaps, level of every sentence, and ambience under speech. Measured only: how it sounds awaits a human listener") if voice else (_result(noises, "") if noises else blocked) | {"note": "No narration was recorded. The generated ambience and event sounds pass their own checks." if not noises else "Ambience or event sounds have faults"},
         "5_subtitles_match_audio": _result(subtitles, "Cues follow the measured sentences") if voice else {"result": FAIL if subtitles else BLOCKED, "problems": subtitles, "problem_count": len(subtitles), "note": "There is no speech to compare with. Text, order, reading speed and planned times are correct."},
         "6_no_broken_frames": _result(pictures, "Format, frame count, black, frozen, repeated and empty frames; the last 0.7 s fade out on purpose"),
         "7_consistent_look": _result([p for p in drawn if "drawn" in p], "One figure per resident ID and one drawing rule per tile for the whole run; looks are also covered by unit tests"),

@@ -1,0 +1,10 @@
+{
+  "result": "VERIFY PASS",
+  "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+  "ticks": 720,
+  "events": 109756,
+  "final_state": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+  "event_head": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec"
+}
+exit 0
+d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8 *data/vs1/balanced-p100-s2026.db

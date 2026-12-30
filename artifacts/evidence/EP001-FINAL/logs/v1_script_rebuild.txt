@@ -1,0 +1,2 @@
+V1 script rebuilt, diff exit 1 (0 = identical)
+The only difference is narrative_quality_report.md, which was written by hand in VS2 and is not generated. All generated files are identical.

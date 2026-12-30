@@ -10,6 +10,7 @@ from .bundle import NEEDS_PHASE, TICKS_PER_DAY, action_phase
 from .cut import sim_time
 
 TERRAIN_WITH_LEVEL = ("forest", "quarry", "fertile", "spring")
+GAUGE = {None: 160, "large": 220}  # width of a full stock gauge in pixels
 COLLAPSE_HOURS = 0.12  # a figure takes this long to lie down; staging
 
 
@@ -28,6 +29,7 @@ class Truth:
     def __init__(self, database: Path, run_id: str, seqs: set[int]):
         self.states, self.tick_of, self.committed = {}, {}, {}
         self.needs, self.actions = {}, {}  # tick -> event numbers
+        self.heard = set()  # (kind, event, resident or None) of everything that may have a sound
         self.collapses = []  # (event, resident, tile, food or water on that tile) each time a health reached zero
         with RunStore(database) as store:
             initial = json.loads(next(store.checkpoints(run_id))["state_json"])
@@ -48,7 +50,13 @@ class Truth:
                             fallen = projection.people[change["npc_id"]]
                             ground = projection.state["tiles"][fallen["y"] * self.size + fallen["x"]]
                             self.collapses.append((seq, fallen["id"], fallen["y"] * self.size + fallen["x"], ground["terrain"] in ("fertile", "spring") and ground["stock"] > 0))
+                            self.heard.add(("fall", seq, fallen["id"]))
                 elif core["kind"] in ("action_completed", "action_rejected"):
+                    if core["kind"] == "action_completed":
+                        if core["payload"]["action"]["type"] == "GIFT":
+                            self.heard.add(("gift", seq, None))
+                        if any(d["location"] == "tile" and d["delta"] < 0 and projection.state["tiles"][int(d["id"])]["stock"] == 0 for d in core["payload"].get("resource_deltas", [])):
+                            self.heard.add(("drain", seq, None))
                     self.actions.setdefault(core["tick"], []).append(seq)
                 elif core["kind"] == "tick_state":
                     self.committed[core["tick"]] = self.states[seq] = self._copy(projection)
@@ -157,10 +165,10 @@ def check_frame(truth: Truth, cut: dict, storyboard: dict, frame: dict, places: 
         expect("water left", [hud["stats"][0], hud["stats"][2]], totals)
     else:
         expect("water left", hud["stats"], None)
-    return found + check_layers(truth, scene, frame, seconds, time, hero, stock)
+    return found + check_layers(truth, scene, frame, seconds, time, hero, stock, GAUGE[cut.get("hud")])
 
 
-def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: float, hero: int, stock: list[int]) -> list[str]:
+def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: float, hero: int, stock: list[int], width: int = 160) -> list[str]:
     """Heatmap, walked route, spotlight, collapse map, gauges and value panel; each must be there exactly when the cut asks for it."""
     found, hud, seq = [], frame["hud"], frame["hud"]["seq"]
 
@@ -187,8 +195,9 @@ def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: f
     marked = bool(layer) and seconds > layer["stocked_from"]
     expect("collapse map", frame.get("fallen"), [[c[2], int(c[3] and marked)] for c in fallen] if on(layer) else None)
     gauges = {str(s["tile"][1] * truth.size + s["tile"][0]) for s in scene["springs"] if s.get("gauge") and s["from"] <= seconds < s["to"]}
-    expect("gauges", hud.get("gauges"), {t: 160 * stock[int(t)] / cap[int(t)] for t in gauges} or None)
+    expect("gauges", hud.get("gauges"), {t: width * stock[int(t)] / cap[int(t)] for t in gauges} or None)
     panel, texts = scene.get("panel"), None
+    expect("block of resident values", hud.get("resident_values"), False if width == GAUGE["large"] and on(panel) and panel["kind"] == "collapses" else None)
     if on(panel):
         second = "second_from" in panel and seconds >= panel["second_from"]
         if panel["kind"] == "compare":
@@ -209,6 +218,27 @@ def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: f
     elif on(layer):
         legend = ["Where residents collapsed", *(["no food or water on the tile", "food or water on the tile"] if marked else [])]
     expect("legend", hud.get("legend"), legend)
+    return found
+
+
+def check_sounds(truth: Truth, cut: dict, frames: list[dict], levels: list[float]) -> list[str]:
+    """Every sound belongs to a stored event of its kind, starts when that event appears, and nothing else is heard. `levels`: the track of sounds, per hundredth of a second."""
+    found, allowed = [], set()
+    for scene in cut["scenes"]:
+        for sound in scene.get("sounds", []):
+            name, at = f"sound '{sound['kind']}' for event {sound['seq']}", sound["at"]
+            if (sound["kind"], sound["seq"], cut["hero"] if sound["kind"] == "fall" else None) not in truth.heard:
+                found.append(f"{name}: no such event is stored")
+            inside = [f for f in frames if scene["start"] <= f["frame"] / cut["fps"] < scene["end"]]
+            shown = next((f["frame"] / cut["fps"] for f in inside if f["hud"]["seq"] >= sound["seq"]), None)
+            if shown is None or not -0.001 <= shown - at <= 1.001 / cut["fps"] or inside[0]["hud"]["seq"] >= sound["seq"]:
+                found.append(f"{name}: at {at:.2f} s, but the event appears at {shown} s")
+            first = round(at * 100)
+            if max(levels[first : first + 10], default=-90) < -50:
+                found.append(f"{name}: is not in the track")
+            allowed |= set(range(first - 1, first + 100))
+    if stray := [i for i, v in enumerate(levels) if v > -70 and i not in allowed]:
+        found.append(f"a sound without an event at {stray[0] / 100} s")
     return found
 
 

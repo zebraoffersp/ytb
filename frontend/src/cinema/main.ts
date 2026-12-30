@@ -18,7 +18,7 @@ async function load<T>(name: string): Promise<T> {
 async function main() {
   const host = document.getElementById("stage")!;
   const [bundle, cut] = await Promise.all([load<Replay["bundle"]>("replay.json"), load<Cut>("cut.json")]);
-  const stage = new Stage(new Replay(bundle), cut.width, cut.height);
+  const stage = new Stage(new Replay(bundle), cut.width, cut.height, cut.hud === "large");
   await stage.start(host);
   if (!new URLSearchParams(location.search).has("render")) return startViewer(stage, cut);
   document.body.classList.add("render");

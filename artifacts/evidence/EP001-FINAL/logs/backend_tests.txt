@@ -1,0 +1,22 @@
+== tests/integration/test_cinema.py
+........................                                                 [100%]
+24 passed in 8.14s
+== tests/integration/test_editorial.py (after two expectations of the earlier state were corrected)
+....................                                                     [100%]
+20 passed in 0.41s
+== tests/integration/test_narrative.py tests/integration/test_story.py tests/integration/test_persistence.py tests/integration/test_migrations.py tests/integration/test_smoke.py tests/unit
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+..............                                                           [100%]
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Project-Genesis-V1\Project-Genesis-V1\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+230 passed, 1 warning in 30.88s
+== tests/integration/test_simulation.py
+........................................................................ [ 76%]
+......................                                                   [100%]
+94 passed in 57.09s

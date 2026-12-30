@@ -8,7 +8,7 @@ import pytest
 
 from app.persistence.store import RunStore
 from app.services.simulation import IntegrityError, Session
-from cinema import bundle as bundling, compose, cut as cutting, gate, shots_083, shots_083_v2, verify, voice
+from cinema import bundle as bundling, compose, cut as cutting, gate, shots_083, shots_083_v2, sound, verify, voice
 from story.proof import ProofError
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -198,11 +198,44 @@ def _walk(truth, start, tile):
 
 
 def test_the_second_pilot_has_staging_for_every_scene_and_leaves_the_first_alone():
-    board = json.loads((ROOT / "artifacts/evidence/PILOT-V2/story/storyboard.json").read_text(encoding="utf-8"))
+    board = json.loads((ROOT / "artifacts/evidence/EP001-FINAL/story/storyboard.json").read_text(encoding="utf-8"))
     assert len(board["scenes"]) == len(shots_083_v2.SCENES) and shots_083_v2.THUMBNAIL is shots_083.THUMBNAIL
-    added = {"heatmap", "trail", "focus", "collapses", "panel"}
+    added = {"heatmap", "trail", "focus", "collapses", "panel", "sounds", "quiet"}
+    assert not hasattr(shots_083, "HUD")
     assert not any(added & scene.keys() for scene in shots_083.SCENES)
     assert added == set().union(*(added & scene.keys() for scene in shots_083_v2.SCENES))
+
+
+def test_sounds_need_a_stored_event_at_the_right_moment(tmp_path, truth):
+    kind, seq, _ = next(h for h in sorted(truth.heard, key=lambda h: h[1]) if h[0] == "drain")
+    cut = {"hero": "npc-083", "fps": 30, "seconds": 4.0, "scenes": [{"start": 0, "end": 4, "sounds": [{"kind": kind, "seq": seq, "at": 1.0}], "quiet": {"from": 2.5, "to": 3.5}}]}
+    frames = [{"frame": i, "hud": {"seq": seq if i >= 30 else seq - 1}} for i in range(120)]
+    bed = sound.bed(cut, compose.ambience(4.0, tmp_path), tmp_path)
+    levels = compose.levels(tmp_path / "effects.wav")
+    assert verify.check_sounds(truth, cut, frames, levels) == []
+
+    def changed(**new):
+        return cut | {"scenes": [cut["scenes"][0] | {"sounds": [cut["scenes"][0]["sounds"][0] | new]}]}
+
+    assert verify.check_sounds(truth, changed(kind="gift"), frames, levels)
+    assert verify.check_sounds(truth, changed(seq=seq + 1), frames, levels)
+    assert verify.check_sounds(truth, changed(at=0.5), frames, levels)
+    assert verify.check_sounds(truth, cut | {"scenes": [{"start": 0, "end": 4}]}, frames, levels)  # a sound that belongs to nothing
+    assert verify.check_sounds(truth, cut, frames, [-90.0] * len(levels))
+    plain, heard = compose.levels(tmp_path / "ambience.wav"), compose.levels(bed)
+    assert gate._mean(plain[270:330]) - gate._mean(heard[270:330]) == pytest.approx(12, abs=1)
+    assert gate._mean(plain[20:90]) == pytest.approx(gate._mean(heard[20:90]), abs=0.2)
+    assert compose.loudness(bed)["true_peak_dbfs"] < -6
+
+
+def test_voice_is_made_only_for_the_locked_script(tmp_path):
+    final = ROOT / "artifacts/evidence/EP001-FINAL/story/storyboard.json"
+    assert voice.lock_blockers(PILOT, final) == []
+    assert voice.lock_blockers(PILOT, ROOT / "artifacts/evidence/VS2/story/storyboard.json") == ["the storyboard is not the locked script"]
+    changed = tmp_path / "storyboard.json"
+    changed.write_text(final.read_text(encoding="utf-8").replace("drink it?", "have it?"), encoding="utf-8")
+    assert voice.lock_blockers(PILOT, changed)
+    assert voice.lock_blockers(PILOT, final, tmp_path) == ["the script is not locked"]
 
 
 def test_the_visible_event_is_worked_out_from_the_database(stored, truth):
@@ -226,6 +259,13 @@ def test_approved_text_is_kept_and_wrapped(storyboard):
     parsed = cutting.parse_srt(cutting.srt(cut))
     assert [c["lines"] for c in parsed] == [c["lines"] for c in cut["subtitles"]]
     assert all(abs(a["from"] - b["from"]) <= 0.0005 for a, b in zip(parsed, cut["subtitles"]))
+
+
+def test_pauses_shrink_for_a_slow_voice_but_not_away():
+    scenes = [{"narration": [{}, {}, {}]}] * 11  # 16.5 s of pauses
+    assert cutting.pauses(scenes, {"a": 90.0}) == 1.0
+    assert cutting.pauses(scenes, {"a": 107.0}) == pytest.approx(12.5 / 16.5)
+    assert cutting.pauses(scenes, {"a": 118.0}) == cutting.LEAST_PAUSE
 
 
 def test_changed_words_fail_the_gate(storyboard):
@@ -254,7 +294,7 @@ def test_staging_cannot_run_backwards_or_show_another_run(storyboard, stored):
 
 PILOT = json.loads((ROOT / "spec/voice.pilot.json").read_text(encoding="utf-8"))
 ACCOUNT = {"tier": "starter", "status": "active", "character_count": 0, "character_limit": 30000}
-STOCK = {"voice_id": "v", "name": "Test", "category": "premade", "labels": {"accent": "american"}, "rate": None, "fiat_rate": None}
+STOCK = {"voice_id": "v", "name": "Test", "category": "professional", "labels": {"accent": "american"}, "rate": None, "fiat_rate": None}
 
 
 def test_voice_is_blocked_until_everything_is_set(storyboard, tmp_path, monkeypatch):
@@ -266,7 +306,7 @@ def test_voice_is_blocked_until_everything_is_set(storyboard, tmp_path, monkeypa
     assert len(voice.blockers(default, needed, {})) == 6
     key = {"GENESIS_TTS_API_KEY": "k"}
     ready = PILOT | {"voice": "v"}
-    assert voice.blockers(PILOT, needed, key) == ["no voice is chosen"] and voice.blockers(ready, needed, key) == []
+    assert voice.blockers(PILOT | {"voice": None}, needed, key) == ["no voice is chosen"] and voice.blockers(ready, needed, key) == []
     assert voice.blockers(ready | {"budget": {"max_characters": needed - 1}}, needed, key)
     assert voice.blockers(ready | {"voice_settings": {"speed": 1.2}}, needed, key)
     monkeypatch.delenv("GENESIS_TTS_API_KEY", raising=False)
@@ -313,11 +353,25 @@ def test_only_the_sentence_and_its_settings_are_sent(monkeypatch):
     assert body == {"text": "Hi", "model_id": "eleven_multilingual_v2", "voice_settings": PILOT["voice_settings"], "seed": 2026, "previous_request_ids": ["b", "c", "d"]}
 
 
+def test_a_library_voice_is_found_by_its_exact_id(monkeypatch):
+    import contextlib
+    import types
+
+    entries = [{"voice_id": "other", "name": "v"}, {"voice_id": "v", "name": "Test", "category": "high_quality", "accent": "american", "rate": 1.0, "fiat_rate": None}]
+    monkeypatch.setattr(voice, "urlopen", lambda request, timeout: contextlib.nullcontext(types.SimpleNamespace(read=lambda: json.dumps({"voices": entries}).encode(), headers={})))
+    found = voice.ElevenLabs(PILOT, "secret-key").library_voice("v")
+    assert found["name"] == "Test" and voice.account_blockers(ACCOUNT, found, 1396, "commercial") == []
+    entries[1]["rate"] = 2.0
+    assert voice.account_blockers(ACCOUNT, voice.ElevenLabs(PILOT, "secret-key").library_voice("v"), 1396, "commercial")
+    entries.pop()
+    assert voice.ElevenLabs(PILOT, "secret-key").library_voice("v") is None
+
+
 def test_licence_quota_and_voice_are_checked_before_recording():
     assert voice.account_blockers(ACCOUNT, STOCK, 1396, "commercial") == []
     for change in ({"tier": "free"}, {"tier": None}, {"status": "trialing"}, {"status": "past_due"}, {"status": None}, {"character_count": 29000}, {"character_limit": None}):
         assert voice.account_blockers(ACCOUNT | change, STOCK, 1396, "commercial"), change
-    for change in ({"category": "cloned"}, {"category": "famous"}, {"category": "generated"}, {"labels": {"accent": "british"}}, {"labels": None}, {"rate": 2.0}, {"fiat_rate": 0.2}):
+    for change in ({"category": "premade"}, {"category": "cloned"}, {"category": "famous"}, {"category": "generated"}, {"labels": {"accent": "british"}}, {"labels": None}, {"rate": 2.0}, {"fiat_rate": 0.2}):
         assert voice.account_blockers(ACCOUNT, STOCK | change, 1396, "commercial"), change
     assert voice.account_blockers(ACCOUNT, None, 1396, "commercial")
 

@@ -6,6 +6,7 @@ Usage: python -m cinema.voice --settings <file> --storyboard <file> <one of the 
   --sample        records the opening scene only
   --out <folder>  records everything that is not recorded yet, and writes the folder that cinema.produce reads
 
+The settings can name a `script_lock`: then only the storyboard with the locked checksum is accepted.
 Original audio and the ledger of all requests live in --store. A sentence that is stored there is never requested again.
 """
 import argparse
@@ -118,6 +119,13 @@ class ElevenLabs:
                 return [_voice(v) for v in found]
 
 
+    def library_voice(self, voice_id: str) -> dict | None:
+        """A public library voice that is not added to the account; paid plans may use it by its ID."""
+        reply, _ = self._call("/v1/shared-voices?" + urllib.parse.urlencode({"page_size": 5, "search": voice_id}))
+        found = next((v for v in reply["voices"] if v["voice_id"] == voice_id), None)
+        return found and _voice(found | {"labels": {k: found.get(k) for k in ("accent", "gender", "age", "descriptive", "use_case")}, "sharing": found})
+
+
 def _voice(v: dict) -> dict:
     sharing = v.get("sharing") or {}
     return {k: v.get(k) for k in ("voice_id", "name", "category", "labels", "description", "preview_url")} | {"rate": sharing.get("rate"), "fiat_rate": sharing.get("fiat_rate")}
@@ -166,6 +174,19 @@ def blockers(settings: dict, characters: int, environment=os.environ) -> list[st
     return found
 
 
+def lock_blockers(settings: dict, storyboard: Path, root: Path = ROOT) -> list[str]:
+    """Voice is made only for the script that was approved and locked."""
+    if not settings.get("script_lock"):
+        return []
+    path = root / settings["script_lock"]
+    if not path.exists():
+        return ["the script is not locked"]
+    lock = json.loads(path.read_text(encoding="utf-8"))
+    spoken_text = "\n".join(lines(json.loads(storyboard.read_text(encoding="utf-8"))).values())
+    same = lock["files"].get(lock["storyboard"]) == sha256(storyboard) and lock["spoken_text_sha256"] == hashlib.sha256(spoken_text.encode()).hexdigest()
+    return [] if same else ["the storyboard is not the locked script"]
+
+
 def account_blockers(account: dict, voice: dict | None, characters: int, purpose: str) -> list[str]:
     """Licence, quota and voice. An answer that is missing blocks as well."""
     found = []
@@ -176,9 +197,11 @@ def account_blockers(account: dict, voice: dict | None, characters: int, purpose
     elif account["character_limit"] - account["character_count"] < characters:
         found.append("the characters left in the plan are not enough; going on could cause overage charges")
     if voice is None:
-        found.append("the chosen voice is not in this account")
+        found.append("the chosen voice is not in this account or in the public library")
     else:
-        if voice["category"] not in ("premade", "professional", "high_quality"):
+        if voice["category"] == "premade":
+            found.append("the provider ends its default voices on 2026-12-31, so they can not be the voice of a series")
+        elif voice["category"] not in ("professional", "high_quality"):
             found.append(f"a voice of category {voice['category']} is not a stock voice")
         if "american" not in str((voice["labels"] or {}).get("accent", "")).lower():
             found.append("the voice is not labelled American")
@@ -315,7 +338,7 @@ def main() -> int:
 def _run(args, settings: dict, texts: dict[str, str]) -> int:
     ledger = Ledger(args.store / "ledger.jsonl", settings["budget"])
     total = sum(map(len, texts.values()))
-    found = [b for b in blockers(settings, total) if not (args.account and b == "no voice is chosen")]
+    found = [b for b in blockers(settings, total) if not (args.account and b == "no voice is chosen")] + lock_blockers(settings, args.storyboard)
     if found or args.check:
         print(json.dumps({"status": "BLOCKED" if found else "READY", "sentences": len(texts), "characters": total, "characters_used": ledger.characters(), "reasons": found}, indent=1))
         return 2 if found else 0
@@ -324,6 +347,8 @@ def _run(args, settings: dict, texts: dict[str, str]) -> int:
         raise VoiceBlocked("this provider cannot confirm a licence")
     account, voices = provider.account(), provider.voices()
     chosen = next((v for v in voices if v["voice_id"] == settings["voice"]), None)
+    if chosen is None and settings["voice"] and hasattr(provider, "library_voice"):
+        chosen = provider.library_voice(settings["voice"])
     wanted = {n: t for n, t in texts.items() if n.startswith("S01-")} if args.sample else texts
     missing = sum(len(t) for t in wanted.values() if not (args.store / f"{identity(settings, t)}.json").exists())
     problems = account_blockers(account, chosen, missing, settings["purpose"])

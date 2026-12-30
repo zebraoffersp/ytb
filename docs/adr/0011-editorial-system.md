@@ -1,5 +1,5 @@
 # ADR 0011: editorial system V1
-Status: technical part and scope approved by the user on 2026-12-30. The full text was sent with the Pilot V2 report.
+Status: approved in full by the user on 2026-12-30, with the first addition. The second addition was written afterwards and is not approved yet.
 
 ## Context
 The project can make a video from a verified run. That alone does not make an episode worth watching, and a series of near-identical episodes would be poor work and a policy risk.
@@ -28,6 +28,15 @@ The user chose the proposed direction and ordered seven kinds of pictures. Built
 They exist only in cuts that ask for them, report through `Stage.probe`, and are compared with the database in `verify.py`. The first pilot keeps its script, staging, pictures and evidence.
 Seven new proofs in `story/proof.py` support the new sentences. The originality thresholds are unchanged; three new proof names were given to existing or new event labels.
 Still not built: relationship graph, before/after view, kinetic typography, action sounds, planned silence, music.
+
+## Second addition of 2026-12-30: final production of EP001
+Pilot V2 was approved; small changes of style were made and proven again.
+1. **Lock.** `script_lock.json` holds the checksums of the final script. `cinema.voice` refuses any other storyboard, so the old script can not be recorded by mistake.
+2. **Revisions.** The registry names V1 (baseline) and V2 (release candidate) as two revisions of EP001. Exactly one is the candidate, and its text must be the registered one. Thresholds are unchanged.
+3. **HUD for phones.** A staging with `HUD = "large"` gets bigger blocks, labels and subtitles. In the collapse map the panel takes the corner of the resident's values.
+4. **Sound.** `cinema/sound.py` computes three sounds (drain, gift, fall) tied to stored events, and planned quiet. Kind, event and moment are checked. No music, footsteps or transition sounds.
+5. **Narrator.** Default voices of ElevenLabs end on 2026-12-31, so voices of category `premade` are refused. A public library voice may be used by its ID without changing the account.
+6. **Pauses.** Planned pauses shrink to no less than 60% when a recording is long; the voice is not sped up to fit.
 
 ## Compatibility impact
 None on engine, database, golden hashes, VS1, VS2 or VS3 evidence. `story.narrative` gains `--script`. tools/check_package.py expects 15 documents and 24 skills. No new dependency.

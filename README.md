@@ -54,8 +54,8 @@ Kịch bản, storyboard và chẩn đoán kiệt sức (VS2, ADR 0009), chỉ �
 Replay điện ảnh và video (VS3, ADR 0010). Cần FFmpeg, Node và Edge; chỉ đọc database, không chạy mô phỏng:
 ```powershell
 .\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\VS2\story\storyboard.json --out artifacts\vs3\my-episode
-# Pilot V2 (kịch bản chờ duyệt)
-.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\PILOT-V2\story\storyboard.json --staging shots_083_v2 --out artifacts\vs3\my-pilot-v2
+# EP001 bản V2 (kịch bản đã khóa, chờ giọng đọc)
+.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\EP001-FINAL\story\storyboard.json --staging shots_083_v2 --out artifacts\vs3\my-ep001
 .\.venv\Scripts\python.exe -m cinema.voice --settings spec\voice.default.json --storyboard artifacts\evidence\VS2\story\storyboard.json --check   # không gửi gì ra ngoài
 # Thuyết minh: đặt GENESIS_TTS_API_KEY trước; dùng spec\voice.pilot.json; lần lượt --account (không gửi lời), --sample, --out <thư mục>; rồi thêm --voice <thư mục> vào cinema.produce
 npm.cmd --prefix frontend run dev               # rồi mở http://127.0.0.1:5173/replay.html
@@ -64,7 +64,7 @@ Trang replay đọc `replay.json` và `cut.json` trong `data/vs3`; chép hai fil
 Biên tập (ADR 0011): brief, so trùng lặp và Quality Gate V2. Không gửi gì ra ngoài:
 ```powershell
 .\.venv\Scripts\python.exe -m editorial.review --episode production\episodes\EP001-resident-083    # mã thoát 0 chỉ khi không còn mục nào chặn
-.\.venv\Scripts\python.exe -m story.narrative --dir data\vs1 --out data\my-proposal --script resident_083_v2   # kịch bản đề xuất, chưa duyệt
+.\.venv\Scripts\python.exe -m story.narrative --dir data\vs1 --out data\my-proposal --script resident_083_v2   # kịch bản đã khóa của EP001
 ```
 Video nằm ở `artifacts/vs3/` (không đưa vào Git), báo cáo và checksum ở `artifacts/evidence/VS3/`.
 Kết quả VS2 nằm ở `artifacts/evidence/VS2/`, bản sao lưu dữ liệu ở `data/backups/vs1-2026-12-30`.

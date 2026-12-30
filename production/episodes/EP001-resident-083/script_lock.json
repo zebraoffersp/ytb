@@ -1,0 +1,15 @@
+{
+ "episode_id": "EP001",
+ "revision": "V2",
+ "locked_on": "2026-12-30",
+ "storyboard": "artifacts/evidence/EP001-FINAL/story/storyboard.json",
+ "files": {
+  "artifacts/evidence/EP001-FINAL/story/storyboard.json": "432b7dca904023e2ea7121c161a4616e2d5c8b0ffa5942007ef1ceabf4ed56fa",
+  "artifacts/evidence/EP001-FINAL/story/narration_en.md": "c85f57a9b3586144d31854d66d0cea78afae9a8d85e5ae46da6b0b7e731d65e8",
+  "artifacts/evidence/EP001-FINAL/story/narration_vi.md": "8abad4d9a743bdf8adc982a1e571d8c58560e38125ba5baa7def5d9a744d7e83"
+ },
+ "spoken_text_sha256": "545ac58b01dd1ea04586853986da5af1cedd737ccf89211880f0e16eedadbcb3",
+ "characters_to_be_spoken": 1452,
+ "sentences": 31,
+ "basis": "Pilot V2 was approved by the user on 2026-12-30, with small changes of style in English to be made and proven again. A different text needs a new approval and a new lock."
+}

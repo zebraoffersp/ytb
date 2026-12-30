@@ -1,6 +1,6 @@
 import { Application, Container, Graphics, Sprite } from "pixi.js";
 import { fromIso, iso } from "./art";
-import { Hud } from "./hud";
+import { Hud, textDetail } from "./hud";
 import type { Replay } from "./replay";
 import type { View } from "./view";
 import { glowTexture, spotlight, World } from "./world";
@@ -27,14 +27,15 @@ export class Stage {
   private readonly focus = new Sprite(spotlight());
   private view: View | null = null;
 
-  constructor(readonly replay: Replay, readonly width: number, readonly height: number) {}
+  constructor(readonly replay: Replay, readonly width: number, readonly height: number, private readonly large = false) {}
 
   async start(host: HTMLElement) {
     await Promise.all(["500", "600", "700"].map((w) => document.fonts.load(`${w} 40px Inter`)));
     await this.app.init({ width: this.width, height: this.height, background: SEA, antialias: true, autoStart: false, preference: "webgl", preserveDrawingBuffer: true });
     host.appendChild(this.app.canvas);
     this.world = new World(this.replay);
-    this.hud = new Hud(this.replay, this.width, this.height);
+    textDetail(this.large);
+    this.hud = new Hud(this.replay, this.width, this.height, this.large);
     this.scene.addChild(this.world);
     this.light.rect(0, 0, this.width, this.height).fill(0xffffff);
     this.light.blendMode = "multiply";

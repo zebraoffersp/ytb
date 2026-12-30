@@ -25,11 +25,12 @@ function synthetic() {
 
 const probe = (page: Page) => page.evaluate(() => (window as any).viewer.probe());
 
-async function open(page: Page, added: object = {}) {
+async function open(page: Page, added: object = {}, whole: object = {}) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const { bundle, cut } = synthetic();
   Object.assign(cut.scenes[0], added);
+  Object.assign(cut, whole);
   await page.route("**/replay-data/replay.json", (r) => r.fulfill({ json: bundle }));
   await page.route("**/replay-data/cut.json", (r) => r.fulfill({ json: cut }));
   await page.goto("/replay.html");
@@ -113,6 +114,18 @@ test("added layers show stored values", async ({ page }) => {
   expect(now.focus[0]).toBeCloseTo(now.hero_on_screen[0], 3);
   expect(now.hud.gauges).toEqual({ 27: 16 });
   expect(now.hud.panel).toEqual(["1", "collapses so far", "1", "different residents", "1", "on a tile that held food or water"]);
+  expect(errors).toEqual([]);
+});
+
+test("the large HUD shows the same values", async ({ page }) => {
+  const layers = { time: [[0, 11.5], [4, 12]], springs: [{ tile: [3, 3], label: "Spring", from: 0, to: 9, gauge: true }], collapses: { from: 0, to: 9, stocked_from: 0 }, panel: { kind: "collapses", from: 0, to: 9, second_from: 0 } };
+  const errors = await open(page, layers, { hud: "large" });
+  await page.getByRole("button", { name: "Watch episode" }).click();
+  await expect.poll(async () => (await probe(page)).hud.gauges).toEqual({ 27: 22 }); // 2 of 20 units, 220 pixels wide
+  const { hud } = await probe(page);
+  expect(hud.bars).toEqual([0, 40, 100]);
+  expect(hud.resident_values).toBe(false); // the panel of the collapse map takes that corner
+  expect(hud.subtitle).toEqual(["Synthetic"]);
   expect(errors).toEqual([]);
 });
 

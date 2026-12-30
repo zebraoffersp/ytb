@@ -26,9 +26,17 @@
    "commercial_use": "yes"
   },
   {
+   "name": "Event sounds: drain, gift, fall",
+   "kind": "sound",
+   "origin": "Computed from tones and noise by backend/cinema/sound.py; no recording is used",
+   "license": "Project's own work",
+   "license_source": "artifacts/evidence/EP001-FINAL/sound_design.md",
+   "commercial_use": "yes"
+  },
+  {
    "name": "Narration text",
    "kind": "text",
-   "origin": "Pilot V2 script, templates of this project (backend/story/resident_083_v2.py)",
+   "origin": "Final script of EP001 V2, locked in script_lock.json; templates of this project (backend/story/resident_083_v2.py)",
    "license": "Project's own work",
    "license_source": "artifacts/evidence/VS3/asset_licenses.json",
    "commercial_use": "yes"
@@ -36,11 +44,11 @@
   {
    "name": "Narration voice",
    "kind": "voice",
-   "origin": "ElevenLabs, eleven_multilingual_v2; not recorded",
-   "license": "Depends on the plan of the account",
-   "license_source": "artifacts/evidence/VS3/audio/commercial_license_record.md",
-   "commercial_use": "unconfirmed",
-   "note": "Must be a paid plan at the time of recording"
+   "origin": "ElevenLabs, eleven_multilingual_v2, voice Darian (gOupLcAkjEnguROwi4oS), recorded 2026-12-30",
+   "license": "Commercial use under a paid plan (Starter, active when recorded)",
+   "license_source": "artifacts/evidence/EP001-FINAL/voice_license.md",
+   "commercial_use": "yes",
+   "note": "Original audio and ledger in artifacts/vs3/voice, not in Git"
   }
  ]
 }

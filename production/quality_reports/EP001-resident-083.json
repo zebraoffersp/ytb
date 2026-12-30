@@ -10,19 +10,13 @@
    "note": "Every factual statement of the brief points to a proven sentence or a stored figure"
   },
   "technical": {
-   "result": "BLOCKED",
-   "problems": [
-    "4_audio_clean: BLOCKED",
-    "5_subtitles_match_audio: BLOCKED",
-    "there is no final video"
-   ],
+   "result": "PASS",
+   "problems": [],
    "note": ""
   },
   "copyright": {
-   "result": "BLOCKED",
-   "problems": [
-    "Narration voice: commercial use is not confirmed"
-   ],
+   "result": "PASS",
+   "problems": [],
    "note": ""
   },
   "originality": {
@@ -36,29 +30,20 @@
    "result": "BLOCKED",
    "problems": [
     "inauthentic_content: REVIEW_REQUIRED",
-    "commercial_usage_rights: REVIEW_REQUIRED",
     "synthetic_content_disclosure: REVIEW_REQUIRED",
-    "advertiser_friendly: NOT_CHECKED"
+    "advertiser_friendly: REVIEW_REQUIRED"
    ],
    "note": "Says nothing about whether YouTube will accept the channel for monetization."
   },
   "series_continuity": {
-   "result": "BLOCKED",
-   "problems": [
-    "the series has no narrator voice yet"
-   ],
+   "result": "PASS",
+   "problems": [],
    "note": ""
   },
   "human_approval": {
    "result": "BLOCKED",
    "problems": [
-    "episode_brief: not decided",
-    "hook: not decided",
-    "editorial_value: not decided",
-    "script: not decided",
-    "storyboard: not decided",
     "final_video: not decided",
-    "title_and_thumbnail: not decided",
     "rights_and_policy: not decided"
    ],
    "note": ""
@@ -103,13 +88,13 @@
     "max": 15,
     "ai_review": 12.0,
     "human": null,
-    "basis": "Checked in the frames: heatmap, compared springs, walked route, stock gauges, spotlight, collapse map and value panels all show stored values. Points off: the gauges are small, and the collapse map is dense in the north-east."
+    "basis": "Checked in the frames: heatmap, compared springs, walked route, stock gauges, spotlight, collapse map and value panels all show stored values. The HUD was enlarged for phones. Points off: the collapse map is dense in the north-east, and no phone test with a person was made."
    },
    "voice_and_sound": {
     "max": 15,
     "ai_review": null,
     "human": null,
-    "basis": "No narration. One ambience for all scenes; the sounds noted in the storyboard are not made"
+    "basis": "Measured: loudness, peaks, placement, 30 dB between speech and the rest. How it sounds needs a listener. Not scored"
    },
    "audience_retention": {
     "max": 10,
@@ -121,18 +106,18 @@
     "max": 5,
     "ai_review": 4.0,
     "human": null,
-    "basis": "Same run, map, colours and disclosure as V1. The narrator voice is not chosen."
+    "basis": "Same run, map, colours and disclosure as V1. A narrator voice is chosen; the user has not confirmed it yet."
    }
   }
  },
  "approval_checksums": {
-  "episode_brief": "9b7afe55eb595537f508d59e52aef97c279165d043ded35c64868f1559e369f3",
-  "hook": "f5d94372dc9c387cd44603e7e8e37b7eb59af0c166837855f9347b3e4795d0bc",
-  "editorial_value": "9b7afe55eb595537f508d59e52aef97c279165d043ded35c64868f1559e369f3",
-  "script": "f5d94372dc9c387cd44603e7e8e37b7eb59af0c166837855f9347b3e4795d0bc",
-  "storyboard": "f5d94372dc9c387cd44603e7e8e37b7eb59af0c166837855f9347b3e4795d0bc",
-  "final_video": null,
+  "episode_brief": "f9f921eb0dab4e6af240bdadb4cca2b4476d1e2f4254c17265a4e7d1c3cbec74",
+  "hook": "432b7dca904023e2ea7121c161a4616e2d5c8b0ffa5942007ef1ceabf4ed56fa",
+  "editorial_value": "f9f921eb0dab4e6af240bdadb4cca2b4476d1e2f4254c17265a4e7d1c3cbec74",
+  "script": "432b7dca904023e2ea7121c161a4616e2d5c8b0ffa5942007ef1ceabf4ed56fa",
+  "storyboard": "432b7dca904023e2ea7121c161a4616e2d5c8b0ffa5942007ef1ceabf4ed56fa",
+  "final_video": "824218d8ee201d27cda5e36c74e3f0eaf0b55a7b9e339c90598b737a2e860668",
   "title_and_thumbnail": "b9315fa773db14b85f295b8b2506b181c6632759a0586595968da79bc6c913fe",
-  "rights_and_policy": "7f9b0d8035780dac9148f2ffbddffc75fc7c36f2d2b1208ad70aa412d35e83b4"
+  "rights_and_policy": "3d52cab3bd487516603d6e8b8b3d94154cfc3fef0331787abc0f428787a77db5"
  }
 }

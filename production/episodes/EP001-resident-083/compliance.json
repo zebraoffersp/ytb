@@ -25,22 +25,23 @@
    ]
   },
   "commercial_usage_rights": {
-   "result": "REVIEW_REQUIRED",
-   "basis": "The ElevenLabs plan of the account is not confirmed. Free-plan audio may not be used commercially.",
+   "result": "PASS",
+   "basis": "The narration was recorded under an active paid plan, whose terms allow commercial use. Everything else was made in this project.",
    "sources": [
-    "artifacts/evidence/VS3/audio/commercial_license_record.md"
+    "https://elevenlabs.io/terms-of-use",
+    "artifacts/evidence/EP001-FINAL/voice_license.md"
    ]
   },
   "synthetic_content_disclosure": {
    "result": "REVIEW_REQUIRED",
-   "basis": "The page asks for disclosure of realistic content; a fully animated, unrealistic scene is given as an exception. It does not mention a synthetic narrator that is not the creator's own voice. Suggested: name the synthetic narrator in the description and let the user decide about the AI setting.",
+   "basis": "Disclosure is asked for realistic content; non-realistic, fully animated content is an exception. The page names no synthetic narrator that is not a cloned person. Suggested: name the synthetic narrator in the description; the user decides about the setting.",
    "sources": [
     "https://support.google.com/youtube/answer/14328491"
    ]
   },
   "advertiser_friendly": {
-   "result": "NOT_CHECKED",
-   "basis": "The guidelines were read in part only. Nothing was found about animated residents that collapse; about half of the page was not read word by word.",
+   "result": "REVIEW_REQUIRED",
+   "basis": "Read except for the last part. No blood, injury, agony or death is shown; residents can recover and the screen says so. The page limits ads for severe agony or implied death, and does not mention animated residents that collapse from thirst. A person has to judge the finished video.",
    "sources": [
     "https://support.google.com/youtube/answer/6162278"
    ]
@@ -51,7 +52,7 @@
    "sources": [
     "https://support.google.com/youtube/answer/2801973",
     "https://support.google.com/youtube/answer/9229980",
-    "artifacts/evidence/PILOT-V2/story/storyboard.json"
+    "artifacts/evidence/EP001-FINAL/story/storyboard.json"
    ]
   }
  }

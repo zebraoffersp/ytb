@@ -9,6 +9,7 @@
 | VS3 | cinematic replay and pilot video from the VS2 storyboard (ADR 0010) | nine quality checks; no upload; narration only with an approved voice provider |
 | Editorial V1 | rules, skills, registry, originality check, Gate V2, review of the pilot (ADR 0011); no engine change, no upload | tests; pilot reviewed; user decides on the proposed script |
 | Pilot V2 | new script, seven evidence pictures, preview without speech | script, evidence and preview reviewed; user approves the final script before any voice |
+| EP001 final | locked script, narrator voice, phone HUD, event sounds, finished video | all quality gates run; user watches and listens before anything is published |
 | M3 days 13–16 | optional cloud LLM provider adapter, budget and replay (ADR 0003) | T14–15 always with fake provider, T21 only with user approval and budget; default no calls |
 | M4 days 17–22 | FastAPI & React/PixiJS | T16–18, end-to-end, local-only controls, build |
 | M5 days 23–30 | export, soak, verification, user review | T19,T22, benchmark gates, story potential check, clean start docs |

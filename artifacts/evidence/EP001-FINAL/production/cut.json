@@ -1,0 +1,1578 @@
+{
+ "format": "genesis-cut-v1",
+ "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+ "hero": "npc-083",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "seconds": 109.42000000000002,
+ "frames": 3283,
+ "narration": "recorded",
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0.0,
+   "end": 9.04,
+   "time": [
+    [
+     0.0,
+     502.2
+    ],
+    [
+     9.04,
+     502.45
+    ]
+   ],
+   "camera": [
+    [
+     0.0,
+     {
+      "npc": "npc-083"
+     },
+     4.6
+    ],
+    [
+     6.29,
+     {
+      "npc": "npc-083"
+     },
+     5.2
+    ],
+    [
+     9.04,
+     {
+      "npc": "npc-083"
+     },
+     5.4
+    ]
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "springs": [
+    {
+     "tile": [
+      53,
+      16
+     ],
+     "label": "Spring",
+     "from": 3.9,
+     "to": 9.04,
+     "gauge": true,
+     "beside": false
+    }
+   ],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "COMPUTER SIMULATION · Day 21, hour 22",
+    "from": 0.0,
+    "to": 9.04
+   },
+   "light_hour": null,
+   "fade_out": 0.0,
+   "focus": {
+    "from": 1.05,
+    "to": 9.04
+   },
+   "quiet": {
+    "from": 8.44,
+    "to": 9.04
+   }
+  },
+  {
+   "scene": 2,
+   "start": 9.04,
+   "end": 19.62,
+   "time": [
+    [
+     9.04,
+     0.0
+    ],
+    [
+     12.379999999999999,
+     20.0
+    ],
+    [
+     13.979999999999999,
+     300.0
+    ],
+    [
+     15.666999999999998,
+     460.1
+    ],
+    [
+     19.62,
+     460.3
+    ]
+   ],
+   "camera": [
+    [
+     9.04,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.45
+    ],
+    [
+     12.379999999999999,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.48
+    ],
+    [
+     13.979999999999999,
+     {
+      "npc": "npc-083"
+     },
+     0.95
+    ],
+    [
+     19.62,
+     {
+      "npc": "npc-083"
+     },
+     2.3
+    ]
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": {
+    "fields": [
+     "health"
+    ],
+    "from_tick": 0,
+    "to_tick": 480,
+    "title": "Health of Resident 083",
+    "from": 12.629999999999999,
+    "to": 19.62
+   },
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "Resident 083 · Health 34 · Water 0",
+    "from": 15.9065,
+    "to": 19.62
+   },
+   "light_hour": 10,
+   "fade_out": 0.0
+  },
+  {
+   "scene": 3,
+   "start": 19.62,
+   "end": 34.27,
+   "time": [
+    [
+     19.62,
+     460.3
+    ],
+    [
+     26.13,
+     460.6
+    ],
+    [
+     29.872,
+     461.0
+    ],
+    [
+     31.788,
+     462.8843444343434
+    ],
+    [
+     33.4465,
+     463.0
+    ],
+    [
+     34.27,
+     463.0
+    ]
+   ],
+   "camera": [
+    [
+     19.62,
+     {
+      "tile": [
+       47,
+       15
+      ]
+     },
+     0.95
+    ],
+    [
+     21.5475,
+     {
+      "tile": [
+       53.6,
+       20.4
+      ]
+     },
+     1.12
+    ],
+    [
+     28.708,
+     {
+      "tile": [
+       53.6,
+       20.4
+      ]
+     },
+     1.15
+    ],
+    [
+     31.646,
+     {
+      "npc": "npc-083",
+      "tile": [
+       52,
+       13
+      ]
+     },
+     2.4
+    ],
+    [
+     34.27,
+     {
+      "tile": [
+       52.4,
+       13.4
+      ]
+     },
+     2.8
+    ]
+   ],
+   "names": [
+    "npc-083",
+    "npc-051",
+    "npc-035"
+   ],
+   "springs": [
+    {
+     "tile": [
+      52,
+      13
+     ],
+     "label": "Nearest",
+     "from": 19.62,
+     "to": 30.259999999999998,
+     "gauge": true,
+     "beside": true
+    },
+    {
+     "tile": [
+      54,
+      25
+     ],
+     "label": "Fuller",
+     "from": 22.7695,
+     "to": 30.259999999999998,
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "tile": [
+      52,
+      13
+     ],
+     "label": "Spring 1",
+     "from": 30.259999999999998,
+     "to": 34.27,
+     "gauge": true,
+     "beside": true
+    }
+   ],
+   "goal": true,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "heatmap": {
+    "from": 19.62,
+    "to": 29.29
+   },
+   "panel": {
+    "kind": "compare",
+    "tiles": [
+     [
+      52,
+      13
+     ],
+     [
+      54,
+      25
+     ]
+    ],
+    "tick": 460,
+    "from": 20.631,
+    "second_from": 26.768,
+    "to": 30.259999999999998
+   },
+   "trail": 460,
+   "sounds": [
+    {
+     "kind": "drain",
+     "seq": 77134,
+     "at": 32.36739365589261
+    }
+   ]
+  },
+  {
+   "scene": 4,
+   "start": 34.27,
+   "end": 43.07,
+   "time": [
+    [
+     34.27,
+     463.0
+    ],
+    [
+     37.35,
+     465.0
+    ],
+    [
+     39.671,
+     469.0
+    ],
+    [
+     42.226,
+     473.0
+    ],
+    [
+     43.07,
+     473.0
+    ]
+   ],
+   "camera": [
+    [
+     34.27,
+     {
+      "tile": [
+       52.0,
+       13.0
+      ]
+     },
+     2.4
+    ],
+    [
+     37.35,
+     {
+      "npc": "npc-083",
+      "tile": [
+       50,
+       11
+      ]
+     },
+     2.4
+    ],
+    [
+     38.363,
+     {
+      "npc": "npc-083",
+      "tile": [
+       50,
+       19
+      ]
+     },
+     2.3
+    ],
+    [
+     39.78,
+     {
+      "npc": "npc-083",
+      "tile": [
+       50,
+       19
+      ]
+     },
+     2.3
+    ],
+    [
+     41.006,
+     {
+      "npc": "npc-083",
+      "tile": [
+       54,
+       21
+      ]
+     },
+     2.4
+    ],
+    [
+     43.07,
+     {
+      "tile": [
+       54,
+       20.6
+      ]
+     },
+     3.2
+    ]
+   ],
+   "names": [
+    "npc-083",
+    "npc-030"
+   ],
+   "springs": [
+    {
+     "tile": [
+      50,
+      11
+     ],
+     "label": "Spring 2",
+     "from": 34.27,
+     "to": 38.254000000000005,
+     "gauge": true,
+     "beside": true
+    },
+    {
+     "tile": [
+      50,
+      19
+     ],
+     "label": "Spring 3",
+     "from": 37.6,
+     "to": 40.762,
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "tile": [
+      54,
+      21
+     ],
+     "label": "Spring 4",
+     "from": 40.03,
+     "to": 43.07,
+     "gauge": true,
+     "beside": false
+    }
+   ],
+   "goal": true,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": null,
+   "fade_out": 0.0,
+   "trail": 460,
+   "sounds": [
+    {
+     "kind": "drain",
+     "seq": 77352,
+     "at": 37.27300153999998
+    },
+    {
+     "kind": "drain",
+     "seq": 77762,
+     "at": 39.631731135805566
+    },
+    {
+     "kind": "drain",
+     "seq": 78150,
+     "at": 42.1279299316793
+    }
+   ]
+  },
+  {
+   "scene": 5,
+   "start": 43.07,
+   "end": 48.230000000000004,
+   "time": [
+    [
+     43.07,
+     473.0
+    ],
+    [
+     45.4003,
+     476.7176777676768
+    ],
+    [
+     47.246,
+     476.7530313030303
+    ],
+    [
+     47.63,
+     477.0
+    ],
+    [
+     48.230000000000004,
+     477.0
+    ]
+   ],
+   "camera": [
+    [
+     43.07,
+     {
+      "tile": [
+       54,
+       20.6
+      ]
+     },
+     3.0
+    ],
+    [
+     45.46,
+     {
+      "tile": [
+       54,
+       21.8
+      ]
+     },
+     3.8
+    ],
+    [
+     48.230000000000004,
+     {
+      "tile": [
+       54,
+       21.9
+      ]
+     },
+     4.1
+    ]
+   ],
+   "names": [
+    "npc-083",
+    "npc-097"
+   ],
+   "springs": [
+    {
+     "tile": [
+      54,
+      22
+     ],
+     "label": "Spring 5",
+     "from": 43.07,
+     "to": 48.230000000000004,
+     "gauge": true,
+     "beside": false
+    }
+   ],
+   "goal": true,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": null,
+   "fade_out": 0.0,
+   "trail": 460,
+   "sounds": [
+    {
+     "kind": "drain",
+     "seq": 78523,
+     "at": 47.246
+    }
+   ]
+  },
+  {
+   "scene": 6,
+   "start": 48.230000000000004,
+   "end": 56.720000000000006,
+   "time": [
+    [
+     48.230000000000004,
+     477.0
+    ],
+    [
+     50.102000000000004,
+     478.0
+    ],
+    [
+     52.8725,
+     479.020001
+    ],
+    [
+     53.59,
+     479.5
+    ],
+    [
+     56.720000000000006,
+     481.9
+    ]
+   ],
+   "camera": [
+    [
+     48.230000000000004,
+     {
+      "tile": [
+       54,
+       21.9
+      ]
+     },
+     3.8
+    ],
+    [
+     53.59,
+     {
+      "npc": "npc-083"
+     },
+     4.6
+    ],
+    [
+     56.720000000000006,
+     {
+      "npc": "npc-083"
+     },
+     5.0
+    ]
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": {
+    "fields": [
+     "health",
+     "thirst"
+    ],
+    "from_tick": 432,
+    "to_tick": 504,
+    "title": "Resident 083 since day 19",
+    "from": 48.230000000000004,
+    "to": 56.720000000000006
+   },
+   "abilities": {
+    "from": 53.84,
+    "to": 56.720000000000006
+   },
+   "water_left": null,
+   "chip": {
+    "text": "COLLAPSED (can recover)",
+    "from": 53.016000000000005,
+    "to": 56.720000000000006
+   },
+   "light_hour": null,
+   "fade_out": 0.0,
+   "focus": {
+    "from": 52.155,
+    "to": 56.720000000000006
+   },
+   "sounds": [
+    {
+     "kind": "fall",
+     "seq": 78810,
+     "at": 52.8725
+    }
+   ]
+  },
+  {
+   "scene": 7,
+   "start": 56.720000000000006,
+   "end": 64.25,
+   "time": [
+    [
+     56.720000000000006,
+     484.0
+    ],
+    [
+     59.760000000000005,
+     484.8161626161616
+    ],
+    [
+     60.604800000000004,
+     485.0
+    ],
+    [
+     61.85600000000001,
+     486.94495049494947
+    ],
+    [
+     62.684000000000005,
+     493.020001
+    ],
+    [
+     63.51200000000001,
+     494.92474847474745
+    ],
+    [
+     64.25,
+     495.3
+    ]
+   ],
+   "camera": [
+    [
+     56.720000000000006,
+     {
+      "tile": [
+       53.6,
+       23
+      ]
+     },
+     3.8
+    ],
+    [
+     60.64000000000001,
+     {
+      "tile": [
+       53.5,
+       23
+      ]
+     },
+     4.4
+    ],
+    [
+     61.99400000000001,
+     {
+      "npc": "npc-083"
+     },
+     3.6
+    ],
+    [
+     64.25,
+     {
+      "npc": "npc-083"
+     },
+     3.6
+    ]
+   ],
+   "names": [
+    "npc-083",
+    "npc-030"
+   ],
+   "springs": [],
+   "goal": false,
+   "gift": 80312,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "+1 water",
+    "from": 59.760000000000005,
+    "to": 61.16600000000001
+   },
+   "light_hour": 9,
+   "fade_out": 0.0,
+   "sounds": [
+    {
+     "kind": "gift",
+     "seq": 80312,
+     "at": 59.760000000000005
+    }
+   ]
+  },
+  {
+   "scene": 8,
+   "start": 64.25,
+   "end": 77.73000000000002,
+   "time": [
+    [
+     64.25,
+     495.3
+    ],
+    [
+     66.55000000000001,
+     502.0
+    ],
+    [
+     69.03200000000001,
+     502.020001
+    ],
+    [
+     70.36900000000001,
+     502.2
+    ],
+    [
+     75.13000000000002,
+     502.5
+    ],
+    [
+     76.43000000000002,
+     502.84646564646465
+    ],
+    [
+     77.73000000000002,
+     503.0
+    ]
+   ],
+   "camera": [
+    [
+     64.25,
+     {
+      "npc": "npc-083"
+     },
+     2.8
+    ],
+    [
+     66.55000000000001,
+     {
+      "npc": "npc-083"
+     },
+     4.4
+    ],
+    [
+     77.73000000000002,
+     {
+      "npc": "npc-083"
+     },
+     5.2
+    ]
+   ],
+   "names": [
+    "npc-083",
+    "npc-060"
+   ],
+   "springs": [
+    {
+     "tile": [
+      53,
+      16
+     ],
+     "label": "Spring",
+     "from": 65.41000000000001,
+     "to": 77.73000000000002,
+     "gauge": true,
+     "beside": false
+    }
+   ],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "Water underfoot: 1 → 0",
+    "from": 76.43000000000002,
+    "to": 77.73000000000002
+   },
+   "light_hour": null,
+   "fade_out": 0.0,
+   "focus": {
+    "from": 68.19500000000002,
+    "to": 75.73000000000002
+   },
+   "quiet": {
+    "from": 69.59000000000002,
+    "to": 75.38000000000002
+   },
+   "sounds": [
+    {
+     "kind": "fall",
+     "seq": 82140,
+     "at": 69.03200000000001
+    },
+    {
+     "kind": "drain",
+     "seq": 82199,
+     "at": 76.43000000000002
+    }
+   ]
+  },
+  {
+   "scene": 9,
+   "start": 77.73000000000002,
+   "end": 85.78000000000002,
+   "time": [
+    [
+     77.73000000000002,
+     503.0
+    ],
+    [
+     79.69000000000003,
+     632.0
+    ],
+    [
+     80.47000000000001,
+     632.8363646363637
+    ],
+    [
+     81.48400000000002,
+     633.8262636262626
+    ],
+    [
+     81.82000000000002,
+     634.0
+    ],
+    [
+     83.75200000000002,
+     634.0
+    ],
+    [
+     85.78000000000002,
+     636.9
+    ]
+   ],
+   "camera": [
+    [
+     77.73000000000002,
+     {
+      "npc": "npc-083"
+     },
+     3.0
+    ],
+    [
+     79.69000000000003,
+     {
+      "npc": "npc-083"
+     },
+     3.6
+    ],
+    [
+     80.73000000000002,
+     {
+      "npc": "npc-083"
+     },
+     4.4
+    ],
+    [
+     85.78000000000002,
+     {
+      "npc": "npc-083"
+     },
+     4.8
+    ]
+   ],
+   "names": [
+    "npc-083",
+    "npc-086"
+   ],
+   "springs": [],
+   "goal": false,
+   "gift": 99256,
+   "chart": {
+    "fields": [
+     "health",
+     "hunger",
+     "thirst"
+    ],
+    "from_tick": 456,
+    "to_tick": 648,
+    "title": "Resident 083 since day 20",
+    "from": 77.73000000000002,
+    "to": 85.78000000000002
+   },
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "Day 27 · Thirst 55 · Hunger 100 · Health 0",
+    "from": 81.48400000000002,
+    "to": 83.75200000000002
+   },
+   "light_hour": 21,
+   "fade_out": 0.0,
+   "sounds": [
+    {
+     "kind": "gift",
+     "seq": 99256,
+     "at": 80.47000000000001
+    }
+   ]
+  },
+  {
+   "scene": 10,
+   "start": 85.78000000000002,
+   "end": 95.35000000000001,
+   "time": [
+    [
+     85.78000000000002,
+     0.0
+    ],
+    [
+     90.68000000000002,
+     720.0
+    ],
+    [
+     95.35000000000001,
+     720.0
+    ]
+   ],
+   "camera": [
+    [
+     85.78000000000002,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.43
+    ],
+    [
+     95.35000000000001,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.45
+    ]
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "collapses": {
+    "from": 85.78000000000002,
+    "stocked_from": 91.43000000000002,
+    "to": 95.35000000000001
+   },
+   "panel": {
+    "kind": "collapses",
+    "from": 85.78000000000002,
+    "second_from": 91.43000000000002,
+    "to": 95.35000000000001
+   }
+  },
+  {
+   "scene": 11,
+   "start": 95.35000000000001,
+   "end": 109.42000000000002,
+   "time": [
+    [
+     95.35000000000001,
+     718.0
+    ],
+    [
+     98.53100000000002,
+     720.0
+    ],
+    [
+     109.42000000000002,
+     720.0
+    ]
+   ],
+   "camera": [
+    [
+     95.35000000000001,
+     {
+      "npc": "npc-083"
+     },
+     3.6
+    ],
+    [
+     98.84000000000002,
+     {
+      "npc": "npc-083"
+     },
+     3.0
+    ],
+    [
+     101.43150000000001,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.44
+    ],
+    [
+     109.42000000000002,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.46
+    ]
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "UNTESTED QUESTION",
+    "from": 106.03000000000002,
+    "to": 109.42000000000002
+   },
+   "light_hour": 10,
+   "fade_out": 0.7,
+   "heatmap": {
+    "from": 98.84000000000002,
+    "to": 109.42000000000002
+   },
+   "panel": {
+    "kind": "springs",
+    "from": 99.09000000000002,
+    "to": 109.42000000000002
+   },
+   "quiet": {
+    "from": 108.82000000000002,
+    "to": 109.42000000000002
+   }
+  }
+ ],
+ "subtitles": [
+  {
+   "sentence_id": "S01-1",
+   "from": 0.4,
+   "to": 3.583333333333333,
+   "lines": [
+    "Resident 083 has collapsed on a spring."
+   ]
+  },
+  {
+   "sentence_id": "S01-2",
+   "from": 3.9,
+   "to": 6.223333333333334,
+   "lines": [
+    "The spring still holds one unit of water."
+   ]
+  },
+  {
+   "sentence_id": "S01-3",
+   "from": 6.54,
+   "to": 8.373333333333333,
+   "lines": [
+    "Why can't 083 drink it?"
+   ]
+  },
+  {
+   "sentence_id": "S02-1",
+   "from": 9.44,
+   "to": 12.313333333333333,
+   "lines": [
+    "One hundred residents share",
+    "this simulated island."
+   ]
+  },
+  {
+   "sentence_id": "S02-2",
+   "from": 12.629999999999999,
+   "to": 13.913333333333332,
+   "lines": [
+    "They follow fixed rules."
+   ]
+  },
+  {
+   "sentence_id": "S02-3",
+   "from": 14.229999999999999,
+   "to": 18.953333333333333,
+   "lines": [
+    "On day twenty, 083 is down to",
+    "thirty-four health, with no water."
+   ]
+  },
+  {
+   "sentence_id": "S03-1",
+   "from": 20.02,
+   "to": 23.125333333333334,
+   "lines": [
+    "One spring, five steps",
+    "away, holds two units."
+   ]
+  },
+  {
+   "sentence_id": "S03-1",
+   "from": 23.192,
+   "to": 26.063333333333333,
+   "lines": [
+    "Another, nine steps away, holds fourteen."
+   ]
+  },
+  {
+   "sentence_id": "S03-2",
+   "from": 26.38,
+   "to": 30.19333333333333,
+   "lines": [
+    "The rule: go to the nearest spring",
+    "with water, not the fullest."
+   ]
+  },
+  {
+   "sentence_id": "S03-3",
+   "from": 30.509999999999998,
+   "to": 31.863333333333333,
+   "lines": [
+    "Two others head there too."
+   ]
+  },
+  {
+   "sentence_id": "S03-4",
+   "from": 32.18,
+   "to": 33.60333333333333,
+   "lines": [
+    "One of them empties it first."
+   ]
+  },
+  {
+   "sentence_id": "S04-1",
+   "from": 34.67,
+   "to": 37.28333333333333,
+   "lines": [
+    "It heads for a second spring. Emptied."
+   ]
+  },
+  {
+   "sentence_id": "S04-2",
+   "from": 37.6,
+   "to": 39.71333333333333,
+   "lines": [
+    "A third. Emptied."
+   ]
+  },
+  {
+   "sentence_id": "S04-3",
+   "from": 40.03,
+   "to": 42.40333333333333,
+   "lines": [
+    "A fourth. Emptied."
+   ]
+  },
+  {
+   "sentence_id": "S05-1",
+   "from": 43.47,
+   "to": 45.39333333333333,
+   "lines": [
+    "It reaches a fifth."
+   ]
+  },
+  {
+   "sentence_id": "S05-2",
+   "from": 45.71,
+   "to": 47.56333333333333,
+   "lines": [
+    "Someone drains it that same hour."
+   ]
+  },
+  {
+   "sentence_id": "S06-1",
+   "from": 48.63,
+   "to": 50.403333333333336,
+   "lines": [
+    "Severe thirst drains its health."
+   ]
+  },
+  {
+   "sentence_id": "S06-2",
+   "from": 50.720000000000006,
+   "to": 53.52333333333333,
+   "lines": [
+    "Three hours later, its health hits zero."
+   ]
+  },
+  {
+   "sentence_id": "S06-3",
+   "from": 53.84,
+   "to": 56.053333333333335,
+   "lines": [
+    "Now it can't walk or gather water."
+   ]
+  },
+  {
+   "sentence_id": "S07-1",
+   "from": 57.120000000000005,
+   "to": 60.57333333333334,
+   "lines": [
+    "Resident 030 gives it one unit of water."
+   ]
+  },
+  {
+   "sentence_id": "S07-2",
+   "from": 60.89000000000001,
+   "to": 63.583333333333336,
+   "lines": [
+    "It gets up, collapses, and gets up again."
+   ]
+  },
+  {
+   "sentence_id": "S08-1",
+   "from": 64.65,
+   "to": 66.48333333333335,
+   "lines": [
+    "Then it reaches a spring with water."
+   ]
+  },
+  {
+   "sentence_id": "S08-2",
+   "from": 66.80000000000001,
+   "to": 69.52333333333335,
+   "lines": [
+    "Before it can gather any,",
+    "its health hits zero."
+   ]
+  },
+  {
+   "sentence_id": "S08-3",
+   "from": 69.84000000000002,
+   "to": 75.06333333333336,
+   "lines": [
+    "To drink this water, it has to gather",
+    "it first. A collapsed resident can't."
+   ]
+  },
+  {
+   "sentence_id": "S08-4",
+   "from": 75.38000000000002,
+   "to": 77.06333333333336,
+   "lines": [
+    "Someone else takes the last unit."
+   ]
+  },
+  {
+   "sentence_id": "S09-1",
+   "from": 78.13000000000002,
+   "to": 80.66333333333336,
+   "lines": [
+    "Later, Resident 086 gives it water."
+   ]
+  },
+  {
+   "sentence_id": "S09-2",
+   "from": 80.98000000000002,
+   "to": 85.11333333333336,
+   "lines": [
+    "It drinks, but rest only heals when",
+    "hunger and thirst are both low."
+   ]
+  },
+  {
+   "sentence_id": "S10-1",
+   "from": 86.18000000000002,
+   "to": 91.11333333333336,
+   "lines": [
+    "By day thirty, fifty-one residents have",
+    "collapsed, fifty-four times in all."
+   ]
+  },
+  {
+   "sentence_id": "S10-2",
+   "from": 91.43000000000002,
+   "to": 94.68333333333335,
+   "lines": [
+    "Eighteen of those times, food",
+    "or water was right beneath them."
+   ]
+  },
+  {
+   "sentence_id": "S11-1",
+   "from": 95.75000000000001,
+   "to": 98.77333333333335,
+   "lines": [
+    "On day thirty, 083 is still down."
+   ]
+  },
+  {
+   "sentence_id": "S11-2",
+   "from": 99.09000000000002,
+   "to": 103.69533333333335,
+   "lines": [
+    "The springs still hold five thousand",
+    "six hundred thirteen units of water,"
+   ]
+  },
+  {
+   "sentence_id": "S11-2",
+   "from": 103.76200000000001,
+   "to": 105.71333333333335,
+   "lines": [
+    "and two hundred seventeen are full."
+   ]
+  },
+  {
+   "sentence_id": "S11-3",
+   "from": 106.03000000000002,
+   "to": 108.75333333333336,
+   "lines": [
+    "What if residents chose",
+    "fuller springs instead?"
+   ]
+  }
+ ],
+ "speech": [
+  {
+   "sentence_id": "S01-1",
+   "from": 0.4,
+   "to": 3.65
+  },
+  {
+   "sentence_id": "S01-2",
+   "from": 3.9,
+   "to": 6.29
+  },
+  {
+   "sentence_id": "S01-3",
+   "from": 6.54,
+   "to": 8.44
+  },
+  {
+   "sentence_id": "S02-1",
+   "from": 9.44,
+   "to": 12.379999999999999
+  },
+  {
+   "sentence_id": "S02-2",
+   "from": 12.629999999999999,
+   "to": 13.979999999999999
+  },
+  {
+   "sentence_id": "S02-3",
+   "from": 14.229999999999999,
+   "to": 19.02
+  },
+  {
+   "sentence_id": "S03-1",
+   "from": 20.02,
+   "to": 26.13
+  },
+  {
+   "sentence_id": "S03-2",
+   "from": 26.38,
+   "to": 30.259999999999998
+  },
+  {
+   "sentence_id": "S03-3",
+   "from": 30.509999999999998,
+   "to": 31.93
+  },
+  {
+   "sentence_id": "S03-4",
+   "from": 32.18,
+   "to": 33.67
+  },
+  {
+   "sentence_id": "S04-1",
+   "from": 34.67,
+   "to": 37.35
+  },
+  {
+   "sentence_id": "S04-2",
+   "from": 37.6,
+   "to": 39.78
+  },
+  {
+   "sentence_id": "S04-3",
+   "from": 40.03,
+   "to": 42.47
+  },
+  {
+   "sentence_id": "S05-1",
+   "from": 43.47,
+   "to": 45.46
+  },
+  {
+   "sentence_id": "S05-2",
+   "from": 45.71,
+   "to": 47.63
+  },
+  {
+   "sentence_id": "S06-1",
+   "from": 48.63,
+   "to": 50.470000000000006
+  },
+  {
+   "sentence_id": "S06-2",
+   "from": 50.720000000000006,
+   "to": 53.59
+  },
+  {
+   "sentence_id": "S06-3",
+   "from": 53.84,
+   "to": 56.120000000000005
+  },
+  {
+   "sentence_id": "S07-1",
+   "from": 57.120000000000005,
+   "to": 60.64000000000001
+  },
+  {
+   "sentence_id": "S07-2",
+   "from": 60.89000000000001,
+   "to": 63.650000000000006
+  },
+  {
+   "sentence_id": "S08-1",
+   "from": 64.65,
+   "to": 66.55000000000001
+  },
+  {
+   "sentence_id": "S08-2",
+   "from": 66.80000000000001,
+   "to": 69.59000000000002
+  },
+  {
+   "sentence_id": "S08-3",
+   "from": 69.84000000000002,
+   "to": 75.13000000000002
+  },
+  {
+   "sentence_id": "S08-4",
+   "from": 75.38000000000002,
+   "to": 77.13000000000002
+  },
+  {
+   "sentence_id": "S09-1",
+   "from": 78.13000000000002,
+   "to": 80.73000000000002
+  },
+  {
+   "sentence_id": "S09-2",
+   "from": 80.98000000000002,
+   "to": 85.18000000000002
+  },
+  {
+   "sentence_id": "S10-1",
+   "from": 86.18000000000002,
+   "to": 91.18000000000002
+  },
+  {
+   "sentence_id": "S10-2",
+   "from": 91.43000000000002,
+   "to": 94.75000000000001
+  },
+  {
+   "sentence_id": "S11-1",
+   "from": 95.75000000000001,
+   "to": 98.84000000000002
+  },
+  {
+   "sentence_id": "S11-2",
+   "from": 99.09000000000002,
+   "to": 105.78000000000002
+  },
+  {
+   "sentence_id": "S11-3",
+   "from": 106.03000000000002,
+   "to": 108.82000000000002
+  }
+ ],
+ "thumbnail": {
+  "time": 502.3,
+  "camera": [
+   {
+    "tile": [
+     52.3,
+     16.4
+    ]
+   },
+   8.4
+  ],
+  "text": "1 UNIT LEFT",
+  "tile": 1077
+ },
+ "hud": "large"
+}

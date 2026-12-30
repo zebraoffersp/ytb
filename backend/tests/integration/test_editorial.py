@@ -96,6 +96,22 @@ def test_runs_are_not_mixed(brief, board):
     assert problems(brief, mixed) and problems(brief | {"run_id": "another-run"}, board)
 
 
+def test_two_versions_are_one_episode_with_one_release_candidate():
+    registry = read(ROOT / "production/episode_registry.json", Registry)
+    e = registry.episodes[0]
+    assert len(registry.episodes) == 1 and [(r.revision, r.role) for r in e.revisions] == [("V1", "baseline"), ("V2", "release_candidate")]
+    assert check_registry(registry, ROOT, {}) == []
+    first, second = e.revisions
+
+    def wrong(*revisions):
+        return check_registry(registry.model_copy(update={"episodes": [e.model_copy(update={"revisions": list(revisions)})]}), ROOT, {})
+
+    assert wrong(first, second.model_copy(update={"role": "baseline"}))
+    assert wrong(first.model_copy(update={"role": "release_candidate"}), second)
+    assert wrong(first.model_copy(update={"role": "release_candidate"}), second.model_copy(update={"role": "baseline"}))
+    assert wrong(first.model_copy(update={"script_fingerprint": "0" * 64}), second)
+
+
 def registered(brief: dict, board: dict, **changes):
     return entry(Brief.model_validate(brief), board, FOLDER).model_copy(update=changes)
 
@@ -142,7 +158,8 @@ def test_registry_finds_duplicates_and_changes(brief, board):
     assert any("same video or script" in p for p in check(good, good.model_copy(update={"episode_id": "EP002"})))
     assert check(good.model_copy(update={"title": "Another title"})) and check(good.model_copy(update={"script_fingerprint": "0" * 64}))
     assert check(good.model_copy(update={"folder": "production/episodes/none"}))
-    assert read(ROOT / "production/episode_registry.json", Registry).episodes[0] == good
+    stored = read(ROOT / "production/episode_registry.json", Registry).episodes[0]
+    assert stored == good.model_copy(update={"video_fingerprint": stored.video_fingerprint, "revisions": stored.revisions})
 
 
 @pytest.mark.parametrize("status", ["APPROVED", "PUBLISHED"])
@@ -154,7 +171,9 @@ def test_nothing_is_published_without_a_passed_gate(brief, board, status):
 
 def test_assets_need_a_licence_for_commercial_use():
     assets = load("assets.json")
-    assert rights(Assets.model_validate(assets), ROOT)["result"] == "BLOCKED"  # the voice
+    assert rights(Assets.model_validate(assets), ROOT)["result"] == "PASS"
+    unconfirmed = {"assets": [a | ({"commercial_use": "unconfirmed"} if a["kind"] == "voice" else {}) for a in assets["assets"]]}
+    assert rights(Assets.model_validate(assets | unconfirmed), ROOT)["result"] == "BLOCKED"
 
     def result(**change):
         return rights(Assets.model_validate(assets | {"assets": [assets["assets"][0] | change]}), ROOT)["result"]
@@ -199,8 +218,8 @@ def finished(tmp_path, brief, series):
     """An invented episode in which everything is recorded, approved and licensed. Test data only."""
     folder, made = tmp_path / "EP001", tmp_path / "made"
     shutil.copytree(EPISODE, folder)
-    shutil.copytree(ROOT / "artifacts/evidence/PILOT-V2/production", made)
-    shutil.copyfile(ROOT / "artifacts/evidence/PILOT-V2/pilot_v2_thumbnail.png", made / "thumbnail.png")
+    shutil.copytree(ROOT / "artifacts/evidence/EP001-FINAL/production", made)
+    shutil.copyfile(ROOT / "artifacts/evidence/EP001-FINAL/thumbnail.png", made / "thumbnail.png")
     video = "a" * 64
 
     def save(path, value):

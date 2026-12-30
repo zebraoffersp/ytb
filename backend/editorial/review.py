@@ -15,7 +15,7 @@ from cinema.bundle import sha256
 from story.proof import ProofError, need
 
 from . import originality
-from .models import APPROVALS, CRITERIA, POLICY_ITEMS, ROOT, THRESHOLD, Approval, Assets, AudienceData, Brief, Compliance, Registry, RegistryEntry, Review, Series, Statement
+from .models import APPROVALS, CRITERIA, POLICY_ITEMS, ROOT, THRESHOLD, Approval, Assets, AudienceData, Brief, Compliance, Registry, RegistryEntry, Review, Revision, Series, Statement
 
 PASS, FAIL, BLOCKED = "PASS", "FAIL", "BLOCKED"
 POLICY_DAYS = 30
@@ -198,8 +198,9 @@ def check_registry(registry: Registry, root: Path, ready: dict[str, bool]) -> li
         except (OSError, ValidationError) as exc:
             found.append(f"{e.episode_id}: {type(exc).__name__} in its files")
             continue
-        if entry(brief, board, e.folder, e.status, e.video_fingerprint) != e:
+        if entry(brief, board, e.folder, e.status, e.video_fingerprint, e.revisions) != e:
             found.append(f"{e.episode_id}: the registry does not match its brief and storyboard")
+        found += check_revisions(e, root)
         if e.status in ("APPROVED", "PUBLISHED") and not ready.get(e.episode_id):
             found.append(f"{e.episode_id}: {e.status} without a passed quality gate")
     seen = {}
@@ -211,11 +212,26 @@ def check_registry(registry: Registry, root: Path, ready: dict[str, bool]) -> li
     return found
 
 
-def entry(brief: Brief, storyboard: dict, folder: str, status: str = "IN_REVIEW", video: str | None = None) -> RegistryEntry:
+def check_revisions(e: RegistryEntry, root: Path) -> list[str]:
+    """Versions of one episode: one release candidate, which is the registered script; the others keep their text."""
+    if not e.revisions:
+        return []
+    found, names = [], [r.revision for r in e.revisions]
+    chosen = [r for r in e.revisions if r.role == "release_candidate"]
+    if len(set(names)) != len(names) or len(chosen) != 1:
+        found.append(f"{e.episode_id}: needs different revisions and exactly one release candidate")
+    found += [f"{e.episode_id}: the registered script is not the release candidate" for r in chosen if (r.storyboard, r.script_fingerprint) != (e.storyboard, e.script_fingerprint)]
+    for r in e.revisions:
+        if not (root / r.storyboard).is_file() or originality.digest(originality.script(read(root / r.storyboard))) != r.script_fingerprint:
+            found.append(f"{e.episode_id}: the script of {r.revision} was changed or is missing")
+    return found
+
+
+def entry(brief: Brief, storyboard: dict, folder: str, status: str = "IN_REVIEW", video: str | None = None, revisions: list[Revision] = ()) -> RegistryEntry:
     return RegistryEntry(
         episode_id=brief.episode_id, folder=folder, run_id=brief.run_id, title=brief.title, status=status, central_question=brief.central_question.text, focal_characters=brief.focal_characters,
         signature=brief.signature, story_beats=originality.beats(storyboard), editorial_contribution=brief.analytical_value, storyboard=brief.storyboard,
-        script_fingerprint=originality.digest(originality.script(storyboard)), story_signature=originality.story_signature(brief, storyboard), video_fingerprint=video, assets=f"{folder}/assets.json",
+        script_fingerprint=originality.digest(originality.script(storyboard)), story_signature=originality.story_signature(brief, storyboard), video_fingerprint=video, assets=f"{folder}/assets.json", revisions=list(revisions),
     )  # fmt: skip
 
 
@@ -294,6 +310,8 @@ def main() -> int:
         need(all(e.episode_id != brief.episode_id or e.status == "IN_REVIEW" for e in registry.episodes), "a decided episode is not changed")
         old = next((e for e in registry.episodes if e.episode_id == brief.episode_id), None)
         new = entry(brief, read(ROOT / brief.storyboard), folder.relative_to(ROOT).as_posix(), video=old and old.video_fingerprint)
+        # A changed script is the new text of the release candidate; the baseline is never touched
+        new.revisions = [r.model_copy(update={"storyboard": new.storyboard, "script_fingerprint": new.script_fingerprint}) if r.role == "release_candidate" else r for r in (old.revisions if old else [])]
         registry = Registry(format=registry.format, episodes=sorted([e for e in registry.episodes if e is not old] + [new], key=lambda e: e.episode_id))
         (base / "episode_registry.json").write_text(registry.model_dump_json(indent=1) + "\n", encoding="utf-8", newline="\n")
     quality, report = evaluate(folder, registry, series, args.today)

@@ -78,6 +78,15 @@ class Brief(Record):
     other_world_notice: Text | None = Field(None, description="What viewers are told when the run is not the main world of the series")
 
 
+class Revision(Record):
+    """One version of the same episode. Revisions are not separate episodes; only the release candidate may be published."""
+
+    revision: Annotated[str, StringConstraints(pattern=r"^V\d+$")]
+    role: Literal["baseline", "release_candidate"]
+    storyboard: Text
+    script_fingerprint: Sha
+
+
 class RegistryEntry(Record):
     episode_id: EpisodeId
     folder: Text
@@ -94,6 +103,7 @@ class RegistryEntry(Record):
     story_signature: Sha
     video_fingerprint: Sha | None = Field(description="SHA-256 of the final video; it recognises the same file only, not a similar video")
     assets: Text
+    revisions: list[Revision] = Field(default_factory=list)
 
 
 class Registry(Record):

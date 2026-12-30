@@ -10,6 +10,7 @@ from .voice import spoken
 FPS, WIDTH, HEIGHT = 30, 1920, 1080
 LEAD, TAIL = 0.4, 0.6  # silence around the speech of each scene; together the one second pause of ADR 0009
 GAP = 0.25  # silence between recorded sentences
+LEAST_PAUSE = 0.6  # share of these pauses that always stays when a recording is long
 MIN_SECONDS, MAX_SECONDS = 60, 120
 LINE, CUE_LINES = 42, 2
 CUE_GAP = 2 / FPS
@@ -61,15 +62,23 @@ def _camera(target: dict) -> dict:
     return {k: list(v) if k == "tile" else v for k, v in target.items()}
 
 
+def pauses(scenes: list[dict], seconds: dict[str, float]) -> float:
+    """Share of the planned pauses to keep, so that a somewhat slower voice still fits. The voice itself is never sped up."""
+    planned = sum(LEAD + TAIL + GAP * (len(s["narration"]) - 1) for s in scenes)
+    return min(1.0, max(LEAST_PAUSE, (MAX_SECONDS - 0.5 - sum(seconds.values())) / planned))
+
+
 def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | None = None, letters: dict[str, list[float] | None] | None = None) -> dict:
     """`seconds` holds measured speech lengths and `letters` the start of every character in them; without it the approved estimate is used and the cut is marked as silent."""
     need(storyboard["run_id"] == bundle["run_id"], "the storyboard belongs to another run")
     need(len(storyboard["scenes"]) == len(staging.SCENES), "every storyboard scene needs staging, and nothing else may be shown")
-    gap, seconds = (GAP if seconds else 0.0), seconds or estimated(storyboard["scenes"])
+    keep = pauses(storyboard["scenes"], seconds) if seconds else 1.0
+    lead, tail = LEAD * keep, TAIL * keep
+    gap, seconds = (GAP * keep if seconds else 0.0), seconds or estimated(storyboard["scenes"])
     clock, now, scenes, subtitles, speech = Clock(bundle), 0.0, [], [], []
     for scene, shot in zip(storyboard["scenes"], staging.SCENES):
         start, spans = now, []
-        now += LEAD
+        now += lead
         for i, sentence in enumerate(scene["narration"]):
             now += gap if i else 0.0
             length = seconds[sentence["sentence_id"]]
@@ -77,7 +86,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             speech.append({"sentence_id": sentence["sentence_id"], "from": now, "to": now + length})
             subtitles += cues(sentence, now, length, (letters or {}).get(sentence["sentence_id"]))
             now += length
-        now += TAIL
+        now += tail
         end = now
 
         def sim(value) -> float:
@@ -116,6 +125,8 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             # Written only when used, so the cut of the first pilot stays as it was
             **{k: span(shot[k]) for k in ("heatmap", "focus", "collapses", "panel") if k in shot},
             **({"trail": shot["trail"]} if "trail" in shot else {}),
+            **({"quiet": span(shot["quiet"])} if "quiet" in shot else {}),
+            **({"sounds": [{"kind": kind, "seq": seq, "at": moment(("seq", seq))} for kind, seq in shot["sounds"]]} if "sounds" in shot else {}),
         })  # fmt: skip
     need(MIN_SECONDS <= now <= MAX_SECONDS, f"{now:.1f} s is outside the target length")
     tile = staging.THUMBNAIL["spring"]
@@ -125,6 +136,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
         "scenes": scenes, "subtitles": subtitles, "speech": speech,
         "thumbnail": {"time": staging.THUMBNAIL["time"], "camera": [_camera(staging.THUMBNAIL["camera"][0]), staging.THUMBNAIL["camera"][1]],
                       "text": staging.THUMBNAIL["text"], "tile": tile[1] * bundle["size"] + tile[0]},
+        **({"hud": staging.HUD} if hasattr(staging, "HUD") else {}),
     }  # fmt: skip
 
 

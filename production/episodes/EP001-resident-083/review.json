@@ -1,31 +1,49 @@
 {
  "episode_id": "EP001",
- "production": "artifacts/evidence/PILOT-V2/production",
- "thumbnail": "artifacts/evidence/PILOT-V2/pilot_v2_thumbnail.png",
+ "production": "artifacts/evidence/EP001-FINAL/production",
+ "thumbnail": "artifacts/evidence/EP001-FINAL/thumbnail.png",
  "approvals": {
   "episode_brief": {
-   "note": "V2 awaits the user"
+   "decision": "approved",
+   "on": "2026-12-30",
+   "sha256": "f9f921eb0dab4e6af240bdadb4cca2b4476d1e2f4254c17265a4e7d1c3cbec74",
+   "note": "The user approved Pilot V2 as a whole. The brief is unchanged except for the path of the storyboard. Recorded by Claude from the user's message of 2026-12-30."
   },
   "hook": {
-   "note": "V2 awaits the user"
+   "decision": "approved",
+   "on": "2026-12-30",
+   "sha256": "432b7dca904023e2ea7121c161a4616e2d5c8b0ffa5942007ef1ceabf4ed56fa",
+   "note": "The user approved Pilot V2 and asked for small changes of style. In the hook 'holds' became 'still holds' and 'take' became 'drink'. Recorded by Claude from the user's message of 2026-12-30."
   },
   "editorial_value": {
-   "note": "V2 awaits the user"
+   "decision": "approved",
+   "on": "2026-12-30",
+   "sha256": "f9f921eb0dab4e6af240bdadb4cca2b4476d1e2f4254c17265a4e7d1c3cbec74",
+   "note": "The user approved Pilot V2 as a whole. Recorded by Claude from the user's message of 2026-12-30."
   },
   "script": {
-   "note": "The user chose this direction on 2026-12-30; the final wording awaits approval before any voice is made"
+   "decision": "approved",
+   "on": "2026-12-30",
+   "sha256": "432b7dca904023e2ea7121c161a4616e2d5c8b0ffa5942007ef1ceabf4ed56fa",
+   "note": "The user approved the script, with small changes of style to be made and proven again. 15 of 31 sentences changed; the user has not yet read the new wording. Recorded by Claude from the user's message of 2026-12-30."
   },
   "storyboard": {
-   "note": "V2 awaits the user"
+   "decision": "approved",
+   "on": "2026-12-30",
+   "sha256": "432b7dca904023e2ea7121c161a4616e2d5c8b0ffa5942007ef1ceabf4ed56fa",
+   "note": "The user approved Pilot V2 and ordered the phone HUD and the sound design. Scenes and events are the same. Recorded by Claude from the user's message of 2026-12-30."
   },
   "final_video": {
-   "note": "Does not exist: no narration"
+   "note": "Finished; waits for the user to watch and listen"
   },
   "title_and_thumbnail": {
-   "note": "Title and thumbnail text were approved with ADR 0010; to be confirmed with the final video"
+   "decision": "approved",
+   "on": "2026-12-30",
+   "sha256": "b9315fa773db14b85f295b8b2506b181c6632759a0586595968da79bc6c913fe",
+   "note": "Named by the user as final: this title, and 1 UNIT LEFT. Recorded by Claude from the user's message of 2026-12-30."
   },
   "rights_and_policy": {
-   "note": ""
+   "note": "Voice licence is recorded; three policy items wait for the user"
   }
  },
  "scores": {
@@ -41,17 +59,17 @@
   },
   "visual_storytelling": {
    "ai_review": 12,
-   "basis": "Checked in the frames: heatmap, compared springs, walked route, stock gauges, spotlight, collapse map and value panels all show stored values. Points off: the gauges are small, and the collapse map is dense in the north-east."
+   "basis": "Checked in the frames: heatmap, compared springs, walked route, stock gauges, spotlight, collapse map and value panels all show stored values. The HUD was enlarged for phones. Points off: the collapse map is dense in the north-east, and no phone test with a person was made."
   },
   "voice_and_sound": {
-   "basis": "No narration. One ambience for all scenes; the sounds noted in the storyboard are not made"
+   "basis": "Measured: loudness, peaks, placement, 30 dB between speech and the rest. How it sounds needs a listener. Not scored"
   },
   "audience_retention": {
    "basis": "No viewers yet; not guessed"
   },
   "series_continuity": {
    "ai_review": 4,
-   "basis": "Same run, map, colours and disclosure as V1. The narrator voice is not chosen."
+   "basis": "Same run, map, colours and disclosure as V1. A narrator voice is chosen; the user has not confirmed it yet."
   }
  }
 }

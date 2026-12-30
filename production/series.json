@@ -19,6 +19,10 @@
   "npc-060": "#e0c23c",
   "npc-086": "#e979ab"
  },
- "narrator_voice": null,
+ "narrator_voice": {
+  "provider": "elevenlabs",
+  "model": "eleven_multilingual_v2",
+  "voice": "gOupLcAkjEnguROwi4oS"
+ },
  "disclosure": "COMPUTER SIMULATION"
 }

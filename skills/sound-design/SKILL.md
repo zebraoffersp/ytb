@@ -14,7 +14,7 @@ Read ADR 0010 item 14 and docs/EDITORIAL_RULES.md section 8.
 5. The narrator comes first: ambience at least 15 dB lower under speech, -16 LUFS, true peak below -1 dBFS.
 
 ## State
-Built: one generated surf and wind track, lowered under speech. **Not built:** action sounds, transitions, planned silence, music.
+Built: one generated surf and wind track, lowered under speech; three generated event sounds and planned quiet (`backend/cinema/sound.py`; staging keys `sounds` and `quiet`). **Not built:** transitions, music.
 
 ## Exit gate
 Technical check 4 passes and a person has listened to the whole video.

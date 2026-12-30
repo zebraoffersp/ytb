@@ -19,8 +19,12 @@ const ALLOWED_DOWN = ["REST", "EAT", "DRINK"];
 const BLOCKED_DOWN = ["WALK", "GATHER"];
 const number = (n: number) => n.toLocaleString("en-US");
 
+/** Sizes of a HUD that can be read on a phone. The normal sizes stay as they were for the first pilot. */
+const LARGE = { block: 1.35, clock: 1.3, notice: 1.2, abilities: 1.15 };
+let sharp = 1; // texture detail, so that enlarged text is not blurred
+
 function label(size: number, weight: "500" | "600" | "700" = "600", fill = INK): Text {
-  return new Text({ text: "", style: { fontFamily: FONT, fontSize: size, fontWeight: weight, fill } });
+  return new Text({ text: "", resolution: sharp, style: { fontFamily: FONT, fontSize: size, fontWeight: weight, fill } });
 }
 const write = (t: Text, value: string) => {
   if (t.text !== value) t.text = value;
@@ -49,10 +53,15 @@ class Tag extends Container {
   }
 }
 
+/** Must be called before a Hud is made: its texts are created with it. */
+export const textDetail = (large: boolean) => void (sharp = large ? LARGE.block : 1);
+
 export class Hud extends Container {
   private readonly anchored = new Container();
   private readonly tags = new Map<string, Tag>();
   private readonly fixed = new Container();
+  private readonly status = new Container();
+  private readonly clock = new Container();
   private readonly disclosure = new Tag(24, 0xf3f6f8, 0x101820, 18);
   private readonly day = label(58, "700");
   private readonly hour = label(28, "500", SOFT);
@@ -73,7 +82,7 @@ export class Hud extends Container {
   private readonly statTexts: Text[] = [];
   private readonly subtitle = new Container();
   private readonly subtitleBack = new Graphics();
-  private readonly subtitleTexts = [label(40, "600"), label(40, "600")];
+  private readonly subtitleTexts: Text[];
   private readonly headline = new Container();
   private readonly gauges = new Graphics();
   private readonly panel = new Container();
@@ -84,9 +93,11 @@ export class Hud extends Container {
   private readonly legendTexts: Text[] = [];
   shownValues: Record<string, unknown> = {};
 
-  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number) {
+  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number, private readonly large = false) {
     super();
-    const backs = new Graphics().roundRect(40, h - 288, 390, 204, 16).fill({ color: PANEL, alpha: 0.8 }).roundRect(w - 270, 36, 230, 116, 16).fill({ color: PANEL, alpha: 0.8 });
+    this.subtitleTexts = [0, 1].map(() => label(large ? 48 : 40, "600"));
+    this.status.addChild(new Graphics().roundRect(40, h - 288, 390, 204, 16).fill({ color: PANEL, alpha: 0.8 }));
+    this.clock.addChild(new Graphics().roundRect(w - 270, 36, 230, 116, 16).fill({ color: PANEL, alpha: 0.8 }));
     this.disclosure.set("COMPUTER SIMULATION");
     this.disclosure.position.set(40 + this.disclosure.width / 2, 62);
     this.day.position.set(w - 246, 44);
@@ -103,12 +114,14 @@ export class Hud extends Container {
       this.barValues.push(v);
     });
     this.carried.position.set(62, h - 120);
-    this.fixed.addChild(backs, this.disclosure, this.day, this.hour, this.lapse, this.heading, this.bars, ...this.barNames, ...this.barValues, this.carried, this.timeline);
+    this.status.addChild(this.heading, this.bars, ...this.barNames, ...this.barValues, this.carried);
+    this.clock.addChild(this.day, this.hour, this.lapse);
+    this.fixed.addChild(this.disclosure, this.clock, this.status, this.timeline);
     for (const d of [1, 10, 20, 30]) {
-      const t = label(18, "500", SOFT);
+      const t = label(large ? 24 : 18, "500", SOFT);
       t.text = `Day ${d}`;
       t.anchor.set(0.5, 0);
-      t.position.set(this.timeX((d - 0.5) * 24), h - 34);
+      t.position.set(this.timeX((d - 0.5) * 24) + (large && d === 1 ? 20 : 0), h - (large ? 39 : 34));
       this.dayMarks.push(t);
       this.fixed.addChild(t);
     }
@@ -127,7 +140,32 @@ export class Hud extends Container {
     this.panel.addChild(this.panelArt, ...this.panelTexts);
     this.legend.addChild(this.legendArt);
     this.legend.position.set(40, 104);
+    if (large) this.enlarge();
     this.addChild(this.anchored, this.gauges, this.fixed, this.legend, this.chart, this.panel, this.abilities, this.stats, this.chip, this.subtitle, this.headline);
+  }
+
+  /** Bigger blocks. Those in the lower corners move above the subtitles, which now need the whole width. */
+  private enlarge() {
+    const { w, h } = this;
+    const { block, clock, notice, abilities } = LARGE;
+    const bottom = h - 232;
+    this.status.scale.set(block);
+    this.status.position.set(40 * (1 - block), bottom - (h - 84) * block);
+    for (const c of [this.chart, this.panel]) {
+      c.scale.set(block);
+      c.position.set((w - 40) * (1 - block), bottom - (h - 84) * block);
+    }
+    this.stats.scale.set(block);
+    this.stats.position.set(w - 40 - 450 * block, bottom - 262 * block);
+    this.clock.scale.set(clock);
+    this.clock.position.set((w - 40) * (1 - clock), 36 * (1 - clock));
+    this.disclosure.scale.set(notice);
+    this.disclosure.x = 40 + this.disclosure.width / 2;
+    this.legend.scale.set(block);
+    this.legend.position.set(40, 112);
+    this.chip.scale.set(notice);
+    this.abilities.scale.set(abilities);
+    this.abilities.position.set((w / 2) * (1 - abilities), 172 - 160 * abilities);
   }
 
   private timeX = (tick: number) => 40 + ((this.w - 80) * tick) / this.replay.bundle.last_tick;
@@ -168,6 +206,10 @@ export class Hud extends Container {
     const held = replay.inventory[view.hero].at(seq);
     this.shownValues = { seq, labels: {} };
     this.fixed.visible = !view.headline;
+    // The collapse map needs the lower right corner, so its large panel takes the place of the resident's values.
+    const swapped = this.large && view.panel?.spec.kind === "collapses";
+    this.status.visible = !swapped;
+    if (this.large) this.panel.x = swapped ? 40 - (this.w - 490) * LARGE.block : (this.w - 40) * (1 - LARGE.block);
     write(this.day, `Day ${replay.day(view.time)}`);
     write(this.hour, `Hour ${replay.hour(view.time)}`);
     this.lapse.visible = view.speed > 5;
@@ -191,9 +233,9 @@ export class Hud extends Container {
       for (const id of new Set([hero.id, ...view.names])) {
         const p = feet(Number(id.slice(4)));
         const s = project(p.x, p.y - 44 * Math.min(2.1, Math.max(1, 1.05 / view.camera.zoom)));
-        const tag = this.tag(id, 26); // one size: a tag is made once, so a size by zoom would depend on the frame drawn first
+        const tag = this.tag(id, this.large ? 36 : 26); // one size: a tag is made once, so a size by zoom would depend on the frame drawn first
         tag.set(id.slice(4), clothOf(id));
-        tag.position.set(s.x, s.y - 18);
+        tag.position.set(s.x, s.y - (this.large ? 26 : 18));
       }
     this.gauges.clear();
     const gauges: Record<string, number> = {};
@@ -203,20 +245,22 @@ export class Hud extends Container {
       // On the side of the tile that faces away from the followed resident
       const above = feet(view.hero).y > c.y + 20;
       const s = project(c.x, c.y + (above ? -26 : 20));
-      const tag = this.tag(`spring${spring.tile}`, 28);
+      const tag = this.tag(`spring${spring.tile}`, this.large ? 40 : 28);
       labels[spring.tile] = `${spring.label}: ${replay.stock[spring.tile].at(seq)}`;
       tag.set(labels[spring.tile], 0x46aeda);
       tag.alpha = spring.alpha;
-      tag.position.set(s.x, s.y + (above ? -26 : 26));
+      const k = this.large ? 1.4 : 1;
+      tag.position.set(s.x, s.y + (above ? -26 : 26) * k);
       if (spring.beside) {
         const p = project(c.x, c.y);
         tag.position.set(p.x + 52 * view.camera.zoom + tag.width / 2, p.y);
       }
       if (spring.gauge) {
         const [stock, cap] = [replay.stock[spring.tile].at(seq), replay.bundle.cap[spring.tile]];
-        gauges[spring.tile] = (160 * stock) / cap;
-        const top = spring.beside ? tag.y + 28 : s.y + (above ? -68 : 54);
-        this.bar(this.gauges, tag.x - 80, top, 160, gauges[spring.tile], HEAT[heatStep(stock, cap)]);
+        const width = this.large ? 220 : 160;
+        gauges[spring.tile] = (width * stock) / cap;
+        const top = spring.beside ? tag.y + 28 * k : s.y + (above ? -68 - (this.large ? 6 : 0) : 54) * k;
+        this.bar(this.gauges, tag.x - width / 2, top, width, gauges[spring.tile], HEAT[heatStep(stock, cap)], this.large ? 18 : 12);
       }
     }
     this.drawChart(view, seq);
@@ -237,7 +281,7 @@ export class Hud extends Container {
       chip: view.chip && this.chip.text.text, subtitle: this.subtitle.visible ? this.subtitleTexts.filter((t) => t.visible).map((t) => t.text) : null,
       stats: this.stats.visible ? this.statTexts.map((t) => t.text) : null,
       disclosure: this.fixed.visible && this.disclosure.text.text,
-      ...(panel ? { panel } : {}), ...(legend ? { legend } : {}), ...(Object.keys(gauges).length ? { gauges } : {}),
+      ...(this.status.visible ? {} : { resident_values: false }), ...(panel ? { panel } : {}), ...(legend ? { legend } : {}), ...(Object.keys(gauges).length ? { gauges } : {}),
     };
   }
 
@@ -342,9 +386,9 @@ export class Hud extends Container {
     this.statTexts[2].alpha = this.statTexts[3].alpha = view.waterLeft.near;
   }
 
-  private bar(g: Graphics, x: number, y: number, width: number, filled: number, color: number) {
-    g.roundRect(x - 3, y - 3, width + 6, 18, 7).fill({ color: PANEL, alpha: 0.9 }).roundRect(x, y, width, 12, 4).fill(0x33424f);
-    if (filled) g.roundRect(x, y, filled, 12, Math.min(4, filled / 2)).fill(color);
+  private bar(g: Graphics, x: number, y: number, width: number, filled: number, color: number, height = 12) {
+    g.roundRect(x - 3, y - 3, width + 6, height + 6, 7).fill({ color: PANEL, alpha: 0.9 }).roundRect(x, y, width, height, 4).fill(0x33424f);
+    if (filled) g.roundRect(x, y, filled, height, Math.min(4, filled / 2)).fill(color);
   }
 
   /** Two or three large values with their meaning. Returns the texts as shown. */
@@ -428,15 +472,16 @@ export class Hud extends Container {
     this.subtitle.visible = !!view.subtitle;
     if (!view.subtitle) return;
     const lines = view.subtitle;
-    const base = this.h - 118;
+    const base = this.h - (this.large ? 124 : 118);
+    const row = this.large ? 60 : 52;
     this.subtitleTexts.forEach((t, i) => {
       t.visible = i < lines.length;
       if (!t.visible) return;
       write(t, lines[i]);
-      t.position.set(this.w / 2, base - (lines.length - 1 - i) * 52);
+      t.position.set(this.w / 2, base - (lines.length - 1 - i) * row);
     });
     const width = Math.max(...this.subtitleTexts.filter((t) => t.visible).map((t) => t.width)) + 48;
-    const height = lines.length * 52 + 14;
+    const height = lines.length * row + 14;
     this.subtitleBack.clear().roundRect(this.w / 2 - width / 2, base + 33 - height, width, height, 14).fill({ color: 0x0b1117, alpha: 0.78 });
   }
 
@@ -450,7 +495,10 @@ export class Hud extends Container {
       t.position.set(84, 420 + i * 250);
       this.headline.addChild(t);
     });
+    const detail = sharp;
+    sharp = 1; // the thumbnail is the same for both sizes
     const tag = new Tag(34, 0xf3f6f8, 0x101820, 24);
+    sharp = detail;
     tag.set("COMPUTER SIMULATION");
     tag.position.set(96 + tag.width / 2, 92);
     this.headline.addChild(tag);

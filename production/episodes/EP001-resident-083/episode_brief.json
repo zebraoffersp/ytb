@@ -2,7 +2,7 @@
  "episode_id": "EP001",
  "title": "Why Did This Islander Collapse on a Spring That Still Had Water?",
  "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
- "storyboard": "artifacts/evidence/PILOT-V2/story/storyboard.json",
+ "storyboard": "artifacts/evidence/EP001-FINAL/story/storyboard.json",
  "central_question": {
   "text": "Vì sao 083 gục ngay trên một ô suối vẫn còn nước?",
   "classification": "QUESTION"

@@ -1,0 +1,142 @@
+1
+00:00:00,400 --> 00:00:03,583
+Resident 083 has collapsed on a spring.
+
+2
+00:00:03,900 --> 00:00:06,223
+The spring still holds one unit of water.
+
+3
+00:00:06,540 --> 00:00:08,373
+Why can't 083 drink it?
+
+4
+00:00:09,440 --> 00:00:12,313
+One hundred residents share
+this simulated island.
+
+5
+00:00:12,630 --> 00:00:13,913
+They follow fixed rules.
+
+6
+00:00:14,230 --> 00:00:18,953
+On day twenty, 083 is down to
+thirty-four health, with no water.
+
+7
+00:00:20,020 --> 00:00:23,125
+One spring, five steps
+away, holds two units.
+
+8
+00:00:23,192 --> 00:00:26,063
+Another, nine steps away, holds fourteen.
+
+9
+00:00:26,380 --> 00:00:30,193
+The rule: go to the nearest spring
+with water, not the fullest.
+
+10
+00:00:30,510 --> 00:00:31,863
+Two others head there too.
+
+11
+00:00:32,180 --> 00:00:33,603
+One of them empties it first.
+
+12
+00:00:34,670 --> 00:00:37,283
+It heads for a second spring. Emptied.
+
+13
+00:00:37,600 --> 00:00:39,713
+A third. Emptied.
+
+14
+00:00:40,030 --> 00:00:42,403
+A fourth. Emptied.
+
+15
+00:00:43,470 --> 00:00:45,393
+It reaches a fifth.
+
+16
+00:00:45,710 --> 00:00:47,563
+Someone drains it that same hour.
+
+17
+00:00:48,630 --> 00:00:50,403
+Severe thirst drains its health.
+
+18
+00:00:50,720 --> 00:00:53,523
+Three hours later, its health hits zero.
+
+19
+00:00:53,840 --> 00:00:56,053
+Now it can't walk or gather water.
+
+20
+00:00:57,120 --> 00:01:00,573
+Resident 030 gives it one unit of water.
+
+21
+00:01:00,890 --> 00:01:03,583
+It gets up, collapses, and gets up again.
+
+22
+00:01:04,650 --> 00:01:06,483
+Then it reaches a spring with water.
+
+23
+00:01:06,800 --> 00:01:09,523
+Before it can gather any,
+its health hits zero.
+
+24
+00:01:09,840 --> 00:01:15,063
+To drink this water, it has to gather
+it first. A collapsed resident can't.
+
+25
+00:01:15,380 --> 00:01:17,063
+Someone else takes the last unit.
+
+26
+00:01:18,130 --> 00:01:20,663
+Later, Resident 086 gives it water.
+
+27
+00:01:20,980 --> 00:01:25,113
+It drinks, but rest only heals when
+hunger and thirst are both low.
+
+28
+00:01:26,180 --> 00:01:31,113
+By day thirty, fifty-one residents have
+collapsed, fifty-four times in all.
+
+29
+00:01:31,430 --> 00:01:34,683
+Eighteen of those times, food
+or water was right beneath them.
+
+30
+00:01:35,750 --> 00:01:38,773
+On day thirty, 083 is still down.
+
+31
+00:01:39,090 --> 00:01:43,695
+The springs still hold five thousand
+six hundred thirteen units of water,
+
+32
+00:01:43,762 --> 00:01:45,713
+and two hundred seventeen are full.
+
+33
+00:01:46,030 --> 00:01:48,753
+What if residents chose
+fuller springs instead?

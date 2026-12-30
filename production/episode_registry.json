@@ -91,11 +91,25 @@
      }
     }
    ],
-   "storyboard": "artifacts/evidence/PILOT-V2/story/storyboard.json",
-   "script_fingerprint": "5fd61d9943c9d1ba288c4893e59477f82637f0a74ccadb7e561e294fd2305cba",
+   "storyboard": "artifacts/evidence/EP001-FINAL/story/storyboard.json",
+   "script_fingerprint": "ea987b83bf499451d24708456ea49cbd27cc2744be5c177e598122dc29081f6c",
    "story_signature": "750f468e35dcca909ff337d2934b93c26809048eac8e1044e86e811a5824955e",
-   "video_fingerprint": null,
-   "assets": "production/episodes/EP001-resident-083/assets.json"
+   "video_fingerprint": "824218d8ee201d27cda5e36c74e3f0eaf0b55a7b9e339c90598b737a2e860668",
+   "assets": "production/episodes/EP001-resident-083/assets.json",
+   "revisions": [
+    {
+     "revision": "V1",
+     "role": "baseline",
+     "storyboard": "artifacts/evidence/VS2/story/storyboard.json",
+     "script_fingerprint": "4db048dd27058bbc239da511e520c7548c998b126746e5ea452de7f8d299455a"
+    },
+    {
+     "revision": "V2",
+     "role": "release_candidate",
+     "storyboard": "artifacts/evidence/EP001-FINAL/story/storyboard.json",
+     "script_fingerprint": "ea987b83bf499451d24708456ea49cbd27cc2744be5c177e598122dc29081f6c"
+    }
+   ]
   }
  ]
 }
