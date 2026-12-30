@@ -1,6 +1,6 @@
 # Phản hồi review độc lập
 
-Trả lời [REVIEW.md](REVIEW.md) (giữ nguyên, SHA-256 `214d942a…`). Ngày 2026-12-30, branch `review-remediation`, tách từ `731107e`.
+Trả lời [REVIEW.md](REVIEW.md) (giữ nguyên, SHA-256 `214d942a…`). Ngày 2026-12-30, cập nhật 2026-12-31 sau khi ADR 0016 được duyệt. Branch `review-remediation`, tách từ `731107e`.
 Bằng chứng nằm trong `artifacts/evidence/REVIEW-REMEDIATION/` (viết tắt: **RR/**).
 
 ## Tóm tắt
@@ -8,7 +8,7 @@ Bằng chứng nằm trong `artifacts/evidence/REVIEW-REMEDIATION/` (viết tắ
 | ID | Kết luận | Trạng thái sửa |
 |---|---|---|
 | P0-1 | CONFIRMED | Đã sửa |
-| P0-2 | CONFIRMED | Đã có bộ kiểm tra mới và test. Hàm cũ trong `ep002.py` giữ nguyên. **ADR 0016 chờ duyệt** |
+| P0-2 | CONFIRMED | Đã sửa theo ADR 0016, phương án 1 (đã duyệt). **Chờ Gemini xác nhận phần này** |
 | P1-1 | CONFIRMED | Đã sửa |
 | P1-2 | CONFIRMED | Đã sửa |
 | P1-3 | CONFIRMED | Đã sửa cho video mới. Manifest lịch sử giữ nguyên |
@@ -24,12 +24,15 @@ Kiểm chứng trên máy Windows thật:
 | Kiểm tra | Kết quả | Bằng chứng |
 |---|---|---|
 | Package check và skill check | PASS, 26 skill | RR/package_checks.txt |
-| Toàn bộ backend test | PASS, 527/527 | RR/backend_tests.txt |
-| Toàn bộ Playwright test | PASS, 11/11 | RR/playwright.txt |
+| Toàn bộ backend test | PASS, 579/579 (lần trước 527/527) | RR/backend_tests_adr0016.txt, RR/backend_tests.txt |
+| Toàn bộ Playwright test | PASS, 11/11 | RR/playwright_adr0016.txt, RR/playwright.txt |
 | Dựng chính xác với một worker, dựng lại lần hai | PASS mục 9: 3.054 frame giống nhau. Tổng thể BLOCKED vì TEST001 không có giọng đọc | RR/exact_one_worker.txt |
 | Khóa EP002: 31 file, 1 amendment | PASS | RR/package_checks.txt |
+| Hồ sơ EP002 so với commit `9c78762`: 142 file, 38 database | PASS với cả ba nguồn: repo này, bundle trên ổ D, bản clone mới từ GitHub | RR/archive_check.txt |
 | Bản sao lưu EP002 trên ổ D: 39 database, 112 file | PASS | RR/backup_check.txt |
 | Evidence EP002 và 772 file của EP001, engine, evidence cũ | Không đổi | RR/evidence_unchanged.txt |
+
+**Ai đã kiểm chứng gì:** Toàn bộ pytest và Playwright do bên phát triển chạy trên máy Windows thật. Theo thông báo của người dùng, Gemini kết luận PASS_WITH_CONDITIONS và đã tự kiểm tra package, skill contract, khóa thí nghiệm, thử phá hồ sơ, một số đường dẫn renderer, provenance và 149/149 checksum. Gemini **không** chạy toàn bộ regression. Báo cáo re-review không nằm trong repo này.
 
 Không chạy simulation, không gọi Cloud AI hay ElevenLabs, không mở milestone mới. Chi phí 0 USD.
 
@@ -49,11 +52,21 @@ Không chạy simulation, không gọi Cloud AI hay ElevenLabs, không mở mile
 - **Verdict:** CONFIRMED
 - **Evidence:** Trên bản sao, engine và policy bị đổi với `sha256_before` sai vẫn được chấp nhận (RR/audit_lock.txt). Hồ sơ EP002 thật không bị ảnh hưởng: hai file được amend khớp cả trước và sau, các phần lập kế hoạch, đếm và kết luận giống hệt commit đã khóa.
 - **Root cause:** Hàm coi mọi mục trong `amendment.json` là đúng. Không kiểm tra checksum trước, phạm vi hay phê duyệt.
-- **Files changed:** `backend/experiments/lock.py` (mới), `docs/adr/0016-experiment-lock.md` (mới), `skills/experiment-design/SKILL.md`.
-- **Cách sửa:** Hồ sơ EP002 được coi là đã đóng: checksum của protocol, registration, approval và amendment được ghi cố định, mọi thay đổi hay amendment thêm đều bị từ chối. Thí nghiệm mới dùng định dạng 2: mỗi file có vai trò, engine, policy, seed, giả thuyết, metric, ngưỡng và protocol không bao giờ được amend, các amendment nối nhau bằng checksum và cần file phê duyệt riêng.
-- **Regression test:** `backend/tests/unit/test_experiment_lock.py`, 48 test: 39 hồ sơ giả lập bị phá, 7 cách phá trên bản sao EP002, một amendment hợp lệ và hồ sơ EP002 thật.
-- **Fix status:** Bộ kiểm tra mới đã chạy. `ep002.py` **chưa sửa và vẫn còn hàm yếu**, vì chính nó là một trong 31 file bị khóa. Định dạng 2 là thay đổi contract nên chờ duyệt ADR 0016, chưa thí nghiệm nào dùng.
-- **Remaining limitations:** Checksum cho biết có thay đổi, không cho biết ai thay đổi. Người có quyền ghi vào repo có thể tự viết file phê duyệt. Việc đó chỉ phát hiện được qua lịch sử Git và người đọc.
+- **Files changed:** `backend/experiments/lock.py` (mới), `tools/verify_archive.py` (mới), `tools/check_package.py`, `docs/adr/0016-experiment-lock.md` (mới), `skills/experiment-design/SKILL.md`, `skills/quality-gate/SKILL.md`.
+- **Cách sửa:**
+  1. **Đóng hồ sơ EP002.** `lock.py` chỉ chấp nhận đúng hồ sơ đã có và không cho amend thêm.
+  2. **Mốc so sánh là commit Git.** `verify_archive.py` không dùng `lock.py` hay `ep002.py`. Nó tính lại hash của commit, các tree và 142 file. Commit có trên GitHub; bundle và manifest nằm trên ổ D (`ep002-record-2026-12-31`).
+  3. **Thí nghiệm mới phải dùng định dạng 2.** Mỗi file có vai trò. Engine, policy, seed, giả thuyết, metric và ngưỡng không được amend. Các amendment nối nhau bằng checksum và cần phê duyệt riêng của người.
+  4. **Chặn khi khởi chạy.** `lock.start(folder)` chỉ nhận định dạng 2. Hồ sơ EP002 không khởi chạy được gì qua đường này.
+  5. **Quality gate bắt buộc.** `check_package.py` FAIL khi có hồ sơ kiểu cũ hoặc bản sao EP002, kết quả không có protocol, module tạo run mà không gọi `lock.start`, hoặc module dùng lại `ep002` hay `check_lock`. Thiếu Git hoặc thiếu commit cũng là FAIL.
+- **Regression test:** `test_experiment_lock.py` (hồ sơ giả lập bị phá, bản sao EP002, hồ sơ thật) và `test_lock_gate.py` (đường vòng qua cổng, một thí nghiệm mới hợp lệ, kho lưu trữ bị sửa, policy bị đổi cùng mọi checksum, không có Git). Tất cả PASS, không chạy EP003.
+- **Fix status:** Đã sửa, chờ xác nhận độc lập. `ep002.py` vẫn chứa hàm yếu, đúng theo phương án đã duyệt.
+- **Remaining limitations:**
+  - Người có quyền ghi vào repo có thể sửa cả công cụ, commit ID lẫn file phê duyệt. Chỉ bản sao ở nơi khác và người so sánh mới phát hiện được.
+  - Cổng đọc tên trong mã nguồn. Nó tìm ra chỗ quên gọi, không tìm ra chỗ cố tình giấu.
+  - Lệnh riêng của `ep002.py` vẫn gọi được, nhưng chỉ biết các run đã đăng ký và dừng khi database của chúng còn đó.
+  - `genesis.cli` vẫn tạo được run lẻ bằng tay. Các run đó không thuộc thí nghiệm nào.
+  - Công cụ không tự tìm các file được import mà chưa khóa. Việc này nằm ngoài ADR 0016 nên chỉ nêu ở đây.
 
 ## P1
 
@@ -75,7 +88,7 @@ Không chạy simulation, không gọi Cloud AI hay ElevenLabs, không mở mile
 - **Cách sửa:** Lần dựng hai dùng 2 worker khi lần đầu dùng 1. Số worker và khoảng frame không hợp lệ bị từ chối trước khi tạo file.
 - **Regression test:** `backend/tests/integration/test_produce.py`. Dựng thật: 60 frame của EP001 với 1 và 2 worker giống nhau và giống video đã duyệt (RR/render_checks.txt). Lệnh đầy đủ `cinema.produce --workers 1 --check-again` trên TEST001: cả 3.054 frame giống nhau giữa lần 1 (1 worker) và lần 2 (2 worker) (RR/exact_one_worker.txt).
 - **Fix status:** Đã sửa.
-- **Remaining limitations:** Với `--draft` (card đồ họa), mục 9 của Quality Gate báo **FAIL** vì vài frame khác nhau. RR/render_checks.txt ghi lại đúng kết quả đó. Đây là giới hạn đã ghi sẵn của `--draft`; bản phát hành không dùng chế độ này.
+- **Remaining limitations:** Với `--draft` (card đồ họa), mục 9 của Quality Gate báo **FAIL** vì vài frame khác nhau. RR/render_checks.txt ghi lại đúng kết quả đó. Từ 2026-12-31, `--draft` không còn đi cùng `--check-again`, manifest ghi `rendering`, và cổng của tập từ chối bản nháp. Vì vậy lệnh nháp trong RR/render_checks.sh là bản ghi của ngày 2026-12-30 và không chạy lại nguyên văn được.
 
 ### P1-3. Provenance thiếu `episode/` và `story/`
 - **Verdict:** CONFIRMED
@@ -148,11 +161,16 @@ Không chạy simulation, không gọi Cloud AI hay ElevenLabs, không mở mile
 3. **Xem và nghe EP001 trên điện thoại:** **Vẫn chờ người thật.** Không có mục nào được tự đánh dấu PASS.
 
 ## Phát hiện thêm trong lúc xử lý
-- **File âm thanh trung gian không ổn định:** `ambience_ducked.wav` của cùng đầu vào có thể ngắn hơn tới 0,18 giây ở cuối. 12 lần chạy cho 4 độ dài (RR/ducked_length.txt). Phần chung giống hệt nhau, và âm thanh video cuối của EP001 giống nhau từng mẫu trong lần so sánh này. Nguyên nhân là bộ lọc FFmpeg có sẵn, không phải đợt sửa này. Kết quả "IDENTICAL" cho file này ở VS4.1 vì vậy có phần may mắn. Đề xuất: cố định độ dài theo file nền. **Chưa sửa**, vì đây là pipeline âm thanh của EP001.
+- **Âm thanh nền kết thúc sớm một cách ngẫu nhiên (P1, trong backlog):** Bản trước của tài liệu này ghi "tới 0,18 giây" và âm thanh cuối không đổi. **Đo lại 40 lần cho thấy điều đó chưa đủ** (RR/ducked_effect.txt):
+  - `ambience_ducked.wav` có thể hụt tới 37.184 mẫu, tức 0,77 giây.
+  - Khi đó đoạn cuối của **video cuối cũng khác**, sớm nhất từ giây 111,4. Lời đọc và phụ đề kết thúc trước đó (giây 108,8) nên không bị ảnh hưởng.
+  - Vì ảnh hưởng tới video cuối, mức độ được nâng từ P2 lên P1.
+  - Video EP001 đã duyệt không bị lỗi: nó giống hệt bản dựng từ file đủ độ dài.
+  - Kết quả "IDENTICAL" ở VS4.1 là đúng cho lần đó, nhưng không bảo đảm mọi lần dựng đều giống từng byte.
+  - Phải sửa và có regression test trước khi làm âm thanh EP002 (docs/08-ROADMAP.md, mục Technical debt).
 - **Amendment của EP002 mô tả thiếu:** Nó không nhắc rằng `check_lock` cũng đã được sửa. Hồ sơ giữ nguyên.
 - **Bốn module được import nhưng không bị khóa trong EP002:** `backend/cinema/bundle.py`, `backend/story/diagnosis.py`, `backend/app/persistence/migrations.py`, `backend/experiments/__init__.py`. Chúng không đổi từ lúc khóa.
 - **Ngày viết cứng:** `backend/cinema/voice.py:203` có ngày 2026-12-31 trong một thông báo. Chưa sửa.
 
-## Cần quyết định
-1. Duyệt ADR 0016, phương án 1: đóng hồ sơ EP002, dùng định dạng khóa mới cho các thí nghiệm sau.
-2. Re-review độc lập trước khi merge hoặc tiếp tục VS4.4.
+## Bước tiếp theo
+Gemini kiểm tra phần thay đổi cuối của P0-2: `git diff 375143c -- backend/experiments tools backend/tests docs/adr/0016-experiment-lock.md`. Chỉ gộp vào `main` khi có kết quả VERIFIED_FIXED.

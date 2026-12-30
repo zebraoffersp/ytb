@@ -60,7 +60,7 @@ def manifest(change):
     ("skills/manifest.json", manifest(lambda m: m["skills"]["economy"].update(not_built=["money"], state="partly_implemented")), "structure", "economy: the text does not say what is not built"),
     ("skills/manifest.json", manifest(lambda m: m["adrs"]["0003"].pop("note")), "structure", "ADR 0003: is approved, and nothing says what is open"),
     ("docs/adr/0013-water-policy-experiment.md", replace("Status: approved by the user", "Status: proposed"), "structure", "ADR 0013: is implemented_and_verified here, but its own status is not approved"),
-    ("skills/manifest.json", manifest(lambda m: m["adrs"]["0016"].update(state="approved")), "structure", "ADR 0016: is approved here, but its own status is not approved"),
+    ("docs/adr/0016-experiment-lock.md", lambda t: t.replace("approved by the user", "proposed", 1), "structure", "ADR 0016: is partly_implemented here, but its own status is not approved"),
     ("skills/manifest.json", manifest(lambda m: m["adrs"]["0013"].pop("evidence")), "structure", "ADR 0013: is called verified without a report"),
     (SKILL, lambda t: t + "\nFollow npc-083 first.\n", "content", "economy: data of one episode"),
     (SKILL, lambda t: t + "\nRead 060 slowly.\n", "content", "economy: data of one episode"),

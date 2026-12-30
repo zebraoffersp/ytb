@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from cinema.bundle import sha256
 from experiments import lock
+from experiments.lock import sha256
 
 ROOT = Path(__file__).resolve().parents[3]
 EP002 = ROOT / "artifacts/evidence/EP002-EXPERIMENT"
@@ -15,6 +15,7 @@ ROLES = {
     "backend/experiments/verdict.py": "threshold", "backend/experiments/supervise.py": "supervisor", "backend/experiments/tables.py": "report", "record/registration.json": "registration",
 }  # fmt: skip
 APPROVAL = {"approved_by": "the user", "statement": "synthetic approval of a test", "on": "2026-12-30"}
+STATED = {"hypothesis": "fewer", "policies": ["A", "B"], "seeds": [1, 2], "metrics": ["m"], "thresholds": {"m": 8}}
 
 
 def save(path: Path, value) -> None:
@@ -29,7 +30,7 @@ class Record:
         self.root, self.folder = root, root / "record"
         for name in ROLES:
             save(root / name, f"# {name}\n")
-        save(self.folder / "experiment_protocol.json", {"format": lock.PROTOCOL, "experiment": "X", "protocol": {"seeds": [1, 2]}, "files": {n: {"sha256": sha256(root / n), "role": r} for n, r in ROLES.items()}})
+        save(self.folder / "experiment_protocol.json", {"format": lock.PROTOCOL, "experiment": "X", "protocol": STATED, "files": {n: {"sha256": sha256(root / n), "role": r} for n, r in ROLES.items()}})
         self.approve_protocol()
         self.amend("backend/experiments/supervise.py")
         self.amend("backend/experiments/supervise.py")
@@ -114,6 +115,20 @@ SUPERVISE = "backend/experiments/supervise.py"
     (lambda r: r.edit(2, lambda c: c.update(reason="another reason"), approve=False), "approves something else"),
     (lambda r: save(r.path(2, ".approval.json"), APPROVAL | {"approved_by": " ", "amendment_sha256": sha256(r.path(2))}), "says not who approved"),
     (lambda r: (r.folder / "approval.json").unlink(), "approval.json is missing"),
+    (lambda r: save(r.path(2, ".approval.json"), APPROVAL | {"approved_by": "Claude", "amendment_sha256": sha256(r.path(2))}), "is not a person"),
+    (lambda r: save(r.path(2, ".approval.json"), APPROVAL | {"on": "2026-13-45", "amendment_sha256": sha256(r.path(2))}), "is not a day"),
+    (lambda r: save(r.path(2, ".approval.json"), APPROVAL | {"on": "2026-12-29", "amendment_sha256": sha256(r.path(2))}), "is older than the amendment"),
+    (lambda r: r.edit(2, lambda c: c.update(time="yesterday")), "is not of the form"),
+    # data that is needed for the check is missing or has no form
+    (protocol(lambda p: p["protocol"].pop("hypothesis")), "the protocol must say"),
+    (protocol(lambda p: p["protocol"].update(seeds=[])), "the protocol must say"),
+    (protocol(lambda p: p["protocol"].pop("metrics")), "the protocol must say"),
+    (protocol(lambda p: p["protocol"].pop("thresholds")), "the protocol must say"),
+    (protocol(lambda p: p.update(protocol=None)), "the protocol must say"),
+    (protocol(lambda p: p.update(files=[])), "locks no file"),
+    (lambda r: save(r.folder / "experiment_protocol.json", "[]"), "is not a record"),
+    (lambda r: save(r.folder / "experiment_protocol.json", "{"), "is not readable"),
+    (lambda r: r.edit(2, lambda c: c.update(files={SUPERVISE: None})), "can not be checked"),
     # forged and immutable
     (lambda r: save(r.folder / "amendment.json", {"files": {}}), "belongs to the first format"),
     (lambda r: r.edit(2, lambda c: c.update(experiment="Y")), "belongs to another experiment"),
@@ -159,9 +174,10 @@ def test_a_damaged_record_is_refused(record, damage, reason):
     assert reason in str(caught.value)
 
 
-def test_a_changed_protocol_loses_its_approval_and_its_amendments(record):
+@pytest.mark.parametrize("what", lock.STATED)
+def test_a_changed_protocol_loses_its_approval_and_its_amendments(record, what):
     path = record.folder / "experiment_protocol.json"
-    save(path, json.loads(path.read_text(encoding="utf-8")) | {"protocol": {"seeds": [1, 2, 3]}})
+    save(path, json.loads(path.read_text(encoding="utf-8")) | {"protocol": STATED | {what: "another"}})
     with pytest.raises(lock.LockError, match="approves something else"):
         lock.check(record.folder, record.root)
     record.approve_protocol()

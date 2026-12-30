@@ -17,7 +17,7 @@ Read ADR 0013 (the first experiment, as example), ADR 0016, docs/EDITORIAL_RULES
 8. **Budget.** Runs, time per run and in all, disk, money, workers. Say what happens at a limit: stop and report BLOCKED, never fewer seeds.
 
 ## 2. Lock
-Write question, variables, seeds, measures, verdict, rubric, budget and the checksums of every file that decides a result into one protocol. Give every locked file its role (ADR 0016), lock what those files import as well, get the user's approval, commit, then run. `python -m experiments.lock --check <folder>` must pass before a start, and the tool must refuse to run otherwise.
+Write question, variables, seeds, measures, verdict, rubric, budget and the checksums of every file that decides a result into one protocol. Give every locked file its role (ADR 0016), lock what those files import as well, get the user's approval, commit, then run. `python -m experiments.lock --check <folder>` must pass before a start, and the module that creates runs calls `experiments.lock.start(folder)` first; `tools/check_package.py` refuses a module that does not.
 
 ## 3. Run
 1. **Smoke runs** use an invented map or a seed outside the registration, their own folder, and report time and validity only. Count and report them all.
@@ -33,7 +33,7 @@ Write question, variables, seeds, measures, verdict, rubric, budget and the chec
 
 ## State
 Example: `backend/experiments/ep002.py` with `--plan`, `--run`, `--continue`, and `python -m experiments.analyse --out <new folder>`; records in artifacts/evidence/EP002-EXPERIMENT/.
-`backend/experiments/lock.py` checks a record; the record of the first experiment is closed and takes no further amendment. Protocol format 2 is proposed in ADR 0016 and used by no experiment yet.
+`backend/experiments/lock.py` checks a record; the record of the first experiment is closed and takes no further amendment. `tools/verify_archive.py` compares it with its Git commit. New experiments must use protocol format 2 (ADR 0016); none does yet. Never reuse the module, the lock or the format of the first experiment.
 **Not built:** a runner that takes any protocol. A new experiment needs its own registered module, approved first.
 
 ## Exit gate
