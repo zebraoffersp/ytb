@@ -1,0 +1,14 @@
+E:\Project-Genesis-V1\Project-Genesis-V1\.venv\Scripts\python.exe 3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]
+PACKAGE PASS: 26 skill frontmatters, skill contract, config, event hash, SQLite DDL. The engine is not tested here.
+STRUCTURE PASS: 0 problems in 26 skills
+CONTENT PASS: 0 problems in 26 skills
+LOCK PASS: {
+ "experiment": "EP002-water-policy",
+ "format": "genesis-experiment-protocol-v1",
+ "protocol_sha256": "a31ae4d4eb883e5d65f9ddbe5a92f6c61f2537a013134b66e560180465185176",
+ "locked_files": 31,
+ "amendments": 1,
+ "notes": [
+  "closed record of the first format: its amendment names no approval, and none was asked for at that time"
+ ]
+}

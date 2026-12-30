@@ -1,0 +1,12 @@
+Weakness, on a copy: engine and policy changed, false sha256_before
+  ep002.check_lock: accepted  -> finding CONFIRMED
+
+Historical amendment, part by part, against the locked commit c832b40
+  backend/experiments/ep002.py: before as locked True, after as on disk True
+    changed: _size, check_lock, earlier, main, run
+    same:    'The registered experiment of ADR 0013. , DATABASES = ROOT / 'data' / 'ep002', FOLDER = ROOT / 'artifacts' / 'evidence', NotApproved, REGISTRATION, APPROVAL, PROTOCOL = (FOLD, ROOT = Path(__file__).resolve().parents[, check_approval, conclude, config_of, hypothesis, if __name__ == '__main__':
+    raise Sys, one, plan, registration, story_potential, supervise, technical
+  backend/experiments/analyse.py: before as locked True, after as on disk True
+    changed: _spread, summary
+    same:    'Everything of VS4.2 that is worked out , COLUMNS = {'residents_affected': ('resid, _at_zero, if __name__ == '__main__':
+    raise Sys, main, value

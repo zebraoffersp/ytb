@@ -18,6 +18,7 @@ Read docs/09-WINDOWS.md and the tested commands in README.md before editing; AGE
 |---|---|
 | `.ps1` files are blocked by policy | run the commands of README.md directly; `npm.cmd`, not `npm` |
 | `py -3.12` does not find a Python that python.org did not install | `py -0p`, then the tag it lists |
+| `.venv` stops working on another machine or in a sandbox | `.venv\pyvenv.cfg` names the Python it was made from, by full path. If that is gone, make a new `.venv` with the commands of README.md from any Python 3.12 x64; do not edit the file |
 | Vietnamese text breaks in console or files | `python -X utf8`, and `encoding="utf-8"` with every read and write |
 | SQLite removes `-shm` and `-wal` while another process lists or sizes files | treat a vanished file as normal; count only `.db` |
 | A copied database that is still open lacks its last writes | `python -m genesis.cli backup`, or check that the `-wal` is empty |

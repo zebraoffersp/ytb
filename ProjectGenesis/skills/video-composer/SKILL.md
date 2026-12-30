@@ -9,7 +9,7 @@ Read ADR 0009, ADR 0010, ADR 0012 and ADR 0015 before editing.
 ## Procedure
 1. A new episode is a `manifest.json`: time, camera, overlays, sounds. Never write a Python module for one episode; `shots_*.py` are frozen. A part missing from `backend/episode/components.py` needs code, a check in `verify.py` and a test once. Sentences and scene text come from the approved storyboard; a change there goes back to VS2 checks.
 2. Time runs forward inside a scene. An event is on screen before the sentence that cites it ends. Text disappears when its numbers are no longer current.
-3. Produce with `python -m cinema.produce --manifest <json> --storyboard <json> --out <new folder> [--voice <folder>] [--check-again] [--draft]`. An existing folder is never overwritten.
+3. Produce with `python -m cinema.produce --manifest <json> --storyboard <json> --out <new folder> [--voice <folder>] [--name <file>.mp4] [--check-again] [--draft]`. A release is made without `--draft`; a draft is a preview, is refused by the episode gate and proves nothing about rendering again. An existing folder is never overwritten. The finished video is named after episode and revision unless `--name` says otherwise.
 4. Output: H.264 High, yuv420p, bt709, 1920x1080, 30 fps, the length the manifest allows (60 to 120 s in v1), AAC 48 kHz, faststart, SRT beside it. Subtitles are drawn into the picture, so do not also switch on the SRT.
 5. Ambience is generated noise at about -32 LUFS; narration at -16 LUFS; true peak below -1 dBFS.
 6. No debug text, library logo or watermark. Nothing is uploaded.

@@ -1,0 +1,20 @@
+== P0-1: check_package.py of 84e64f0 on a tree with 26 skills
+    assert len(skills) == 24
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+-- undamaged copy
+PACKAGE PASS: 26 skill frontmatters, skill contract, config, event hash, SQLite DDL. The engine is not tested here.
+-- a skill folder removed
+manifest: youtube-packaging has no folder
+youtube-packaging: the text does not say what is not built
+-- a skill added without route and manifest entry
+same sentence in extra-skill, youtube-packaging: 'Evidence table complete, policy gate PASS, and the user has '
+same sentence in extra-skill, youtube-packaging: 'Changing a published title or thumbnail is a new approval.'
+-- route misspelled in AGENTS.md
+AssertionError: AGENTS.md does not route to experiment-design
+AGENTS.md routes to experiment-desing, which does not exist
+-- manifest removed
+README.md: skills/manifest.json does not exist
+skills/manifest.json does not exist
+-- restored
+PACKAGE PASS: 26 skill frontmatters, skill contract, config, event hash, SQLite DDL. The engine is not tested here.

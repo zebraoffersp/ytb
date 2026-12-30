@@ -15,6 +15,7 @@ Read ADR 0010 item 14 and docs/EDITORIAL_RULES.md section 8.
 
 ## State
 Built: one generated surf and wind track, lowered under speech; three generated event sounds and planned quiet (`backend/cinema/sound.py`; staging keys `sounds` and `quiet`). **Not built:** transitions, music.
+Known fault: the lowered track can end up to 0.8 s early, by chance (docs/08-ROADMAP.md, technical debt). It must be fixed, with a test, before sound is made for a new episode.
 
 ## Exit gate
 Technical check 4 passes and a person has listened to the whole video.
