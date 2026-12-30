@@ -1,0 +1,2072 @@
+{
+ "format": "genesis-ep002-derived-v1",
+ "method": "Read from stored events with the reducer. A trip starts with the first MOVE to a spring and ends when water is taken there, the taking is refused, or another spring becomes the goal. Trips interrupted by food or rest stay open.",
+ "trips": {
+  "A twelve_seeds": {
+   "trips_started": 66869,
+   "stock_of_the_chosen_spring": {
+    "1-2": 31748,
+    "10 or more": 16372,
+    "3-5": 8299,
+    "6-9": 10450
+   },
+   "share_started_to_1_or_2_units": 0.4748,
+   "how_trips_ended": {
+    "1-2 | arrived, refused": 984,
+    "1-2 | changed to another spring that suited better": 1304,
+    "1-2 | found empty": 5860,
+    "1-2 | took water": 23336,
+    "10 or more | changed to another spring that suited better": 886,
+    "10 or more | found empty": 12,
+    "10 or more | took water": 15413,
+    "3-5 | arrived, refused": 27,
+    "3-5 | changed to another spring that suited better": 425,
+    "3-5 | found empty": 139,
+    "3-5 | took water": 7680,
+    "6-9 | arrived, refused": 1,
+    "6-9 | changed to another spring that suited better": 418,
+    "6-9 | found empty": 39,
+    "6-9 | took water": 9970
+   },
+   "share_found_empty": 0.091,
+   "share_changed_before_empty": 0.0456
+  },
+  "A world_of_EP001": {
+   "trips_started": 5550,
+   "stock_of_the_chosen_spring": {
+    "1-2": 2605,
+    "10 or more": 1470,
+    "3-5": 670,
+    "6-9": 805
+   },
+   "share_started_to_1_or_2_units": 0.4694,
+   "how_trips_ended": {
+    "1-2 | arrived, refused": 83,
+    "1-2 | changed to another spring that suited better": 92,
+    "1-2 | found empty": 442,
+    "1-2 | took water": 1966,
+    "10 or more | changed to another spring that suited better": 90,
+    "10 or more | took water": 1375,
+    "3-5 | arrived, refused": 4,
+    "3-5 | changed to another spring that suited better": 35,
+    "3-5 | found empty": 15,
+    "3-5 | took water": 616,
+    "6-9 | changed to another spring that suited better": 29,
+    "6-9 | found empty": 3,
+    "6-9 | took water": 770
+   },
+   "share_found_empty": 0.0833,
+   "share_changed_before_empty": 0.0446
+  },
+  "B twelve_seeds": {
+   "trips_started": 63141,
+   "stock_of_the_chosen_spring": {
+    "1-2": 82,
+    "10 or more": 56455,
+    "3-5": 665,
+    "6-9": 5939
+   },
+   "share_started_to_1_or_2_units": 0.0013,
+   "how_trips_ended": {
+    "1-2 | arrived, refused": 2,
+    "1-2 | found empty": 4,
+    "1-2 | took water": 76,
+    "10 or more | changed to another spring that suited better": 23187,
+    "10 or more | took water": 33057,
+    "3-5 | arrived, refused": 2,
+    "3-5 | changed to another spring that suited better": 70,
+    "3-5 | found empty": 3,
+    "3-5 | took water": 589,
+    "6-9 | changed to another spring that suited better": 1212,
+    "6-9 | took water": 4714
+   },
+   "share_found_empty": 0.0001,
+   "share_changed_before_empty": 0.3889
+  },
+  "B world_of_EP001": {
+   "trips_started": 4874,
+   "stock_of_the_chosen_spring": {
+    "10 or more": 4724,
+    "6-9": 150
+   },
+   "share_started_to_1_or_2_units": 0.0,
+   "how_trips_ended": {
+    "10 or more | changed to another spring that suited better": 2059,
+    "10 or more | took water": 2642,
+    "6-9 | changed to another spring that suited better": 9,
+    "6-9 | took water": 141
+   },
+   "share_found_empty": 0.0,
+   "share_changed_before_empty": 0.4263
+  },
+  "C twelve_seeds": {
+   "trips_started": 70296,
+   "stock_of_the_chosen_spring": {
+    "1-2": 138,
+    "10 or more": 62473,
+    "3-5": 857,
+    "6-9": 6828
+   },
+   "share_started_to_1_or_2_units": 0.002,
+   "how_trips_ended": {
+    "1-2 | arrived, refused": 1,
+    "1-2 | changed to another spring that suited better": 9,
+    "1-2 | found empty": 2,
+    "1-2 | took water": 126,
+    "10 or more | changed to another spring that suited better": 29799,
+    "10 or more | took water": 32445,
+    "3-5 | arrived, refused": 1,
+    "3-5 | changed to another spring that suited better": 179,
+    "3-5 | took water": 675,
+    "6-9 | changed to another spring that suited better": 1589,
+    "6-9 | took water": 5226
+   },
+   "share_found_empty": 0.0,
+   "share_changed_before_empty": 0.4508
+  },
+  "C world_of_EP001": {
+   "trips_started": 5280,
+   "stock_of_the_chosen_spring": {
+    "10 or more": 5082,
+    "3-5": 7,
+    "6-9": 191
+   },
+   "share_started_to_1_or_2_units": 0.0,
+   "how_trips_ended": {
+    "10 or more | changed to another spring that suited better": 2465,
+    "10 or more | took water": 2600,
+    "3-5 | took water": 7,
+    "6-9 | changed to another spring that suited better": 20,
+    "6-9 | took water": 171
+   },
+   "share_found_empty": 0.0,
+   "share_changed_before_empty": 0.4722
+  }
+ },
+ "who_changed_sides": {
+  "B against A": {
+   "by_seed": {
+    "201": {
+     "no_longer": 27,
+     "newly": 11,
+     "in_both": 17,
+     "in_neither": 45
+    },
+    "202": {
+     "no_longer": 44,
+     "newly": 5,
+     "in_both": 6,
+     "in_neither": 45
+    },
+    "203": {
+     "no_longer": 37,
+     "newly": 4,
+     "in_both": 15,
+     "in_neither": 44
+    },
+    "204": {
+     "no_longer": 35,
+     "newly": 6,
+     "in_both": 14,
+     "in_neither": 45
+    },
+    "205": {
+     "no_longer": 41,
+     "newly": 3,
+     "in_both": 9,
+     "in_neither": 47
+    },
+    "206": {
+     "no_longer": 40,
+     "newly": 2,
+     "in_both": 9,
+     "in_neither": 49
+    },
+    "207": {
+     "no_longer": 49,
+     "newly": 4,
+     "in_both": 7,
+     "in_neither": 40
+    },
+    "208": {
+     "no_longer": 38,
+     "newly": 7,
+     "in_both": 14,
+     "in_neither": 41
+    },
+    "209": {
+     "no_longer": 36,
+     "newly": 3,
+     "in_both": 11,
+     "in_neither": 50
+    },
+    "210": {
+     "no_longer": 33,
+     "newly": 7,
+     "in_both": 18,
+     "in_neither": 42
+    },
+    "211": {
+     "no_longer": 46,
+     "newly": 1,
+     "in_both": 4,
+     "in_neither": 49
+    },
+    "212": {
+     "no_longer": 57,
+     "newly": 0,
+     "in_both": 0,
+     "in_neither": 43
+    },
+    "2026": {
+     "no_longer": 33,
+     "newly": 13,
+     "in_both": 18,
+     "in_neither": 36
+    }
+   },
+   "twelve_seeds": {
+    "no_longer": {
+     "median": 39.0,
+     "min": 27,
+     "max": 57
+    },
+    "newly": {
+     "median": 4.0,
+     "min": 0,
+     "max": 11
+    },
+    "in_both": {
+     "median": 10.0,
+     "min": 0,
+     "max": 18
+    },
+    "in_neither": {
+     "median": 45.0,
+     "min": 40,
+     "max": 50
+    }
+   }
+  },
+  "C against A": {
+   "by_seed": {
+    "201": {
+     "no_longer": 27,
+     "newly": 10,
+     "in_both": 17,
+     "in_neither": 46
+    },
+    "202": {
+     "no_longer": 36,
+     "newly": 1,
+     "in_both": 14,
+     "in_neither": 49
+    },
+    "203": {
+     "no_longer": 33,
+     "newly": 7,
+     "in_both": 19,
+     "in_neither": 41
+    },
+    "204": {
+     "no_longer": 37,
+     "newly": 11,
+     "in_both": 12,
+     "in_neither": 40
+    },
+    "205": {
+     "no_longer": 41,
+     "newly": 5,
+     "in_both": 9,
+     "in_neither": 45
+    },
+    "206": {
+     "no_longer": 39,
+     "newly": 3,
+     "in_both": 10,
+     "in_neither": 48
+    },
+    "207": {
+     "no_longer": 45,
+     "newly": 3,
+     "in_both": 11,
+     "in_neither": 41
+    },
+    "208": {
+     "no_longer": 33,
+     "newly": 7,
+     "in_both": 19,
+     "in_neither": 41
+    },
+    "209": {
+     "no_longer": 34,
+     "newly": 6,
+     "in_both": 13,
+     "in_neither": 47
+    },
+    "210": {
+     "no_longer": 34,
+     "newly": 5,
+     "in_both": 17,
+     "in_neither": 44
+    },
+    "211": {
+     "no_longer": 48,
+     "newly": 0,
+     "in_both": 2,
+     "in_neither": 50
+    },
+    "212": {
+     "no_longer": 56,
+     "newly": 0,
+     "in_both": 1,
+     "in_neither": 43
+    },
+    "2026": {
+     "no_longer": 29,
+     "newly": 11,
+     "in_both": 22,
+     "in_neither": 38
+    }
+   },
+   "twelve_seeds": {
+    "no_longer": {
+     "median": 36.5,
+     "min": 27,
+     "max": 56
+    },
+    "newly": {
+     "median": 5.0,
+     "min": 0,
+     "max": 11
+    },
+    "in_both": {
+     "median": 12.5,
+     "min": 1,
+     "max": 19
+    },
+    "in_neither": {
+     "median": 44.5,
+     "min": 40,
+     "max": 50
+    }
+   }
+  }
+ },
+ "residents_down_by_day_twelve_seeds": {
+  "A": [
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 2
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 7
+   },
+   {
+    "median": 2.0,
+    "min": 0,
+    "max": 10
+   },
+   {
+    "median": 4.0,
+    "min": 0,
+    "max": 14
+   },
+   {
+    "median": 7.0,
+    "min": 0,
+    "max": 19
+   },
+   {
+    "median": 11.0,
+    "min": 0,
+    "max": 21
+   },
+   {
+    "median": 13.0,
+    "min": 0,
+    "max": 22
+   },
+   {
+    "median": 17.5,
+    "min": 3,
+    "max": 28
+   },
+   {
+    "median": 20.0,
+    "min": 7,
+    "max": 32
+   },
+   {
+    "median": 24.0,
+    "min": 11,
+    "max": 35
+   },
+   {
+    "median": 26.5,
+    "min": 15,
+    "max": 35
+   },
+   {
+    "median": 30.0,
+    "min": 18,
+    "max": 37
+   },
+   {
+    "median": 34.5,
+    "min": 19,
+    "max": 41
+   },
+   {
+    "median": 35.5,
+    "min": 21,
+    "max": 42
+   },
+   {
+    "median": 38.0,
+    "min": 27,
+    "max": 43
+   },
+   {
+    "median": 40.0,
+    "min": 32,
+    "max": 45
+   },
+   {
+    "median": 42.0,
+    "min": 37,
+    "max": 45
+   },
+   {
+    "median": 42.5,
+    "min": 38,
+    "max": 51
+   },
+   {
+    "median": 44.5,
+    "min": 40,
+    "max": 53
+   },
+   {
+    "median": 48.5,
+    "min": 41,
+    "max": 53
+   },
+   {
+    "median": 49.5,
+    "min": 42,
+    "max": 54
+   },
+   {
+    "median": 50.0,
+    "min": 44,
+    "max": 57
+   }
+  ],
+  "B": [
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 8
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 10
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 11
+   },
+   {
+    "median": 1.5,
+    "min": 0,
+    "max": 14
+   },
+   {
+    "median": 1.5,
+    "min": 0,
+    "max": 16
+   },
+   {
+    "median": 3.0,
+    "min": 0,
+    "max": 17
+   },
+   {
+    "median": 3.5,
+    "min": 0,
+    "max": 17
+   },
+   {
+    "median": 4.0,
+    "min": 0,
+    "max": 19
+   },
+   {
+    "median": 4.0,
+    "min": 0,
+    "max": 22
+   },
+   {
+    "median": 6.5,
+    "min": 0,
+    "max": 22
+   },
+   {
+    "median": 7.5,
+    "min": 0,
+    "max": 23
+   },
+   {
+    "median": 8.5,
+    "min": 0,
+    "max": 23
+   },
+   {
+    "median": 9.5,
+    "min": 0,
+    "max": 23
+   },
+   {
+    "median": 10.5,
+    "min": 0,
+    "max": 25
+   },
+   {
+    "median": 11.0,
+    "min": 0,
+    "max": 25
+   },
+   {
+    "median": 11.0,
+    "min": 0,
+    "max": 25
+   },
+   {
+    "median": 11.0,
+    "min": 0,
+    "max": 25
+   },
+   {
+    "median": 11.5,
+    "min": 0,
+    "max": 26
+   },
+   {
+    "median": 12.5,
+    "min": 0,
+    "max": 28
+   }
+  ],
+  "C": [
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "median": 0.0,
+    "min": 0,
+    "max": 2
+   },
+   {
+    "median": 1.0,
+    "min": 0,
+    "max": 3
+   },
+   {
+    "median": 1.0,
+    "min": 0,
+    "max": 6
+   },
+   {
+    "median": 2.0,
+    "min": 0,
+    "max": 8
+   },
+   {
+    "median": 3.5,
+    "min": 0,
+    "max": 11
+   },
+   {
+    "median": 4.0,
+    "min": 0,
+    "max": 12
+   },
+   {
+    "median": 5.5,
+    "min": 0,
+    "max": 12
+   },
+   {
+    "median": 8.0,
+    "min": 0,
+    "max": 13
+   },
+   {
+    "median": 9.5,
+    "min": 0,
+    "max": 16
+   },
+   {
+    "median": 10.0,
+    "min": 0,
+    "max": 16
+   },
+   {
+    "median": 10.5,
+    "min": 0,
+    "max": 19
+   },
+   {
+    "median": 11.0,
+    "min": 0,
+    "max": 20
+   },
+   {
+    "median": 12.0,
+    "min": 0,
+    "max": 21
+   },
+   {
+    "median": 14.5,
+    "min": 0,
+    "max": 22
+   },
+   {
+    "median": 15.0,
+    "min": 0,
+    "max": 23
+   },
+   {
+    "median": 15.0,
+    "min": 0,
+    "max": 24
+   },
+   {
+    "median": 16.5,
+    "min": 1,
+    "max": 26
+   },
+   {
+    "median": 17.0,
+    "min": 1,
+    "max": 26
+   },
+   {
+    "median": 17.0,
+    "min": 1,
+    "max": 27
+   }
+  ]
+ },
+ "world_of_EP001": {
+  "A": {
+   "affected": [
+    "npc-000",
+    "npc-001",
+    "npc-003",
+    "npc-005",
+    "npc-006",
+    "npc-007",
+    "npc-008",
+    "npc-011",
+    "npc-013",
+    "npc-014",
+    "npc-015",
+    "npc-016",
+    "npc-022",
+    "npc-023",
+    "npc-024",
+    "npc-025",
+    "npc-028",
+    "npc-032",
+    "npc-033",
+    "npc-037",
+    "npc-038",
+    "npc-039",
+    "npc-040",
+    "npc-043",
+    "npc-046",
+    "npc-047",
+    "npc-048",
+    "npc-052",
+    "npc-053",
+    "npc-054",
+    "npc-056",
+    "npc-057",
+    "npc-062",
+    "npc-063",
+    "npc-065",
+    "npc-067",
+    "npc-069",
+    "npc-072",
+    "npc-073",
+    "npc-075",
+    "npc-079",
+    "npc-080",
+    "npc-083",
+    "npc-084",
+    "npc-085",
+    "npc-087",
+    "npc-089",
+    "npc-093",
+    "npc-094",
+    "npc-095",
+    "npc-099"
+   ],
+   "down_by_day": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    3,
+    4,
+    8,
+    10,
+    14,
+    21,
+    27,
+    33,
+    35,
+    36,
+    36,
+    40,
+    42,
+    43,
+    47,
+    48,
+    49,
+    51
+   ],
+   "people": {
+    "npc-018": {
+     "falls": [],
+     "steps": 254,
+     "end": {
+      "health": 100,
+      "hunger": 41,
+      "thirst": 20,
+      "x": 39,
+      "y": 15
+     }
+    },
+    "npc-026": {
+     "falls": [],
+     "steps": 292,
+     "end": {
+      "health": 100,
+      "hunger": 37,
+      "thirst": 50,
+      "x": 39,
+      "y": 16
+     }
+    },
+    "npc-027": {
+     "falls": [],
+     "steps": 210,
+     "end": {
+      "health": 100,
+      "hunger": 20,
+      "thirst": 5,
+      "x": 38,
+      "y": 39
+     }
+    },
+    "npc-029": {
+     "falls": [],
+     "steps": 245,
+     "end": {
+      "health": 100,
+      "hunger": 9,
+      "thirst": 0,
+      "x": 46,
+      "y": 25
+     }
+    },
+    "npc-030": {
+     "falls": [],
+     "steps": 246,
+     "end": {
+      "health": 100,
+      "hunger": 36,
+      "thirst": 5,
+      "x": 53,
+      "y": 15
+     }
+    },
+    "npc-034": {
+     "falls": [],
+     "steps": 302,
+     "end": {
+      "health": 34,
+      "hunger": 42,
+      "thirst": 35,
+      "x": 37,
+      "y": 15
+     }
+    },
+    "npc-035": {
+     "falls": [],
+     "steps": 268,
+     "end": {
+      "health": 100,
+      "hunger": 24,
+      "thirst": 20,
+      "x": 53,
+      "y": 14
+     }
+    },
+    "npc-060": {
+     "falls": [],
+     "steps": 265,
+     "end": {
+      "health": 87,
+      "hunger": 42,
+      "thirst": 40,
+      "x": 30,
+      "y": 18
+     }
+    },
+    "npc-071": {
+     "falls": [],
+     "steps": 276,
+     "end": {
+      "health": 100,
+      "hunger": 53,
+      "thirst": 35,
+      "x": 20,
+      "y": 14
+     }
+    },
+    "npc-074": {
+     "falls": [],
+     "steps": 273,
+     "end": {
+      "health": 100,
+      "hunger": 48,
+      "thirst": 65,
+      "x": 41,
+      "y": 12
+     }
+    },
+    "npc-077": {
+     "falls": [],
+     "steps": 246,
+     "end": {
+      "health": 100,
+      "hunger": 18,
+      "thirst": 5,
+      "x": 14,
+      "y": 16
+     }
+    },
+    "npc-078": {
+     "falls": [],
+     "steps": 319,
+     "end": {
+      "health": 100,
+      "hunger": 50,
+      "thirst": 55,
+      "x": 40,
+      "y": 6
+     }
+    },
+    "npc-081": {
+     "falls": [],
+     "steps": 207,
+     "end": {
+      "health": 100,
+      "hunger": 24,
+      "thirst": 15,
+      "x": 35,
+      "y": 23
+     }
+    },
+    "npc-083": {
+     "falls": [
+      {
+       "tick": 480,
+       "seq": 78810,
+       "cause": "thirst",
+       "at": [
+        54,
+        23
+       ]
+      },
+      {
+       "tick": 494,
+       "seq": 81203,
+       "cause": "thirst",
+       "at": [
+        56,
+        20
+       ]
+      },
+      {
+       "tick": 503,
+       "seq": 82140,
+       "cause": "thirst",
+       "at": [
+        53,
+        16
+       ]
+      }
+     ],
+     "steps": 207,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 53,
+      "y": 16
+     }
+    },
+    "npc-086": {
+     "falls": [],
+     "steps": 260,
+     "end": {
+      "health": 100,
+      "hunger": 40,
+      "thirst": 25,
+      "x": 50,
+      "y": 19
+     }
+    },
+    "npc-097": {
+     "falls": [],
+     "steps": 291,
+     "end": {
+      "health": 38,
+      "hunger": 56,
+      "thirst": 55,
+      "x": 43,
+      "y": 14
+     }
+    }
+   }
+  },
+  "B": {
+   "affected": [
+    "npc-000",
+    "npc-008",
+    "npc-011",
+    "npc-013",
+    "npc-015",
+    "npc-018",
+    "npc-022",
+    "npc-023",
+    "npc-025",
+    "npc-026",
+    "npc-027",
+    "npc-029",
+    "npc-033",
+    "npc-034",
+    "npc-035",
+    "npc-038",
+    "npc-047",
+    "npc-054",
+    "npc-060",
+    "npc-071",
+    "npc-074",
+    "npc-077",
+    "npc-078",
+    "npc-081",
+    "npc-084",
+    "npc-087",
+    "npc-089",
+    "npc-093",
+    "npc-094",
+    "npc-095",
+    "npc-097"
+   ],
+   "down_by_day": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    6,
+    9,
+    12,
+    15,
+    15,
+    16,
+    17,
+    19,
+    21,
+    23,
+    23,
+    23,
+    24,
+    26,
+    28,
+    31,
+    30
+   ],
+   "people": {
+    "npc-018": {
+     "falls": [
+      {
+       "tick": 628,
+       "seq": 100778,
+       "cause": "hunger",
+       "at": [
+        39,
+        14
+       ]
+      }
+     ],
+     "steps": 287,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 39,
+      "y": 14
+     }
+    },
+    "npc-026": {
+     "falls": [
+      {
+       "tick": 544,
+       "seq": 89057,
+       "cause": "thirst",
+       "at": [
+        47,
+        11
+       ]
+      }
+     ],
+     "steps": 243,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 47,
+      "y": 11
+     }
+    },
+    "npc-027": {
+     "falls": [
+      {
+       "tick": 644,
+       "seq": 102480,
+       "cause": "hunger",
+       "at": [
+        42,
+        8
+       ]
+      }
+     ],
+     "steps": 259,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 42,
+      "y": 8
+     }
+    },
+    "npc-029": {
+     "falls": [
+      {
+       "tick": 366,
+       "seq": 62937,
+       "cause": "hunger",
+       "at": [
+        47,
+        12
+       ]
+      }
+     ],
+     "steps": 155,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 47,
+      "y": 12
+     }
+    },
+    "npc-030": {
+     "falls": [],
+     "steps": 264,
+     "end": {
+      "health": 100,
+      "hunger": 13,
+      "thirst": 5,
+      "x": 20,
+      "y": 36
+     }
+    },
+    "npc-034": {
+     "falls": [
+      {
+       "tick": 408,
+       "seq": 68509,
+       "cause": "both",
+       "at": [
+        48,
+        17
+       ]
+      }
+     ],
+     "steps": 189,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 48,
+      "y": 17
+     }
+    },
+    "npc-035": {
+     "falls": [
+      {
+       "tick": 338,
+       "seq": 58836,
+       "cause": "hunger",
+       "at": [
+        48,
+        11
+       ]
+      }
+     ],
+     "steps": 144,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 48,
+      "y": 11
+     }
+    },
+    "npc-060": {
+     "falls": [
+      {
+       "tick": 471,
+       "seq": 78498,
+       "cause": "hunger",
+       "at": [
+        36,
+        15
+       ]
+      },
+      {
+       "tick": 481,
+       "seq": 80594,
+       "cause": "thirst",
+       "at": [
+        37,
+        11
+       ]
+      }
+     ],
+     "steps": 217,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 37,
+      "y": 11
+     }
+    },
+    "npc-071": {
+     "falls": [
+      {
+       "tick": 670,
+       "seq": 105869,
+       "cause": "hunger",
+       "at": [
+        36,
+        9
+       ]
+      }
+     ],
+     "steps": 297,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 36,
+      "y": 9
+     }
+    },
+    "npc-074": {
+     "falls": [
+      {
+       "tick": 439,
+       "seq": 74024,
+       "cause": "both",
+       "at": [
+        44,
+        11
+       ]
+      }
+     ],
+     "steps": 169,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 44,
+      "y": 11
+     }
+    },
+    "npc-077": {
+     "falls": [
+      {
+       "tick": 691,
+       "seq": 108734,
+       "cause": "hunger",
+       "at": [
+        36,
+        15
+       ]
+      }
+     ],
+     "steps": 271,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 36,
+      "y": 15
+     }
+    },
+    "npc-078": {
+     "falls": [
+      {
+       "tick": 275,
+       "seq": 48421,
+       "cause": "thirst",
+       "at": [
+        30,
+        4
+       ]
+      }
+     ],
+     "steps": 129,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 90,
+      "x": 30,
+      "y": 4
+     }
+    },
+    "npc-081": {
+     "falls": [
+      {
+       "tick": 695,
+       "seq": 109160,
+       "cause": "thirst",
+       "at": [
+        37,
+        12
+       ]
+      }
+     ],
+     "steps": 305,
+     "end": {
+      "health": 12,
+      "hunger": 88,
+      "thirst": 45,
+      "x": 40,
+      "y": 12
+     }
+    },
+    "npc-083": {
+     "falls": [],
+     "steps": 286,
+     "end": {
+      "health": 100,
+      "hunger": 20,
+      "thirst": 10,
+      "x": 9,
+      "y": 23
+     }
+    },
+    "npc-086": {
+     "falls": [],
+     "steps": 229,
+     "end": {
+      "health": 100,
+      "hunger": 40,
+      "thirst": 25,
+      "x": 39,
+      "y": 31
+     }
+    },
+    "npc-097": {
+     "falls": [
+      {
+       "tick": 321,
+       "seq": 55894,
+       "cause": "thirst",
+       "at": [
+        43,
+        12
+       ]
+      }
+     ],
+     "steps": 135,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 43,
+      "y": 12
+     }
+    }
+   }
+  },
+  "C": {
+   "affected": [
+    "npc-000",
+    "npc-002",
+    "npc-008",
+    "npc-011",
+    "npc-013",
+    "npc-014",
+    "npc-018",
+    "npc-019",
+    "npc-022",
+    "npc-024",
+    "npc-025",
+    "npc-032",
+    "npc-034",
+    "npc-035",
+    "npc-037",
+    "npc-038",
+    "npc-047",
+    "npc-057",
+    "npc-062",
+    "npc-063",
+    "npc-065",
+    "npc-069",
+    "npc-071",
+    "npc-072",
+    "npc-073",
+    "npc-074",
+    "npc-076",
+    "npc-078",
+    "npc-084",
+    "npc-086",
+    "npc-089",
+    "npc-091",
+    "npc-093"
+   ],
+   "down_by_day": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    6,
+    10,
+    14,
+    16,
+    18,
+    22,
+    23,
+    24,
+    25,
+    26,
+    29,
+    30,
+    30,
+    31,
+    32,
+    33,
+    33
+   ],
+   "people": {
+    "npc-018": {
+     "falls": [
+      {
+       "tick": 415,
+       "seq": 70017,
+       "cause": "hunger",
+       "at": [
+        48,
+        11
+       ]
+      }
+     ],
+     "steps": 171,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 48,
+      "y": 11
+     }
+    },
+    "npc-026": {
+     "falls": [],
+     "steps": 245,
+     "end": {
+      "health": 100,
+      "hunger": 0,
+      "thirst": 10,
+      "x": 6,
+      "y": 36
+     }
+    },
+    "npc-027": {
+     "falls": [],
+     "steps": 247,
+     "end": {
+      "health": 100,
+      "hunger": 0,
+      "thirst": 15,
+      "x": 46,
+      "y": 28
+     }
+    },
+    "npc-029": {
+     "falls": [],
+     "steps": 237,
+     "end": {
+      "health": 100,
+      "hunger": 16,
+      "thirst": 5,
+      "x": 52,
+      "y": 47
+     }
+    },
+    "npc-030": {
+     "falls": [],
+     "steps": 252,
+     "end": {
+      "health": 100,
+      "hunger": 8,
+      "thirst": 15,
+      "x": 54,
+      "y": 20
+     }
+    },
+    "npc-034": {
+     "falls": [
+      {
+       "tick": 295,
+       "seq": 51874,
+       "cause": "hunger",
+       "at": [
+        39,
+        15
+       ]
+      }
+     ],
+     "steps": 136,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 39,
+      "y": 15
+     }
+    },
+    "npc-035": {
+     "falls": [
+      {
+       "tick": 496,
+       "seq": 81588,
+       "cause": "hunger",
+       "at": [
+        39,
+        14
+       ]
+      },
+      {
+       "tick": 505,
+       "seq": 83277,
+       "cause": "thirst",
+       "at": [
+        39,
+        17
+       ]
+      }
+     ],
+     "steps": 215,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 39,
+      "y": 17
+     }
+    },
+    "npc-060": {
+     "falls": [],
+     "steps": 258,
+     "end": {
+      "health": 100,
+      "hunger": 20,
+      "thirst": 5,
+      "x": 42,
+      "y": 29
+     }
+    },
+    "npc-071": {
+     "falls": [
+      {
+       "tick": 329,
+       "seq": 56571,
+       "cause": "hunger",
+       "at": [
+        32,
+        7
+       ]
+      }
+     ],
+     "steps": 161,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 32,
+      "y": 7
+     }
+    },
+    "npc-074": {
+     "falls": [
+      {
+       "tick": 377,
+       "seq": 63883,
+       "cause": "hunger",
+       "at": [
+        40,
+        11
+       ]
+      }
+     ],
+     "steps": 163,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 40,
+      "y": 11
+     }
+    },
+    "npc-077": {
+     "falls": [],
+     "steps": 294,
+     "end": {
+      "health": 100,
+      "hunger": 80,
+      "thirst": 60,
+      "x": 29,
+      "y": 9
+     }
+    },
+    "npc-078": {
+     "falls": [
+      {
+       "tick": 353,
+       "seq": 60250,
+       "cause": "hunger",
+       "at": [
+        32,
+        7
+       ]
+      }
+     ],
+     "steps": 160,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 32,
+      "y": 7
+     }
+    },
+    "npc-081": {
+     "falls": [],
+     "steps": 275,
+     "end": {
+      "health": 100,
+      "hunger": 12,
+      "thirst": 0,
+      "x": 54,
+      "y": 16
+     }
+    },
+    "npc-083": {
+     "falls": [],
+     "steps": 248,
+     "end": {
+      "health": 100,
+      "hunger": 24,
+      "thirst": 0,
+      "x": 33,
+      "y": 17
+     }
+    },
+    "npc-086": {
+     "falls": [
+      {
+       "tick": 456,
+       "seq": 75350,
+       "cause": "both",
+       "at": [
+        45,
+        9
+       ]
+      }
+     ],
+     "steps": 201,
+     "end": {
+      "health": 0,
+      "hunger": 100,
+      "thirst": 100,
+      "x": 45,
+      "y": 9
+     }
+    },
+    "npc-097": {
+     "falls": [],
+     "steps": 303,
+     "end": {
+      "health": 38,
+      "hunger": 89,
+      "thirst": 55,
+      "x": 41,
+      "y": 12
+     }
+    }
+   }
+  }
+ },
+ "newly_affected_under_B": [
+  "npc-018",
+  "npc-026",
+  "npc-027",
+  "npc-029",
+  "npc-034",
+  "npc-035",
+  "npc-060",
+  "npc-071",
+  "npc-074",
+  "npc-077",
+  "npc-078",
+  "npc-081",
+  "npc-097"
+ ],
+ "north_central_area_world_of_EP001": {
+  "x_and_y": [
+   30,
+   49,
+   4,
+   17
+  ],
+  "tiles": 280,
+  "note": "chosen after looking at the result, one world only",
+  "B": {
+   "down_at_the_end": 30,
+   "of_these_inside": 24,
+   "residents_inside_by_day": [
+    10,
+    10,
+    10,
+    9,
+    11,
+    10,
+    18,
+    18,
+    26,
+    19,
+    25,
+    24,
+    24,
+    27,
+    22,
+    24,
+    28,
+    27,
+    26,
+    27,
+    32,
+    31,
+    32,
+    34,
+    31,
+    34,
+    34,
+    34,
+    38,
+    39,
+    39
+   ],
+   "food_inside_by_day": [
+    228,
+    200,
+    209,
+    204,
+    208,
+    209,
+    200,
+    168,
+    122,
+    102,
+    80,
+    72,
+    67,
+    26,
+    23,
+    20,
+    26,
+    22,
+    25,
+    28,
+    31,
+    30,
+    36,
+    39,
+    40,
+    39,
+    42,
+    47,
+    53,
+    46,
+    46
+   ]
+  },
+  "C": {
+   "down_at_the_end": 33,
+   "of_these_inside": 25,
+   "residents_inside_by_day": [
+    10,
+    10,
+    9,
+    9,
+    11,
+    11,
+    16,
+    16,
+    21,
+    23,
+    27,
+    28,
+    23,
+    24,
+    27,
+    32,
+    31,
+    26,
+    35,
+    34,
+    34,
+    33,
+    33,
+    36,
+    34,
+    36,
+    32,
+    39,
+    35,
+    40,
+    33
+   ],
+   "food_inside_by_day": [
+    228,
+    200,
+    207,
+    204,
+    210,
+    205,
+    197,
+    179,
+    153,
+    142,
+    120,
+    75,
+    60,
+    40,
+    32,
+    22,
+    20,
+    10,
+    18,
+    19,
+    19,
+    18,
+    19,
+    22,
+    24,
+    31,
+    43,
+    49,
+    49,
+    55,
+    61
+   ]
+  },
+  "A": {
+   "down_at_the_end": 51,
+   "of_these_inside": 20,
+   "residents_inside_by_day": [
+    10,
+    10,
+    11,
+    9,
+    10,
+    14,
+    12,
+    9,
+    16,
+    23,
+    18,
+    22,
+    17,
+    22,
+    20,
+    29,
+    22,
+    23,
+    26,
+    29,
+    29,
+    28,
+    32,
+    32,
+    33,
+    35,
+    32,
+    32,
+    29,
+    36,
+    32
+   ],
+   "food_inside_by_day": [
+    228,
+    200,
+    204,
+    198,
+    200,
+    200,
+    194,
+    186,
+    155,
+    132,
+    93,
+    70,
+    46,
+    29,
+    21,
+    16,
+    22,
+    8,
+    13,
+    6,
+    10,
+    6,
+    12,
+    10,
+    9,
+    13,
+    14,
+    22,
+    20,
+    22,
+    21
+   ]
+  }
+ }
+}
