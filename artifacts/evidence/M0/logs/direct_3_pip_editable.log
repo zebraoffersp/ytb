@@ -1,0 +1,32 @@
+{
+ "name": "direct_3_pip_editable",
+ "command": "\"C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\clean direct\\.venv\\Scripts\\python.exe\" -m pip install --no-deps -e backend",
+ "cwd": "C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\clean direct",
+ "started_utc": "2026-12-30T01:56:15+00:00",
+ "elapsed_s": 3.37,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+Obtaining file:///C:/Users/Hi/AppData/Local/Temp/claude/s/560973013259/scratchpad/clean%20direct/backend
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: project-genesis
+  Building editable for project-genesis (pyproject.toml): started
+  Building editable for project-genesis (pyproject.toml): finished with status 'done'
+  Created wheel for project-genesis: filename=project_genesis-0.0.0-0.editable-py3-none-any.whl size=2984 sha256=e2ddeed66495d82b6184f713514f61a49a406f87bf5836f012122e5275129158
+  Stored in directory: C:\Users\Hi\AppData\Local\Temp\pip-ephem-wheel-cache-2rokdh1t\wheels\c0\db\8c\c2a447ae56c19c3657143674df7eae725296c861f9373023f4
+Successfully built project-genesis
+Installing collected packages: project-genesis
+Successfully installed project-genesis-0.0.0
+
+--- stderr
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: C:\Users\Hi\AppData\Local\Temp\claude\s\560973013259\scratchpad\clean direct\.venv\Scripts\python.exe -m pip install --upgrade pip

@@ -1,0 +1,37 @@
+{
+ "name": "direct_6_build",
+ "command": "npm.cmd --prefix frontend run build",
+ "cwd": "C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\clean direct",
+ "started_utc": "2026-12-30T01:56:27+00:00",
+ "elapsed_s": 1.06,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+
+> project-genesis-frontend@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 766 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.44 kB │ gzip:   0.28 kB
+dist/assets/index-BNkltIPb.css                      0.16 kB │ gzip:   0.16 kB
+dist/assets/webworkerAll-CqQbP6Sc.js                0.05 kB │ gzip:   0.06 kB
+dist/assets/getTextureBatchBindGroup-QPq553iM.js    0.37 kB │ gzip:   0.27 kB
+dist/assets/canvasUtils-aFQ3yt7T.js                 5.84 kB │ gzip:   1.93 kB
+dist/assets/getTexelRangeBoxes-DJqXWYqW.js         11.52 kB │ gzip:   3.03 kB
+dist/assets/init-DTHybAN2.js                       15.85 kB │ gzip:   4.89 kB
+dist/assets/CanvasPool-BVcCr1tG.js                 27.96 kB │ gzip:   9.07 kB
+dist/assets/browserAll-CnqtFVmU.js                 43.60 kB │ gzip:  11.27 kB
+dist/assets/WebGPURenderer-Czg9Rta7.js             61.29 kB │ gzip:  17.59 kB
+dist/assets/RenderTargetSystem-DCyrtPUx.js         73.47 kB │ gzip:  20.39 kB
+dist/assets/WebGLRenderer-Cjp7Atqz.js              76.61 kB │ gzip:  20.96 kB
+dist/assets/CanvasRenderer-DbHz8yQd.js             88.97 kB │ gzip:  27.96 kB
+dist/assets/index-wsiTPhFh.js                     346.16 kB │ gzip: 107.83 kB
+
+✓ built in 215ms
+
+--- stderr

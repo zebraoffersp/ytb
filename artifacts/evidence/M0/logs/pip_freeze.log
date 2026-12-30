@@ -1,0 +1,42 @@
+{
+ "name": "pip_freeze",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pip freeze",
+ "cwd": "E:\\Project-Genesis-V1\\Project-Genesis-V1",
+ "started_utc": "2026-12-30T01:56:00+00:00",
+ "elapsed_s": 0.31,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+annotated-doc==0.0.7
+annotated-types==0.9.0
+anyio==4.17.0
+attrs==26.1.0
+certifi==2026.11.20
+click==8.5.1
+colorama==0.4.6
+fastapi==0.170.4
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.22
+iniconfig==2.3.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+opentelemetry-api==1.46.2
+packaging==26.4
+pluggy==1.7.0
+# Editable install with no version control (project-genesis==0.0.0)
+-e e:\project-genesis-v1\project-genesis-v1\backend
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.1
+pytest==9.2.0
+referencing==0.37.0
+rpds-py==2026.12.2
+starlette==1.11.2
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.58.0
+
+--- stderr

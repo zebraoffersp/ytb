@@ -1,0 +1,15 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"Genesis V1 event envelope","type":"object","additionalProperties":false,
+ "required":["run_id","seq","tick","schema_version","kind","actor_id","target_id","payload","prev_hash","event_hash"],
+ "properties":{
+  "run_id":{"type":"string","format":"uuid"},
+  "seq":{"type":"integer","minimum":1},"tick":{"type":"integer","minimum":1},
+  "schema_version":{"const":1},
+  "kind":{"enum":["resource_regenerated","metabolism_changed","action_completed","action_rejected","trade_completed","gift_completed","relation_changed","memory_changed","shelter_built","decision_resolved","tick_state"]},
+  "actor_id":{"type":["string","null"]},"target_id":{"type":["string","null"]},
+  "payload":{"type":"object"},
+  "prev_hash":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+  "event_hash":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+ }
+}

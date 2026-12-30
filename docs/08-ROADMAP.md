@@ -1,0 +1,15 @@
+# Roadmap (30-day suggested, milestone boundaries mandatory)
+| Milestone | Scope | Gate / deliverables |
+|---|---|---|
+| M0 days 1–2 | inventory Windows, version lock, scaffold, scripts, .gitignore, ADR, initial DB migration | confirmed actual tools, offline default, empty pytest smoke, package checker, baseline logs |
+| M1 days 3–7 | pure headless init, map, needs, actions, policy, tick, canonical hash, CLI | T01–05,T07 subset,T20 invariants; show logs actual 24/720 ticks; no LLM/UI |
+| M2 days 8–12 | barter, shelters, memory, directed trust, event recorder, checkpoints/recovery | T06–13,T23; repeat/restart hashes, ledger, inspect state |
+| M3 days 13–16 | optional Qwen adapter and replay | T14–15 always, T21 only on approved local runtime; default mock/no model |
+| M4 days 17–22 | FastAPI & React/PixiJS | T16–18, end-to-end, local-only controls, build |
+| M5 days 23–30 | export, soak, verification, user review | T19,T22, benchmark gates, story potential check, clean start docs |
+
+Strict dependency M0 -> M1 -> M2 -> M3 -> M4 -> M5. M0 can include test scaffolds but not implement simulation. At each gate stop; ask user whether to proceed. If failed, fix only current scope. No hardware purchase required by default.
+## Definition of done
+A fresh operator can bootstrap on Windows, execute headless seeded run, reproduce final hashes with evidence, recover and inspect individual events, launch dashboard, export verified bundle. No paid keys needed. Hybrid optional but validated fake adapter/replay. No V2 features. Do not claim YouTube results.
+## ADR template
+ID/title; context; options; decision; compatibility impact; tests; actual result; user approval if deviation/cost. Freeze engine/config per run. Change rules => new engine version and run, no patch of prior state.

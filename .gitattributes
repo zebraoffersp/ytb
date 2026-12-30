@@ -1,0 +1,2 @@
+# Keep bytes exactly as written: migrations, checksums and evidence are compared byte for byte.
+* -text

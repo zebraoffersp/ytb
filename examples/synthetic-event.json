@@ -1,0 +1,22 @@
+{
+  "seq": 1,
+  "tick": 1,
+  "schema_version": 1,
+  "kind": "action_rejected",
+  "actor_id": "npc-003",
+  "target_id": null,
+  "payload": {
+    "action": {
+      "type": "GATHER",
+      "target_tile": 2000,
+      "target_npc": null,
+      "resource": "wood",
+      "give": null,
+      "take": null
+    },
+    "reason": "CONFLICT"
+  },
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "event_hash": "4a07b13ceccf072ea5943698839b74a611bf86a14fd9f314c8336e23148982c2"
+}

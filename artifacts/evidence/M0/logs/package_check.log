@@ -1,0 +1,13 @@
+{
+ "name": "package_check",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe tools/check_package.py",
+ "cwd": "E:\\Project-Genesis-V1\\Project-Genesis-V1",
+ "started_utc": "2026-12-30T01:55:58+00:00",
+ "elapsed_s": 0.06,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+PACKAGE PASS: 10 skill frontmatters, config, event hash, SQLite DDL. Engine NOT implemented/tested.
+
+--- stderr

@@ -1,0 +1,33 @@
+{
+ "name": "direct_7_smoke",
+ "command": "npm.cmd --prefix frontend run smoke",
+ "cwd": "C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\clean direct",
+ "started_utc": "2026-12-30T01:56:28+00:00",
+ "elapsed_s": 3.9,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+
+> project-genesis-frontend@0.0.0 smoke
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\smoke.spec.ts:3:1 › built page reaches the real local API and starts PixiJS (310ms)
+  ok 2 tests\smoke.spec.ts:13:1 › page reports disconnected when the API is unreachable (148ms)
+
+  2 passed (3.2s)
+
+--- stderr
+[WebServer] INFO:     Started server process [35588]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+[WebServer] (node:5096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:34824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

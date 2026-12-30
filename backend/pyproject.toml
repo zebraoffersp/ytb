@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-genesis"
+version = "0.0.0"
+description = "Project Genesis V1 (M0 scaffold; simulation engine not implemented)"
+requires-python = "==3.12.*"
+dependencies = ["fastapi==0.170.4", "uvicorn==0.58.0"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "jsonschema==4.26.0"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "genesis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"

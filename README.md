@@ -1,0 +1,51 @@
+# Project Genesis V1 — Engineering handoff
+Version 1.0 | 2026-12-29 | Windows-first | M0 scaffold; simulation NOT implemented
+
+## Mục tiêu
+Build một hòn đảo 2D có 100 NPC tự vận hành bằng luật mô phỏng, có kinh tế hàng đổi hàng, ký ức, quan hệ xã hội và nhật ký sự kiện kiểm chứng được. Hệ thống tạo dữ liệu gốc cho Story Discovery V2, không làm video hoặc đăng YouTube trong V1.
+
+## Bắt đầu trên Windows
+1. Giải nén vào C:\AI\Project-Genesis-V1 (không cần quyền administrator).
+2. Mở thư mục trong VS Code bằng Codex hoặc Claude Code. Kiểm tra Git, Python 3.12 x64, Node LTS, npm, dung lượng đĩa. Không cài hệ thống hoặc nâng cấp driver khi chưa xin phép.
+3. Copy nội dung prompts/START_V1.md vào chat agent. Yêu cầu chỉ triển khai M0 rồi M1 trước.
+4. Mở AGENTS.md, docs/01-ARCHITECTURE.md, docs/02-SIMULATION.md, docs/08-ROADMAP.md. Các skill là tài liệu quy trình nội bộ; AGENTS.md quy định cách gọi, không cần cài skill toàn cục.
+5. Dùng các lệnh trong mục "Trạng thái M0" bên dưới. docs/09-WINDOWS.md mô tả giao diện đích; phần lớn lệnh `genesis.cli` ở đó chưa có.
+6. Chỉ chuyển milestone sau khi xem artifacts/evidence/<milestone>/report.md và log test thật.
+
+## Trạng thái M0: lệnh đã chạy thật
+Chạy từ thư mục gốc của repo, không cần quyền administrator. Cách này không cần chạy file `.ps1`:
+```powershell
+py -0p                                          # tìm một bản Python 3.12 x64
+py -V:Astral/CPython3.12.16 -m venv .venv       # thay bằng tag 3.12 có trên máy
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r backend\requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-deps -e backend
+npm.cmd --prefix frontend ci
+
+.\.venv\Scripts\python.exe tools\check_package.py
+.\.venv\Scripts\python.exe -m genesis.cli schema-check
+.\.venv\Scripts\python.exe -m pytest backend\tests -q
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run smoke             # cần Edge và cổng 8765, 5173 trống
+
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --workers 1 --app-dir backend
+npm.cmd --prefix frontend run dev               # ở cửa sổ thứ hai
+```
+Nếu execution policy của máy cho phép chạy script, có thể dùng `scripts\bootstrap.ps1`, `scripts\test.ps1` và `scripts\dev.ps1` thay thế. Trên máy kiểm tra M0, policy mặc định chặn file `.ps1`. Dự án không tự đổi hoặc vượt policy này.
+
+Khác biệt so với docs/09-WINDOWS.md:
+- `py -3.12` chỉ nhận bản python.org. `bootstrap.ps1` tự tìm Python 3.12 qua `py -0p`, hoặc nhận `-Python <đường dẫn>`.
+- `genesis.cli` mới có `schema-check`. `run`, `verify`, `replay`, `export`, `benchmark` và `scripts\benchmark.ps1` trả mã lỗi 3 (NOT IMPLEMENTED).
+- UI chỉ hiện trạng thái kết nối API và canvas trống; API mới có `GET /api/v1/health`.
+- SHA256SUMS.txt là checksum của bộ bàn giao gốc, nên README.md và .gitignore không còn khớp sau M0.
+
+## Bản đồ tài liệu
+- AGENTS.md: luật bắt buộc cho agent; CLAUDE.md: điểm vào cho Claude.
+- docs/01–10: kiến trúc, thuật toán, economy/social, hybrid, persistence, API/UI, testing, roadmap, Windows, export.
+- spec/: DDL SQLite tham chiếu thực thi được, cấu hình, bố cục canonical state và hợp đồng JSON của event.
+- examples/: dữ liệu tổng hợp minh họa có nhãn, không phải kết quả chạy simulation.
+- skills/: các workflow riêng, có YAML frontmatter.
+- tools/check_package.py: kiểm tra tài liệu, DDL và ví dụ; không phải test engine.
+- prompts/: prompt khởi động, review và milestone.
+
+## Quyết định phạm vi
+Python 3.12, FastAPI, SQLite WAL, React/TypeScript + PixiJS; lõi headless deterministic, CPU trước, Qwen local tùy chọn. Không tự tải model, không API trả phí, không Docker bắt buộc, không multiplayer, không sinh tử/tăng dân số, không tiền tệ, không combat, không 3D. Tất cả ngưỡng benchmark là mục tiêu chưa đo trên PC của ông. Chỉ thử nghiệm khả năng tạo câu chuyện, không đảm bảo nội dung hay, doanh thu hay được YouTube chấp thuận.

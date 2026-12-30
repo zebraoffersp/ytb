@@ -1,0 +1,29 @@
+# Simulation semantics (normative)
+## World
+64x64 integer tiles; row-major index y*64+x. Generate land using ellipse test ((2*x-63)^2+(2*y-63)^2 <= 56^2), water otherwise. Land traversable. In stable tile order use seeded draws 0..99: 0–19 forest, 20–34 quarry, 35–49 fertile, 50–59 spring, otherwise plain. Water terrain is impassable and non-potable; spring tiles are traversable and gatherable. Reserve central land tile as a spring so water is always available at initialization. Ensure at least one forest/quarry/fertile by replacing distinct central land cells deterministically if required. Tiles have stock and cap: forest wood 20/40, quarry stone 20/40, fertile food 12/24, spring water 40/80; coast water is not potable. Spring at (32,32); all NPCs spawn on distinct land, selected seeded shuffle excluding all spring tiles. No collision restrictions after spawn. One settlement marker at (31,32), cosmetic label only; social groups emerging later.
+Default 100 adults, fixed population; incapacitated NPCs may recover, do not die. IDs npc-000..npc-099. Traits ambition, kindness, risk, diligence integers 0..100. Initial traits seeded draws; all start health 100, hunger 20, thirst 20, energy 90, inventory food 3, water 3, wood 2, stone 0. No initial wealth ranking; role preference derived from traits, not fixed occupation.
+## Time
+tick 0 initial state. One tick = one simulated hour, 24 ticks/day. tick n's start is previous committed state n-1. Tick 1 = day 1 hour 0; day=(n-1)//24+1, hour=(n-1)%24. No real-time effect. Default run 30 days; benchmark 1,000 days.
+## Order per tick (exact)
+1. At start of day (hour 0) regenerate stock from prior stock + food 4, water 20, wood 2, stone 1, min cap; tick 1 skip regen.
+2. In ID order apply metabolism: hunger +4, thirst +5, energy -2 clamped 0..100. If hunger>=90 or thirst>=90 health -3 each; otherwise no loss. Incapacitated health=0 can only DRINK, EAT, REST, WAIT. No negative values.
+3. At most one action intent per NPC; all decisions based on immutable post-metabolism snapshot. Determine priority using scores below then sorted tie-break. Eligible hybrid decision may replace default intent, never override emergency policy. Budget limits in docs/04.
+4. Resolve intents by rotating ID order: start index (tick-1)%N, wrap; validate against current state, conflicts fail -> WAIT with reason event (do not replan). No more than one action per NPC except counterparty receiving trade/gift passively. Action effects immediately visible to subsequent resolution; current state determines legality only.
+5. Update social observations, decay and memory; emit metrics, assert invariants, tick_state (hash only); commit atomically. Event order within stages is deterministic.
+## Actions
+- EAT/DRINK: consume 1 owned food/water; hunger -35 / thirst -45, clamp; no inventory -> invalid.
+- REST: energy +20, health +4 iff hunger and thirst <70. Incapacitated can recover only here. WAIT: no direct effect.
+- MOVE: one orthogonal land step, energy -1; bounded Manhattan BFS to target, neighbors N,E,S,W; never teleport. Path recalculated each tick; choose reachable goal, distance then tile index tie-break.
+- GATHER: on resource tile, transfer min(2,stock,remaining total inventory cap) to actor, energy -3; stock >0 and energy >=3 required.
+- BUILD_SHELTER: at land tile without shelter, cost 6 wood +2 stone, energy -5; shelter owned by builder, at most one per actor; rest bonus +5 energy when on own shelter tile. No resource refund, ledger records construction sink.
+- GIFT, TRADE: see docs/03. No instantaneous transfer across map.
+- TALK: actor and another NPC within Manhattan distance<=1; no model chat. Social rule changes only.
+All inventory quantities integers; total cap 30 per NPC. Clamps only apply to needs/health/trust, never silently discard resources. No movement when health zero. For energy-consuming action require sufficient energy.
+## Default utility policy
+First emergency priority: hunger>=75 and food available -> EAT; else thirst>=75 and water available -> DRINK; else energy<=15 -> REST; if health=0 then drink/eat if possible when need>=50 else REST. Otherwise enumerate legal intents:
+- EAT score 3*hunger if food available; DRINK 3*thirst; REST 3*(100-energy).
+- Obtain food if owned<3: score 100+2*hunger; water if owned<3: 110+2*thirst; wood if owned<6: 70+diligence; stone if owned<2: 65+diligence. If not on matching tile, offer MOVE toward nearest reachable positive stock. Inventory cap enforced.
+- BUILD score 100+ambition if eligible. GIFT/TRADE/TALK scores defined in docs/03. WAIT score 0.
+Sort candidates by descending utility, then action type lexicographic, target tile numeric (missing=-1), target NPC ID (missing=''), resource lexicographic. For identical canonical action de-duplicate. No randomness for ties. An actor may pursue resource goals across ticks; ability to starve is valid outcome, never patch outcomes behind the scenes. Measure survival, action diversity and stock levels; tune only new config/version then freeze.
+## Determinism
+Use random.Random(seed) for map and trait initialization only; record algorithm ID python312-mt19937-v1 and Python version. Sort lists by ID/tile. Any future random per tick must have recorded deterministic input/replay semantics (ADR). Integer quantities, no floating-point decisions. Canonical JSON UTF-8 ensure_ascii=False, sort_keys=True, separators=(',',':'), allow_nan=False, no floats, no wall timestamps, no run_id. Hash SHA256 over bytes. State includes all tile stocks, NPCs, social graph, shelter, memory, ledger totals, tick and config digest. Event hash chain: sha256(bytes.fromhex(prev_hash)+canonical(event_core)); genesis prev_hash 64 zeroes; event_core excludes run_id, prev_hash, event_hash. State layout: spec/STATE.md. Canonical state and event sequence reproducible on frozen engine/runtime, not guaranteed across version changes.

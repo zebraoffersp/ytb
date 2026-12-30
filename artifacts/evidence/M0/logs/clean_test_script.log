@@ -1,0 +1,69 @@
+{
+ "name": "clean_test_script",
+ "command": "powershell.exe -NoProfile -File scripts/test.ps1",
+ "cwd": "C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\clean scripts",
+ "started_utc": "2026-12-30T01:56:32+00:00",
+ "elapsed_s": 6.23,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+PACKAGE PASS: 10 skill frontmatters, config, event hash, SQLite DDL. Engine NOT implemented/tested.
+SCHEMA OK: version 1 (fresh temporary database)
+......................                                                   [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Hi\AppData\Local\Temp\claude\s\560973013259\scratchpad\clean scripts\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 1 warning in 0.70s
+
+> project-genesis-frontend@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 766 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.44 kB │ gzip:   0.28 kB
+dist/assets/index-BNkltIPb.css                      0.16 kB │ gzip:   0.16 kB
+dist/assets/webworkerAll-CqQbP6Sc.js                0.05 kB │ gzip:   0.06 kB
+dist/assets/getTextureBatchBindGroup-QPq553iM.js    0.37 kB │ gzip:   0.27 kB
+dist/assets/canvasUtils-aFQ3yt7T.js                 5.84 kB │ gzip:   1.93 kB
+dist/assets/getTexelRangeBoxes-DJqXWYqW.js         11.52 kB │ gzip:   3.03 kB
+dist/assets/init-DTHybAN2.js                       15.85 kB │ gzip:   4.89 kB
+dist/assets/CanvasPool-BVcCr1tG.js                 27.96 kB │ gzip:   9.07 kB
+dist/assets/browserAll-CnqtFVmU.js                 43.60 kB │ gzip:  11.27 kB
+dist/assets/WebGPURenderer-Czg9Rta7.js             61.29 kB │ gzip:  17.59 kB
+dist/assets/RenderTargetSystem-DCyrtPUx.js         73.47 kB │ gzip:  20.39 kB
+dist/assets/WebGLRenderer-Cjp7Atqz.js              76.61 kB │ gzip:  20.96 kB
+dist/assets/CanvasRenderer-DbHz8yQd.js             88.97 kB │ gzip:  27.96 kB
+dist/assets/index-wsiTPhFh.js                     346.16 kB │ gzip: 107.83 kB
+
+✓ built in 185ms
+
+> project-genesis-frontend@0.0.0 smoke
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\smoke.spec.ts:3:1 › built page reaches the real local API and starts PixiJS (302ms)
+  ok 2 tests\smoke.spec.ts:13:1 › page reports disconnected when the API is unreachable (139ms)
+
+  2 passed (3.2s)
+ALL CHECKS PASSED
+
+--- stderr
+[WebServer] INFO:     Started server process [46852]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+[WebServer] (node:36032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:39724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

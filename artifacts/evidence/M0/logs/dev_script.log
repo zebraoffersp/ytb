@@ -1,0 +1,17 @@
+{
+ "name": "dev_script",
+ "command": "powershell.exe -NoProfile -File C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\dev_check.ps1 -Root E:\\Project-Genesis-V1\\Project-Genesis-V1",
+ "cwd": "E:\\Project-Genesis-V1\\Project-Genesis-V1",
+ "started_utc": "2026-12-30T01:56:38+00:00",
+ "elapsed_s": 10.16,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+api={"status":"ok","engine_version":"0.0.0-m0-scaffold","schema_version":1,"active_run_id":null,"model_available":false}
+ui=200
+listen 127.0.0.1:8765
+listen 127.0.0.1:5173
+script_exited=True listeners_left=0
+
+--- stderr

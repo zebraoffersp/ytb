@@ -1,0 +1,19 @@
+{
+ "name": "direct_4_npm_ci",
+ "command": "npm.cmd --prefix frontend ci",
+ "cwd": "C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\clean direct",
+ "started_utc": "2026-12-30T01:56:18+00:00",
+ "elapsed_s": 7.5,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+
+added 40 packages, and audited 41 packages in 7s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+--- stderr

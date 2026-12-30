@@ -1,0 +1,13 @@
+body {
+  margin: 0;
+  padding: 24px;
+  background: #14181d;
+  color: #d5dbe1;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  border: 1px solid #343c46;
+}

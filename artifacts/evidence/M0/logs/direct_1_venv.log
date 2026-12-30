@@ -1,0 +1,12 @@
+{
+ "name": "direct_1_venv",
+ "command": "py -V:Astral/CPython3.12.16 -m venv .venv",
+ "cwd": "C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\clean direct",
+ "started_utc": "2026-12-30T01:55:58+00:00",
+ "elapsed_s": 4.65,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+
+--- stderr

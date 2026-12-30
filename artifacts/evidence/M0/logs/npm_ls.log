@@ -1,0 +1,23 @@
+{
+ "name": "npm_ls",
+ "command": "npm.cmd --prefix frontend ls",
+ "cwd": "E:\\Project-Genesis-V1\\Project-Genesis-V1",
+ "started_utc": "2026-12-30T01:56:03+00:00",
+ "elapsed_s": 0.6,
+ "exit": 0,
+ "expected_exit": 0
+}
+--- stdout
+project-genesis-frontend@0.0.0 E:\Project-Genesis-V1\Project-Genesis-V1\frontend
++-- @playwright/test@1.66.1
++-- @types/react-dom@19.3.0
++-- @types/react@19.3.4
++-- @vitejs/plugin-react@6.4.0
++-- pixi.js@8.24.0
++-- react-dom@19.3.1
++-- react@19.3.1
++-- typescript@7.1.2
+`-- vite@8.4.6
+
+
+--- stderr
