@@ -1,0 +1,1931 @@
+{
+ "format": "genesis-episode-manifest-v1",
+ "episode_id": "EP001",
+ "revision": "V2",
+ "brief": {"path": "production/episodes/EP001-resident-083/episode_brief.json", "sha256": "f9f921eb0dab4e6af240bdadb4cca2b4476d1e2f4254c17265a4e7d1c3cbec74"},
+ "runs": {
+  "island": {
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "database": "data/vs1/balanced-p100-s2026.db",
+   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "state_hash": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+   "event_head_hash": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec",
+   "rules": "0.3.0-vs1"
+  }
+ },
+ "hero": "npc-083",
+ "cast": [
+  {
+   "npc": "npc-083",
+   "role": "Tâm điểm",
+   "note": "Mọi cảnh.",
+   "evidence": ["@move_083_t461", "@needs_t480", "@rest_083_t487", "@needs_t503", "@rest_083_t720"],
+   "colour": "#ff7a45"
+  },
+  {
+   "npc": "npc-030",
+   "role": "Người lấy phần cuối của suối thứ tư, rồi tặng nước",
+   "note": "Hai việc cách nhau 12 giờ. Dữ liệu không cho biết lý do, nên lời kể chỉ nêu cả hai sự kiện.",
+   "evidence": ["@gather_030_t473", "@gift_030_t485"],
+   "colour": "#25b8a6"
+  },
+  {
+   "npc": "npc-097",
+   "role": "Người lấy phần cuối của suối thứ năm và của hai suối khác mà 083 đang đi tới",
+   "note": "Không có chủ đích nào được ghi nhận; đây là cạnh tranh tài nguyên.",
+   "evidence": ["@gather_097_t477", "@gather_097_t489", "@gather_097_t497"],
+   "colour": "#9a78e8"
+  },
+  {
+   "npc": "npc-060",
+   "role": "Người lấy phần cuối của suối thứ ba và của ô suối nơi 083 gục",
+   "note": "Như trên.",
+   "evidence": ["@gather_060_t469", "@gather_060_t503"],
+   "colour": "#e0c23c"
+  },
+  {
+   "npc": "npc-086",
+   "role": "Người tặng nước lần hai",
+   "note": "Lấy nước từ chính ô suối nơi 083 nằm, một giờ sau tặng 1 đơn vị.",
+   "evidence": ["@gather_086_t632", "@gift_086_t633"],
+   "colour": "#e979ab"
+  }
+ ],
+ "minor": [
+  {
+   "npc": "npc-051",
+   "role": "Lấy cạn suối đầu tiên; lời kể không nêu tên",
+   "evidence": ["@gather_051_t463"]
+  },
+  {
+   "npc": "npc-063",
+   "role": "Lấy cạn suối thứ hai; lời kể không nêu tên",
+   "evidence": ["@gather_063_t465"]
+  },
+  {
+   "npc": "npc-035",
+   "role": "Đi tới cùng suối đầu tiên; lời kể không nêu tên",
+   "evidence": ["@move_035_t463"]
+  }
+ ],
+ "not_used": [
+  {"npc": "npc-057", "reason": "Có trong nhóm nhân vật VS1 vì một lần tranh thức ăn ở tick 313, trước câu chuyện này 148 giờ."},
+  {"npc": "npc-075", "reason": "Có trong nhóm nhân vật VS1 vì trò chuyện ở tick 77 đến 83; không liên quan tới chuỗi sự kiện này."}
+ ],
+ "events": {
+  "gather_083_t1": {"run": "island", "seq": 85},
+  "needs_t461": {"run": "island", "seq": 76832},
+  "move_083_t461": {"run": "island", "seq": 76856},
+  "move_051_t462": {"run": "island", "seq": 77033},
+  "move_083_t463": {"run": "island", "seq": 77066},
+  "move_035_t463": {"run": "island", "seq": 77118},
+  "gather_051_t463": {"run": "island", "seq": 77134},
+  "move_083_t464": {"run": "island", "seq": 77167},
+  "gather_063_t465": {"run": "island", "seq": 77352},
+  "move_083_t466": {"run": "island", "seq": 77377},
+  "gather_060_t469": {"run": "island", "seq": 77762},
+  "move_083_t470": {"run": "island", "seq": 77786},
+  "gather_030_t473": {"run": "island", "seq": 78150},
+  "move_083_t477": {"run": "island", "seq": 78509},
+  "gather_097_t477": {"run": "island", "seq": 78523},
+  "needs_t478": {"run": "island", "seq": 78603},
+  "needs_t480": {"run": "island", "seq": 78810},
+  "gift_030_t485": {"run": "island", "seq": 80312},
+  "rest_083_t487": {"run": "island", "seq": 80574},
+  "gather_097_t489": {"run": "island", "seq": 80692},
+  "needs_t494": {"run": "island", "seq": 81203},
+  "drink_083_t494": {"run": "island", "seq": 81294},
+  "rest_083_t495": {"run": "island", "seq": 81395},
+  "gather_097_t497": {"run": "island", "seq": 81511},
+  "move_083_t502": {"run": "island", "seq": 82121},
+  "needs_t503": {"run": "island", "seq": 82140},
+  "gather_060_t503": {"run": "island", "seq": 82199},
+  "gather_086_t632": {"run": "island", "seq": 99154},
+  "gift_086_t633": {"run": "island", "seq": 99256},
+  "drink_083_t634": {"run": "island", "seq": 99363},
+  "rest_083_t635": {"run": "island", "seq": 99464},
+  "needs_t698": {"run": "island", "seq": 107385},
+  "rest_083_t720": {"run": "island", "seq": 109720}
+ },
+ "tiles": {
+  "tile_53_16": [53, 16],
+  "tile_52_13": [52, 13],
+  "tile_54_25": [54, 25],
+  "tile_50_11": [50, 11],
+  "tile_50_19": [50, 19],
+  "tile_54_21": [54, 21],
+  "tile_54_22": [54, 22]
+ },
+ "hud": "contextual",
+ "scenes": [
+  {
+   "run": "island",
+   "title": "Trên mặt nước",
+   "focus": "@needs_t503",
+   "sentences": [
+    {
+     "en": "{hero} has collapsed on a spring.",
+     "vi": "{hero} gục ngay trên một ô suối.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "resident",
+       "args": ["hero", "npc-083"]
+      },
+      {
+       "check": "collapse",
+       "args": ["@needs_t503", "npc-083"]
+      },
+      {
+       "check": "at",
+       "args": ["npc-083", 502, "@tile_53_16"]
+      },
+      {
+       "check": "at",
+       "args": ["npc-083", 503, "@tile_53_16"]
+      }
+     ]
+    },
+    {
+     "en": "The spring still holds {units} unit of water.",
+     "vi": "Ô suối vẫn còn {units} đơn vị nước.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "units",
+       "args": ["units", "@tile_53_16", "@needs_t503"]
+      }
+     ]
+    },
+    {
+     "en": "Why can't 083 drink it?",
+     "vi": "Điều gì khiến 083 không uống được chỗ nước đó?",
+     "class": "QUESTION",
+     "checks": []
+    }
+   ],
+   "screen": {
+    "en": "COMPUTER SIMULATION · Day {day}, hour {hour}",
+    "vi": "MÔ PHỎNG MÁY TÍNH · Ngày {day}, giờ {hour}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "day",
+      "args": ["day", "@needs_t503"]
+     },
+     {
+      "check": "hour_of_day",
+      "args": ["hour", "@needs_t503"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Ô suối nhỏ giữa đồng cỏ, nhìn từ trên. 083 nằm yên trên ô suối. Một chấm nước duy nhất còn sáng. 060 cũng ở ô này; để mờ ở rìa khung hình, không giấu.",
+    "camera": "Cận từ trên thẳng xuống, giữ yên 3 giây rồi kéo lên nhanh cho tới khi thấy cả hòn đảo.",
+    "view": "Character View với vùng sáng quanh 083, rồi World View",
+    "sound": "Sóng và gió nhỏ. Nền lùi xuống sau câu hỏi, một nhịp lặng ngắn."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     502.2
+    ],
+    [
+     {"at": "end"},
+     502.45
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {"npc": "npc-083"},
+     "zoom": 5.4
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {"npc": "npc-083"},
+     "zoom": 6.0
+    }
+   ],
+   "names": [
+    {"npc": "npc-083"}
+   ],
+   "show": [],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@tile_53_16",
+     "label": "Spring water",
+     "from": {"at": "start"},
+     "to": {"at": "end"},
+     "gauge": false,
+     "beside": false,
+     "big": true
+    },
+    {
+     "kind": "vitals",
+     "from": {"at": "start"},
+     "to": {"at": "end"}
+    },
+    {
+     "kind": "spotlight",
+     "from": {"at": "start"},
+     "to": {"at": "end"}
+    }
+   ],
+   "quiet": {
+    "from": {"sentence": 2, "part": 1.0},
+    "to": {"at": "end"}
+   },
+   "light_hour": 17.5
+  },
+  {
+   "run": "island",
+   "title": "Một trong một trăm",
+   "focus": "@needs_t461",
+   "sentences": [
+    {
+     "en": "{people} residents share this simulated island.",
+     "vi": "{people} cư dân cùng sống trên hòn đảo mô phỏng này.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "population",
+       "args": ["people"]
+      }
+     ]
+    },
+    {
+     "en": "They follow fixed rules.",
+     "vi": "Họ hành động theo luật cố định.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "fixed_rules",
+       "args": []
+      },
+      {
+       "check": "fact",
+       "args": ["@gather_083_t1", "kind", "action_completed"]
+      }
+     ]
+    },
+    {
+     "en": "On day {day}, 083 is down to {health} health, with no water.",
+     "vi": "Ngày thứ {day}, 083 còn {health} máu và không mang theo chút nước nào.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "day",
+       "args": ["day", "@needs_t461"]
+      },
+      {
+       "check": "value",
+       "args": ["health", "@needs_t461", "after.npc-083.needs.health"]
+      },
+      {
+       "check": "fact",
+       "args": ["@move_083_t461", "before.npc-083.inventory.water", 0]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "{hero} · Health {health} · Water {water}",
+    "vi": "{hero} · Máu {health} · Nước {water}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "resident",
+      "args": ["hero", "npc-083"]
+     },
+     {
+      "check": "value",
+      "args": ["health", "@needs_t461", "after.npc-083.needs.health"]
+     },
+     {
+      "check": "value",
+      "args": ["water", "@move_083_t461", "before.npc-083.inventory.water"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Toàn đảo với 100 chấm di chuyển. Một chấm được khoanh sáng. Thanh máu đầy, sau đó chuyển tới mức 34.",
+    "camera": "Toàn cảnh, đẩy chậm vào 083 tại (54,16).",
+    "view": "World View, rồi Character View với biểu đồ máu",
+    "sound": "Sóng và gió của toàn đảo."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     0
+    ],
+    [
+     {"sentence": 0, "part": 1.0},
+     20
+    ],
+    [
+     {"sentence": 1, "part": 1.0},
+     300
+    ],
+    [
+     {"sentence": 2, "word": "thirty-four"},
+     460.1
+    ],
+    [
+     {"at": "end"},
+     460.3
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {"island": true},
+     "zoom": 0.45
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 0, "part": 1.0},
+     "target": {"island": true},
+     "zoom": 0.48
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 1, "part": 1.0},
+     "target": {"npc": "npc-083"},
+     "zoom": 0.95
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {"npc": "npc-083"},
+     "zoom": 2.3
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083",
+     "from": {"sentence": 2, "word": "thirty-four"}
+    }
+   ],
+   "show": ["clock", "timeline"],
+   "overlays": [
+    {
+     "kind": "chart",
+     "fields": ["health"],
+     "from_tick": 0,
+     "to_tick": 480,
+     "title": "Health of Resident 083",
+     "from": {"sentence": 1, "part": 0.0},
+     "to": {"at": "end"}
+    },
+    {
+     "kind": "chip",
+     "from": {"sentence": 2, "word": "thirty-four"},
+     "to": {"at": "end"}
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "island",
+   "title": "Gần nhất, không phải nhiều nhất",
+   "focus": "@gather_051_t463",
+   "sentences": [
+    {
+     "en": "One spring, {s1} steps away, holds {u1} units. Another, {s2} steps away, holds {u2}.",
+     "vi": "Một suối cách {s1} bước có {u1} đơn vị. Một suối khác, cách {s2} bước, có {u2}.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "steps",
+       "args": ["s1", "npc-083", 460, "@tile_52_13", "@needs_t461"]
+      },
+      {
+       "check": "units",
+       "args": ["u1", "@tile_52_13", "@needs_t461"]
+      },
+      {
+       "check": "steps",
+       "args": ["s2", "npc-083", 460, "@tile_54_25", "@needs_t461"]
+      },
+      {
+       "check": "units",
+       "args": ["u2", "@tile_54_25", "@needs_t461"]
+      }
+     ]
+    },
+    {
+     "en": "The rule: go to the nearest spring with water, not the fullest.",
+     "vi": "Luật là: đi tới suối gần nhất còn nước, không phải suối nhiều nước nhất.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "act",
+       "args": ["@move_083_t461", "npc-083", "MOVE", null, "water"]
+      },
+      {
+       "check": "fact",
+       "args": ["@move_083_t461", "action.target_tile", 884]
+      },
+      {
+       "check": "nearest_not_fullest",
+       "args": ["@move_083_t461"]
+      }
+     ]
+    },
+    {
+     "en": "{n} others head there too.",
+     "vi": "Có {n} cư dân khác cũng đi tới đó.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "heading_there",
+       "args": [
+        "n",
+        "@tile_52_13",
+        "@gather_051_t463",
+        ["npc-051", "npc-035"]
+       ]
+      }
+     ]
+    },
+    {
+     "en": "One of them empties it first.",
+     "vi": "Một trong số họ lấy cạn trước.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "takes_last",
+       "args": ["@gather_051_t463", "npc-051", "@tile_52_13"]
+      },
+      {
+       "check": "before",
+       "args": ["@move_083_t461", "@move_051_t462", "@gather_051_t463"]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Spring {n}: {left}",
+    "vi": "Suối {n}: {left}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "goal_number",
+      "args": ["n", "@move_083_t461", "@move_083_t461"]
+     },
+     {
+      "check": "units",
+      "args": ["left", "@tile_52_13", "@gather_051_t463"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Bản đồ tối đi, mỗi ô suối có màu theo lượng nước. Hai suối được ghi khoảng cách và số đơn vị. Sau đó 083 đi về suối gần.",
+    "camera": "Khung đủ rộng để thấy cả hai suối, rồi lại gần suối thứ nhất.",
+    "view": "Evidence View: heatmap nước, hai suối được so sánh, rồi đường đi",
+    "sound": "Tiếng nước cạn khi số về 0."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     460.3
+    ],
+    [
+     {"sentence": 0, "part": 1.0},
+     460.6
+    ],
+    [
+     {"sentence": 1, "part": 0.9},
+     461
+    ],
+    [
+     {"sentence": 2, "part": 0.9},
+     "@move_035_t463"
+    ],
+    [
+     {"sentence": 3, "word": "empties"},
+     "@gather_051_t463"
+    ],
+    [
+     {"sentence": 3, "part": 1.0},
+     463
+    ],
+    [
+     {"at": "end"},
+     463
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {
+      "point": [53.6, 20.4]
+     },
+     "zoom": 1.08
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 0, "part": 0.25},
+     "target": {
+      "point": [53.6, 20.4]
+     },
+     "zoom": 1.12
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 1, "part": 0.6},
+     "target": {
+      "point": [53.6, 20.4]
+     },
+     "zoom": 1.15
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 2, "part": 0.8},
+     "target": {
+      "npc": "npc-083",
+      "point": [52, 13]
+     },
+     "zoom": 2.4
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {
+      "point": [52.4, 13.4]
+     },
+     "zoom": 2.8
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083",
+     "below": {"sentence": 1, "part": 1.0}
+    },
+    {
+     "npc": "npc-051",
+     "from": {"sentence": 2, "part": 0.0}
+    },
+    {
+     "npc": "npc-035",
+     "from": {"sentence": 2, "part": 0.0}
+    }
+   ],
+   "show": [],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@tile_52_13",
+     "label": "Nearest",
+     "from": {"at": "start"},
+     "to": {"sentence": 1, "part": 1.0},
+     "gauge": true,
+     "beside": true
+    },
+    {
+     "kind": "spring_label",
+     "tile": "@tile_54_25",
+     "label": "Fuller",
+     "from": {"sentence": 0, "word": "Another"},
+     "to": {"sentence": 1, "part": 0.75},
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "kind": "spring_label",
+     "tile": "@tile_52_13",
+     "label": "Spring 1",
+     "from": {"sentence": 1, "part": 1.0},
+     "to": {"at": "end"},
+     "gauge": true,
+     "beside": true
+    },
+    {
+     "kind": "heatmap",
+     "from": {"at": "start"},
+     "to": {"sentence": 1, "part": 0.75}
+    },
+    {
+     "kind": "panel",
+     "panel": "compare",
+     "tiles": ["@tile_52_13", "@tile_54_25"],
+     "tick": 460,
+     "from": {"sentence": 0, "part": 0.0},
+     "to": {"sentence": 1, "part": 1.0},
+     "rows": [
+      {"sentence": 0, "part": 0.0},
+      {"sentence": 0, "word": "Another"}
+     ],
+     "second_from": {"sentence": 1, "word": "nearest"}
+    },
+    {"kind": "trail", "from_tick": 460},
+    {"kind": "goal_line"}
+   ],
+   "sounds": [
+    {"kind": "drain", "event": "@gather_051_t463"}
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "island",
+   "title": "Hai, ba, bốn",
+   "focus": "@gather_030_t473",
+   "sentences": [
+    {
+     "en": "It heads for a {n2} spring. Emptied.",
+     "vi": "Nó đi về suối thứ {n2}. Bị lấy cạn.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "goal_number",
+       "args": ["n2", "@move_083_t461", "@move_083_t464"]
+      },
+      {
+       "check": "redirected",
+       "args": ["@move_083_t463", "@gather_051_t463", "@move_083_t464"]
+      },
+      {
+       "check": "takes_last",
+       "args": ["@gather_063_t465", "npc-063", "@tile_50_11"]
+      }
+     ]
+    },
+    {
+     "en": "A {n3}. Emptied.",
+     "vi": "Suối thứ {n3}. Bị lấy cạn.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "goal_number",
+       "args": ["n3", "@move_083_t461", "@move_083_t466"]
+      },
+      {
+       "check": "redirected",
+       "args": ["@move_083_t464", "@gather_063_t465", "@move_083_t466"]
+      },
+      {
+       "check": "takes_last",
+       "args": ["@gather_060_t469", "npc-060", "@tile_50_19"]
+      }
+     ]
+    },
+    {
+     "en": "A {n4}. Emptied.",
+     "vi": "Suối thứ {n4}. Bị lấy cạn.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "goal_number",
+       "args": ["n4", "@move_083_t461", "@move_083_t470"]
+      },
+      {
+       "check": "redirected",
+       "args": ["@move_083_t466", "@gather_060_t469", "@move_083_t470"]
+      },
+      {
+       "check": "takes_last",
+       "args": ["@gather_030_t473", "npc-030", "@tile_54_21"]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Spring {a}: {x} · Spring {b}: {y} · Spring {c}: {z}",
+    "vi": "Suối {a}: {x} · Suối {b}: {y} · Suối {c}: {z}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "goal_number",
+      "args": ["a", "@move_083_t461", "@move_083_t464"]
+     },
+     {
+      "check": "units",
+      "args": ["x", "@tile_50_11", "@gather_063_t465"]
+     },
+     {
+      "check": "goal_number",
+      "args": ["b", "@move_083_t461", "@move_083_t466"]
+     },
+     {
+      "check": "units",
+      "args": ["y", "@tile_50_19", "@gather_060_t469"]
+     },
+     {
+      "check": "goal_number",
+      "args": ["c", "@move_083_t461", "@move_083_t470"]
+     },
+     {
+      "check": "units",
+      "args": ["z", "@tile_54_21", "@gather_030_t473"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Ba nhịp nhanh, cùng bố cục: đường đi sáng lên, một chấm khác chạm suối, đường đi tắt. Nhịp thứ ba dừng lâu hơn trên 030 để người xem nhớ.",
+    "camera": "Ba cú cắt từ trên xuống; cú cuối đẩy cận vào 030 tại (54,21).",
+    "view": "Character View với vết đường đã đi, ba nhịp",
+    "sound": "Cùng tiếng nước cạn ở mỗi nhịp."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     463
+    ],
+    [
+     {"sentence": 0, "word": "Emptied"},
+     "@gather_063_t465"
+    ],
+    [
+     {"sentence": 1, "word": "Emptied"},
+     "@gather_060_t469"
+    ],
+    [
+     {"sentence": 2, "word": "Emptied"},
+     "@gather_030_t473"
+    ],
+    [
+     {"sentence": 2, "part": 1.0},
+     473
+    ],
+    [
+     {"at": "end"},
+     473
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {
+      "point": [52.0, 13.0]
+     },
+     "zoom": 2.4
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 0, "part": 1.0},
+     "target": {
+      "npc": "npc-083",
+      "point": [50, 11]
+     },
+     "zoom": 2.4
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 1, "part": 0.35},
+     "target": {
+      "npc": "npc-083",
+      "point": [50, 19]
+     },
+     "zoom": 2.3
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 1, "part": 1.0},
+     "target": {
+      "npc": "npc-083",
+      "point": [50, 19]
+     },
+     "zoom": 2.3
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 2, "part": 0.4},
+     "target": {
+      "npc": "npc-083",
+      "point": [54, 21]
+     },
+     "zoom": 2.4
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {
+      "point": [54, 20.6]
+     },
+     "zoom": 3.2
+    }
+   ],
+   "names": [
+    {"npc": "npc-083"},
+    {
+     "npc": "npc-030",
+     "from": {"sentence": 2, "part": 0.0}
+    }
+   ],
+   "show": ["clock"],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@tile_50_11",
+     "label": "Spring 2",
+     "from": {"at": "start"},
+     "to": {"sentence": 1, "part": 0.0},
+     "gauge": true,
+     "beside": true
+    },
+    {
+     "kind": "spring_label",
+     "tile": "@tile_50_19",
+     "label": "Spring 3",
+     "from": {"sentence": 1, "part": 0.4},
+     "to": {"sentence": 2, "part": 0.0},
+     "gauge": true,
+     "beside": true
+    },
+    {
+     "kind": "spring_label",
+     "tile": "@tile_54_21",
+     "label": "Spring 4",
+     "from": {"sentence": 2, "part": 0.4},
+     "to": {"at": "end"},
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "kind": "status_card",
+     "fields": ["health", "thirst"]
+    },
+    {"kind": "trail", "from_tick": 460},
+    {"kind": "goal_line"}
+   ],
+   "sounds": [
+    {"kind": "drain", "event": "@gather_063_t465"},
+    {"kind": "drain", "event": "@gather_060_t469"},
+    {"kind": "drain", "event": "@gather_030_t473"}
+   ]
+  },
+  {
+   "run": "island",
+   "title": "Suối thứ năm",
+   "focus": "@gather_097_t477",
+   "sentences": [
+    {
+     "en": "It reaches a {n5}.",
+     "vi": "Nó tới được suối thứ {n5}.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "goal_number",
+       "args": ["n5", "@move_083_t461", "@move_083_t477"]
+      },
+      {
+       "check": "at",
+       "args": ["npc-083", 477, "@tile_54_22"]
+      },
+      {
+       "check": "act",
+       "args": ["@move_083_t477", "npc-083", "MOVE", null, "water"]
+      }
+     ]
+    },
+    {
+     "en": "Someone drains it that same hour.",
+     "vi": "Có cư dân lấy cạn nó ngay trong giờ đó.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "takes_last",
+       "args": ["@gather_097_t477", "npc-097", "@tile_54_22"]
+      },
+      {
+       "check": "same_hour",
+       "args": ["@move_083_t477", "@gather_097_t477"]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Spring {n}: {a} → {b}",
+    "vi": "Suối {n}: {a} → {b}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "goal_number",
+      "args": ["n", "@move_083_t461", "@move_083_t477"]
+     },
+     {
+      "check": "units",
+      "args": ["a", "@tile_54_22", "@move_083_t477"]
+     },
+     {
+      "check": "units",
+      "args": ["b", "@tile_54_22", "@gather_097_t477"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "083 bước lên ô suối (54,22). 097 ở cùng ô, số nước chuyển từ 1 về 0.",
+    "camera": "Ngang tầm nhân vật, đứng yên. Không cắt cảnh trong lúc số nước đổi.",
+    "view": "Character View với vết đường đã đi",
+    "sound": "Tiếng nước cạn khi số về 0."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     473
+    ],
+    [
+     {"sentence": 0, "part": 0.97},
+     "@move_083_t477"
+    ],
+    [
+     {"sentence": 1, "word": "drains"},
+     "@gather_097_t477"
+    ],
+    [
+     {"sentence": 1, "part": 1.0},
+     477
+    ],
+    [
+     {"at": "end"},
+     477
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {
+      "point": [54, 20.6]
+     },
+     "zoom": 3.0
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 0, "part": 1.0},
+     "target": {
+      "point": [54, 21.8]
+     },
+     "zoom": 3.8
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {
+      "point": [54, 21.9]
+     },
+     "zoom": 4.1
+    }
+   ],
+   "names": [
+    {"npc": "npc-083"},
+    {"npc": "npc-097"}
+   ],
+   "show": ["clock"],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@tile_54_22",
+     "label": "Spring 5",
+     "from": {"at": "start"},
+     "to": {"at": "end"},
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "kind": "status_card",
+     "fields": ["health", "thirst"]
+    },
+    {"kind": "trail", "from_tick": 460},
+    {"kind": "goal_line"}
+   ],
+   "sounds": [
+    {"kind": "drain", "event": "@gather_097_t477"}
+   ]
+  },
+  {
+   "run": "island",
+   "title": "Về không",
+   "focus": "@needs_t480",
+   "sentences": [
+    {
+     "en": "Severe thirst drains its health.",
+     "vi": "Khát nặng làm máu của nó giảm dần.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "thirst_drains",
+       "args": ["@needs_t478", "npc-083"]
+      }
+     ]
+    },
+    {
+     "en": "{hours} hours later, its health hits {health}.",
+     "vi": "{hours} giờ sau, máu của nó về {health}.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "hours",
+       "args": ["hours", "@gather_097_t477", "@needs_t480"]
+      },
+      {
+       "check": "collapse",
+       "args": ["@needs_t480", "npc-083"]
+      },
+      {
+       "check": "value",
+       "args": ["health", "@needs_t480", "after.npc-083.needs.health"]
+      }
+     ]
+    },
+    {
+     "en": "Now it can't walk or gather water.",
+     "vi": "Giờ nó không thể đi hay thu thập nước.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "cannot_walk_or_gather",
+       "args": ["npc-083", 480, 487]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "COLLAPSED (can recover)",
+    "vi": "GỤC (có thể hồi phục)",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "collapse",
+      "args": ["@needs_t480", "npc-083"]
+     },
+     {
+      "check": "heals",
+      "args": ["@rest_083_t487", "npc-083"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "083 dừng tại (54,23) và nằm xuống. Biểu tượng đi và thu thập mờ đi; nghỉ, ăn, uống vẫn sáng.",
+    "camera": "Hạ dần từ trên xuống ngang mặt đất, rồi giữ yên.",
+    "view": "Character View với biểu đồ khát và máu, rồi biểu tượng hành động",
+    "sound": "Tiếng sột soạt nhẹ khi 083 gục; sau đó chỉ còn nền."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     477
+    ],
+    [
+     {"sentence": 0, "part": 0.8},
+     478
+    ],
+    [
+     {"sentence": 1, "word": "zero"},
+     "@needs_t480"
+    ],
+    [
+     {"sentence": 1, "part": 1.0},
+     479.5
+    ],
+    [
+     {"at": "end"},
+     481.9
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {
+      "point": [54, 21.9]
+     },
+     "zoom": 3.8
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 1, "part": 1.0},
+     "target": {"npc": "npc-083"},
+     "zoom": 4.3
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {"npc": "npc-083"},
+     "zoom": 4.4
+    }
+   ],
+   "names": [
+    {"npc": "npc-083"}
+   ],
+   "show": ["clock"],
+   "overlays": [
+    {
+     "kind": "chart",
+     "fields": ["health", "thirst"],
+     "from_tick": 432,
+     "to_tick": 504,
+     "title": "Resident 083 since day 19",
+     "from": {"at": "start"},
+     "to": {"at": "end"}
+    },
+    {
+     "kind": "spotlight",
+     "from": {"sentence": 1, "part": 0.5},
+     "to": {"at": "end"}
+    },
+    {
+     "kind": "abilities",
+     "from": {"sentence": 2, "part": 0.0},
+     "to": {"at": "end"}
+    },
+    {
+     "kind": "chip",
+     "from": {"sentence": 1, "word": "zero"},
+     "to": {"at": "end"}
+    }
+   ],
+   "sounds": [
+    {"kind": "fall", "event": "@needs_t480"}
+   ]
+  },
+  {
+   "run": "island",
+   "title": "Đứng dậy",
+   "focus": "@gift_030_t485",
+   "sentences": [
+    {
+     "en": "{giver} gives it {units} unit of water.",
+     "vi": "{giver} đưa cho nó {units} đơn vị nước.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "resident",
+       "args": ["giver", "npc-030"]
+      },
+      {
+       "check": "act",
+       "args": ["@gift_030_t485", "npc-030", "GIFT", "npc-083", "water"]
+      },
+      {
+       "check": "received",
+       "args": ["units", "@gift_030_t485", "npc-083"]
+      }
+     ]
+    },
+    {
+     "en": "It gets up, collapses, and gets up again.",
+     "vi": "Nó đứng dậy, gục xuống, rồi lại đứng dậy.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "heals",
+       "args": ["@rest_083_t487", "npc-083"]
+      },
+      {
+       "check": "collapse",
+       "args": ["@needs_t494", "npc-083"]
+      },
+      {
+       "check": "heals",
+       "args": ["@rest_083_t495", "npc-083"]
+      },
+      {
+       "check": "before",
+       "args": ["@gift_030_t485", "@rest_083_t487", "@needs_t494", "@rest_083_t495"]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "+{units} water",
+    "vi": "+{units} nước",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "received",
+      "args": ["units", "@gift_030_t485", "npc-083"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Một chấm nước chuyển từ 030 sang 083. 083 đứng lên, đi tiếp, gục rồi lại đứng lên; đoạn này tua nhanh.",
+    "camera": "Trung cảnh đứng yên, sau đó bám theo 083.",
+    "view": "Character View",
+    "sound": "Một giọt nước khi món quà được ghi nhận. Không có tiếng cho đoạn tua nhanh."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     484
+    ],
+    [
+     {"sentence": 0, "word": "gives"},
+     "@gift_030_t485"
+    ],
+    [
+     {"sentence": 0, "part": 0.99},
+     485
+    ],
+    [
+     {"sentence": 1, "word": "gets up,"},
+     "@rest_083_t487"
+    ],
+    [
+     {"sentence": 1, "word": "collapses"},
+     "@needs_t494"
+    ],
+    [
+     {"sentence": 1, "word": "gets up again"},
+     "@rest_083_t495"
+    ],
+    [
+     {"at": "end"},
+     495.3
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {
+      "point": [53.6, 23]
+     },
+     "zoom": 3.8
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 0, "part": 1.0},
+     "target": {
+      "point": [53.5, 23]
+     },
+     "zoom": 4.4
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 1, "part": 0.15},
+     "target": {"npc": "npc-083"},
+     "zoom": 3.6
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {"npc": "npc-083"},
+     "zoom": 3.6
+    }
+   ],
+   "names": [
+    {"npc": "npc-083"},
+    {
+     "npc": "npc-030",
+     "to": {"sentence": 1, "part": 0.0}
+    }
+   ],
+   "show": ["clock"],
+   "overlays": [
+    {
+     "kind": "status_card",
+     "fields": ["health"]
+    },
+    {"kind": "gift", "event": "@gift_030_t485"},
+    {
+     "kind": "chip",
+     "from": {"event": "@gift_030_t485"},
+     "to": {"sentence": 1, "part": 0.0}
+    }
+   ],
+   "sounds": [
+    {"kind": "gift", "event": "@gift_030_t485"}
+   ],
+   "light_hour": 9
+  },
+  {
+   "run": "island",
+   "title": "Câu trả lời",
+   "focus": "@needs_t503",
+   "sentences": [
+    {
+     "en": "Then it reaches a spring with water.",
+     "vi": "Rồi nó bước lên một ô suối vẫn còn nước.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "act",
+       "args": ["@move_083_t502", "npc-083", "MOVE", null, "water"]
+      },
+      {
+       "check": "at",
+       "args": ["npc-083", 502, "@tile_53_16"]
+      },
+      {
+       "check": "stock",
+       "args": ["@tile_53_16", "@move_083_t502", 1]
+      }
+     ]
+    },
+    {
+     "en": "Before it can gather any, its health hits {health}.",
+     "vi": "Khi chưa kịp lấy chút nào, máu của nó về {health}.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "before",
+       "args": ["@move_083_t502", "@needs_t503"]
+      },
+      {
+       "check": "collapse",
+       "args": ["@needs_t503", "npc-083"]
+      },
+      {
+       "check": "value",
+       "args": ["health", "@needs_t503", "after.npc-083.needs.health"]
+      }
+     ]
+    },
+    {
+     "en": "To drink this water, it has to gather it first. A collapsed resident can't.",
+     "vi": "Để uống nước này, nó phải thu thập trước. Cư dân đã gục thì không thể.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "drinks_own_water",
+       "args": ["@drink_083_t494", "npc-083"]
+      },
+      {
+       "check": "cannot_walk_or_gather",
+       "args": ["npc-083", 504, 720]
+      }
+     ]
+    },
+    {
+     "en": "Someone else takes the last unit.",
+     "vi": "Một cư dân khác lấy đơn vị cuối cùng.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "takes_last",
+       "args": ["@gather_060_t503", "npc-060", "@tile_53_16"]
+      },
+      {
+       "check": "same_hour",
+       "args": ["@needs_t503", "@gather_060_t503"]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Water underfoot: {a} → {b}",
+    "vi": "Nước dưới chân: {a} → {b}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "units",
+      "args": ["a", "@tile_53_16", "@needs_t503"]
+     },
+     {
+      "check": "units",
+      "args": ["b", "@tile_53_16", "@gather_060_t503"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Trở lại đúng khung hình của cảnh 1. 083 bước vào ô (53,16) và gục. 060, đã ở cùng ô từ giờ trước, lấy nước; chấm nước cuối cùng tắt.",
+    "camera": "Lặp lại góc máy của cảnh 1: thẳng từ trên xuống, đứng yên.",
+    "view": "Character View với vùng sáng quanh 083 và giọt nước còn lại",
+    "sound": "Tiếng sột soạt nhẹ khi 083 gục, rồi nền lùi xuống trong lúc nghe câu trả lời. Tiếng nước cạn khi 060 lấy nước."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     495.3
+    ],
+    [
+     {"sentence": 0, "word": "reaches"},
+     501.0
+    ],
+    [
+     {"sentence": 0, "part": 1.0},
+     502
+    ],
+    [
+     {"sentence": 1, "word": "zero"},
+     "@needs_t503"
+    ],
+    [
+     {"sentence": 2, "part": 0.1},
+     502.2
+    ],
+    [
+     {"sentence": 2, "part": 1.0},
+     502.5
+    ],
+    [
+     {"sentence": 3, "word": "takes"},
+     "@gather_060_t503"
+    ],
+    [
+     {"at": "end"},
+     503
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {"npc": "npc-083"},
+     "zoom": 2.8
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 0, "part": 1.0},
+     "target": {"npc": "npc-083"},
+     "zoom": 4.6
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {"npc": "npc-083"},
+     "zoom": 5.6
+    }
+   ],
+   "names": [
+    {"npc": "npc-083"},
+    {
+     "npc": "npc-060",
+     "from": {"sentence": 3, "part": 0.0}
+    }
+   ],
+   "show": [],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@tile_53_16",
+     "label": "Spring water",
+     "from": {"sentence": 0, "word": "spring"},
+     "to": {"at": "end"},
+     "gauge": false,
+     "beside": false,
+     "big": true
+    },
+    {
+     "kind": "vitals",
+     "from": {"sentence": 0, "word": "reaches"},
+     "to": {"at": "end"}
+    },
+    {
+     "kind": "spotlight",
+     "from": {"sentence": 1, "part": 0.5},
+     "to": {"sentence": 3, "part": 0.2}
+    }
+   ],
+   "sounds": [
+    {"kind": "fall", "event": "@needs_t503"},
+    {"kind": "drain", "event": "@gather_060_t503"}
+   ],
+   "quiet": {
+    "from": {"sentence": 1, "part": 1.0},
+    "to": {"sentence": 3, "part": 0.0}
+   },
+   "light_hour": 17.5
+  },
+  {
+   "run": "island",
+   "title": "Vì sao nước không đủ",
+   "focus": "@gift_086_t633",
+   "sentences": [
+    {
+     "en": "Later, {helper} gives it water.",
+     "vi": "Về sau, {helper} đưa nước cho nó.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "before",
+       "args": ["@needs_t503", "@gift_086_t633"]
+      },
+      {
+       "check": "resident",
+       "args": ["helper", "npc-086"]
+      },
+      {
+       "check": "act",
+       "args": ["@gift_086_t633", "npc-086", "GIFT", "npc-083", "water"]
+      }
+     ]
+    },
+    {
+     "en": "It drinks, but rest only heals when hunger and thirst are both low.",
+     "vi": "Nó uống, nhưng nghỉ ngơi chỉ hồi máu khi cả đói và khát đều thấp.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "act",
+       "args": ["@drink_083_t634", "npc-083", "DRINK"]
+      },
+      {
+       "check": "before",
+       "args": ["@gift_086_t633", "@drink_083_t634", "@rest_083_t635"]
+      },
+      {
+       "check": "rest_blocked_by",
+       "args": ["@rest_083_t635", "npc-083", "hunger"]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Day {day} · Thirst {t} · Hunger {h} · Health {p}",
+    "vi": "Ngày {day} · Khát {t} · Đói {h} · Máu {p}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "day",
+      "args": ["day", "@drink_083_t634"]
+     },
+     {
+      "check": "value",
+      "args": ["t", "@drink_083_t634", "after.npc-083.needs.thirst"]
+     },
+     {
+      "check": "value",
+      "args": ["h", "@drink_083_t634", "after.npc-083.needs.hunger"]
+     },
+     {
+      "check": "value",
+      "args": ["p", "@drink_083_t634", "after.npc-083.needs.health"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "086 đứng cùng ô với 083, một chấm nước chuyển sang 083. Thanh khát hạ xuống, thanh đói vẫn đầy, thanh máu đứng yên ở 0.",
+    "camera": "Cùng bố cục với cảnh 7 để người xem tự so sánh; đẩy vào thanh đói.",
+    "view": "Character View với biểu đồ đói, khát, máu",
+    "sound": "Một giọt nước khi món quà được ghi nhận."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     503
+    ],
+    [
+     {"sentence": 0, "part": 0.45},
+     632.0
+    ],
+    [
+     {"sentence": 0, "word": "gives"},
+     "@gift_086_t633"
+    ],
+    [
+     {"sentence": 1, "word": "drinks"},
+     "@drink_083_t634"
+    ],
+    [
+     {"sentence": 1, "part": 0.2},
+     634
+    ],
+    [
+     {"sentence": 1, "part": 0.66},
+     634
+    ],
+    [
+     {"at": "end"},
+     636.9
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {"npc": "npc-083"},
+     "zoom": 3.0
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 0, "part": 0.6},
+     "target": {"npc": "npc-083"},
+     "zoom": 3.6
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 0, "part": 1.0},
+     "target": {"npc": "npc-083"},
+     "zoom": 4.4
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {"npc": "npc-083"},
+     "zoom": 4.8
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083",
+     "from": {"sentence": 0, "part": 0.45}
+    },
+    {
+     "npc": "npc-086",
+     "from": {"sentence": 0, "part": 0.45},
+     "to": {"sentence": 1, "word": "drinks"}
+    }
+   ],
+   "show": ["clock", "timeline"],
+   "overlays": [
+    {
+     "kind": "chart",
+     "fields": ["health", "hunger", "thirst"],
+     "from_tick": 456,
+     "to_tick": 648,
+     "title": "Resident 083 since day 20",
+     "from": {"at": "start"},
+     "to": {"at": "end"}
+    },
+    {"kind": "gift", "event": "@gift_086_t633"}
+   ],
+   "sounds": [
+    {"kind": "gift", "event": "@gift_086_t633"}
+   ],
+   "light_hour": 21
+  },
+  {
+   "run": "island",
+   "title": "Không chỉ 083",
+   "focus": "@needs_t503",
+   "sentences": [
+    {
+     "en": "By day {day}, {people} residents have collapsed, {times} times in all.",
+     "vi": "Tới ngày thứ {day}, đã có {people} cư dân gục, tổng cộng {times} lần.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "collapse_count",
+       "args": ["times", "people", null]
+      },
+      {
+       "check": "day",
+       "args": ["day", "@needs_t698"]
+      }
+     ]
+    },
+    {
+     "en": "{stocked} of those times, food or water was right beneath them.",
+     "vi": "Trong {stocked} lần gục đó, ngay bên dưới họ có thức ăn hoặc nước.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "collapse_count",
+       "args": [null, null, "stocked"]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "{times} collapses · {people} residents · {stocked} on food or water",
+    "vi": "{times} lần gục · {people} cư dân · {stocked} lần trên thức ăn hoặc nước",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "collapse_count",
+      "args": ["times", "people", "stocked"]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Toàn đảo, 30 ngày tua nhanh. Mỗi lần gục để lại một dấu tại đúng ô. Sau đó các lần gục trên ô có thức ăn hoặc nước đổi sang màu xanh.",
+    "camera": "Toàn cảnh, đứng yên để người xem đọc bản đồ.",
+    "view": "Analysis View: bản đồ mọi lần gục",
+    "sound": "Âm thanh toàn đảo, nhỏ. Không có tiếng cho từng lần gục."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     192
+    ],
+    [
+     {"sentence": 0, "word": "fifty-one"},
+     720
+    ],
+    [
+     {"at": "end"},
+     720
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {"island": true},
+     "zoom": 0.43
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {"island": true},
+     "zoom": 0.45
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083",
+     "from": {"sentence": 0, "word": "fifty-one"}
+    }
+   ],
+   "show": ["clock", "timeline"],
+   "overlays": [
+    {
+     "kind": "collapse_map",
+     "from": {"at": "start"},
+     "to": {"at": "end"},
+     "stocked_from": {"sentence": 1, "word": "Eighteen"}
+    },
+    {
+     "kind": "panel",
+     "panel": "totals",
+     "from": {"at": "start"},
+     "to": {"at": "end"},
+     "rows": [
+      {"sentence": 0, "word": "fifty-one"},
+      {"sentence": 0, "word": "fifty-four"},
+      {"sentence": 1, "word": "Eighteen"}
+     ]
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "island",
+   "title": "Ngày ba mươi",
+   "focus": "@rest_083_t720",
+   "sentences": [
+    {
+     "en": "On day {day}, 083 is still down.",
+     "vi": "Ngày thứ {day}, 083 vẫn chưa đứng dậy.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "day",
+       "args": ["day", "@rest_083_t720"]
+      },
+      {
+       "check": "run_ends",
+       "args": ["@rest_083_t720"]
+      },
+      {
+       "check": "steady",
+       "args": ["npc-083", "health", 0, 504, 720]
+      }
+     ]
+    },
+    {
+     "en": "The springs still hold {water} units of water, and {full} are full.",
+     "vi": "Các suối vẫn còn {water} đơn vị nước, và {full} suối đang đầy.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "island",
+       "args": ["water", "water", "@rest_083_t720"]
+      },
+      {
+       "check": "full_tiles",
+       "args": ["full", "water", "@rest_083_t720"]
+      }
+     ]
+    },
+    {
+     "en": "What if residents chose fuller springs instead?",
+     "vi": "Nếu cư dân chọn những suối nhiều nước hơn thì sao?",
+     "class": "QUESTION",
+     "checks": []
+    }
+   ],
+   "screen": {
+    "en": "UNTESTED QUESTION",
+    "vi": "CÂU HỎI CHƯA THỬ NGHIỆM",
+    "class": "QUESTION",
+    "checks": []
+   },
+   "direction": {
+    "visual": "083 nằm yên. Kéo lên toàn đảo: heatmap cho thấy suối đầy và suối cạn. Câu hỏi cuối có nhãn chưa thử nghiệm.",
+    "camera": "Kéo lên chậm và liên tục tới toàn cảnh, giữ 3 giây rồi tối dần.",
+    "view": "World View với heatmap nước",
+    "sound": "Sóng và gió. Nền lùi xuống sau câu hỏi cuối."
+   },
+   "time": [
+    [
+     {"at": "start"},
+     718
+    ],
+    [
+     {"sentence": 0, "part": 0.9},
+     720
+    ],
+    [
+     {"at": "end"},
+     720
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {"at": "start"},
+     "target": {"npc": "npc-083"},
+     "zoom": 3.6
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 0, "part": 1.0},
+     "target": {"npc": "npc-083"},
+     "zoom": 3.0
+    },
+    {
+     "preset": "key",
+     "at": {"sentence": 1, "part": 0.35},
+     "target": {"island": true},
+     "zoom": 0.44
+    },
+    {
+     "preset": "key",
+     "at": {"at": "end"},
+     "target": {"island": true},
+     "zoom": 0.46
+    }
+   ],
+   "names": [
+    {"npc": "npc-083"}
+   ],
+   "show": ["clock"],
+   "overlays": [
+    {
+     "kind": "heatmap",
+     "from": {"sentence": 0, "part": 1.0},
+     "to": {"at": "closing"}
+    },
+    {
+     "kind": "panel",
+     "panel": "springs",
+     "from": {"sentence": 1, "part": 0.0},
+     "to": {"at": "closing"},
+     "rows": [
+      {"sentence": 1, "word": "five thousand"},
+      {"sentence": 1, "word": "two hundred seventeen"}
+     ]
+    },
+    {
+     "kind": "chip",
+     "from": {"sentence": 2, "part": 0.0},
+     "to": {"at": "closing"}
+    }
+   ],
+   "quiet": {
+    "from": {"sentence": 2, "part": 1.0},
+    "to": {"at": "closing"}
+   },
+   "light_hour": 10,
+   "fade_out": 0.7
+  }
+ ],
+ "titles": [
+  {
+   "en": "Why Did This Islander Collapse on a Spring That Still Had Water?",
+   "vi": "Sao cư dân đảo này lại gục trên một ô suối vẫn còn nước?",
+   "note": "Tiêu đề người dùng đã chọn. Không gọi NPC là AI, không gán giới tính.",
+   "evidence": ["@needs_t503"]
+  }
+ ],
+ "thumbnail": {
+  "run": "island",
+  "time": 502.3,
+  "target": {
+   "point": [52.3, 16.4]
+  },
+  "zoom": 8.4,
+  "text": "1 UNIT LEFT",
+  "tile": "@tile_53_16",
+  "claims": [
+   {"claim": "health", "value": 0},
+   {"claim": "units", "value": 1},
+   {"claim": "on_tile"}
+  ]
+ },
+ "thumbnail_ideas": [
+  {
+   "picture": "Nhìn thẳng từ trên: một hình người nằm trên ô suối tròn, đúng một chấm nước sáng bên dưới.",
+   "text": "1 UNIT LEFT",
+   "classification": "Hình DRAMATIZED, chữ OBSERVED (seq 82140)",
+   "note": "Đề xuất chính; đi cùng tiêu đề 1."
+  },
+  {
+   "picture": "Bản đồ tối với năm ô suối nối bằng một đường đi, cả năm đều ghi số 0.",
+   "text": "0 · 0 · 0 · 0 · 0",
+   "classification": "Hình DRAMATIZED, chữ OBSERVED (seq 77134, 77352, 77762, 78150, 78523)",
+   "note": "Đi cùng tiêu đề 2."
+  },
+  {
+   "picture": "Toàn đảo với nhiều điểm nước sáng ở xa, một vòng tròn tối quanh 083.",
+   "text": "5,613 vs 20",
+   "classification": "Hình DRAMATIZED, chữ OBSERVED (cuối run)",
+   "note": "Đi cùng tiêu đề 3; lộ câu kết."
+  }
+ ],
+ "closing": {
+  "seconds": 2.8,
+  "texts": ["CIVILIZATION ZERO", "True stories from a simulated island"]
+ },
+ "voice": {"settings": "spec/voice.pilot.json", "recording_sha256": "a7026fda12e696f1a1ac5b8f7034cec3c7df4bfcdd6e48c36c8a929e66fa616d"}
+}

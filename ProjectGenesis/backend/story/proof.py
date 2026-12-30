@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 from app.persistence.store import RunStore, event_core
+from app.services.rules import BASE, decide_of
 from app.services.simulation import check_stored
-from genesis import policy
 from genesis.actions import INCAPACITATED_ACTIONS
 from genesis.config import RunConfig
 from genesis.engine import TICKS_PER_DAY
@@ -14,7 +14,7 @@ from genesis.models import State
 from genesis.reducer import Projection
 
 
-DIAGNOSIS = Path(__file__).resolve().parents[2] / "artifacts" / "evidence" / "VS2" / "diagnosis" / "collapse_diagnosis.json"
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class ProofError(ValueError):
@@ -29,13 +29,16 @@ def need(condition: bool, message: str) -> None:
 class Run:
     """Everything the checks need from one stored run, read once and never written."""
 
-    def __init__(self, database: Path, run_id: str, people: set[str], decision_seqs: set[int]):
+    def __init__(self, database: Path, run_id: str, people: set[str], decision_seqs: set[int], figures: dict[str, Path] | None = None):
+        """`figures`: result files of this run that a sentence may quote, by name."""
+        self.figures = figures or {}
         with RunStore(database) as store:
             check_stored(store, run_id)
             row = store.run(run_id)
             self.run_id, self.last_tick = run_id, row["last_tick"]
             config = json.loads(row["config_json"])
             self.mode, scenario = config["mode"], RunConfig.from_dict(config).scenario
+            self.scenario, self.seed, self.rules = config["scenario_version"], config["seed"], row["engine_version"]
             initial = json.loads(next(store.checkpoints(run_id))["state_json"])
             cores = [event_core(r) for r in store.events(run_id)]
         decision_ticks = {core["tick"] for core in cores if core["seq"] in decision_seqs}
@@ -101,7 +104,10 @@ class Proof:
             self.evidence[seq] = {"run_id": self.run.run_id, "tick": view["tick"], "event_seq": seq, "event_id": view["event_id"]}
 
     def check(self, name: str, *args) -> None:
-        getattr(self, f"_{name}")(*args)
+        try:
+            getattr(self, f"_{name}")(*args)
+        except (LookupError, TypeError, AttributeError, StopIteration) as exc:  # the data do not have what the sentence speaks of
+            raise ProofError(f"check {name}{args} does not fit the run: {exc!r}") from exc
 
     # --- facts stated by events
     def _fact(self, seq: int, path: str, value) -> None:
@@ -151,6 +157,7 @@ class Proof:
     def _nearest(self, seq: int) -> None:
         """The goal of a MOVE is the nearest tile that had stock when the NPC decided."""
         view = self.run.view(seq)
+        need(self.run.rules == BASE, f"the run follows other rules ({self.run.rules}), so the nearest tile is not what was looked for")
         state, action = self.run.decisions[view["tick"]], view["action"]
         npc = state.find(view["actor_id"])
         found = state.world.nearest_stocked(npc.tile, {action["resource"]}, state.stocks)
@@ -175,10 +182,11 @@ class Proof:
         need(new["actor_id"] == npc_id != last["actor_id"], "the redirected NPC differs or emptied the tile itself")
         state = self.run.decisions[new["tick"]]
         need(state.stocks[tile] == 0, f"tile {tile} had stock again at tick {new['tick']}")
-        need(policy.decide(state, state.find(npc_id)).to_dict() == new["action"], f"event {new_action} is not the policy's choice")
+        decide = decide_of(self.run.rules)
+        need(decide(state, state.find(npc_id)).to_dict() == new["action"], f"event {new_action} is not the policy's choice")
         state = state.copy()
         state.stocks[tile] = 1
-        kept = policy.decide(state, state.find(npc_id))
+        kept = decide(state, state.find(npc_id))
         need(kept.target_tile == tile, f"with one unit on tile {tile} the choice would be {kept}")
         self.rules.append("goal_emptied")
 
@@ -329,12 +337,14 @@ class Proof:
         self.slots[units_slot] = ("number", sum(level[-1][1] for t, level in self.run.levels.items() if t in reached and self.run.resources[t] == resource))
         self.methods.append(f"Cộng tồn kho {resource} trên các ô cách {npc} tối đa {steps} bước đi, sau sự kiện cuối cùng của run.")
 
-    def _figure(self, slot: str, path: str, seq: int) -> None:
-        """A count over all residents of this run, from the VS2 diagnosis of the same stored run (ADR 0011)."""
+    def _figure(self, slot: str, path: str, seq: int, name: str) -> None:
+        """A count over all residents of this run, from a stored result file that covers the same run (ADR 0011, 0012)."""
         self._run_ends(seq)
-        found = next((r for r in json.loads(DIAGNOSIS.read_text(encoding="utf-8"))["runs"] if r["run_id"] == self.run.run_id), None)
-        need(found is not None, "the diagnosis does not cover this run")
-        self.methods.append(f"{path} trong artifacts/evidence/VS2/diagnosis/collapse_diagnosis.json, cùng run_id; đếm trên cả run bằng story.diagnosis.")
+        need(name in self.run.figures, f"{name} is not a result file of this episode")
+        file = self.run.figures[name]
+        found = next((r for r in json.loads(file.read_text(encoding="utf-8"))["runs"] if r["run_id"] == self.run.run_id), None)
+        need(found is not None, f"{file.name} does not cover this run")
+        self.methods.append(f"{path} trong {file.relative_to(ROOT).as_posix()}, cùng run_id.")
         self.slots[slot] = ("number", _path(found, path))
 
     def _run_ends(self, seq: int) -> None:

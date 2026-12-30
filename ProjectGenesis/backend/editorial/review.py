@@ -123,7 +123,7 @@ def policy(compliance: Compliance, today: date) -> dict:
     return _gate(problems, waiting, "Says nothing about whether YouTube will accept the channel for monetization.")
 
 
-def continuity(series: Series, brief: Brief, production: Path | None, root: Path) -> dict:
+def continuity(series: Series, brief: Brief, production: Path | None, folder: Path) -> dict:
     world = next((w for w in series.worlds if w.run_id == brief.run_id), None)
     problems, waiting = [], []
     if world is None:
@@ -132,9 +132,12 @@ def continuity(series: Series, brief: Brief, production: Path | None, root: Path
         problems.append("another world is used and viewers are not told")
     if sum(w.role == "main" for w in series.worlds) != 1:
         problems.append("the series needs exactly one main world")
-    art = (root / "frontend/src/cinema/art.ts").read_text(encoding="utf-8")
-    drawn = {n: f"#{c}" for n, c in re.findall(r'"(npc-\d{3})": 0x([0-9a-f]{6})', art)}
-    problems += [f"{n}: drawn in {drawn.get(n)}, the series says {c}" for n, c in series.cast_colours.items() if drawn.get(n) != c]
+    # Newer productions record the colours that were drawn; for older ones the episode manifest says them (ADR 0012)
+    drawn = (read(production / "replay_manifest.json").get("cast_colours") if production else None) or ({c["npc"]: c["colour"] for c in read(folder / "manifest.json")["cast"]} if (folder / "manifest.json").exists() else {})
+    if world and world.role == "main":
+        problems += [f"{n}: drawn in {c}, the series says {series.cast_colours[n]}" for n, c in drawn.items() if series.cast_colours.get(n, c) != c]
+    if not drawn:
+        waiting.append("the colours of the residents are recorded nowhere")
     if production and world and read(production / "replay_manifest.json")["database_sha256"] != world.database_sha256:
         problems.append("the video was made from another database")
     if series.narrator_voice is None:
@@ -251,7 +254,9 @@ def evaluate(folder: Path, registry: Registry, series: Series, today: date, root
     except (OSError, ValidationError, ValueError) as exc:
         return {"status": "EPISODE_NOT_READY", "overall": FAIL, "problems": [str(exc)[:1500]]}, None
     others = [(e, read(root / e.storyboard)) for e in registry.episodes if e.episode_id < brief.episode_id]
-    report = originality.judge(brief, storyboard, others)
+    briefs = {e.episode_id: read(root / e.folder / "episode_brief.json", Brief) for e, _ in others}
+    old = [(e.episode_id, r.revision, read(root / r.storyboard), e.focal_characters[0]) for e in registry.episodes if e.episode_id <= brief.episode_id for r in e.revisions if r.role != "release_candidate"]
+    report = originality.judge(brief, storyboard, others, briefs, old)
     assets, compliance, review = read(folder / "assets.json", Assets), read(folder / "compliance.json", Compliance), read(folder / "review.json", Review)
     need({assets.episode_id, compliance.episode_id, review.episode_id} == {brief.episode_id}, "files of different episodes are mixed")
     production = root / review.production if review.production else None
@@ -263,7 +268,7 @@ def evaluate(folder: Path, registry: Registry, series: Series, today: date, root
         "copyright": rights(assets, root),
         "originality": original(report, review, wanted["episode_brief"]),
         "policy": policy(compliance, today),
-        "series_continuity": continuity(series, brief, production, root),
+        "series_continuity": continuity(series, brief, production, folder),
         "human_approval": approvals(review, wanted),
     }
     points = scores(review)

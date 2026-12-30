@@ -1,0 +1,2385 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "Abilities": {
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "abilities",
+     "title": "Kind",
+     "type": "string"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind"
+   ],
+   "title": "Abilities",
+   "type": "object"
+  },
+  "At": {
+   "additionalProperties": false,
+   "properties": {
+    "at": {
+     "enum": [
+      "start",
+      "end",
+      "closing"
+     ],
+     "title": "At",
+     "type": "string"
+    }
+   },
+   "required": [
+    "at"
+   ],
+   "title": "At",
+   "type": "object"
+  },
+  "BriefFile": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "pattern": "^production/episodes/([A-Za-z0-9_][A-Za-z0-9_.\\-]*/)*[A-Za-z0-9_][A-Za-z0-9_.\\-]*\\.json$",
+     "title": "Path",
+     "type": "string"
+    },
+    "sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "path",
+    "sha256"
+   ],
+   "title": "BriefFile",
+   "type": "object"
+  },
+  "Cast": {
+   "additionalProperties": false,
+   "properties": {
+    "npc": {
+     "pattern": "^npc-\\d{3}$",
+     "title": "Npc",
+     "type": "string"
+    },
+    "role": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Role",
+     "type": "string"
+    },
+    "note": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Note",
+     "type": "string"
+    },
+    "evidence": {
+     "items": {
+      "pattern": "^@[a-z][a-z0-9_]*$",
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Evidence",
+     "type": "array"
+    },
+    "colour": {
+     "pattern": "^#[0-9a-f]{6}$",
+     "title": "Colour",
+     "type": "string"
+    }
+   },
+   "required": [
+    "npc",
+    "role",
+    "note",
+    "evidence",
+    "colour"
+   ],
+   "title": "Cast",
+   "type": "object"
+  },
+  "Chart": {
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "chart",
+     "title": "Kind",
+     "type": "string"
+    },
+    "fields": {
+     "items": {
+      "enum": [
+       "health",
+       "hunger",
+       "thirst",
+       "energy"
+      ],
+      "type": "string"
+     },
+     "maxItems": 4,
+     "minItems": 1,
+     "title": "Fields",
+     "type": "array"
+    },
+    "from_tick": {
+     "minimum": 0,
+     "title": "From Tick",
+     "type": "integer"
+    },
+    "to_tick": {
+     "minimum": 1,
+     "title": "To Tick",
+     "type": "integer"
+    },
+    "title": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Title",
+     "type": "string"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind",
+    "fields",
+    "from_tick",
+    "to_tick",
+    "title"
+   ],
+   "title": "Chart",
+   "type": "object"
+  },
+  "Check": {
+   "additionalProperties": false,
+   "properties": {
+    "check": {
+     "enum": [
+      "fact",
+      "act",
+      "collapse",
+      "takes_last",
+      "stock",
+      "at",
+      "steady",
+      "before",
+      "same_hour",
+      "nearest",
+      "nearest_not_fullest",
+      "redirected",
+      "cannot_walk_or_gather",
+      "rest_blocked_by",
+      "heals",
+      "fixed_rules",
+      "thirst_drains",
+      "drinks_own_water",
+      "resident",
+      "value",
+      "units",
+      "received",
+      "hours",
+      "steps",
+      "heading_there",
+      "collapse_count",
+      "full_tiles",
+      "day",
+      "hour_of_day",
+      "full_days_at",
+      "goal_number",
+      "population",
+      "island",
+      "near",
+      "figure",
+      "run_ends"
+     ],
+     "title": "Check",
+     "type": "string"
+    },
+    "args": {
+     "items": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "integer"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "maxItems": 12,
+     "title": "Args",
+     "type": "array"
+    }
+   },
+   "required": [
+    "check",
+    "args"
+   ],
+   "title": "Check",
+   "type": "object"
+  },
+  "Chip": {
+   "additionalProperties": false,
+   "description": "The proven on-screen text of the scene.",
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "chip",
+     "title": "Kind",
+     "type": "string"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind"
+   ],
+   "title": "Chip",
+   "type": "object"
+  },
+  "Closing": {
+   "additionalProperties": false,
+   "properties": {
+    "seconds": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "gt": 0,
+     "le": 5,
+     "title": "Seconds"
+    },
+    "texts": {
+     "items": {
+      "maxLength": 600,
+      "minLength": 1,
+      "type": "string"
+     },
+     "maxItems": 2,
+     "minItems": 1,
+     "title": "Texts",
+     "type": "array"
+    }
+   },
+   "required": [
+    "seconds",
+    "texts"
+   ],
+   "title": "Closing",
+   "type": "object"
+  },
+  "CollapseMap": {
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "collapse_map",
+     "title": "Kind",
+     "type": "string"
+    },
+    "stocked_from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "Stocked From"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind",
+    "stocked_from"
+   ],
+   "title": "CollapseMap",
+   "type": "object"
+  },
+  "Direction": {
+   "additionalProperties": false,
+   "description": "Free text for people who read the storyboard. It is never shown or checked as a fact.",
+   "properties": {
+    "visual": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Visual",
+     "type": "string"
+    },
+    "camera": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Camera",
+     "type": "string"
+    },
+    "view": {
+     "anyOf": [
+      {
+       "maxLength": 600,
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "View"
+    },
+    "sound": {
+     "anyOf": [
+      {
+       "maxLength": 600,
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Sound"
+    }
+   },
+   "required": [
+    "visual",
+    "camera"
+   ],
+   "title": "Direction",
+   "type": "object"
+  },
+  "EventMoment": {
+   "additionalProperties": false,
+   "properties": {
+    "event": {
+     "pattern": "^@[a-z][a-z0-9_]*$",
+     "title": "Event",
+     "type": "string"
+    }
+   },
+   "required": [
+    "event"
+   ],
+   "title": "EventMoment",
+   "type": "object"
+  },
+  "Figures": {
+   "additionalProperties": false,
+   "properties": {
+    "file": {
+     "pattern": "^artifacts/evidence/([A-Za-z0-9_][A-Za-z0-9_.\\-]*/)*[A-Za-z0-9_][A-Za-z0-9_.\\-]*\\.json$",
+     "title": "File",
+     "type": "string"
+    },
+    "sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "file",
+    "sha256"
+   ],
+   "title": "Figures",
+   "type": "object"
+  },
+  "Gate": {
+   "additionalProperties": false,
+   "description": "Limits may only become tighter than those of the format.",
+   "properties": {
+    "min_seconds": {
+     "default": 60,
+     "maximum": 120,
+     "minimum": 60,
+     "title": "Min Seconds",
+     "type": "integer"
+    },
+    "max_seconds": {
+     "default": 120,
+     "maximum": 120,
+     "minimum": 60,
+     "title": "Max Seconds",
+     "type": "integer"
+    }
+   },
+   "title": "Gate",
+   "type": "object"
+  },
+  "GiftDrop": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "gift",
+     "title": "Kind",
+     "type": "string"
+    },
+    "event": {
+     "pattern": "^@[a-z][a-z0-9_]*$",
+     "title": "Event",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "event"
+   ],
+   "title": "GiftDrop",
+   "type": "object"
+  },
+  "GoalLine": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "goal_line",
+     "title": "Kind",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "GoalLine",
+   "type": "object"
+  },
+  "Heatmap": {
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "heatmap",
+     "title": "Kind",
+     "type": "string"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind"
+   ],
+   "title": "Heatmap",
+   "type": "object"
+  },
+  "Idea": {
+   "additionalProperties": false,
+   "properties": {
+    "picture": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Picture",
+     "type": "string"
+    },
+    "text": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "classification": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Classification",
+     "type": "string"
+    },
+    "note": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "picture",
+    "text",
+    "classification",
+    "note"
+   ],
+   "title": "Idea",
+   "type": "object"
+  },
+  "KeyCamera": {
+   "additionalProperties": false,
+   "description": "One key frame; the camera glides from one key frame to the next.",
+   "properties": {
+    "preset": {
+     "const": "key",
+     "title": "Preset",
+     "type": "string"
+    },
+    "at": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "At"
+    },
+    "target": {
+     "$ref": "#/$defs/Target"
+    },
+    "zoom": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "ge": 0.3,
+     "le": 10,
+     "title": "Zoom"
+    }
+   },
+   "required": [
+    "preset",
+    "at",
+    "target",
+    "zoom"
+   ],
+   "title": "KeyCamera",
+   "type": "object"
+  },
+  "Minor": {
+   "additionalProperties": false,
+   "description": "Appears in proofs or by number in the picture; the narration does not name them.",
+   "properties": {
+    "npc": {
+     "pattern": "^npc-\\d{3}$",
+     "title": "Npc",
+     "type": "string"
+    },
+    "role": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Role",
+     "type": "string"
+    },
+    "evidence": {
+     "items": {
+      "pattern": "^@[a-z][a-z0-9_]*$",
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Evidence",
+     "type": "array"
+    }
+   },
+   "required": [
+    "npc",
+    "role",
+    "evidence"
+   ],
+   "title": "Minor",
+   "type": "object"
+  },
+  "MovingCamera": {
+   "additionalProperties": false,
+   "description": "Expands to two key frames. A preset that starts where the last one ended glides on from there.",
+   "properties": {
+    "preset": {
+     "enum": [
+      "island",
+      "follow",
+      "hold",
+      "between",
+      "push_in",
+      "pull_back"
+     ],
+     "title": "Preset",
+     "type": "string"
+    },
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "target": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Target"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Not for `island`"
+    },
+    "zoom": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "ge": 0.3,
+     "le": 10,
+     "title": "Zoom"
+    },
+    "zoom_to": {
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "ge": 0.3,
+       "le": 10
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Only for push_in (larger) and pull_back (smaller)",
+     "title": "Zoom To"
+    }
+   },
+   "required": [
+    "preset",
+    "from",
+    "to",
+    "zoom"
+   ],
+   "title": "MovingCamera",
+   "type": "object"
+  },
+  "Named": {
+   "additionalProperties": false,
+   "description": "A resident whose name is written; without limits during the whole scene. From `below` on the name stands under the feet.",
+   "properties": {
+    "npc": {
+     "pattern": "^npc-\\d{3}$",
+     "title": "Npc",
+     "type": "string"
+    },
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "To"
+    },
+    "below": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Below"
+    }
+   },
+   "required": [
+    "npc"
+   ],
+   "title": "Named",
+   "type": "object"
+  },
+  "NamedEvent": {
+   "additionalProperties": false,
+   "properties": {
+    "run": {
+     "pattern": "^[a-z][a-z0-9_]*$",
+     "title": "Run",
+     "type": "string"
+    },
+    "seq": {
+     "minimum": 1,
+     "title": "Seq",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "run",
+    "seq"
+   ],
+   "title": "NamedEvent",
+   "type": "object"
+  },
+  "NotUsed": {
+   "additionalProperties": false,
+   "properties": {
+    "npc": {
+     "pattern": "^npc-\\d{3}$",
+     "title": "Npc",
+     "type": "string"
+    },
+    "reason": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Reason",
+     "type": "string"
+    }
+   },
+   "required": [
+    "npc",
+    "reason"
+   ],
+   "title": "NotUsed",
+   "type": "object"
+  },
+  "Panel": {
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "panel",
+     "title": "Kind",
+     "type": "string"
+    },
+    "panel": {
+     "enum": [
+      "compare",
+      "collapses",
+      "totals",
+      "springs"
+     ],
+     "title": "Panel",
+     "type": "string"
+    },
+    "tiles": {
+     "anyOf": [
+      {
+       "items": {
+        "pattern": "^@[a-z][a-z0-9_]*$",
+        "type": "string"
+       },
+       "maxItems": 2,
+       "minItems": 2,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tiles"
+    },
+    "tick": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tick"
+    },
+    "rows": {
+     "anyOf": [
+      {
+       "items": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/At"
+         },
+         {
+          "$ref": "#/$defs/Part"
+         },
+         {
+          "$ref": "#/$defs/Word"
+         },
+         {
+          "$ref": "#/$defs/EventMoment"
+         }
+        ]
+       },
+       "maxItems": 3,
+       "minItems": 1,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "When each value appears",
+     "title": "Rows"
+    },
+    "second_from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Second From"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind",
+    "panel"
+   ],
+   "title": "Panel",
+   "type": "object"
+  },
+  "Part": {
+   "additionalProperties": false,
+   "properties": {
+    "sentence": {
+     "minimum": 0,
+     "title": "Sentence",
+     "type": "integer"
+    },
+    "part": {
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Part",
+     "type": "number"
+    }
+   },
+   "required": [
+    "sentence",
+    "part"
+   ],
+   "title": "Part",
+   "type": "object"
+  },
+  "PictureClaim": {
+   "additionalProperties": false,
+   "description": "What the thumbnail says, compared with the database at the shown moment. `on_tile` and `units` speak of the tile of the thumbnail.",
+   "properties": {
+    "claim": {
+     "enum": [
+      "health",
+      "units",
+      "on_tile"
+     ],
+     "title": "Claim",
+     "type": "string"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Value"
+    }
+   },
+   "required": [
+    "claim"
+   ],
+   "title": "PictureClaim",
+   "type": "object"
+  },
+  "Scene": {
+   "additionalProperties": false,
+   "properties": {
+    "run": {
+     "pattern": "^[a-z][a-z0-9_]*$",
+     "title": "Run",
+     "type": "string"
+    },
+    "title": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Title",
+     "type": "string"
+    },
+    "focus": {
+     "pattern": "^@[a-z][a-z0-9_]*$",
+     "title": "Focus",
+     "type": "string"
+    },
+    "sentences": {
+     "items": {
+      "$ref": "#/$defs/Template"
+     },
+     "maxItems": 8,
+     "minItems": 1,
+     "title": "Sentences",
+     "type": "array"
+    },
+    "screen": {
+     "$ref": "#/$defs/Template"
+    },
+    "direction": {
+     "$ref": "#/$defs/Direction"
+    },
+    "time": {
+     "description": "[moment of the video, hour of the simulation or @event]",
+     "items": {
+      "items": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/At"
+        },
+        {
+         "$ref": "#/$defs/Part"
+        },
+        {
+         "$ref": "#/$defs/Word"
+        },
+        {
+         "$ref": "#/$defs/EventMoment"
+        },
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "pattern": "^@[a-z][a-z0-9_]*$",
+         "type": "string"
+        }
+       ]
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     "minItems": 2,
+     "title": "Time",
+     "type": "array"
+    },
+    "camera": {
+     "items": {
+      "discriminator": {
+       "mapping": {
+        "between": "#/$defs/MovingCamera",
+        "follow": "#/$defs/MovingCamera",
+        "hold": "#/$defs/MovingCamera",
+        "island": "#/$defs/MovingCamera",
+        "key": "#/$defs/KeyCamera",
+        "pull_back": "#/$defs/MovingCamera",
+        "push_in": "#/$defs/MovingCamera"
+       },
+       "propertyName": "preset"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/$defs/KeyCamera"
+       },
+       {
+        "$ref": "#/$defs/MovingCamera"
+       }
+      ]
+     },
+     "minItems": 1,
+     "title": "Camera",
+     "type": "array"
+    },
+    "names": {
+     "items": {
+      "$ref": "#/$defs/Named"
+     },
+     "title": "Names",
+     "type": "array"
+    },
+    "show": {
+     "items": {
+      "enum": [
+       "clock",
+       "timeline"
+      ],
+      "type": "string"
+     },
+     "title": "Show",
+     "type": "array"
+    },
+    "overlays": {
+     "items": {
+      "discriminator": {
+       "mapping": {
+        "abilities": "#/$defs/Abilities",
+        "chart": "#/$defs/Chart",
+        "chip": "#/$defs/Chip",
+        "collapse_map": "#/$defs/CollapseMap",
+        "gift": "#/$defs/GiftDrop",
+        "goal_line": "#/$defs/GoalLine",
+        "heatmap": "#/$defs/Heatmap",
+        "panel": "#/$defs/Panel",
+        "spotlight": "#/$defs/Spotlight",
+        "spring_label": "#/$defs/SpringLabel",
+        "status_card": "#/$defs/StatusCard",
+        "trail": "#/$defs/Trail",
+        "vitals": "#/$defs/Vitals",
+        "water_left": "#/$defs/WaterLeft"
+       },
+       "propertyName": "kind"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/$defs/SpringLabel"
+       },
+       {
+        "$ref": "#/$defs/Vitals"
+       },
+       {
+        "$ref": "#/$defs/StatusCard"
+       },
+       {
+        "$ref": "#/$defs/Chart"
+       },
+       {
+        "$ref": "#/$defs/Heatmap"
+       },
+       {
+        "$ref": "#/$defs/Trail"
+       },
+       {
+        "$ref": "#/$defs/GoalLine"
+       },
+       {
+        "$ref": "#/$defs/GiftDrop"
+       },
+       {
+        "$ref": "#/$defs/Spotlight"
+       },
+       {
+        "$ref": "#/$defs/CollapseMap"
+       },
+       {
+        "$ref": "#/$defs/Abilities"
+       },
+       {
+        "$ref": "#/$defs/WaterLeft"
+       },
+       {
+        "$ref": "#/$defs/Chip"
+       },
+       {
+        "$ref": "#/$defs/Panel"
+       }
+      ]
+     },
+     "title": "Overlays",
+     "type": "array"
+    },
+    "sounds": {
+     "items": {
+      "$ref": "#/$defs/Sound"
+     },
+     "title": "Sounds",
+     "type": "array"
+    },
+    "quiet": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Span"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "light_hour": {
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "ge": 0,
+       "le": 24
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Light Hour"
+    },
+    "fade_out": {
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "ge": 0,
+       "le": 2
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fade Out"
+    }
+   },
+   "required": [
+    "run",
+    "title",
+    "focus",
+    "sentences",
+    "screen",
+    "direction",
+    "time",
+    "camera"
+   ],
+   "title": "Scene",
+   "type": "object"
+  },
+  "Sound": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "drain",
+      "gift",
+      "fall"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "event": {
+     "pattern": "^@[a-z][a-z0-9_]*$",
+     "title": "Event",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "event"
+   ],
+   "title": "Sound",
+   "type": "object"
+  },
+  "Span": {
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    }
+   },
+   "required": [
+    "from",
+    "to"
+   ],
+   "title": "Span",
+   "type": "object"
+  },
+  "Spotlight": {
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "spotlight",
+     "title": "Kind",
+     "type": "string"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind"
+   ],
+   "title": "Spotlight",
+   "type": "object"
+  },
+  "SpringLabel": {
+   "additionalProperties": false,
+   "description": "Name and stock of a tile. `big` writes it in large type; `beside` puts it to the right of the tile.",
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "spring_label",
+     "title": "Kind",
+     "type": "string"
+    },
+    "tile": {
+     "pattern": "^@[a-z][a-z0-9_]*$",
+     "title": "Tile",
+     "type": "string"
+    },
+    "label": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Label",
+     "type": "string"
+    },
+    "gauge": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Gauge"
+    },
+    "beside": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Beside"
+    },
+    "big": {
+     "anyOf": [
+      {
+       "const": true,
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Big"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind",
+    "tile",
+    "label"
+   ],
+   "title": "SpringLabel",
+   "type": "object"
+  },
+  "StatusCard": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "status_card",
+     "title": "Kind",
+     "type": "string"
+    },
+    "fields": {
+     "items": {
+      "enum": [
+       "health",
+       "hunger",
+       "thirst",
+       "energy"
+      ],
+      "type": "string"
+     },
+     "maxItems": 4,
+     "minItems": 1,
+     "title": "Fields",
+     "type": "array"
+    }
+   },
+   "required": [
+    "kind",
+    "fields"
+   ],
+   "title": "StatusCard",
+   "type": "object"
+  },
+  "StoredRun": {
+   "additionalProperties": false,
+   "properties": {
+    "run_id": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Run Id",
+     "type": "string"
+    },
+    "database": {
+     "pattern": "^data/([A-Za-z0-9_][A-Za-z0-9_.\\-]*/)*[A-Za-z0-9_][A-Za-z0-9_.\\-]*\\.db$",
+     "title": "Database",
+     "type": "string"
+    },
+    "database_sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Database Sha256",
+     "type": "string"
+    },
+    "state_hash": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "State Hash",
+     "type": "string"
+    },
+    "event_head_hash": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Event Head Hash",
+     "type": "string"
+    },
+    "rules": {
+     "description": "Engine version recorded in the run; it names the decision rules",
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Rules",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "database",
+    "database_sha256",
+    "state_hash",
+    "event_head_hash",
+    "rules"
+   ],
+   "title": "StoredRun",
+   "type": "object"
+  },
+  "Target": {
+   "additionalProperties": false,
+   "description": "`island` is the middle of the map. `npc` with `tile` or `point` frames both.",
+   "properties": {
+    "island": {
+     "anyOf": [
+      {
+       "const": true,
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Island"
+    },
+    "npc": {
+     "anyOf": [
+      {
+       "pattern": "^npc-\\d{3}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Npc"
+    },
+    "tile": {
+     "anyOf": [
+      {
+       "pattern": "^@[a-z][a-z0-9_]*$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tile"
+    },
+    "point": {
+     "anyOf": [
+      {
+       "items": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       "maxItems": 2,
+       "minItems": 2,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Point"
+    }
+   },
+   "title": "Target",
+   "type": "object"
+  },
+  "Template": {
+   "additionalProperties": false,
+   "description": "Text with {slots}. A slot is filled by a check with a proven number or name; no other braces are allowed.",
+   "properties": {
+    "en": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "En",
+     "type": "string"
+    },
+    "vi": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Vi",
+     "type": "string"
+    },
+    "class": {
+     "enum": [
+      "OBSERVED",
+      "INFERRED",
+      "DRAMATIZED",
+      "QUESTION"
+     ],
+     "title": "Class",
+     "type": "string"
+    },
+    "checks": {
+     "items": {
+      "$ref": "#/$defs/Check"
+     },
+     "maxItems": 20,
+     "title": "Checks",
+     "type": "array"
+    }
+   },
+   "required": [
+    "en",
+    "vi",
+    "class",
+    "checks"
+   ],
+   "title": "Template",
+   "type": "object"
+  },
+  "Thumbnail": {
+   "additionalProperties": false,
+   "properties": {
+    "run": {
+     "pattern": "^[a-z][a-z0-9_]*$",
+     "title": "Run",
+     "type": "string"
+    },
+    "time": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Time"
+    },
+    "target": {
+     "$ref": "#/$defs/Target"
+    },
+    "zoom": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "ge": 0.3,
+     "le": 10,
+     "title": "Zoom"
+    },
+    "text": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "tile": {
+     "pattern": "^@[a-z][a-z0-9_]*$",
+     "title": "Tile",
+     "type": "string"
+    },
+    "claims": {
+     "items": {
+      "$ref": "#/$defs/PictureClaim"
+     },
+     "minItems": 1,
+     "title": "Claims",
+     "type": "array"
+    }
+   },
+   "required": [
+    "run",
+    "time",
+    "target",
+    "zoom",
+    "text",
+    "tile",
+    "claims"
+   ],
+   "title": "Thumbnail",
+   "type": "object"
+  },
+  "Title": {
+   "additionalProperties": false,
+   "properties": {
+    "en": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "En",
+     "type": "string"
+    },
+    "vi": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Vi",
+     "type": "string"
+    },
+    "note": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Note",
+     "type": "string"
+    },
+    "evidence": {
+     "items": {
+      "pattern": "^@[a-z][a-z0-9_]*$",
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Evidence",
+     "type": "array"
+    }
+   },
+   "required": [
+    "en",
+    "vi",
+    "note",
+    "evidence"
+   ],
+   "title": "Title",
+   "type": "object"
+  },
+  "Trail": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "trail",
+     "title": "Kind",
+     "type": "string"
+    },
+    "from_tick": {
+     "minimum": 0,
+     "title": "From Tick",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "kind",
+    "from_tick"
+   ],
+   "title": "Trail",
+   "type": "object"
+  },
+  "Vitals": {
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "vitals",
+     "title": "Kind",
+     "type": "string"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind"
+   ],
+   "title": "Vitals",
+   "type": "object"
+  },
+  "Voice": {
+   "additionalProperties": false,
+   "properties": {
+    "settings": {
+     "pattern": "^spec/([A-Za-z0-9_][A-Za-z0-9_.\\-]*/)*[A-Za-z0-9_][A-Za-z0-9_.\\-]*\\.json$",
+     "title": "Settings",
+     "type": "string"
+    },
+    "recording_sha256": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Checksum of voice.json of the recording",
+     "title": "Recording Sha256"
+    }
+   },
+   "required": [
+    "settings"
+   ],
+   "title": "Voice",
+   "type": "object"
+  },
+  "WaterLeft": {
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "water_left",
+     "title": "Kind",
+     "type": "string"
+    },
+    "near_from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "Near From"
+    },
+    "steps": {
+     "maximum": 64,
+     "minimum": 1,
+     "title": "Steps",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind",
+    "near_from",
+    "steps"
+   ],
+   "title": "WaterLeft",
+   "type": "object"
+  },
+  "Word": {
+   "additionalProperties": false,
+   "properties": {
+    "sentence": {
+     "minimum": 0,
+     "title": "Sentence",
+     "type": "integer"
+    },
+    "word": {
+     "description": "Exact words of the finished sentence, there once; the moment is when they are spoken",
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Word",
+     "type": "string"
+    }
+   },
+   "required": [
+    "sentence",
+    "word"
+   ],
+   "title": "Word",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "format": {
+   "const": "genesis-episode-manifest-v1",
+   "title": "Format",
+   "type": "string"
+  },
+  "episode_id": {
+   "description": "TEST episodes are never published",
+   "pattern": "^(EP|TEST)\\d{3}$",
+   "title": "Episode Id",
+   "type": "string"
+  },
+  "revision": {
+   "pattern": "^V\\d+$",
+   "title": "Revision",
+   "type": "string"
+  },
+  "brief": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/BriefFile"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "Null only for TEST episodes"
+  },
+  "runs": {
+   "description": "Several runs in one episode are step VS4c of ADR 0012",
+   "maxProperties": 1,
+   "minProperties": 1,
+   "patternProperties": {
+    "^[a-z][a-z0-9_]*$": {
+     "$ref": "#/$defs/StoredRun"
+    }
+   },
+   "title": "Runs",
+   "type": "object"
+  },
+  "hero": {
+   "pattern": "^npc-\\d{3}$",
+   "title": "Hero",
+   "type": "string"
+  },
+  "cast": {
+   "items": {
+    "$ref": "#/$defs/Cast"
+   },
+   "maxItems": 5,
+   "minItems": 1,
+   "title": "Cast",
+   "type": "array"
+  },
+  "minor": {
+   "items": {
+    "$ref": "#/$defs/Minor"
+   },
+   "title": "Minor",
+   "type": "array"
+  },
+  "not_used": {
+   "items": {
+    "$ref": "#/$defs/NotUsed"
+   },
+   "title": "Not Used",
+   "type": "array"
+  },
+  "events": {
+   "patternProperties": {
+    "^[a-z][a-z0-9_]*$": {
+     "$ref": "#/$defs/NamedEvent"
+    }
+   },
+   "title": "Events",
+   "type": "object"
+  },
+  "tiles": {
+   "patternProperties": {
+    "^[a-z][a-z0-9_]*$": {
+     "items": {
+      "minimum": 0,
+      "type": "integer"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "type": "array"
+    }
+   },
+   "title": "Tiles",
+   "type": "object"
+  },
+  "figures": {
+   "patternProperties": {
+    "^[a-z][a-z0-9_]*$": {
+     "$ref": "#/$defs/Figures"
+    }
+   },
+   "title": "Figures",
+   "type": "object"
+  },
+  "hud": {
+   "anyOf": [
+    {
+     "enum": [
+      "large",
+      "contextual"
+     ],
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Hud"
+  },
+  "scenes": {
+   "items": {
+    "$ref": "#/$defs/Scene"
+   },
+   "maxItems": 12,
+   "minItems": 8,
+   "title": "Scenes",
+   "type": "array"
+  },
+  "titles": {
+   "items": {
+    "$ref": "#/$defs/Title"
+   },
+   "minItems": 1,
+   "title": "Titles",
+   "type": "array"
+  },
+  "thumbnail": {
+   "$ref": "#/$defs/Thumbnail"
+  },
+  "thumbnail_ideas": {
+   "items": {
+    "$ref": "#/$defs/Idea"
+   },
+   "title": "Thumbnail Ideas",
+   "type": "array"
+  },
+  "closing": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Closing"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "voice": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Voice"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "gate": {
+   "$ref": "#/$defs/Gate"
+  }
+ },
+ "required": [
+  "format",
+  "episode_id",
+  "revision",
+  "brief",
+  "runs",
+  "hero",
+  "cast",
+  "events",
+  "tiles",
+  "scenes",
+  "titles",
+  "thumbnail"
+ ],
+ "title": "Manifest",
+ "type": "object"
+}

@@ -1,0 +1,34 @@
+IDENTICAL frames: 0 of 3367 pictures differ
+IDENTICAL frames: everything reported as visible
+IDENTICAL states of all ticks
+IDENTICAL work/cut.json
+IDENTICAL work/replay.json
+IDENTICAL storyboard.json
+IDENTICAL subtitles_en.srt
+IDENTICAL voice_config.json
+IDENTICAL evidence_mapping.json
+IDENTICAL thumbnail.png
+IDENTICAL narration.wav
+IDENTICAL ambience.wav
+IDENTICAL bed.wav
+IDENTICAL effects.wav
+IDENTICAL ambience_ducked.wav
+IDENTICAL final video: decoded pictures
+IDENTICAL final video: decoded sound
+
+Containers, approved / rebuilt
+civilization_zero_pilot_final.mp4 0f3f4f447efea033556c90930e7ce2d71f3b961b28bfb89ad9a51625d5611029 / 0f3f4f447efea033556c90930e7ce2d71f3b961b28bfb89ad9a51625d5611029: identical file
+preview_ambience.mp4 1c18b5ae93bbd5bbc54fe9d49e98cfcd96e41f62dc9da5ca5060e13cde1e2210 / 1c18b5ae93bbd5bbc54fe9d49e98cfcd96e41f62dc9da5ca5060e13cde1e2210: identical file
+preview_silent.mp4 15c6ce4767a06d0e45961f83a37a6413923439439b7099a1379ea83081c0d9c7 / 15c6ce4767a06d0e45961f83a37a6413923439439b7099a1379ea83081c0d9c7: identical file
+
+Nine checks, approved / rebuilt
+1_picture_matches_data PASS / PASS
+2_narration_matches_evidence PASS / PASS
+3_nothing_invented PASS / PASS
+4_audio_clean PASS / PASS
+5_subtitles_match_audio PASS / PASS
+6_no_broken_frames PASS / PASS
+7_consistent_look PASS / PASS
+8_simulation_disclosed PASS / PASS
+9_can_be_rendered_again PASS / BLOCKED
+thumbnail {'result': 'PASS', 'text': '1 UNIT LEFT', 'event_seq': 82140, 'tick': 503, 'units_on_tile': 1, 'health': 0} / {'result': 'PASS', 'text': '1 UNIT LEFT', 'event_seq': 82140, 'tick': 503, 'units_on_tile': 1, 'health': 0}

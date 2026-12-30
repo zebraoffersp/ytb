@@ -153,7 +153,7 @@ def test_script_wording_and_shape(script):
     for scene in script.SCENES:
         assert scene["visual"] and scene["camera"]
         for en, vi, classification, checks in scene["sentences"]:
-            check_wording(en, vi)
+            check_wording(en, vi, script.HERO[4:])
             assert bool(checks) == (classification not in ("DRAMATIZED", "QUESTION"))
 
 

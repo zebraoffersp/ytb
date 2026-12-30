@@ -82,7 +82,8 @@ try {
   }
   if (options.states) {
     const lines = [];
-    for (let tick = 0; tick <= 720; tick++) lines.push(JSON.stringify(await page.evaluate((t) => window.cinema.state(t), tick)));
+    const ticks = await page.evaluate(() => window.cinema.ticks);
+    for (let tick = 0; tick <= ticks; tick++) lines.push(JSON.stringify(await page.evaluate((t) => window.cinema.state(t), tick)));
     save("states.ndjson", `${lines.join("\n")}\n`);
   }
   await page.close();

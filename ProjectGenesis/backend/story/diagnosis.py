@@ -147,9 +147,9 @@ def diagnose(folder: Path, run: dict) -> dict:
         before.append(_work([r for r in log[npc] if r["tick"] in span]))
         others += [_work([r for r in log[o] if r["tick"] in span]) for o in never]
     phases = []
-    for start in range(1, 31, 5):
+    for start in range(1, row["last_tick"] // 24 + 1, 5):
         ticks = range(24 * (start - 1) + 1, 24 * (start + 4) + 1)
-        down = {(s["npc_id"], t) for s in ended + still_down for t in range(s["start"], (s["end"] or 720) + 1)}
+        down = {(s["npc_id"], t) for s in ended + still_down for t in range(s["start"], (s["end"] or row["last_tick"]) + 1)}
         works = [_work([r for r in rows if r["tick"] in ticks and (npc, r["tick"]) not in down]) for npc, rows in log.items()]
         reach = [x for d in daily if start <= d["day"] <= start + 4 for x in d["reach"]]
         phases.append({"days": f"{start}-{start + 4}", **_pooled(works), **_near(reach)})
@@ -264,7 +264,7 @@ def report(runs: list[dict], table: list[dict]) -> str:
         final.append([r["name"], *(f"{f[k]['units']} / {f[k]['units_more_than_5_steps_from_any_active_npc']} / {f[k]['tiles_with_0_or_1_unit']} trên {f[k]['tiles']}" for k in NEED)])
     for name in sorted({(r["scenario"], r["population"]) for r in runs}):
         group = [r for r in runs if (r["scenario"], r["population"]) == name]
-        for i in (0, 1, 2, 3, 4, 5):
+        for i in range(min(len(r["phases"]) for r in group)):
             p = [r["phases"][i] for r in group if "units_per_gather" in r["phases"][i]]
             if p:
                 avg = lambda key, p=p: round(mean(x[key] for x in p), 2)  # noqa: E731

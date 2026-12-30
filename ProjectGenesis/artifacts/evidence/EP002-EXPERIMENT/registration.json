@@ -1,0 +1,48 @@
+{
+ "format": "genesis-experiment-registration-v1",
+ "experiment": "EP002-water-policy",
+ "source": "docs/adr/0013-water-policy-experiment.md, approved by the user on 2026-12-30; statistics and statuses added by the user in the same approval",
+ "registered_before_any_run": true,
+ "scenario": "island-balanced-v1",
+ "population": 100,
+ "ticks": 720,
+ "seeds": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212],
+ "policies": {
+  "A": {"rules": "0.3.0-vs1", "goal": "fewest steps; tie: lowest tile index"},
+  "B": {"rules": "0.3.0-vs1+water-reserve-v1", "goal": "greatest stock - 1 x steps; ties: fewer steps, then lowest index"},
+  "C": {"rules": "0.3.0-vs1+water-crowd-v1", "goal": "greatest stock - 1 x steps - 2 x others; same ties"}
+ },
+ "story_world": {"seed": 2026, "policies": ["B", "C"], "part_of_the_verdict": false},
+ "verdict": {
+  "comparisons": [["B", "A"], ["C", "A"]],
+  "main_measure": "residents_affected",
+  "seeds_better_at_least": 10,
+  "median_reduction_at_least": 5,
+  "median_share_of_time_at_zero": "not higher",
+  "seeds_worse_at_least": 10,
+  "tie": "not better"
+ },
+ "limits": {"cost_usd": 0, "disk_bytes": 10000000000, "seconds_per_run": 600, "seconds_in_all": 5400},
+ "descriptive_only": [
+  "collapses by cause (thirst only, hunger only, both)", "residents that ever collapsed", "hours at zero health: total, share, median and longest spell, spells that ended", "mean health",
+  "steps in all and with water or food as the goal", "access: steps to the nearest water and food with stock, units within 5 steps, once a day",
+  "competition: goals emptied before arrival, gathers refused for conflict, residents per water goal", "water gathered: units, gathers, units per gather"
+ ],
+ "statuses": {
+  "technical": {
+   "TECHNICAL_PASS": "all 36 runs exist, are verified, record the right rules, and A, B and C of a seed start from the same state",
+   "TECHNICAL_FAIL": "a stored run does not verify, has other rules or another start",
+   "TECHNICAL_BLOCKED": "a run is missing or a limit was reached"
+  },
+  "hypothesis": {
+   "HYPOTHESIS_SUPPORTED": "better in at least 10 of 12 seeds, median reduction at least 5 residents, median share of time at zero not higher",
+   "HYPOTHESIS_NOT_SUPPORTED": "everything else, harm included; a valid result that is reported and never a reason for other seeds",
+   "not given": "when the technical status is not TECHNICAL_PASS"
+  },
+  "story_potential": {
+   "STORY_POTENTIAL_PASS": "technical pass, and in the story world at least one resident has another fate than in EP001 under B or C, shown by stored events",
+   "STORY_POTENTIAL_FAIL": "no resident has another fate, so nothing can be shown side by side",
+   "note": "Independent of the hypothesis. It says only that material exists. Whether it is a good story is decided by the user. This rule is new and waits for approval together with the start of the experiment."
+  }
+ }
+}

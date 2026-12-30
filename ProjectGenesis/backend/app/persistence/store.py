@@ -80,14 +80,15 @@ class RunStore:
                 self.db.execute("ROLLBACK")
             raise
 
-    def create_run(self, raw_config: dict, canonical_state: dict, state_hash: str, metrics: dict) -> str:
+    def create_run(self, raw_config: dict, canonical_state: dict, state_hash: str, metrics: dict, rules: str = ENGINE_VERSION) -> str:
+        """`rules` is recorded as the engine version, so a run always says how its residents decided (ADR 0013)."""
         run_id = str(uuid.uuid4())
         created = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
         with self._transaction():
             self.db.execute(
                 "INSERT INTO runs(id,config_json,config_hash,engine_version,schema_version,status,state_hash,"
                 "event_head_hash,created_at) VALUES(?,?,?,?,?,'paused',?,?,?)",
-                (run_id, _text(raw_config), RunConfig.from_dict(raw_config).config_hash, ENGINE_VERSION, SCHEMA_VERSION,
+                (run_id, _text(raw_config), RunConfig.from_dict(raw_config).config_hash, rules, SCHEMA_VERSION,
                  state_hash, GENESIS_HASH, created),
             )
             self._insert_tick(run_id, 0, state_hash, GENESIS_HASH, 0, metrics)

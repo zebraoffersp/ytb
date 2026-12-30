@@ -7,7 +7,8 @@ Version 1.0 | 2026-12-30 | Windows-first | EP001 has narration and a finished vi
 | Mô phỏng, lưu trữ, replay (M0 đến M2) | xong, đã duyệt |
 | EP001 bản V2 | kịch bản đã khóa, giọng đọc và video đã làm; người dùng duyệt về kỹ thuật |
 | EP001 hoàn thiện hình ảnh | chờ người dùng nghe, xem và duyệt xuất bản. Chưa đăng ở đâu |
-| VS4, pipeline chung cho nhiều tập | mới có audit và đề xuất: ADR 0012, 0013, 0014, chờ duyệt |
+| VS4.1, pipeline chung cho nhiều tập (ADR 0012, 0014) | đã làm, chờ duyệt; báo cáo ở `artifacts/evidence/VS4.1/report.md` |
+| EP002, thí nghiệm cách chọn suối (ADR 0013) | đã đăng ký và chuẩn bị code. **Chưa chạy**, cần duyệt riêng |
 | M3, Cloud AI, dashboard | chưa bắt đầu |
 
 Trên GitHub, dự án nằm trong thư mục `ProjectGenesis/` của repo `zebraoffersp/ytb`. Sau khi clone, chạy mọi lệnh dưới đây từ thư mục `ytb\ProjectGenesis`.
@@ -60,17 +61,24 @@ Kịch bản và khám phá câu chuyện (ADR 0007, 0008). Chạy đơn lẻ th
 ```
 Kịch bản, storyboard và chẩn đoán kiệt sức (VS2, ADR 0009), chỉ đọc `data/vs1`:
 ```powershell
-.\.venv\Scripts\python.exe -m story.narrative --dir data\vs1 --out data\my-story                      # dừng nếu có câu không chứng minh được
+.\.venv\Scripts\python.exe -m story.narrative --dir data\vs1 --script resident_083 --out data\my-story   # dừng nếu có câu không chứng minh được
 .\.venv\Scripts\python.exe -m story.diagnosis --dir data\vs1 --out data\my-diagnosis --workers 6
 ```
 Replay điện ảnh và video (VS3, ADR 0010). Cần FFmpeg, Node và Edge; chỉ đọc database, không chạy mô phỏng:
 ```powershell
-.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\VS2\story\storyboard.json --out artifacts\vs3\my-episode
+.\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\VS2\story\storyboard.json --staging shots_083 --out artifacts\vs3\my-episode
 # EP001 bản V2, đã hoàn thiện hình ảnh; --staging shots_083_v2 dựng lại bản baseline
 .\.venv\Scripts\python.exe -m cinema.produce --database data\vs1\balanced-p100-s2026.db --storyboard artifacts\evidence\EP001-FINAL\story\storyboard.json --staging shots_083_polish --voice artifacts\vs3\voice\ep001_v2_darian --out artifacts\vs3\my-ep001
 .\.venv\Scripts\python.exe -m cinema.voice --settings spec\voice.default.json --storyboard artifacts\evidence\VS2\story\storyboard.json --check   # không gửi gì ra ngoài
 # Thuyết minh: đặt GENESIS_TTS_API_KEY trước; dùng spec\voice.pilot.json; lần lượt --account (không gửi lời), --sample, --out <thư mục>; rồi thêm --voice <thư mục> vào cinema.produce
 npm.cmd --prefix frontend run dev               # rồi mở http://127.0.0.1:5173/replay.html
+```
+Tập mới chỉ cần một file `manifest.json` (ADR 0012), không cần viết module Python. Schema: `spec/episode/episode_manifest.schema.json`; ví dụ 30 cư dân: `backend/tests/fixtures/episodes/test001_p30.json`:
+```powershell
+.\.venv\Scripts\python.exe -m episode.manifest --check <manifest.json>                     # so với schema, database, brief và checksum
+.\.venv\Scripts\python.exe -m story.narrative --manifest <manifest.json> --out <thư mục mới>
+.\.venv\Scripts\python.exe -m cinema.produce --manifest <manifest.json> --storyboard <storyboard.json> --out <thư mục mới> --draft
+.\.venv\Scripts\python.exe -m experiments.ep002 --plan                                      # chỉ in kế hoạch EP002, không chạy
 ```
 Trang replay đọc `replay.json` và `cut.json` trong `data/vs3`; chép hai file đó từ thư mục `work` của một lần sản xuất.
 Biên tập (ADR 0011): brief, so trùng lặp và Quality Gate V2. Không gửi gì ra ngoài:

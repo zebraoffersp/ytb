@@ -146,7 +146,8 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             **({"quiet": span(shot["quiet"])} if "quiet" in shot else {}),
             **({"sounds": [{"kind": kind, "seq": seq, "at": moment(("seq", seq))} for kind, seq in shot["sounds"]]} if "sounds" in shot else {}),
         })  # fmt: skip
-    need(MIN_SECONDS <= now <= MAX_SECONDS, f"{now:.1f} s is outside the target length")
+    least, most = getattr(staging, "SECONDS", (MIN_SECONDS, MAX_SECONDS))
+    need(least <= now <= most, f"{now:.1f} s is outside the target length")
     tile = staging.THUMBNAIL["spring"]
     return {
         "format": "genesis-cut-v1", "run_id": bundle["run_id"], "hero": staging.HERO, "fps": FPS, "width": WIDTH, "height": HEIGHT,
@@ -156,6 +157,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
                       "text": staging.THUMBNAIL["text"], "tile": tile[1] * bundle["size"] + tile[0]},
         **({"outro": {"from": outro, "to": now, "texts": list(staging.OUTRO_TEXTS)}} if hasattr(staging, "OUTRO") else {}),
         **({"hud": staging.HUD} if hasattr(staging, "HUD") else {}),
+        **({"cast_colours": staging.COLOURS} if hasattr(staging, "COLOURS") else {}),  # only when they are not those of series.json
     }  # fmt: skip
 
 
