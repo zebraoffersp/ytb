@@ -1,0 +1,256 @@
+{
+ "format": "genesis-episode-manifest-v1",
+ "episode_id": "TEST001",
+ "revision": "V1",
+ "brief": null,
+ "runs": {
+  "small": {
+   "run_id": "6f33ac1c-6b01-434a-bd59-f927a3e10c72",
+   "database": "data/vs1/balanced-p30-s7.db",
+   "database_sha256": "6e517ecc8fdc57a0c2bfcdd09159f280c5d32a27fa9b083f5550bf9ffdc0c722",
+   "state_hash": "1edce2fe6f24660a329ae3ded372d9642244a4ce282093da497e4717c546a0f4",
+   "event_head_hash": "e61bb0dff01eb5885dca0eb91b56ed494067ae37f20e75591168c765ae90ff78",
+   "rules": "0.3.0-vs1"
+  }
+ },
+ "hero": "npc-027",
+ "cast": [
+  {"npc": "npc-027", "role": "Tâm điểm", "note": "Mọi cảnh.", "evidence": ["@sets_out", "@collapse", "@end"], "colour": "#4aa3ff"},
+  {"npc": "npc-001", "role": "Tới ô thức ăn trước 027", "note": "Lấy 2 đơn vị; không có lý do nào được ghi nhận.", "evidence": ["@first_there"], "colour": "#f2b134"},
+  {"npc": "npc-006", "role": "Lấy thức ăn từ chính ô nơi 027 nằm", "note": "Như trên.", "evidence": ["@same_field"], "colour": "#c86bd6"}
+ ],
+ "minor": [{"npc": "npc-000", "role": "Cũng đi tới ô thức ăn đó; lời kể không nêu tên", "evidence": ["@also_heading"]}],
+ "events": {
+  "weak": {"run": "small", "seq": 12228},
+  "goes_for_food": {"run": "small", "seq": 12242},
+  "empties_field": {"run": "small", "seq": 13531},
+  "eats": {"run": "small", "seq": 13562},
+  "goes_for_water": {"run": "small", "seq": 13686},
+  "at_spring": {"run": "small", "seq": 13809},
+  "empties_spring": {"run": "small", "seq": 13840},
+  "drinks": {"run": "small", "seq": 13871},
+  "also_heading": {"run": "small", "seq": 13905},
+  "hour_183": {"run": "small", "seq": 13908},
+  "sets_out": {"run": "small", "seq": 13934},
+  "first_there": {"run": "small", "seq": 13938},
+  "arrives": {"run": "small", "seq": 14058},
+  "collapse": {"run": "small", "seq": 14068},
+  "same_field": {"run": "small", "seq": 14165},
+  "end": {"run": "small", "seq": 41165}
+ },
+ "tiles": {"small_field": [47, 9], "spring": [46, 11], "big_field": [49, 13]},
+ "hud": "contextual",
+ "scenes": [
+  {
+   "run": "small", "title": "Trên ô thức ăn", "focus": "@collapse",
+   "sentences": [
+    {"en": "{hero} has collapsed on a field with food.", "vi": "{hero} gục ngay trên một ô đất còn thức ăn.", "class": "OBSERVED",
+     "checks": [{"check": "resident", "args": ["hero", "npc-027"]}, {"check": "collapse", "args": ["@collapse", "npc-027"]}, {"check": "at", "args": ["npc-027", 188, "@big_field"]}]},
+    {"en": "The field still holds {units} units.", "vi": "Ô đất vẫn còn {units} đơn vị.", "class": "OBSERVED", "checks": [{"check": "units", "args": ["units", "@big_field", "@collapse"]}]},
+    {"en": "Why can't 027 eat them?", "vi": "Điều gì khiến 027 không ăn được chỗ đó?", "class": "QUESTION", "checks": []}
+   ],
+   "screen": {"en": "Health {health}", "vi": "Máu {health}", "class": "OBSERVED", "checks": [{"check": "value", "args": ["health", "@collapse", "after.npc-027.needs.health"]}]},
+   "direction": {"visual": "027 nằm trên ô đất màu; số đơn vị ghi ngay dưới.", "camera": "Cận cảnh, đẩy chậm vào."},
+   "time": [[{"at": "start"}, 187.2], [{"at": "end"}, 187.45]],
+   "camera": [{"preset": "push_in", "from": {"at": "start"}, "to": {"at": "end"}, "target": {"npc": "npc-027"}, "zoom": 5.2, "zoom_to": 5.9}],
+   "names": [{"npc": "npc-027"}],
+   "overlays": [
+    {"kind": "vitals", "from": {"at": "start"}, "to": {"at": "end"}},
+    {"kind": "spring_label", "tile": "@big_field", "label": "Food", "from": {"at": "start"}, "to": {"at": "end"}, "gauge": false, "beside": false, "big": true},
+    {"kind": "spotlight", "from": {"at": "start"}, "to": {"at": "end"}}
+   ],
+   "light_hour": 15
+  },
+  {
+   "run": "small", "title": "Ba mươi cư dân", "focus": "@weak",
+   "sentences": [
+    {"en": "{people} residents live on this simulated island.", "vi": "{people} cư dân sống trên hòn đảo mô phỏng này.", "class": "OBSERVED", "checks": [{"check": "population", "args": ["people"]}]},
+    {"en": "For {days} days, 027 keeps full health.", "vi": "Trong {days} ngày, 027 giữ nguyên máu tối đa.", "class": "OBSERVED", "checks": [{"check": "full_days_at", "args": ["days", "npc-027", "health", 100]}]},
+    {"en": "On day {day}, its health is down to {health}, with hunger at {hunger}.", "vi": "Ngày thứ {day}, máu của nó còn {health}, mức đói là {hunger}.", "class": "OBSERVED",
+     "checks": [{"check": "day", "args": ["day", "@weak"]}, {"check": "value", "args": ["health", "@weak", "after.npc-027.needs.health"]}, {"check": "value", "args": ["hunger", "@weak", "after.npc-027.needs.hunger"]}]}
+   ],
+   "screen": {"en": "Health {health} · Hunger {hunger}", "vi": "Máu {health} · Đói {hunger}", "class": "OBSERVED",
+    "checks": [{"check": "value", "args": ["health", "@weak", "after.npc-027.needs.health"]}, {"check": "value", "args": ["hunger", "@weak", "after.npc-027.needs.hunger"]}]},
+   "direction": {"visual": "Toàn đảo, thời gian tua nhanh; rồi lại gần 027.", "camera": "Từ toàn cảnh tới 027."},
+   "time": [[{"at": "start"}, 0], [{"sentence": 0, "part": 1.0}, 20], [{"sentence": 1, "part": 1.0}, 139.5], [{"sentence": 2, "word": "health"}, 164.1], [{"at": "end"}, 164.3]],
+   "camera": [
+    {"preset": "island", "from": {"at": "start"}, "to": {"sentence": 0, "part": 1.0}, "zoom": 0.46},
+    {"preset": "push_in", "from": {"sentence": 1, "part": 1.0}, "to": {"at": "end"}, "target": {"npc": "npc-027"}, "zoom": 1.0, "zoom_to": 2.2}
+   ],
+   "names": [{"npc": "npc-027", "from": {"sentence": 2, "word": "health"}}],
+   "show": ["clock", "timeline"],
+   "overlays": [
+    {"kind": "chart", "fields": ["health", "hunger"], "from_tick": 0, "to_tick": 192, "title": "Resident 027 since day 1", "from": {"sentence": 1, "part": 0.0}, "to": {"at": "end"}},
+    {"kind": "chip", "from": {"sentence": 2, "word": "hunger"}, "to": {"at": "end"}}
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "small", "title": "Ô thức ăn gần nhất", "focus": "@empties_field",
+   "sentences": [
+    {"en": "It heads for the nearest food, {steps} steps away.", "vi": "Nó đi tới chỗ có thức ăn gần nhất, cách {steps} bước.", "class": "INFERRED",
+     "checks": [{"check": "steps", "args": ["steps", "npc-027", 164, "@small_field", "@goes_for_food"]}, {"check": "nearest", "args": ["@goes_for_food"]}]},
+    {"en": "It gathers {units} units, and that field is empty.", "vi": "Nó lấy {units} đơn vị, và ô đất đó cạn.", "class": "OBSERVED",
+     "checks": [{"check": "received", "args": ["units", "@empties_field", "npc-027"]}, {"check": "takes_last", "args": ["@empties_field", "npc-027", "@small_field"]}]},
+    {"en": "It eats, then heads for water.", "vi": "Nó ăn, rồi đi về phía nước.", "class": "OBSERVED",
+     "checks": [{"check": "act", "args": ["@eats", "npc-027", "EAT"]}, {"check": "act", "args": ["@goes_for_water", "npc-027", "MOVE", null, "water"]}, {"check": "before", "args": ["@eats", "@goes_for_water"]}]}
+   ],
+   "screen": {"en": "Food: {left}", "vi": "Thức ăn: {left}", "class": "OBSERVED", "checks": [{"check": "units", "args": ["left", "@small_field", "@empties_field"]}]},
+   "direction": {"visual": "027 tới ô đất nhỏ; số đơn vị về 0.", "camera": "Khung hình giữ cả 027 và ô đất."},
+   "time": [[{"at": "start"}, 164.3], [{"sentence": 0, "part": 0.9}, 165.2], [{"sentence": 1, "word": "empty"}, "@empties_field"], [{"sentence": 2, "part": 0.9}, 176], [{"at": "end"}, 176.2]],
+   "camera": [
+    {"preset": "between", "from": {"at": "start"}, "to": {"sentence": 1, "part": 1.0}, "target": {"npc": "npc-027", "tile": "@small_field"}, "zoom": 3.0},
+    {"preset": "follow", "from": {"sentence": 2, "part": 0.6}, "to": {"at": "end"}, "target": {"npc": "npc-027"}, "zoom": 3.4}
+   ],
+   "names": [{"npc": "npc-027"}],
+   "show": ["clock"],
+   "overlays": [
+    {"kind": "status_card", "fields": ["health", "hunger"]},
+    {"kind": "spring_label", "tile": "@small_field", "label": "Food", "from": {"at": "start"}, "to": {"sentence": 2, "part": 0.3}, "gauge": true, "beside": true},
+    {"kind": "goal_line"},
+    {"kind": "trail", "from_tick": 164}
+   ],
+   "sounds": [{"kind": "drain", "event": "@empties_field"}]
+  },
+  {
+   "run": "small", "title": "Đơn vị nước cuối", "focus": "@empties_spring",
+   "sentences": [
+    {"en": "It reaches a spring that holds {units} unit.", "vi": "Nó tới một ô suối còn {units} đơn vị.", "class": "OBSERVED",
+     "checks": [{"check": "at", "args": ["npc-027", 179, "@spring"]}, {"check": "units", "args": ["units", "@spring", "@at_spring"]}]},
+    {"en": "It gathers that unit, and drinks.", "vi": "Nó lấy đơn vị đó, rồi uống.", "class": "OBSERVED",
+     "checks": [{"check": "takes_last", "args": ["@empties_spring", "npc-027", "@spring"]}, {"check": "act", "args": ["@drinks", "npc-027", "DRINK"]}, {"check": "before", "args": ["@empties_spring", "@drinks"]}]}
+   ],
+   "screen": {"en": "Spring: {left}", "vi": "Suối: {left}", "class": "OBSERVED", "checks": [{"check": "units", "args": ["left", "@spring", "@empties_spring"]}]},
+   "direction": {"visual": "027 bước lên ô suối; đơn vị cuối cùng tắt.", "camera": "Đứng yên trên ô suối."},
+   "time": [[{"at": "start"}, 176.2], [{"sentence": 0, "word": "holds"}, 179], [{"sentence": 1, "word": "unit"}, "@empties_spring"], [{"sentence": 1, "part": 1.0}, 181], [{"at": "end"}, 181]],
+   "camera": [{"preset": "push_in", "from": {"at": "start"}, "to": {"at": "end"}, "target": {"tile": "@spring"}, "zoom": 3.0, "zoom_to": 4.0}],
+   "names": [{"npc": "npc-027"}],
+   "show": ["clock"],
+   "overlays": [
+    {"kind": "status_card", "fields": ["health", "thirst"]},
+    {"kind": "spring_label", "tile": "@spring", "label": "Spring", "from": {"at": "start"}, "to": {"at": "end"}, "gauge": true, "beside": true},
+    {"kind": "trail", "from_tick": 176}
+   ],
+   "sounds": [{"kind": "drain", "event": "@empties_spring"}]
+  },
+  {
+   "run": "small", "title": "Lại tìm thức ăn", "focus": "@sets_out",
+   "sentences": [
+    {"en": "Now the nearest food is {steps} steps away.", "vi": "Giờ thức ăn gần nhất cách {steps} bước.", "class": "INFERRED",
+     "checks": [{"check": "steps", "args": ["steps", "npc-027", 182, "@big_field", "@sets_out"]}, {"check": "nearest", "args": ["@sets_out"]}]},
+    {"en": "That field holds {units} units.", "vi": "Ô đất đó có {units} đơn vị.", "class": "OBSERVED", "checks": [{"check": "units", "args": ["units", "@big_field", "@hour_183"]}]}
+   ],
+   "screen": {"en": "Food: {units}", "vi": "Thức ăn: {units}", "class": "OBSERVED", "checks": [{"check": "units", "args": ["units", "@big_field", "@hour_183"]}]},
+   "direction": {"visual": "Đường đi tới ô đất lớn sáng lên.", "camera": "Lùi ra để thấy cả 027 và ô đất."},
+   "time": [[{"at": "start"}, 181], [{"sentence": 0, "part": 0.9}, "@sets_out"], [{"at": "end"}, "@sets_out"]],
+   "camera": [{"preset": "pull_back", "from": {"at": "start"}, "to": {"at": "end"}, "target": {"npc": "npc-027", "tile": "@big_field"}, "zoom": 3.4, "zoom_to": 2.8}],
+   "names": [{"npc": "npc-027"}],
+   "show": ["clock"],
+   "overlays": [
+    {"kind": "status_card", "fields": ["health", "hunger"]},
+    {"kind": "spring_label", "tile": "@big_field", "label": "Food", "from": {"sentence": 0, "word": "food"}, "to": {"at": "end"}, "gauge": true, "beside": true},
+    {"kind": "goal_line"}
+   ]
+  },
+  {
+   "run": "small", "title": "Không chỉ một mình", "focus": "@first_there",
+   "sentences": [
+    {"en": "{n} other residents are already heading there.", "vi": "{n} cư dân khác đang trên đường tới đó.", "class": "OBSERVED", "checks": [{"check": "heading_there", "args": ["n", "@big_field", "@sets_out", ["npc-000", "npc-001"]]}]},
+    {"en": "{other} gets there first, and gathers {units} units.", "vi": "{other} tới trước và lấy {units} đơn vị.", "class": "OBSERVED",
+     "checks": [{"check": "resident", "args": ["other", "npc-001"]}, {"check": "act", "args": ["@first_there", "npc-001", "GATHER", null, "food"]}, {"check": "received", "args": ["units", "@first_there", "npc-001"]}, {"check": "before", "args": ["@first_there", "@arrives"]}]}
+   ],
+   "screen": {"en": "Food: {left}", "vi": "Thức ăn: {left}", "class": "OBSERVED", "checks": [{"check": "units", "args": ["left", "@big_field", "@first_there"]}]},
+   "direction": {"visual": "001 lấy thức ăn trong khi 027 còn trên đường.", "camera": "Lại gần ô đất."},
+   "time": [[{"at": "start"}, "@sets_out"], [{"sentence": 1, "word": "gathers"}, "@first_there"], [{"sentence": 1, "part": 1.0}, 183.6], [{"at": "end"}, 184]],
+   "camera": [{"preset": "push_in", "from": {"at": "start"}, "to": {"at": "end"}, "target": {"tile": "@big_field"}, "zoom": 2.8, "zoom_to": 3.6}],
+   "names": [{"npc": "npc-027"}, {"npc": "npc-001", "from": {"sentence": 1, "part": 0.0}}],
+   "show": ["clock"],
+   "overlays": [
+    {"kind": "spring_label", "tile": "@big_field", "label": "Food", "from": {"at": "start"}, "to": {"at": "end"}, "gauge": true, "beside": true},
+    {"kind": "goal_line"}
+   ]
+  },
+  {
+   "run": "small", "title": "Tới nơi", "focus": "@arrives",
+   "sentences": [
+    {"en": "{hours} hours after it set out, 027 arrives.", "vi": "{hours} giờ sau khi lên đường, 027 tới nơi.", "class": "OBSERVED", "checks": [{"check": "hours", "args": ["hours", "@sets_out", "@arrives"]}, {"check": "at", "args": ["npc-027", 187, "@big_field"]}]},
+    {"en": "It has {health} health left.", "vi": "Nó còn {health} máu.", "class": "OBSERVED", "checks": [{"check": "value", "args": ["health", "@arrives", "after.npc-027.needs.health"]}]}
+   ],
+   "screen": {"en": "Health {health}", "vi": "Máu {health}", "class": "OBSERVED", "checks": [{"check": "value", "args": ["health", "@arrives", "after.npc-027.needs.health"]}]},
+   "direction": {"visual": "027 bước lên ô đất.", "camera": "Bám theo 027."},
+   "time": [[{"at": "start"}, 184], [{"sentence": 0, "part": 0.95}, 187], [{"at": "end"}, 187]],
+   "camera": [{"preset": "push_in", "from": {"at": "start"}, "to": {"at": "end"}, "target": {"npc": "npc-027"}, "zoom": 3.6, "zoom_to": 4.6}],
+   "names": [{"npc": "npc-027"}],
+   "show": ["clock"],
+   "overlays": [{"kind": "status_card", "fields": ["health", "hunger"]}, {"kind": "trail", "from_tick": 182}, {"kind": "chip", "from": {"sentence": 1, "part": 0.3}, "to": {"at": "end"}}]
+  },
+  {
+   "run": "small", "title": "Câu trả lời", "focus": "@collapse",
+   "sentences": [
+    {"en": "{hours} hour later, before gathering anything, its health hits {health}.", "vi": "{hours} giờ sau, khi chưa kịp lấy gì, máu của nó về {health}.", "class": "OBSERVED",
+     "checks": [{"check": "hours", "args": ["hours", "@arrives", "@collapse"]}, {"check": "collapse", "args": ["@collapse", "npc-027"]}, {"check": "value", "args": ["health", "@collapse", "after.npc-027.needs.health"]}]},
+    {"en": "A collapsed resident can't walk or gather, even with food beneath it.", "vi": "Cư dân đã gục không thể đi hay thu thập, dù thức ăn ở ngay bên dưới.", "class": "INFERRED", "checks": [{"check": "cannot_walk_or_gather", "args": ["npc-027", 188, 720]}]},
+    {"en": "{other} gathers {units} units from the same field.", "vi": "{other} lấy {units} đơn vị từ chính ô đất đó.", "class": "OBSERVED",
+     "checks": [{"check": "resident", "args": ["other", "npc-006"]}, {"check": "act", "args": ["@same_field", "npc-006", "GATHER", null, "food"]}, {"check": "received", "args": ["units", "@same_field", "npc-006"]}, {"check": "fact", "args": ["@same_field", "location", [49, 13]]}]}
+   ],
+   "screen": {"en": "COLLAPSED", "vi": "GỤC", "class": "OBSERVED", "checks": [{"check": "collapse", "args": ["@collapse", "npc-027"]}]},
+   "direction": {"visual": "Trở lại khung hình mở đầu, nay đã có lời giải thích.", "camera": "Giữ gần 027."},
+   "time": [[{"at": "start"}, 187], [{"sentence": 0, "word": "zero"}, "@collapse"], [{"sentence": 0, "part": 1.0}, 187.2], [{"sentence": 1, "part": 0.9}, 188], [{"sentence": 2, "word": "gathers"}, "@same_field"], [{"at": "end"}, 190.2]],
+   "camera": [{"preset": "push_in", "from": {"at": "start"}, "to": {"at": "end"}, "target": {"npc": "npc-027"}, "zoom": 4.6, "zoom_to": 5.4}],
+   "names": [{"npc": "npc-027", "to": {"sentence": 1, "part": 0.0}}, {"npc": "npc-006", "from": {"sentence": 2, "part": 0.0}}],
+   "overlays": [
+    {"kind": "vitals", "from": {"at": "start"}, "to": {"sentence": 1, "part": 0.0}},
+    {"kind": "abilities", "from": {"sentence": 1, "part": 0.05}, "to": {"sentence": 2, "part": 0.0}}
+   ],
+   "sounds": [{"kind": "fall", "event": "@collapse"}],
+   "light_hour": 15
+  },
+  {
+   "run": "small", "title": "Cả đảo", "focus": "@end",
+   "sentences": [
+    {"en": "By day {day}, {people} of the residents have collapsed.", "vi": "Tới ngày thứ {day}, {people} cư dân đã gục.", "class": "OBSERVED", "checks": [{"check": "day", "args": ["day", "@end"]}, {"check": "collapse_count", "args": [null, "people", null]}]},
+    {"en": "{stocked} of those times, food or water was right beneath them.", "vi": "Trong {stocked} lần gục đó, ngay bên dưới họ có thức ăn hoặc nước.", "class": "OBSERVED", "checks": [{"check": "collapse_count", "args": [null, null, "stocked"]}]}
+   ],
+   "screen": {"en": "{times} collapses", "vi": "{times} lần gục", "class": "OBSERVED", "checks": [{"check": "collapse_count", "args": ["times", null, null]}]},
+   "direction": {"visual": "Bản đồ mọi lần gục.", "camera": "Toàn cảnh, đứng yên."},
+   "time": [[{"at": "start"}, 180], [{"sentence": 0, "part": 0.6}, 720], [{"at": "end"}, 720]],
+   "camera": [
+    {"preset": "key", "at": {"at": "start"}, "target": {"island": true}, "zoom": 0.44},
+    {"preset": "key", "at": {"at": "end"}, "target": {"island": true}, "zoom": 0.46}
+   ],
+   "show": ["clock", "timeline"],
+   "overlays": [
+    {"kind": "collapse_map", "from": {"at": "start"}, "stocked_from": {"sentence": 1, "part": 0.0}, "to": {"at": "end"}},
+    {"kind": "panel", "panel": "totals", "from": {"at": "start"}, "rows": [{"sentence": 0, "part": 0.8}, {"sentence": 0, "part": 0.95}, {"sentence": 1, "part": 0.0}], "to": {"at": "end"}}
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "small", "title": "Ngày ba mươi", "focus": "@end",
+   "sentences": [
+    {"en": "When the simulation ends, 027 is still down.", "vi": "Khi mô phỏng kết thúc, 027 vẫn chưa đứng dậy.", "class": "OBSERVED", "checks": [{"check": "run_ends", "args": ["@end"]}, {"check": "steady", "args": ["npc-027", "health", 0, 188, 720]}]},
+    {"en": "The field beneath it holds {units} units of food.", "vi": "Ô đất bên dưới nó có {units} đơn vị thức ăn.", "class": "OBSERVED", "checks": [{"check": "units", "args": ["units", "@big_field", "@end"]}, {"check": "at", "args": ["npc-027", 720, "@big_field"]}]},
+    {"en": "What if it had set out sooner?", "vi": "Nếu nó lên đường sớm hơn thì sao?", "class": "QUESTION", "checks": []}
+   ],
+   "screen": {"en": "UNTESTED QUESTION", "vi": "CÂU HỎI CHƯA THỬ NGHIỆM", "class": "QUESTION", "checks": []},
+   "direction": {"visual": "027 nằm yên trên ô đất đã đầy lại.", "camera": "Lùi ra chậm."},
+   "time": [[{"at": "start"}, 718], [{"sentence": 0, "part": 0.8}, 720], [{"at": "end"}, 720]],
+   "camera": [{"preset": "pull_back", "from": {"at": "start"}, "to": {"at": "end"}, "target": {"npc": "npc-027"}, "zoom": 4.6, "zoom_to": 2.4}],
+   "names": [{"npc": "npc-027"}],
+   "show": ["clock"],
+   "overlays": [
+    {"kind": "spring_label", "tile": "@big_field", "label": "Food", "from": {"sentence": 1, "part": 0.0}, "to": {"at": "closing"}, "gauge": true, "beside": true},
+    {"kind": "chip", "from": {"sentence": 2, "part": 0.0}, "to": {"at": "closing"}}
+   ],
+   "light_hour": 10,
+   "fade_out": 0.7
+  }
+ ],
+ "titles": [{"en": "TEST: Why Did This Islander Collapse on a Field That Still Had Food?", "vi": "TEST: Sao cư dân đảo này lại gục trên ô đất vẫn còn thức ăn?", "note": "Chỉ để thử pipeline; không bao giờ đăng.", "evidence": ["@collapse"]}],
+ "thumbnail": {
+  "run": "small", "time": 187.3, "target": {"npc": "npc-027"}, "zoom": 8.0, "text": "8 UNITS LEFT", "tile": "@big_field",
+  "claims": [{"claim": "health", "value": 0}, {"claim": "units", "value": 8}, {"claim": "on_tile"}]
+ },
+ "closing": {"seconds": 2.0, "texts": ["PIPELINE TEST", "Not for publishing"]},
+ "gate": {"min_seconds": 60, "max_seconds": 110}
+}

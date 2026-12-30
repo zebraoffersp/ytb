@@ -298,3 +298,50 @@ def test_a_question_claims_nothing():
     for bad in (("It would recover.", "Nó sẽ hồi phục.", QUESTION, []), ("Would 12 recover?", "Có 12 hồi phục?", QUESTION, []), ("What would change?", "Điều gì sẽ khác?", QUESTION, [("run_ends", 1)])):
         with pytest.raises((ProofError, AttributeError)):
             build_sentence(NoRun(), "Q", bad)
+
+
+def advice(brief, board, others, briefs=None):
+    report = originality.judge(Brief.model_validate(brief), board, others, briefs)
+    return report, report["advisory"]["earlier_episodes"][0]
+
+
+def test_meaning_and_cause_are_compared_without_names_or_wording(brief, board):
+    """ADR 0014. The numbers advise only: the verdict stays the one of ADR 0011."""
+    first, briefs = registered(brief, board), {"EP001": Brief.model_validate(brief)}
+    second = brief | {"episode_id": "EP002", "run_id": "other-run", "focal_characters": ["npc-041"]}
+    report, found = advice(second, renamed(board), [(first, board)], briefs)
+    assert (found["semantic_similarity"], found["causal_graph_similarity"]) == (1.0, 1.0) and found["label"] is None
+    plain = originality.compare(Brief.model_validate(second), renamed(board), first, board)
+    assert report["compared"] == [plain]
+    other_words = copy.deepcopy(board)
+    for scene in other_words["scenes"]:
+        for i, s in enumerate(scene["narration"]):
+            s["en"] = f"Completely new phrase {'abcdefgh'[i]} about {scene['title']}."
+    _, found = advice(brief | {"episode_id": "EP002"}, other_words, [(first, board)], briefs)
+    assert found["semantic_similarity"] == 1.0 and found["label"] == "POSSIBLE_REVISION"  # same run, resident and events under a new ID
+    turned = brief | {"episode_id": "EP002", "causal_chain": brief["causal_chain"][::-1]}
+    _, found = advice(turned, board, [(first, board)], briefs)
+    assert found["semantic_similarity"] == 1.0 and found["causal_graph_similarity"] < 0.6  # same facts, another cause
+
+
+def test_causes_come_only_from_checks_and_the_causal_chain(brief, board):
+    from editorial import meaning
+
+    stated = meaning.causes(board, "npc-083")
+    assert {label for _, label, _ in stated} == {"goal_emptied", "drains", "blocks", "forbids"}
+    assert meaning.causes(board, "npc-083", Brief.model_validate(brief)) > stated
+    without = copy.deepcopy(board)
+    for scene in without["scenes"]:
+        for s in scene["narration"]:
+            s["checks"] = [c for c in s["checks"] if c["check"] not in ("redirected", "thirst_drains", "rest_blocked_by", "cannot_walk_or_gather")]
+    assert meaning.causes(without, "npc-083") == set()  # the order of events alone is no cause
+    few, many = [{"a"}, {"a", "b"}], [{"a"}, {"a", "b"}, {"a"}]
+    assert meaning.weights(few) == {"a": 1.0, "b": 1.0} and meaning.weights(many)["b"] > meaning.weights(many)["a"] == 1.0
+
+
+def test_the_report_names_revisions_and_promises_nothing():
+    _, report = evaluate(EPISODE, read(ROOT / "production/episode_registry.json", Registry), read(ROOT / "production/series.json", Series), TODAY)
+    assert report["status"] == "REVIEW_REQUIRED" and report["thresholds"]["review"] == 0.35 and report["thresholds"]["reject"] == 0.8
+    advisory = report["advisory"]
+    assert [(r["episode_id"], r["revision"]) for r in advisory["revisions"]] == [("EP001", "V1")] and advisory["earlier_episodes"] == []
+    assert "monetization" in advisory["note"] and advisory["contribution_of_this_episode"]

@@ -13,7 +13,7 @@ dependencies = ["fastapi==0.170.4", "psutil==7.2.2", "uvicorn==0.58.0"]
 dev = ["pytest==9.2.0", "httpx==0.29.0", "jsonschema==4.26.0"]
 
 [tool.setuptools.packages.find]
-include = ["app*", "genesis*", "story*", "cinema*", "editorial*"]
+include = ["app*", "genesis*", "story*", "cinema*", "editorial*", "episode*", "experiments*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

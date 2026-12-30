@@ -29,7 +29,7 @@ function replayData(): Plugin {
 
 export default defineConfig({
   plugins: [react(), replayData()],
-  server: local,
+  server: { ...local, fs: { allow: [".", "../production/series.json"] } },
   preview: local,
   build: { rollupOptions: { input: ["index.html", "replay.html"] } },
 });

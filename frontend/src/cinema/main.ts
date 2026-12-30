@@ -3,6 +3,7 @@ import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/inter/latin-700.css";
 import "./viewer.css";
+import { useCast } from "./art";
 import type { Cut } from "./cut";
 import { Replay } from "./replay";
 import { Stage } from "./stage";
@@ -18,6 +19,7 @@ async function load<T>(name: string): Promise<T> {
 async function main() {
   const host = document.getElementById("stage")!;
   const [bundle, cut] = await Promise.all([load<Replay["bundle"]>("replay.json"), load<Cut>("cut.json")]);
+  useCast(cut.cast_colours);
   const stage = new Stage(new Replay(bundle), cut.width, cut.height, cut.hud);
   await stage.start(host);
   if (!new URLSearchParams(location.search).has("render")) return startViewer(stage, cut);
@@ -33,6 +35,7 @@ async function main() {
   Object.assign(window, {
     cinema: {
       frames: cut.frames,
+      ticks: bundle.last_tick,
       frame: async (i: number) => {
         stage.draw(viewAt(stage.replay, cut, i / cut.fps));
         return { probe: stage.probe(false), png: await png() };

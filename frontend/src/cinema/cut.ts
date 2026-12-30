@@ -43,6 +43,7 @@ export type Cut = {
   height: number;
   hud?: "large" | "contextual"; // sizes for a phone
   outro?: Span & { texts: string[] };
+  cast_colours?: Record<string, string>; // "#rrggbb"; without it the cast of the series is meant
   seconds: number;
   frames: number;
   scenes: Scene[];

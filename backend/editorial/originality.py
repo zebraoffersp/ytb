@@ -1,4 +1,4 @@
-"""Compares a new episode with the earlier ones (ADR 0011). A score supports a reviewer; it never proves originality."""
+"""Compares a new episode with the earlier ones (ADR 0011, 0014). A score supports a reviewer; it never proves originality."""
 import hashlib
 import json
 import re
@@ -6,6 +6,7 @@ from difflib import SequenceMatcher
 
 from story.narrative import ORDINALS, TENS, UNITS
 
+from . import meaning
 from .models import Brief, RegistryEntry
 
 PASS, REVIEW, REJECTED = "ORIGINALITY_PASS", "REVIEW_REQUIRED", "EPISODE_REJECTED"
@@ -91,7 +92,26 @@ def compare(brief: Brief, storyboard: dict, earlier: RegistryEntry, earlier_stor
     return {"episode_id": earlier.episode_id, "status": status, "similarity": {k: round(v, 3) for k, v in numbers.items()}, "same_labels": same, "reasons": reasons}
 
 
-def judge(brief: Brief, storyboard: dict, others: list[tuple[RegistryEntry, dict]]) -> dict:
+def advise(brief: Brief, storyboard: dict, others: list[tuple[RegistryEntry, dict]], briefs: dict[str, Brief]) -> list[dict]:
+    """Meaning, cause and contribution for each earlier episode (ADR 0014). For people only: no verdict reads this."""
+    hero = brief.focal_characters[0]
+    weight = meaning.weights([meaning.claims(storyboard, hero), *(meaning.claims(s, e.focal_characters[0]) for e, s in others)])
+    found = []
+    for e, board in others:
+        mine, theirs = events(storyboard), events(board)
+        shared = len(mine & theirs) / max(1, min(len(mine), len(theirs)))
+        kinds = [{c.kind for c in side} for side in (brief.analytical_value, e.editorial_contribution)]
+        again = brief.run_id == e.run_id and hero == e.focal_characters[0] and shared >= REJECT_AT
+        found.append({
+            "episode_id": e.episode_id, **meaning.compare((storyboard, hero, brief), (board, e.focal_characters[0], briefs.get(e.episode_id)), weight),
+            "editorial_contribution": {"wording_similarity": round(_shared(_plain(brief.analytical_value), _plain(e.editorial_contribution)), 3), "kinds": sorted(kinds[0]), "kinds_not_in_the_earlier_episode": sorted(kinds[0] - kinds[1])},
+            "label": "POSSIBLE_REVISION" if again else None,
+        })  # fmt: skip
+    return found
+
+
+def judge(brief: Brief, storyboard: dict, others: list[tuple[RegistryEntry, dict]], briefs: dict[str, Brief] | None = None, revisions: list[tuple[str, str, dict, str]] = ()) -> dict:
+    """`briefs`: of earlier episodes, for their causal chains. `revisions`: (episode, revision, storyboard, main resident), reported and never counted as an episode."""
     found = [compare(brief, storyboard, e, s) for e, s in others]
     if not found:
         status, note = REVIEW, "There is no earlier episode, so nothing could be compared. A person has to decide."
@@ -99,4 +119,10 @@ def judge(brief: Brief, storyboard: dict, others: list[tuple[RegistryEntry, dict
         status = next((s for s in (REJECTED, REVIEW) if any(f["status"] == s for f in found)), PASS)
         note = "Compared with episodes of this series only."
     return {"episode_id": brief.episode_id, "status": status, "note": note + " Videos, books and channels of others are not searched. A low similarity is not proof of originality.",
-            "thresholds": {"review": REVIEW_AT, "reject": REJECT_AT, "basis": "judgement, not measured"}, "compared": found}  # fmt: skip
+            "thresholds": {"review": REVIEW_AT, "reject": REJECT_AT, "basis": "judgement, not measured"}, "compared": found,
+            "advisory": {
+                "note": "Changes no verdict. Built from proven claims and stated causes only. No number here shows that YouTube will accept the channel for monetization.",
+                "contribution_of_this_episode": sorted(c.kind for c in brief.analytical_value),
+                "earlier_episodes": advise(brief, storyboard, others, briefs or {}),
+                "revisions": [{"episode_id": i, "revision": r, **meaning.compare((storyboard, brief.focal_characters[0], None), (s, h, None), {})} for i, r, s, h in revisions],
+            }}  # fmt: skip

@@ -1,5 +1,6 @@
 /** Original artwork, drawn from code. No image, model or sprite file is loaded. */
 import { Container, Graphics, GraphicsContext } from "pixi.js";
+import series from "../../../production/series.json";
 
 export const TILE_W = 96;
 export const TILE_H = 48;
@@ -180,13 +181,16 @@ export function house(): Graphics {
 }
 
 // Residents. The cast of the episode has fixed colours; everybody else gets a quieter one from the ID.
-const CAST: Record<string, number> = { "npc-083": 0xff7a45, "npc-030": 0x25b8a6, "npc-097": 0x9a78e8, "npc-060": 0xe0c23c, "npc-086": 0xe979ab };
+let cast: Record<string, number> = {};
+export function useCast(colours: Record<string, string> = series.cast_colours) {
+  cast = Object.fromEntries(Object.entries(colours).map(([id, colour]) => [id, parseInt(colour.slice(1), 16)]));
+}
 const CLOTH = [0x6f8aa3, 0x8d7f9c, 0x7f9a7a, 0xa58a72, 0x9a7272, 0x6f9a99, 0x8a8a6a, 0x7b7fae];
 const SKIN = [0xf2cfae, 0xe0ac84, 0xc68a5e, 0x9a6240, 0x6f4529];
 const HAIR = [0x2b2320, 0x4a3022, 0x7a4d2a, 0xb98a4a, 0x8b8a88, 0x30303a];
 
-export const clothOf = (id: string) => CAST[id] ?? CLOTH[Math.floor(pick(Number(id.slice(4)), 11) * CLOTH.length)];
-export const isCast = (id: string) => id in CAST;
+export const clothOf = (id: string) => cast[id] ?? CLOTH[Math.floor(pick(Number(id.slice(4)), 11) * CLOTH.length)];
+export const isCast = (id: string) => id in cast;
 
 export class Figure extends Container {
   readonly npcId: string;
