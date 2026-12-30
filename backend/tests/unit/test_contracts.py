@@ -17,7 +17,17 @@ def test_default_config_is_offline_rule_mode():
     config = json.loads((ROOT / "spec/config.default.json").read_text(encoding="utf-8"))
     assert config["mode"] == "rule"
     assert config["population"] == 100
-    assert config["hybrid"]["base_url"].startswith("http://127.0.0.1:")
+    llm = json.loads((ROOT / "spec/llm.default.json").read_text(encoding="utf-8"))
+    assert llm["enabled"] is False
+    assert llm["budget"]["max_total_tokens"] == 0
+    assert llm["base_url"] is None
+    assert all(task["model"] is None for task in llm["tasks"].values())
+    assert "api_key" not in llm
+
+
+def test_llm_settings_are_not_part_of_the_hashed_run_config():
+    config = json.loads((ROOT / "spec/config.default.json").read_text(encoding="utf-8"))
+    assert set(config["hybrid"]) == {"decision_interval_ticks", "max_candidates", "prompt_version"}
 
 
 def test_synthetic_example_matches_event_schema():

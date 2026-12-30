@@ -3,7 +3,7 @@
 ```
 CLI / FastAPI -> RunManager -> SimulationService (one writer/run)
                                  |-- pure engine: World, NPC, rules, reducer
-                                 |-- ActionPolicy -> rule / optional local Qwen
+                                 |-- ActionPolicy -> rule / optional cloud LLM adapter
                                  |-- Persistence -> SQLite
                                  |-- Export -> versioned NDJSON/JSON
 React + PixiJS <- HTTP localhost polling <- read-only queries
@@ -30,5 +30,5 @@ Use Python lock file and npm lockfile, pin verified compatible versions as part 
 - Each tick returns next state, ordered events and optional decision artifacts. Persist all or none. Only committed snapshots readable. Engine ticks in worker not API event loop.
 - Persist full canonical state each 24 ticks and at tick 0, retain event stream and one hash per tick; recover via reducer/replay, not wall clock. At end tick emit tick_state event containing canonical state hash only; complete state stored at checkpoints every 24 ticks. Re-execute engine from checkpoint with recorded decisions for quick restore; independent full replay starts at tick 0. Avoid repeating 4096 tiles at every tick.
 - Control metadata (speed/pause/run ID) excluded from hash. No arbitrary commands from model or UI.
-- Engine has no internet dependencies. Model adapter uses only user-provided loopback base URL. All assets original simple geometric primitives (2D), local fonts.
+- Engine has no internet dependencies. The LLM provider adapter (ADR 0003) lives outside the engine and uses only the user-configured endpoint. All assets original simple geometric primitives (2D), local fonts.
 - Threat model: trusted local operator, untrusted model output, malicious input/oversize JSON, duplicate commands, DB failure. Reject paths from API; safe export under configured data directory only.

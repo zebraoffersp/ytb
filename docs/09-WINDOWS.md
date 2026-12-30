@@ -25,5 +25,5 @@ npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173
 ```
 CLI prints actual run UUID and hashes. Implement genesis.cli run, verify, replay, export, benchmark and schema-check with documented --help. Use separate DB or explicit new run per experiment; never overwrite existing data. PowerShell launch scripts must stop on nonzero exit and avoid bypass global policy. README updated with tested actual commands.
-## Local model
-Only after M2, user enables optional local Qwen service. Confirm model path, quantization, runner, VRAM and context; no automatic model conversion. Config mode hybrid with loopback endpoint/model alias; secrets env if needed. Verify health with local test. Default rule-only must start even with no GPU/LLM. If VRAM pressure, reduce context/threads or disable model, not system power/driver tweaks.
+## Cloud model
+Only from M3 (ADR 0003). No local model is downloaded or run. Copy spec/llm.default.json to data/llm.json, set endpoint, model and token budget there, and put the key in the environment variable named by api_key_env, for the current session only. Never write the key to a file in this repository. Default rule-only must start with no network, key or GPU.

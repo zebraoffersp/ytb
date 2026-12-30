@@ -1,1 +1,1 @@
-{"schema_version":1,"scenario_version":"island-v1","seed":42,"width":64,"height":64,"population":100,"max_ticks":720,"mode":"rule","hybrid":{"base_url":"http://127.0.0.1:11434/v1","model":"local-qwen","timeout_seconds":8,"max_calls_per_day":4,"max_total_calls":120,"max_candidates":8,"prompt_version":"choose-v1"}}
+{"schema_version":1,"scenario_version":"island-v1","seed":42,"width":64,"height":64,"population":100,"max_ticks":720,"mode":"rule","hybrid":{"decision_interval_ticks":24,"max_candidates":8,"prompt_version":"choose-v1"}}

@@ -3,10 +3,10 @@ Read README and docs/08-ROADMAP first. This repository is a specification at han
 
 ## Hard constraints
 - Windows native, Python 3.12, headless, SQLite single writer. UI only through API; rule engine must not import FastAPI, PixiJS, or LLM SDK.
-- 100 seeded NPCs in default scenario; no predetermined protagonists, leader, scripted crises, hidden plot overrides, fabricated logs or metrics. Test fixtures intentionally scripted and clearly labelled.
+- 100 seeded NPCs in default scenario (30 also allowed, ADR 0002); no predetermined protagonists, leader, scripted crises, hidden plot overrides, fabricated logs or metrics. Test fixtures intentionally scripted and clearly labelled.
 - Deterministic rule-only mode; same config/seed/engine version -> same canonical event and state hashes. Hybrid mode records decisions; replay NEVER calls a model. No global random, wall-clock, thread scheduling, float math, unordered collections, or Python hash() influencing world state.
 - All world mutations via validated actions during ordered ticks, invariants before atomic commit. User controls pause/step/speed and creation only; no live resource edit or invisible intervention.
-- Do not leak API keys, local paths, model prompts in public export; do not expose unauthenticated service outside loopback, call paid service, or auto-download model.
+- Do not leak API keys, local paths, model prompts in public export; do not expose unauthenticated service outside loopback, or download/run a local model. Cloud AI (ADR 0003) is off by default; no provider call before M3, and none without a user-set budget. API keys only from environment variables.
 - No V2 story generation, audio, image, video, upload or monetization promises. No replacing specs/tests to manufacture PASS.
 - Read relevant skill below on every matching task; use exact documented paths. Skills are repo-local instructions, not assumed auto-discovered. Do not overwrite user files or reset Git; inspect status before edits.
 
@@ -15,7 +15,7 @@ Read README and docs/08-ROADMAP first. This repository is a specification at han
 - character-behavior: needs/traits/action choice
 - economy: resource ledger/trade/conservation
 - social-memory: bounded social graph and memory
-- hybrid-ai: local model adapter/validation/replay
+- hybrid-ai: cloud provider adapter/validation/budget/replay
 - event-recorder: SQL/state/hash/recovery/export
 - api-dashboard: REST/UI/responsive controls
 - quality-gate: tests, benchmark, evidence, scope

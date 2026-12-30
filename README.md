@@ -2,7 +2,7 @@
 Version 1.0 | 2026-12-29 | Windows-first | M0 scaffold; simulation NOT implemented
 
 ## Mục tiêu
-Build một hòn đảo 2D có 100 NPC tự vận hành bằng luật mô phỏng, có kinh tế hàng đổi hàng, ký ức, quan hệ xã hội và nhật ký sự kiện kiểm chứng được. Hệ thống tạo dữ liệu gốc cho Story Discovery V2, không làm video hoặc đăng YouTube trong V1.
+Build một hòn đảo 2D có 100 NPC (tùy chọn 30) tự vận hành bằng luật mô phỏng, có kinh tế hàng đổi hàng, ký ức, quan hệ xã hội và nhật ký sự kiện kiểm chứng được. Hệ thống tạo dữ liệu gốc cho Story Discovery V2, không làm video hoặc đăng YouTube trong V1.
 
 ## Bắt đầu trên Windows
 1. Giải nén vào C:\AI\Project-Genesis-V1 (không cần quyền administrator).
@@ -48,4 +48,4 @@ Khác biệt so với docs/09-WINDOWS.md:
 - prompts/: prompt khởi động, review và milestone.
 
 ## Quyết định phạm vi
-Python 3.12, FastAPI, SQLite WAL, React/TypeScript + PixiJS; lõi headless deterministic, CPU trước, Qwen local tùy chọn. Không tự tải model, không API trả phí, không Docker bắt buộc, không multiplayer, không sinh tử/tăng dân số, không tiền tệ, không combat, không 3D. Tất cả ngưỡng benchmark là mục tiêu chưa đo trên PC của ông. Chỉ thử nghiệm khả năng tạo câu chuyện, không đảm bảo nội dung hay, doanh thu hay được YouTube chấp thuận.
+Python 3.12, FastAPI, SQLite WAL, React/TypeScript + PixiJS; lõi headless deterministic, CPU trước, Cloud AI tùy chọn từ M3 (ADR 0003), mặc định tắt. Không tải hoặc chạy model local, không gọi API khi chưa đặt ngân sách, không Docker bắt buộc, không multiplayer, không sinh tử/tăng dân số, không tiền tệ, không combat, không 3D. Tất cả ngưỡng benchmark là mục tiêu chưa đo trên PC của ông. Chỉ thử nghiệm khả năng tạo câu chuyện, không đảm bảo nội dung hay, doanh thu hay được YouTube chấp thuận.

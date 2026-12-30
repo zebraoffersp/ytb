@@ -1,5 +1,5 @@
 # ADR 0001: M0 toolchain and scaffold choices
-Status: proposed, awaiting user review at the M0 gate.
+Status: accepted by the user on 2026-12-30.
 
 ## Context
 M0 must lock versions and scaffold the project without global installs. The inventory machine has no python.org 3.12: `py -3.12` exits 103. It does have a registered standalone CPython 3.12.16 x64 (Astral build).
