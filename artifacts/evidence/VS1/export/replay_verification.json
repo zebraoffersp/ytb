@@ -1,0 +1,239 @@
+{
+ "method": "kiểm tra chuỗi hash, dựng lại trạng thái từ sự kiện, rồi chạy lại engine từ tick 0",
+ "runs": [
+  {
+   "name": "abundant-p30-s42",
+   "run_id": "7039a437-9c30-4408-a96c-ff225a36e094",
+   "database_sha256": "f9765d48996d35bb2f703ca0f0697437e3089edeb8fd1b4f6045e618b3241ce7",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "7039a437-9c30-4408-a96c-ff225a36e094",
+    "ticks": 720,
+    "events": 40940,
+    "final_state": "e74aa6ed3588f0e8e7aa760ffdc7eac23aab4c7bad98f0d102e33174b2913789",
+    "event_head": "36631c6138240e395a25968f0112fadc472ee81b82daf763fc34ea059e0360f2"
+   }
+  },
+  {
+   "name": "abundant-p30-s7",
+   "run_id": "446c5c70-61eb-4ee5-b2ed-33a012cbad2e",
+   "database_sha256": "68c4155d350087f4fde25e27977a17926f0927f5f369c2296eb5f6030a744d11",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "446c5c70-61eb-4ee5-b2ed-33a012cbad2e",
+    "ticks": 720,
+    "events": 41475,
+    "final_state": "84261a9b4c29a63f3efb5e63472950f34121b30dbb70642b4a517d814ccaea74",
+    "event_head": "bfdee0203149c9b05ba59903272b420438d167dd4d029811db7be99b71987033"
+   }
+  },
+  {
+   "name": "abundant-p30-s2026",
+   "run_id": "e02c1e33-2ea3-4bf3-986f-b838015ad713",
+   "database_sha256": "659f57f1060e7c236270e7aed693ae0000553eb637fb6e2302c7877c0eb2d361",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "e02c1e33-2ea3-4bf3-986f-b838015ad713",
+    "ticks": 720,
+    "events": 40476,
+    "final_state": "a1ba611db308e324df2f984ef0a440f753e9b976e12031a66c9e5c37439c4167",
+    "event_head": "ee4ffea17734c85ddd053bee203090664f69834ec727bb72b03af55a88526b4a"
+   }
+  },
+  {
+   "name": "abundant-p100-s42",
+   "run_id": "9526b6e8-4935-4678-aebb-df6005ac8f8f",
+   "database_sha256": "00b84ba54c14bf126c48a06baa258aa2e84ce4567af0af3f3b77ee0cbee08e9b",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "9526b6e8-4935-4678-aebb-df6005ac8f8f",
+    "ticks": 720,
+    "events": 109893,
+    "final_state": "9619150aed85f37623fac3ff7993a8bb2290fe715750be7d4c0292cc8bb59cf6",
+    "event_head": "e81182f31a75eba42bfe5471478a1311a8eaf112b1886b93cd7ef717fbaf1a41"
+   }
+  },
+  {
+   "name": "abundant-p100-s7",
+   "run_id": "58bb66a2-af42-474f-89c0-f2e5fdbd3534",
+   "database_sha256": "d7e4f89ea521af454c0dc3147cf48fa6bb8c9c6f775e76f9655c1215ea233147",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "58bb66a2-af42-474f-89c0-f2e5fdbd3534",
+    "ticks": 720,
+    "events": 106807,
+    "final_state": "5e00c65c5dcf64580c4006eb3d471f6653b08b7b9f0aca1acd22383c4661c591",
+    "event_head": "9f945bee6da3b28874b10331dbd2944146ea84a172a8138aa8eb7f9baee58503"
+   }
+  },
+  {
+   "name": "abundant-p100-s2026",
+   "run_id": "9c85ee84-f923-4bb0-850e-dd3511275b24",
+   "database_sha256": "d072444d1c18508ca543e816440512e84ed95968a8382f35f9d732313fb794e3",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "9c85ee84-f923-4bb0-850e-dd3511275b24",
+    "ticks": 720,
+    "events": 106618,
+    "final_state": "f7372af0be948da4659b03c815a6ef79c4cd3a91de0a5401bbb7b1c2514ad509",
+    "event_head": "7ad59a670c5e0de44928f29dc76d6b83e6a50d399136387dca248594d8f1bfd1"
+   }
+  },
+  {
+   "name": "balanced-p30-s42",
+   "run_id": "bed8ad40-996a-434e-a3e0-81096133a0d5",
+   "database_sha256": "19907649b71ee5196263f7ae7ac32ca2fdab9e928d6c12d6ca15144eafdab1bd",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "bed8ad40-996a-434e-a3e0-81096133a0d5",
+    "ticks": 720,
+    "events": 40212,
+    "final_state": "6826e4b00af81916b16443bbc3eb9d45f41534e834617e5d7466ee72e182d134",
+    "event_head": "aebdbee69af7b26e7b37df902f8868395ee8ef25dc56ac0bc8bed7a80edbbe90"
+   }
+  },
+  {
+   "name": "balanced-p30-s7",
+   "run_id": "6f33ac1c-6b01-434a-bd59-f927a3e10c72",
+   "database_sha256": "6e517ecc8fdc57a0c2bfcdd09159f280c5d32a27fa9b083f5550bf9ffdc0c722",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "6f33ac1c-6b01-434a-bd59-f927a3e10c72",
+    "ticks": 720,
+    "events": 41167,
+    "final_state": "1edce2fe6f24660a329ae3ded372d9642244a4ce282093da497e4717c546a0f4",
+    "event_head": "e61bb0dff01eb5885dca0eb91b56ed494067ae37f20e75591168c765ae90ff78"
+   }
+  },
+  {
+   "name": "balanced-p30-s2026",
+   "run_id": "335ac31e-b96a-4b97-8126-501ace84e63c",
+   "database_sha256": "d3dee1cd570c90849cd5ccfdddcbdd3e22eb6b8f20a05b1e8acca6ec3a8147dc",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "335ac31e-b96a-4b97-8126-501ace84e63c",
+    "ticks": 720,
+    "events": 40852,
+    "final_state": "ef1512ab65df9754b12cf67a42d79a733ed942c2fd538dccce804b6ed93e54de",
+    "event_head": "a74f668184d1814ba193b14255c1fdd9fa6d418ae3e5f6fba2008a5980eead1c"
+   }
+  },
+  {
+   "name": "balanced-p100-s42",
+   "run_id": "e5a41d5b-b15c-459e-bd93-b85376938bda",
+   "database_sha256": "0c4e5c5238f846d03100770fd72666491f64997fa2933f1d2c33ed328000c9a4",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "e5a41d5b-b15c-459e-bd93-b85376938bda",
+    "ticks": 720,
+    "events": 107634,
+    "final_state": "23d4bdef6819d810b51a09acd7b881a763e7ea380ff6c3103df13a1a73f4d1cc",
+    "event_head": "5057d54b2f6076d0ba7385ccaca0216ee3d617b56bac69cd13557993b079be19"
+   }
+  },
+  {
+   "name": "balanced-p100-s7",
+   "run_id": "54fb6916-aecc-497b-8c48-cbcdf1c678a7",
+   "database_sha256": "e9fe4b6605d75ccb11d9b03942a1bc835a8c0de9a83bd2150d1552c86cacca83",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "54fb6916-aecc-497b-8c48-cbcdf1c678a7",
+    "ticks": 720,
+    "events": 110945,
+    "final_state": "0136967e3dc5837d7f74b53d246ae72be769606a677e9bfebed3465faf0cbf91",
+    "event_head": "fc21a3587e2f87407a87567f3d904022370783cde5f2e21f12c1b3fb9ae579de"
+   }
+  },
+  {
+   "name": "balanced-p100-s2026",
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+    "ticks": 720,
+    "events": 109756,
+    "final_state": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+    "event_head": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec"
+   }
+  },
+  {
+   "name": "scarcity-p30-s42",
+   "run_id": "84e9d2d7-dc21-49a1-805c-7ebe25599d04",
+   "database_sha256": "22f175d678c094a2708e88d00170882ced6f79a1d34152a266271140fdfe4bb1",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "84e9d2d7-dc21-49a1-805c-7ebe25599d04",
+    "ticks": 720,
+    "events": 37716,
+    "final_state": "e45f3fc3996d926ace23df5a5b9ad9692dcc02f7378e4cefb4b9c4eb7059cf96",
+    "event_head": "256ae535866d5cf92ee4ebf3b31a5d20d8a2d22ae56354a805ec58b5d0f192f2"
+   }
+  },
+  {
+   "name": "scarcity-p30-s7",
+   "run_id": "9afed580-8795-453e-86de-2dff49d5af24",
+   "database_sha256": "efbf0a9d86220f535e9bdfd801426489f1231c14818cad4f54570692a7a7b5c5",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "9afed580-8795-453e-86de-2dff49d5af24",
+    "ticks": 720,
+    "events": 38619,
+    "final_state": "7a1e96e294ffed11c134a5f6d27ee3e6f74423e306b002322455293da283b104",
+    "event_head": "0e06741658b340b6857ee24810f5ecbd26776df00717a47cd5a596cf04bc658c"
+   }
+  },
+  {
+   "name": "scarcity-p30-s2026",
+   "run_id": "b010ceec-804f-4fd1-ab25-e778a728a39b",
+   "database_sha256": "bcf439b5db3ea26ddbb31b300ec72e9f6bf738aa8e525c2c7661ae2d3f064f52",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "b010ceec-804f-4fd1-ab25-e778a728a39b",
+    "ticks": 720,
+    "events": 38128,
+    "final_state": "bd60820f33e8d9bfbf857bfa3f5ba7ebebafd67f2ff93fe3c87e708f584549d3",
+    "event_head": "f3ab67d26644b62bf5447fb064b135c5299057c7fbaa8bfb1a4a90bd3bddfe70"
+   }
+  },
+  {
+   "name": "scarcity-p100-s42",
+   "run_id": "9bcd2402-4c89-41d5-8862-46abd745e03f",
+   "database_sha256": "ee0168f191d182fb073bbc0686dcdc0ec9ec1b375109828cd8da3a95196b8fe9",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "9bcd2402-4c89-41d5-8862-46abd745e03f",
+    "ticks": 720,
+    "events": 98336,
+    "final_state": "604811d66ceec56e645e4acef98d1696095aa6eed00324e63f95eb22cfe14cea",
+    "event_head": "2adb26af6ceb445d62e3852322c17e0a40679244340738d4c59840e38e664910"
+   }
+  },
+  {
+   "name": "scarcity-p100-s7",
+   "run_id": "d290fcf8-d741-4464-bccc-87580218fa83",
+   "database_sha256": "e63cab7c4a5ced8dadebd8fd15aeaaab82eadfdaef04ee8e68ef0efe9fc20c61",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "d290fcf8-d741-4464-bccc-87580218fa83",
+    "ticks": 720,
+    "events": 98965,
+    "final_state": "be4c81e2edf2e0beb682ad17f58cde3234cc6ce7faa1353ddec478e2e0726c00",
+    "event_head": "ada83b77c2f64e0583df5227307f54353a286d04d12b9b8ec957c82a2963aaec"
+   }
+  },
+  {
+   "name": "scarcity-p100-s2026",
+   "run_id": "22fc0c4d-3dcf-4a6f-8877-f51f0493e475",
+   "database_sha256": "9d71a4e18fad58264b795f3ccf871186beb627803da20dc3547f2d7c02d4e36b",
+   "verification": {
+    "result": "VERIFY PASS",
+    "run_id": "22fc0c4d-3dcf-4a6f-8877-f51f0493e475",
+    "ticks": 720,
+    "events": 98321,
+    "final_state": "d5f615376c459abe5091a057338432a15db1f1c991c3cdc204fbaf3702f3b1bb",
+    "event_head": "c577dfc339255c7065d815a9df5b6f102f14e6861b753bea4e50859af1778c5b"
+   }
+  }
+ ]
+}

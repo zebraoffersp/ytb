@@ -1,0 +1,39 @@
+{
+ "name": "m2_t20_pop30",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 30]\"",
+ "started_utc": "2026-12-30T03:02:07+00:00",
+ "elapsed_s": 17.21,
+ "exit": 0
+}
+--- stdout
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\Project-Genesis-V1\Project-Genesis-V1\.venv\Scripts\python.exe
+rootdir: C:\Users\Hi\AppData\Local\Temp\claude\s\560973013259\scratchpad\round3\vs1\m2_tree\backend
+configfile: pyproject.toml
+plugins: anyio-4.17.0
+collecting ... collected 77 items / 57 deselected / 20 selected
+
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[0-30] PASSED [  5%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[1-30] PASSED [ 10%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[2-30] PASSED [ 15%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[3-30] PASSED [ 20%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[4-30] PASSED [ 25%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[5-30] PASSED [ 30%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[6-30] PASSED [ 35%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[7-30] PASSED [ 40%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[8-30] PASSED [ 45%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[9-30] PASSED [ 50%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[10-30] PASSED [ 55%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[11-30] PASSED [ 60%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[12-30] PASSED [ 65%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[13-30] PASSED [ 70%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[14-30] PASSED [ 75%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[15-30] PASSED [ 80%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[16-30] PASSED [ 85%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[17-30] PASSED [ 90%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[18-30] PASSED [ 95%]
+backend\tests\integration\test_simulation.py::test_t20_invariants_hold_for_many_seeds[19-30] PASSED [100%]
+
+===================== 20 passed, 57 deselected in 16.82s ======================
+
+--- stderr

@@ -1,0 +1,11 @@
+{
+ "name": "m2_engine_version",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -c \"import genesis;print(genesis.ENGINE_VERSION,genesis.__file__)\"",
+ "started_utc": "2026-12-30T03:02:22+00:00",
+ "elapsed_s": 0.05,
+ "exit": 0
+}
+--- stdout
+0.2.0-m2 C:\Users\Hi\AppData\Local\Temp\claude\s\560973013259\scratchpad\round3\vs1\m2_tree\backend\genesis\__init__.py
+
+--- stderr

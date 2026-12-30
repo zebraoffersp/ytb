@@ -1,0 +1,4456 @@
+{
+ "story_version": "vs1-1",
+ "runs": [
+  {
+   "name": "abundant-p30-s42",
+   "scenario": "island-v1",
+   "population": 30,
+   "seed": 42,
+   "run_id": "7039a437-9c30-4408-a96c-ff225a36e094",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "43e6c2da12d2bc1b46709f6eb92d2cb659890097a3c0e25689ef1bd2e15ba5ce",
+    "final_state": "e74aa6ed3588f0e8e7aa760ffdc7eac23aab4c7bad98f0d102e33174b2913789",
+    "event_head": "36631c6138240e395a25968f0112fadc472ee81b82daf763fc34ea059e0360f2"
+   },
+   "events": 40940,
+   "database": "abundant-p30-s42.db",
+   "database_sha256": "f9765d48996d35bb2f703ca0f0697437e3089edeb8fd1b4f6045e618b3241ce7",
+   "supply": {
+    "food": {
+     "tiles": 378,
+     "share_of_land": 0.1529,
+     "start_per_tile": 12,
+     "cap_per_tile": 24,
+     "regeneration_per_tile_per_day": 4,
+     "initial_stock": 4536,
+     "max_regeneration_per_day": 1512,
+     "minimum_need_per_day": 82.3,
+     "supply_to_need_ratio": 18.375,
+     "initial_stock_in_days_of_need": 55.1,
+     "npcs_per_tile": 0.079,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 1,
+      "max": 3
+     }
+    },
+    "water": {
+     "tiles": 269,
+     "share_of_land": 0.1088,
+     "start_per_tile": 40,
+     "cap_per_tile": 80,
+     "regeneration_per_tile_per_day": 20,
+     "initial_stock": 10760,
+     "max_regeneration_per_day": 5380,
+     "minimum_need_per_day": 80.0,
+     "supply_to_need_ratio": 67.25,
+     "initial_stock_in_days_of_need": 134.5,
+     "npcs_per_tile": 0.112,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 5
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 30,
+     "incapacitated_at_end": 0,
+     "ever_incapacitated": 0,
+     "recoveries_from_zero": 0,
+     "ever_lost_health": 0,
+     "first_incapacitation_tick": null,
+     "incapacitated_npc_ticks_share": 0.0
+    },
+    "failed_actions": {
+     "by_reason": {
+      "TALK:INVALID_TARGET": 7,
+      "TRADE:CONFLICT": 2,
+      "TRADE:INVALID_TARGET": 1,
+      "TRADE:RESERVE": 14
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 0,
+      "SIMULTANEOUS_SAME_SWAP": 14,
+      "OUTDATED_INTENT": 10,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 326,
+     "talk:up": 998,
+     "trade:up": 32
+    },
+    "shelter_ownership": {
+     "owners": 30,
+     "share": 1.0
+    },
+    "gini_units_held": 0.0351,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.2,
+     "max": 5.833
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.467
+    },
+    "npcs_without_any_interaction": 15,
+    "repeated_action_rate": 0.0621
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 18,
+     "rejected": {
+      "TRADE:CONFLICT": 2,
+      "TRADE:INVALID_TARGET": 1,
+      "TRADE:RESERVE": 14
+     }
+    },
+    "shelters_built": 30,
+    "gifts": {
+     "completed": 0,
+     "givers": 0
+    },
+    "talks": 548,
+    "actions_completed": {
+     "BUILD_SHELTER": 30,
+     "DRINK": 4026,
+     "EAT": 3976,
+     "GATHER": 4214,
+     "MOVE": 5444,
+     "REST": 3320,
+     "TALK": 548,
+     "TRADE": 18
+    },
+    "actions_rejected": {
+     "TALK:INVALID_TARGET": 7,
+     "TRADE:CONFLICT": 2,
+     "TRADE:INVALID_TARGET": 1,
+     "TRADE:RESERVE": 14
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 2,
+       "median": 4,
+       "max": 4
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4
+      },
+      "wood": {
+       "min": 6,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 2,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 13,
+      "median": 14,
+      "max": 16
+     },
+     "gini_total_units": 0.0351,
+     "shelter_owners": 30
+    },
+    "trust": {
+     "directed_edges": 14,
+     "possible_edges": 870,
+     "histogram": {
+      "7": 2,
+      "20": 2,
+      "22": 2,
+      "30": 2,
+      "93": 2,
+      "96": 2,
+      "100": 2
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 2.4348,
+     "per_npc": {
+      "min": 2.2559,
+      "median": 2.3233,
+      "max": 2.5814
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 8542,
+     "water": 21388,
+     "wood": 19720,
+     "stone": 13680
+    },
+    "regenerated": {
+     "food": 7988,
+     "stone": 6960,
+     "water": 14654,
+     "wood": 10160
+    },
+    "consumed": {
+     "food": 3976,
+     "stone": 0,
+     "water": 4026,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 7,
+     "FIRST_CONTACT": 8,
+     "RELIEF": 1,
+     "SHELTER": 30
+    },
+    "candidates_considered": 0,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 0,
+    "failed_criteria_counts": {}
+   }
+  },
+  {
+   "name": "abundant-p30-s7",
+   "scenario": "island-v1",
+   "population": 30,
+   "seed": 7,
+   "run_id": "446c5c70-61eb-4ee5-b2ed-33a012cbad2e",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "8697596af1a203d19020b25a70cc047176241121438d1fc528b29dddde2bcc37",
+    "final_state": "84261a9b4c29a63f3efb5e63472950f34121b30dbb70642b4a517d814ccaea74",
+    "event_head": "bfdee0203149c9b05ba59903272b420438d167dd4d029811db7be99b71987033"
+   },
+   "events": 41475,
+   "database": "abundant-p30-s7.db",
+   "database_sha256": "68c4155d350087f4fde25e27977a17926f0927f5f369c2296eb5f6030a744d11",
+   "supply": {
+    "food": {
+     "tiles": 343,
+     "share_of_land": 0.1388,
+     "start_per_tile": 12,
+     "cap_per_tile": 24,
+     "regeneration_per_tile_per_day": 4,
+     "initial_stock": 4116,
+     "max_regeneration_per_day": 1372,
+     "minimum_need_per_day": 82.3,
+     "supply_to_need_ratio": 16.674,
+     "initial_stock_in_days_of_need": 50.0,
+     "npcs_per_tile": 0.087,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 1,
+      "max": 3
+     }
+    },
+    "water": {
+     "tiles": 253,
+     "share_of_land": 0.1023,
+     "start_per_tile": 40,
+     "cap_per_tile": 80,
+     "regeneration_per_tile_per_day": 20,
+     "initial_stock": 10120,
+     "max_regeneration_per_day": 5060,
+     "minimum_need_per_day": 80.0,
+     "supply_to_need_ratio": 63.25,
+     "initial_stock_in_days_of_need": 126.5,
+     "npcs_per_tile": 0.119,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 3
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 30,
+     "incapacitated_at_end": 0,
+     "ever_incapacitated": 0,
+     "recoveries_from_zero": 0,
+     "ever_lost_health": 0,
+     "first_incapacitation_tick": null,
+     "incapacitated_npc_ticks_share": 0.0
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 1,
+      "TALK:INVALID_TARGET": 16,
+      "TRADE:CONFLICT": 1,
+      "TRADE:RESERVE": 3
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 1,
+      "SIMULTANEOUS_SAME_SWAP": 1,
+      "OUTDATED_INTENT": 19,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 228,
+     "talk:up": 766,
+     "trade:up": 2
+    },
+    "shelter_ownership": {
+     "owners": 29,
+     "share": 0.967
+    },
+    "gini_units_held": 0.0426,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 5.267
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.033
+    },
+    "npcs_without_any_interaction": 20,
+    "repeated_action_rate": 0.0976
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 1,
+     "rejected": {
+      "TRADE:CONFLICT": 1,
+      "TRADE:RESERVE": 3
+     }
+    },
+    "shelters_built": 29,
+    "gifts": {
+     "completed": 0,
+     "givers": 0
+    },
+    "talks": 414,
+    "actions_completed": {
+     "BUILD_SHELTER": 29,
+     "DRINK": 3869,
+     "EAT": 3819,
+     "GATHER": 4049,
+     "MOVE": 6079,
+     "REST": 3319,
+     "TALK": 414,
+     "TRADE": 1
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 1,
+     "TALK:INVALID_TARGET": 16,
+     "TRADE:CONFLICT": 1,
+     "TRADE:RESERVE": 3
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 2,
+       "median": 4,
+       "max": 4
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 10,
+      "median": 14,
+      "max": 16
+     },
+     "gini_total_units": 0.0426,
+     "shelter_owners": 29
+    },
+    "trust": {
+     "directed_edges": 10,
+     "possible_edges": 870,
+     "histogram": {
+      "10": 2,
+      "30": 2,
+      "31": 2,
+      "100": 4
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 2.3929,
+     "per_npc": {
+      "min": 2.1293,
+      "median": 2.3216,
+      "max": 2.5766
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 7754,
+     "water": 20114,
+     "wood": 20920,
+     "stone": 15800
+    },
+    "regenerated": {
+     "food": 7462,
+     "stone": 8016,
+     "water": 13862,
+     "wood": 10750
+    },
+    "consumed": {
+     "food": 3819,
+     "stone": 0,
+     "water": 3869,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 5,
+     "FIRST_CONTACT": 5,
+     "LAST_UNIT_LOST": 1,
+     "LAST_UNIT_TAKEN": 1,
+     "RELIEF": 1,
+     "SHELTER": 29
+    },
+    "candidates_considered": 2,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 1,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 2,
+     "hậu quả dưới 2/5": 2,
+     "tổng điểm dưới 15/30": 2
+    }
+   }
+  },
+  {
+   "name": "abundant-p30-s2026",
+   "scenario": "island-v1",
+   "population": 30,
+   "seed": 2026,
+   "run_id": "e02c1e33-2ea3-4bf3-986f-b838015ad713",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "461800f9a004b708d811ec8b748e7e3d5bab1969e9ec9100904b48ff9f2f4480",
+    "final_state": "a1ba611db308e324df2f984ef0a440f753e9b976e12031a66c9e5c37439c4167",
+    "event_head": "ee4ffea17734c85ddd053bee203090664f69834ec727bb72b03af55a88526b4a"
+   },
+   "events": 40476,
+   "database": "abundant-p30-s2026.db",
+   "database_sha256": "659f57f1060e7c236270e7aed693ae0000553eb637fb6e2302c7877c0eb2d361",
+   "supply": {
+    "food": {
+     "tiles": 356,
+     "share_of_land": 0.144,
+     "start_per_tile": 12,
+     "cap_per_tile": 24,
+     "regeneration_per_tile_per_day": 4,
+     "initial_stock": 4272,
+     "max_regeneration_per_day": 1424,
+     "minimum_need_per_day": 82.3,
+     "supply_to_need_ratio": 17.306,
+     "initial_stock_in_days_of_need": 51.9,
+     "npcs_per_tile": 0.084,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 1,
+      "max": 5
+     }
+    },
+    "water": {
+     "tiles": 258,
+     "share_of_land": 0.1044,
+     "start_per_tile": 40,
+     "cap_per_tile": 80,
+     "regeneration_per_tile_per_day": 20,
+     "initial_stock": 10320,
+     "max_regeneration_per_day": 5160,
+     "minimum_need_per_day": 80.0,
+     "supply_to_need_ratio": 64.5,
+     "initial_stock_in_days_of_need": 129.0,
+     "npcs_per_tile": 0.116,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 4
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 30,
+     "incapacitated_at_end": 0,
+     "ever_incapacitated": 0,
+     "recoveries_from_zero": 0,
+     "ever_lost_health": 0,
+     "first_incapacitation_tick": null,
+     "incapacitated_npc_ticks_share": 0.0
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 5,
+      "TALK:INVALID_TARGET": 12,
+      "TRADE:CONFLICT": 1,
+      "TRADE:RESERVE": 3
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 5,
+      "SIMULTANEOUS_SAME_SWAP": 3,
+      "OUTDATED_INTENT": 13,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 250,
+     "talk:up": 620,
+     "trade:up": 14
+    },
+    "shelter_ownership": {
+     "owners": 29,
+     "share": 0.967
+    },
+    "gini_units_held": 0.0482,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 6.567
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.3
+    },
+    "npcs_without_any_interaction": 19,
+    "repeated_action_rate": 0.0919
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 12,
+     "rejected": {
+      "TRADE:CONFLICT": 1,
+      "TRADE:RESERVE": 3
+     }
+    },
+    "shelters_built": 29,
+    "gifts": {
+     "completed": 0,
+     "givers": 0
+    },
+    "talks": 378,
+    "actions_completed": {
+     "BUILD_SHELTER": 29,
+     "DRINK": 3890,
+     "EAT": 3846,
+     "GATHER": 4072,
+     "MOVE": 6019,
+     "REST": 3333,
+     "TALK": 378,
+     "TRADE": 12
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 5,
+     "TALK:INVALID_TARGET": 12,
+     "TRADE:CONFLICT": 1,
+     "TRADE:RESERVE": 3
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 2,
+       "median": 4,
+       "max": 4
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 8,
+      "median": 14,
+      "max": 16
+     },
+     "gini_total_units": 0.0482,
+     "shelter_owners": 29
+    },
+    "trust": {
+     "directed_edges": 10,
+     "possible_edges": 870,
+     "histogram": {
+      "8": 2,
+      "11": 2,
+      "15": 2,
+      "64": 2,
+      "100": 2
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 1,
+     "groups": [
+      [
+       "npc-006",
+       "npc-019",
+       "npc-022"
+      ]
+     ]
+    },
+    "action_diversity_bits": {
+     "all": 2.3941,
+     "per_npc": {
+      "min": 2.1271,
+      "median": 2.3228,
+      "max": 2.6119
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 8048,
+     "water": 20512,
+     "wood": 20400,
+     "stone": 14360
+    },
+    "regenerated": {
+     "food": 7630,
+     "stone": 7296,
+     "water": 14076,
+     "wood": 10490
+    },
+    "consumed": {
+     "food": 3846,
+     "stone": 0,
+     "water": 3890,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 4,
+     "COMMUNITY_FORMED": 1,
+     "FIRST_CONTACT": 7,
+     "LAST_UNIT_LOST": 5,
+     "LAST_UNIT_TAKEN": 5,
+     "NEED_CRITICAL": 5,
+     "RELIEF": 6,
+     "SHELTER": 29
+    },
+    "candidates_considered": 8,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 2,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 8,
+     "hậu quả dưới 2/5": 8,
+     "tổng điểm dưới 15/30": 8
+    }
+   }
+  },
+  {
+   "name": "abundant-p100-s42",
+   "scenario": "island-v1",
+   "population": 100,
+   "seed": 42,
+   "run_id": "9526b6e8-4935-4678-aebb-df6005ac8f8f",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "3696e5b11f694d5f691c6c051b1a5849281a1cf74b88955f004bc3ff9289ffe5",
+    "final_state": "9619150aed85f37623fac3ff7993a8bb2290fe715750be7d4c0292cc8bb59cf6",
+    "event_head": "e81182f31a75eba42bfe5471478a1311a8eaf112b1886b93cd7ef717fbaf1a41"
+   },
+   "events": 109893,
+   "database": "abundant-p100-s42.db",
+   "database_sha256": "00b84ba54c14bf126c48a06baa258aa2e84ce4567af0af3f3b77ee0cbee08e9b",
+   "supply": {
+    "food": {
+     "tiles": 378,
+     "share_of_land": 0.1529,
+     "start_per_tile": 12,
+     "cap_per_tile": 24,
+     "regeneration_per_tile_per_day": 4,
+     "initial_stock": 4536,
+     "max_regeneration_per_day": 1512,
+     "minimum_need_per_day": 274.3,
+     "supply_to_need_ratio": 5.513,
+     "initial_stock_in_days_of_need": 16.5,
+     "npcs_per_tile": 0.265,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 1,
+      "max": 3
+     }
+    },
+    "water": {
+     "tiles": 269,
+     "share_of_land": 0.1088,
+     "start_per_tile": 40,
+     "cap_per_tile": 80,
+     "regeneration_per_tile_per_day": 20,
+     "initial_stock": 10760,
+     "max_regeneration_per_day": 5380,
+     "minimum_need_per_day": 266.7,
+     "supply_to_need_ratio": 20.175,
+     "initial_stock_in_days_of_need": 40.4,
+     "npcs_per_tile": 0.372,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 5
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 100,
+     "incapacitated_at_end": 0,
+     "ever_incapacitated": 0,
+     "recoveries_from_zero": 0,
+     "ever_lost_health": 0,
+     "first_incapacitation_tick": null,
+     "incapacitated_npc_ticks_share": 0.0
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 73,
+      "TALK:INVALID_TARGET": 162,
+      "TRADE:CONFLICT": 41,
+      "TRADE:INVALID_TARGET": 24,
+      "TRADE:RESERVE": 314
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 73,
+      "SIMULTANEOUS_SAME_SWAP": 273,
+      "OUTDATED_INTENT": 268,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 3412,
+     "talk:up": 5410,
+     "trade:up": 1056
+    },
+    "shelter_ownership": {
+     "owners": 98,
+     "share": 0.98
+    },
+    "gini_units_held": 0.0364,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 2.0,
+     "max": 8.167
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.067,
+     "max": 2.8
+    },
+    "npcs_without_any_interaction": 18,
+    "repeated_action_rate": 0.0935
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 564,
+     "rejected": {
+      "TRADE:CONFLICT": 41,
+      "TRADE:INVALID_TARGET": 24,
+      "TRADE:RESERVE": 314
+     }
+    },
+    "shelters_built": 98,
+    "gifts": {
+     "completed": 0,
+     "givers": 0
+    },
+    "talks": 2858,
+    "actions_completed": {
+     "BUILD_SHELTER": 98,
+     "DRINK": 12571,
+     "EAT": 12215,
+     "GATHER": 13097,
+     "MOVE": 19290,
+     "REST": 10693,
+     "TALK": 2858,
+     "TRADE": 564
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 73,
+     "TALK:INVALID_TARGET": 162,
+     "TRADE:CONFLICT": 41,
+     "TRADE:INVALID_TARGET": 24,
+     "TRADE:RESERVE": 314
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 5
+      },
+      "wood": {
+       "min": 6,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 12,
+      "median": 14,
+      "max": 16
+     },
+     "gini_total_units": 0.0364,
+     "shelter_owners": 98
+    },
+    "trust": {
+     "directed_edges": 136,
+     "possible_edges": 9900,
+     "histogram": {
+      "1": 8,
+      "2": 4,
+      "3": 8,
+      "4": 2,
+      "5": 4,
+      "6": 2,
+      "7": 2,
+      "8": 4,
+      "9": 8,
+      "10": 4,
+      "11": 2,
+      "12": 4,
+      "14": 6,
+      "16": 2,
+      "19": 2,
+      "20": 4,
+      "21": 6,
+      "25": 4,
+      "26": 4,
+      "27": 4,
+      "28": 2,
+      "29": 6,
+      "32": 2,
+      "37": 2,
+      "40": 4,
+      "41": 2,
+      "44": 2,
+      "46": 2,
+      "49": 2,
+      "50": 2,
+      "52": 2,
+      "55": 2,
+      "56": 2,
+      "66": 2,
+      "71": 2,
+      "72": 2,
+      "88": 2,
+      "99": 2,
+      "100": 10
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 10,
+     "groups": [
+      [
+       "npc-003",
+       "npc-010",
+       "npc-021",
+       "npc-051",
+       "npc-053"
+      ],
+      [
+       "npc-004",
+       "npc-016",
+       "npc-035",
+       "npc-056"
+      ],
+      [
+       "npc-006",
+       "npc-028",
+       "npc-064",
+       "npc-094"
+      ],
+      [
+       "npc-008",
+       "npc-015",
+       "npc-057",
+       "npc-059",
+       "npc-080",
+       "npc-093"
+      ],
+      [
+       "npc-011",
+       "npc-023",
+       "npc-040",
+       "npc-043",
+       "npc-048"
+      ],
+      [
+       "npc-018",
+       "npc-025",
+       "npc-034",
+       "npc-039",
+       "npc-092"
+      ],
+      [
+       "npc-027",
+       "npc-029",
+       "npc-099"
+      ],
+      [
+       "npc-031",
+       "npc-044",
+       "npc-063",
+       "npc-086"
+      ],
+      [
+       "npc-032",
+       "npc-088",
+       "npc-098"
+      ],
+      [
+       "npc-058",
+       "npc-066",
+       "npc-068",
+       "npc-090"
+      ]
+     ]
+    },
+    "action_diversity_bits": {
+     "all": 2.5004,
+     "per_npc": {
+      "min": 2.1305,
+      "median": 2.4656,
+      "max": 2.7254
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 7272,
+     "water": 21082,
+     "wood": 19720,
+     "stone": 13678
+    },
+    "regenerated": {
+     "food": 14972,
+     "stone": 7228,
+     "water": 22902,
+     "wood": 10848
+    },
+    "consumed": {
+     "food": 12215,
+     "stone": 0,
+     "water": 12571,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 65,
+     "COMMUNITY_FORMED": 12,
+     "FIRST_CONTACT": 103,
+     "LAST_UNIT_LOST": 73,
+     "LAST_UNIT_TAKEN": 72,
+     "NEED_CRITICAL": 3,
+     "RELIEF": 6,
+     "SHELTER": 98
+    },
+    "candidates_considered": 52,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 2,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 52,
+     "hậu quả dưới 2/5": 52,
+     "tổng điểm dưới 15/30": 47
+    }
+   }
+  },
+  {
+   "name": "abundant-p100-s7",
+   "scenario": "island-v1",
+   "population": 100,
+   "seed": 7,
+   "run_id": "58bb66a2-af42-474f-89c0-f2e5fdbd3534",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "daacb856969a5a52aea1cd18aeb37e03a6e89968e96d71e0f1aab5b98876201a",
+    "final_state": "5e00c65c5dcf64580c4006eb3d471f6653b08b7b9f0aca1acd22383c4661c591",
+    "event_head": "9f945bee6da3b28874b10331dbd2944146ea84a172a8138aa8eb7f9baee58503"
+   },
+   "events": 106807,
+   "database": "abundant-p100-s7.db",
+   "database_sha256": "d7e4f89ea521af454c0dc3147cf48fa6bb8c9c6f775e76f9655c1215ea233147",
+   "supply": {
+    "food": {
+     "tiles": 343,
+     "share_of_land": 0.1388,
+     "start_per_tile": 12,
+     "cap_per_tile": 24,
+     "regeneration_per_tile_per_day": 4,
+     "initial_stock": 4116,
+     "max_regeneration_per_day": 1372,
+     "minimum_need_per_day": 274.3,
+     "supply_to_need_ratio": 5.002,
+     "initial_stock_in_days_of_need": 15.0,
+     "npcs_per_tile": 0.292,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 1,
+      "max": 3
+     }
+    },
+    "water": {
+     "tiles": 253,
+     "share_of_land": 0.1023,
+     "start_per_tile": 40,
+     "cap_per_tile": 80,
+     "regeneration_per_tile_per_day": 20,
+     "initial_stock": 10120,
+     "max_regeneration_per_day": 5060,
+     "minimum_need_per_day": 266.7,
+     "supply_to_need_ratio": 18.975,
+     "initial_stock_in_days_of_need": 38.0,
+     "npcs_per_tile": 0.395,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 5
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 100,
+     "incapacitated_at_end": 0,
+     "ever_incapacitated": 0,
+     "recoveries_from_zero": 0,
+     "ever_lost_health": 0,
+     "first_incapacitation_tick": null,
+     "incapacitated_npc_ticks_share": 0.0
+    },
+    "failed_actions": {
+     "by_reason": {
+      "BUILD_SHELTER:SHELTER_EXISTS": 1,
+      "GATHER:CONFLICT": 41,
+      "TALK:INVALID_TARGET": 64,
+      "TRADE:CONFLICT": 28,
+      "TRADE:INVALID_TARGET": 16,
+      "TRADE:RESERVE": 287
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 41,
+      "SIMULTANEOUS_SAME_SWAP": 268,
+      "OUTDATED_INTENT": 128,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 2518,
+     "talk:up": 4076,
+     "trade:up": 770
+    },
+    "shelter_ownership": {
+     "owners": 99,
+     "share": 0.99
+    },
+    "gini_units_held": 0.0397,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 1.4,
+     "max": 8.2
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.033,
+     "max": 3.1
+    },
+    "npcs_without_any_interaction": 21,
+    "repeated_action_rate": 0.1266
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 424,
+     "rejected": {
+      "TRADE:CONFLICT": 28,
+      "TRADE:INVALID_TARGET": 16,
+      "TRADE:RESERVE": 287
+     }
+    },
+    "shelters_built": 99,
+    "gifts": {
+     "completed": 0,
+     "givers": 0
+    },
+    "talks": 2191,
+    "actions_completed": {
+     "BUILD_SHELTER": 99,
+     "DRINK": 12160,
+     "EAT": 11845,
+     "GATHER": 12700,
+     "MOVE": 21400,
+     "REST": 10744,
+     "TALK": 2191,
+     "TRADE": 424
+    },
+    "actions_rejected": {
+     "BUILD_SHELTER:SHELTER_EXISTS": 1,
+     "GATHER:CONFLICT": 41,
+     "TALK:INVALID_TARGET": 64,
+     "TRADE:CONFLICT": 28,
+     "TRADE:INVALID_TARGET": 16,
+     "TRADE:RESERVE": 287
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4
+      },
+      "wood": {
+       "min": 4,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 9,
+      "median": 14,
+      "max": 16
+     },
+     "gini_total_units": 0.0397,
+     "shelter_owners": 99
+    },
+    "trust": {
+     "directed_edges": 94,
+     "possible_edges": 9900,
+     "histogram": {
+      "1": 12,
+      "2": 8,
+      "3": 4,
+      "5": 2,
+      "6": 4,
+      "7": 2,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "12": 2,
+      "13": 2,
+      "14": 2,
+      "15": 2,
+      "17": 2,
+      "19": 2,
+      "21": 2,
+      "24": 2,
+      "27": 2,
+      "28": 2,
+      "32": 2,
+      "38": 4,
+      "39": 2,
+      "40": 2,
+      "46": 2,
+      "49": 2,
+      "62": 2,
+      "67": 4,
+      "96": 2,
+      "99": 2,
+      "100": 12
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 5,
+     "groups": [
+      [
+       "npc-002",
+       "npc-017",
+       "npc-024",
+       "npc-074",
+       "npc-085"
+      ],
+      [
+       "npc-022",
+       "npc-053",
+       "npc-070"
+      ],
+      [
+       "npc-034",
+       "npc-042",
+       "npc-049"
+      ],
+      [
+       "npc-043",
+       "npc-045",
+       "npc-052"
+      ],
+      [
+       "npc-058",
+       "npc-063",
+       "npc-088"
+      ]
+     ]
+    },
+    "action_diversity_bits": {
+     "all": 2.4492,
+     "per_npc": {
+      "min": 2.1182,
+      "median": 2.3235,
+      "max": 2.6734
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 6434,
+     "water": 19826,
+     "wood": 20920,
+     "stone": 15792
+    },
+    "regenerated": {
+     "food": 14164,
+     "stone": 8288,
+     "water": 21872,
+     "wood": 11452
+    },
+    "consumed": {
+     "food": 11845,
+     "stone": 0,
+     "water": 12160,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 38,
+     "COMMUNITY_FORMED": 7,
+     "FIRST_CONTACT": 105,
+     "LAST_UNIT_LOST": 41,
+     "LAST_UNIT_TAKEN": 40,
+     "NEED_CRITICAL": 2,
+     "RELIEF": 6,
+     "SHELTER": 99
+    },
+    "candidates_considered": 49,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 2,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 49,
+     "hậu quả dưới 2/5": 49,
+     "tổng điểm dưới 15/30": 47
+    }
+   }
+  },
+  {
+   "name": "abundant-p100-s2026",
+   "scenario": "island-v1",
+   "population": 100,
+   "seed": 2026,
+   "run_id": "9c85ee84-f923-4bb0-850e-dd3511275b24",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "f9b5d5b2e87c2bb80204afc471e973490b138af54a074756e0826fa91e261230",
+    "final_state": "f7372af0be948da4659b03c815a6ef79c4cd3a91de0a5401bbb7b1c2514ad509",
+    "event_head": "7ad59a670c5e0de44928f29dc76d6b83e6a50d399136387dca248594d8f1bfd1"
+   },
+   "events": 106618,
+   "database": "abundant-p100-s2026.db",
+   "database_sha256": "d072444d1c18508ca543e816440512e84ed95968a8382f35f9d732313fb794e3",
+   "supply": {
+    "food": {
+     "tiles": 356,
+     "share_of_land": 0.144,
+     "start_per_tile": 12,
+     "cap_per_tile": 24,
+     "regeneration_per_tile_per_day": 4,
+     "initial_stock": 4272,
+     "max_regeneration_per_day": 1424,
+     "minimum_need_per_day": 274.3,
+     "supply_to_need_ratio": 5.192,
+     "initial_stock_in_days_of_need": 15.6,
+     "npcs_per_tile": 0.281,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 1,
+      "max": 5
+     }
+    },
+    "water": {
+     "tiles": 258,
+     "share_of_land": 0.1044,
+     "start_per_tile": 40,
+     "cap_per_tile": 80,
+     "regeneration_per_tile_per_day": 20,
+     "initial_stock": 10320,
+     "max_regeneration_per_day": 5160,
+     "minimum_need_per_day": 266.7,
+     "supply_to_need_ratio": 19.35,
+     "initial_stock_in_days_of_need": 38.7,
+     "npcs_per_tile": 0.388,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 5
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 100,
+     "incapacitated_at_end": 0,
+     "ever_incapacitated": 0,
+     "recoveries_from_zero": 0,
+     "ever_lost_health": 0,
+     "first_incapacitation_tick": null,
+     "incapacitated_npc_ticks_share": 0.0
+    },
+    "failed_actions": {
+     "by_reason": {
+      "BUILD_SHELTER:SHELTER_EXISTS": 1,
+      "GATHER:CONFLICT": 73,
+      "TALK:INVALID_TARGET": 95,
+      "TRADE:CONFLICT": 17,
+      "TRADE:INVALID_TARGET": 25,
+      "TRADE:RESERVE": 162
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 73,
+      "SIMULTANEOUS_SAME_SWAP": 142,
+      "OUTDATED_INTENT": 158,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 2866,
+     "talk:up": 4636,
+     "trade:up": 584
+    },
+    "shelter_ownership": {
+     "owners": 97,
+     "share": 0.97
+    },
+    "gini_units_held": 0.0365,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 1.367,
+     "max": 7.533
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.1,
+     "max": 1.433
+    },
+    "npcs_without_any_interaction": 17,
+    "repeated_action_rate": 0.1134
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 301,
+     "rejected": {
+      "TRADE:CONFLICT": 17,
+      "TRADE:INVALID_TARGET": 25,
+      "TRADE:RESERVE": 162
+     }
+    },
+    "shelters_built": 97,
+    "gifts": {
+     "completed": 0,
+     "givers": 0
+    },
+    "talks": 2360,
+    "actions_completed": {
+     "BUILD_SHELTER": 97,
+     "DRINK": 12398,
+     "EAT": 12080,
+     "GATHER": 12934,
+     "MOVE": 20682,
+     "REST": 10775,
+     "TALK": 2360,
+     "TRADE": 301
+    },
+    "actions_rejected": {
+     "BUILD_SHELTER:SHELTER_EXISTS": 1,
+     "GATHER:CONFLICT": 73,
+     "TALK:INVALID_TARGET": 95,
+     "TRADE:CONFLICT": 17,
+     "TRADE:INVALID_TARGET": 25,
+     "TRADE:RESERVE": 162
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 2,
+       "median": 3,
+       "max": 4
+      },
+      "water": {
+       "min": 2,
+       "median": 3,
+       "max": 4
+      },
+      "wood": {
+       "min": 6,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 11,
+      "median": 14,
+      "max": 16
+     },
+     "gini_total_units": 0.0365,
+     "shelter_owners": 97
+    },
+    "trust": {
+     "directed_edges": 116,
+     "possible_edges": 9900,
+     "histogram": {
+      "1": 12,
+      "2": 12,
+      "3": 2,
+      "4": 6,
+      "5": 14,
+      "6": 2,
+      "8": 4,
+      "9": 2,
+      "10": 2,
+      "12": 4,
+      "13": 4,
+      "14": 2,
+      "15": 4,
+      "24": 4,
+      "25": 2,
+      "29": 2,
+      "32": 4,
+      "36": 2,
+      "42": 4,
+      "44": 2,
+      "45": 2,
+      "47": 2,
+      "50": 2,
+      "54": 2,
+      "60": 2,
+      "64": 2,
+      "68": 4,
+      "91": 2,
+      "93": 2,
+      "95": 2,
+      "99": 2,
+      "100": 2
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 6,
+     "groups": [
+      [
+       "npc-001",
+       "npc-016",
+       "npc-020",
+       "npc-029",
+       "npc-090"
+      ],
+      [
+       "npc-006",
+       "npc-047",
+       "npc-055"
+      ],
+      [
+       "npc-008",
+       "npc-015",
+       "npc-030",
+       "npc-031",
+       "npc-035",
+       "npc-066"
+      ],
+      [
+       "npc-009",
+       "npc-061",
+       "npc-068"
+      ],
+      [
+       "npc-010",
+       "npc-013",
+       "npc-052",
+       "npc-077",
+       "npc-098",
+       "npc-099"
+      ],
+      [
+       "npc-019",
+       "npc-022",
+       "npc-086"
+      ]
+     ]
+    },
+    "action_diversity_bits": {
+     "all": 2.4538,
+     "per_npc": {
+      "min": 2.1358,
+      "median": 2.3821,
+      "max": 2.7268
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 6706,
+     "water": 20190,
+     "wood": 20400,
+     "stone": 14344
+    },
+    "regenerated": {
+     "food": 14530,
+     "stone": 7552,
+     "water": 22272,
+     "wood": 11182
+    },
+    "consumed": {
+     "food": 12080,
+     "stone": 0,
+     "water": 12398,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 43,
+     "COMMUNITY_FORMED": 8,
+     "FIRST_CONTACT": 144,
+     "LAST_UNIT_LOST": 73,
+     "LAST_UNIT_TAKEN": 66,
+     "NEED_CRITICAL": 12,
+     "RELIEF": 16,
+     "SHELTER": 97
+    },
+    "candidates_considered": 58,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 2,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 58,
+     "hậu quả dưới 2/5": 58,
+     "tổng điểm dưới 15/30": 56
+    }
+   }
+  },
+  {
+   "name": "balanced-p30-s42",
+   "scenario": "island-balanced-v1",
+   "population": 30,
+   "seed": 42,
+   "run_id": "bed8ad40-996a-434e-a3e0-81096133a0d5",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "87a6cecf3cd15bc5b45e17447516f5a089ee3b2bb58d29377af06b89b81e2cd4",
+    "final_state": "6826e4b00af81916b16443bbc3eb9d45f41534e834617e5d7466ee72e182d134",
+    "event_head": "aebdbee69af7b26e7b37df902f8868395ee8ef25dc56ac0bc8bed7a80edbbe90"
+   },
+   "events": 40212,
+   "database": "balanced-p30-s42.db",
+   "database_sha256": "19907649b71ee5196263f7ae7ac32ca2fdab9e928d6c12d6ca15144eafdab1bd",
+   "supply": {
+    "food": {
+     "tiles": 132,
+     "share_of_land": 0.0534,
+     "start_per_tile": 6,
+     "cap_per_tile": 12,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 792,
+     "max_regeneration_per_day": 132,
+     "minimum_need_per_day": 82.3,
+     "supply_to_need_ratio": 1.604,
+     "initial_stock_in_days_of_need": 9.6,
+     "npcs_per_tile": 0.227,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 3,
+      "max": 6
+     }
+    },
+    "water": {
+     "tiles": 121,
+     "share_of_land": 0.0489,
+     "start_per_tile": 10,
+     "cap_per_tile": 20,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 1210,
+     "max_regeneration_per_day": 121,
+     "minimum_need_per_day": 80.0,
+     "supply_to_need_ratio": 1.512,
+     "initial_stock_in_days_of_need": 15.1,
+     "npcs_per_tile": 0.248,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 3,
+      "max": 6
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 14,
+     "incapacitated_at_end": 16,
+     "ever_incapacitated": 16,
+     "recoveries_from_zero": 1,
+     "ever_lost_health": 22,
+     "first_incapacitation_tick": 165,
+     "incapacitated_npc_ticks_share": 0.2576
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 18,
+      "GIFT:CONFLICT": 1,
+      "TALK:INVALID_TARGET": 2,
+      "TRADE:CONFLICT": 1,
+      "TRADE:RESERVE": 3
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 18,
+      "SIMULTANEOUS_SAME_SWAP": 2,
+      "OUTDATED_INTENT": 5,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 140,
+     "gift:up": 8,
+     "talk:up": 76,
+     "trade:up": 20
+    },
+    "shelter_ownership": {
+     "owners": 27,
+     "share": 0.9
+    },
+    "gini_units_held": 0.226,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.033,
+     "max": 0.467
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.033,
+     "max": 0.133
+    },
+    "npcs_without_any_interaction": 11,
+    "repeated_action_rate": 0.4595
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 10,
+     "rejected": {
+      "TRADE:CONFLICT": 1,
+      "TRADE:RESERVE": 3
+     }
+    },
+    "shelters_built": 27,
+    "gifts": {
+     "completed": 4,
+     "givers": 4
+    },
+    "talks": 38,
+    "actions_completed": {
+     "BUILD_SHELTER": 27,
+     "DRINK": 2012,
+     "EAT": 1936,
+     "GATHER": 2482,
+     "GIFT": 4,
+     "MOVE": 7234,
+     "REST": 7832,
+     "TALK": 38,
+     "TRADE": 10
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 18,
+     "GIFT:CONFLICT": 1,
+     "TALK:INVALID_TARGET": 2,
+     "TRADE:CONFLICT": 1,
+     "TRADE:RESERVE": 3
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "wood": {
+       "min": 0,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 0,
+      "median": 8,
+      "max": 15
+     },
+     "gini_total_units": 0.226,
+     "shelter_owners": 27
+    },
+    "trust": {
+     "directed_edges": 0,
+     "possible_edges": 870,
+     "histogram": {}
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 2.0851,
+     "per_npc": {
+      "min": 1.0023,
+      "median": 2.0926,
+      "max": 2.2053
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 1178,
+     "water": 1711,
+     "wood": 19714,
+     "stone": 13679
+    },
+    "regenerated": {
+     "food": 2276,
+     "stone": 6937,
+     "water": 2458,
+     "wood": 10124
+    },
+    "consumed": {
+     "food": 1936,
+     "stone": 0,
+     "water": 2012,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "DECLINE": 81,
+     "FIRST_CONTACT": 9,
+     "GATHERED": 222,
+     "GIFT": 4,
+     "HEALING": 64,
+     "INCAPACITATED": 17,
+     "LAST_UNIT_LOST": 18,
+     "LAST_UNIT_TAKEN": 17,
+     "NEED_CRITICAL": 750,
+     "RECOVERED": 1,
+     "RELIEF": 794,
+     "SHELTER": 27
+    },
+    "candidates_considered": 26,
+    "candidates_qualified": 1,
+    "longest_causal_chain_links": 3,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 24,
+     "dưới 2 nhân vật có tương tác được ghi nhận": 1,
+     "hậu quả dưới 2/5": 6,
+     "tổng điểm dưới 15/30": 18
+    }
+   }
+  },
+  {
+   "name": "balanced-p30-s7",
+   "scenario": "island-balanced-v1",
+   "population": 30,
+   "seed": 7,
+   "run_id": "6f33ac1c-6b01-434a-bd59-f927a3e10c72",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "53c2b0ba7bcc1e1bcbca6b30a48eb714df6c709441e506961b3a19b25b504155",
+    "final_state": "1edce2fe6f24660a329ae3ded372d9642244a4ce282093da497e4717c546a0f4",
+    "event_head": "e61bb0dff01eb5885dca0eb91b56ed494067ae37f20e75591168c765ae90ff78"
+   },
+   "events": 41167,
+   "database": "balanced-p30-s7.db",
+   "database_sha256": "6e517ecc8fdc57a0c2bfcdd09159f280c5d32a27fa9b083f5550bf9ffdc0c722",
+   "supply": {
+    "food": {
+     "tiles": 117,
+     "share_of_land": 0.0473,
+     "start_per_tile": 6,
+     "cap_per_tile": 12,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 702,
+     "max_regeneration_per_day": 117,
+     "minimum_need_per_day": 82.3,
+     "supply_to_need_ratio": 1.422,
+     "initial_stock_in_days_of_need": 8.5,
+     "npcs_per_tile": 0.256,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 2,
+      "max": 5
+     }
+    },
+    "water": {
+     "tiles": 113,
+     "share_of_land": 0.0457,
+     "start_per_tile": 10,
+     "cap_per_tile": 20,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 1130,
+     "max_regeneration_per_day": 113,
+     "minimum_need_per_day": 80.0,
+     "supply_to_need_ratio": 1.413,
+     "initial_stock_in_days_of_need": 14.1,
+     "npcs_per_tile": 0.265,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 8
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 14,
+     "incapacitated_at_end": 16,
+     "ever_incapacitated": 16,
+     "recoveries_from_zero": 0,
+     "ever_lost_health": 20,
+     "first_incapacitation_tick": 188,
+     "incapacitated_npc_ticks_share": 0.2331
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 13,
+      "TALK:INVALID_TARGET": 1
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 13,
+      "SIMULTANEOUS_SAME_SWAP": 0,
+      "OUTDATED_INTENT": 1,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 60,
+     "gift:up": 6,
+     "talk:up": 24,
+     "trade:up": 10
+    },
+    "shelter_ownership": {
+     "owners": 26,
+     "share": 0.867
+    },
+    "gini_units_held": 0.247,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.233
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.1
+    },
+    "npcs_without_any_interaction": 18,
+    "repeated_action_rate": 0.4468
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 5,
+     "rejected": {}
+    },
+    "shelters_built": 26,
+    "gifts": {
+     "completed": 3,
+     "givers": 3
+    },
+    "talks": 12,
+    "actions_completed": {
+     "BUILD_SHELTER": 26,
+     "DRINK": 2064,
+     "EAT": 2000,
+     "GATHER": 2488,
+     "GIFT": 3,
+     "MOVE": 7601,
+     "REST": 7387,
+     "TALK": 12,
+     "TRADE": 5
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 13,
+     "TALK:INVALID_TARGET": 1
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "wood": {
+       "min": 0,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 0,
+      "median": 8,
+      "max": 15
+     },
+     "gini_total_units": 0.247,
+     "shelter_owners": 26
+    },
+    "trust": {
+     "directed_edges": 2,
+     "possible_edges": 870,
+     "histogram": {
+      "1": 2
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 2.083,
+     "per_npc": {
+      "min": 1.135,
+      "median": 2.0494,
+      "max": 2.2339
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 980,
+     "water": 1455,
+     "wood": 20920,
+     "stone": 15800
+    },
+    "regenerated": {
+     "food": 2220,
+     "stone": 7992,
+     "water": 2341,
+     "wood": 10720
+    },
+    "consumed": {
+     "food": 2000,
+     "stone": 0,
+     "water": 2064,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "DECLINE": 83,
+     "FIRST_CONTACT": 5,
+     "GATHERED": 260,
+     "GIFT": 3,
+     "HEALING": 67,
+     "INCAPACITATED": 16,
+     "LAST_UNIT_LOST": 13,
+     "LAST_UNIT_TAKEN": 13,
+     "NEED_CRITICAL": 864,
+     "RELIEF": 926,
+     "SHELTER": 26
+    },
+    "candidates_considered": 26,
+    "candidates_qualified": 1,
+    "longest_causal_chain_links": 3,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 24,
+     "dưới 2 nhân vật có tương tác được ghi nhận": 6,
+     "hậu quả dưới 2/5": 7,
+     "tổng điểm dưới 15/30": 19
+    }
+   }
+  },
+  {
+   "name": "balanced-p30-s2026",
+   "scenario": "island-balanced-v1",
+   "population": 30,
+   "seed": 2026,
+   "run_id": "335ac31e-b96a-4b97-8126-501ace84e63c",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "f8d39de564c8d1fe9efbb9ac5dd24e993f98cba6b814a2da042e09d0f397e450",
+    "final_state": "ef1512ab65df9754b12cf67a42d79a733ed942c2fd538dccce804b6ed93e54de",
+    "event_head": "a74f668184d1814ba193b14255c1fdd9fa6d418ae3e5f6fba2008a5980eead1c"
+   },
+   "events": 40852,
+   "database": "balanced-p30-s2026.db",
+   "database_sha256": "d3dee1cd570c90849cd5ccfdddcbdd3e22eb6b8f20a05b1e8acca6ec3a8147dc",
+   "supply": {
+    "food": {
+     "tiles": 111,
+     "share_of_land": 0.0449,
+     "start_per_tile": 6,
+     "cap_per_tile": 12,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 666,
+     "max_regeneration_per_day": 111,
+     "minimum_need_per_day": 82.3,
+     "supply_to_need_ratio": 1.349,
+     "initial_stock_in_days_of_need": 8.1,
+     "npcs_per_tile": 0.27,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 2,
+      "max": 8
+     }
+    },
+    "water": {
+     "tiles": 127,
+     "share_of_land": 0.0514,
+     "start_per_tile": 10,
+     "cap_per_tile": 20,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 1270,
+     "max_regeneration_per_day": 127,
+     "minimum_need_per_day": 80.0,
+     "supply_to_need_ratio": 1.587,
+     "initial_stock_in_days_of_need": 15.9,
+     "npcs_per_tile": 0.236,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 7
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 17,
+     "incapacitated_at_end": 13,
+     "ever_incapacitated": 13,
+     "recoveries_from_zero": 1,
+     "ever_lost_health": 22,
+     "first_incapacitation_tick": 247,
+     "incapacitated_npc_ticks_share": 0.2079
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 23,
+      "GIFT:CONFLICT": 2,
+      "TALK:INVALID_TARGET": 2,
+      "TRADE:CONFLICT": 1,
+      "TRADE:INVALID_TARGET": 1,
+      "TRADE:RESERVE": 4
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 23,
+      "SIMULTANEOUS_SAME_SWAP": 4,
+      "OUTDATED_INTENT": 6,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 129,
+     "gift:up": 16,
+     "talk:up": 70,
+     "trade:up": 16
+    },
+    "shelter_ownership": {
+     "owners": 27,
+     "share": 0.9
+    },
+    "gini_units_held": 0.191,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.1,
+     "max": 0.4
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.2
+    },
+    "npcs_without_any_interaction": 7,
+    "repeated_action_rate": 0.4284
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 8,
+     "rejected": {
+      "TRADE:CONFLICT": 1,
+      "TRADE:INVALID_TARGET": 1,
+      "TRADE:RESERVE": 4
+     }
+    },
+    "shelters_built": 27,
+    "gifts": {
+     "completed": 8,
+     "givers": 3
+    },
+    "talks": 35,
+    "actions_completed": {
+     "BUILD_SHELTER": 27,
+     "DRINK": 2143,
+     "EAT": 2090,
+     "GATHER": 2592,
+     "GIFT": 8,
+     "MOVE": 7752,
+     "REST": 6912,
+     "TALK": 35,
+     "TRADE": 8
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 23,
+     "GIFT:CONFLICT": 2,
+     "TALK:INVALID_TARGET": 2,
+     "TRADE:CONFLICT": 1,
+     "TRADE:INVALID_TARGET": 1,
+     "TRADE:RESERVE": 4
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 2,
+       "max": 4
+      },
+      "water": {
+       "min": 0,
+       "median": 2,
+       "max": 4
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 2,
+      "median": 9,
+      "max": 15
+     },
+     "gini_total_units": 0.191,
+     "shelter_owners": 27
+    },
+    "trust": {
+     "directed_edges": 4,
+     "possible_edges": 870,
+     "histogram": {
+      "1": 1,
+      "3": 1,
+      "5": 1,
+      "12": 1
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 2.117,
+     "per_npc": {
+      "min": 1.3549,
+      "median": 2.0617,
+      "max": 2.2967
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 848,
+     "water": 1814,
+     "wood": 20400,
+     "stone": 14360
+    },
+    "regenerated": {
+     "food": 2229,
+     "stone": 7280,
+     "water": 2635,
+     "wood": 10472
+    },
+    "consumed": {
+     "food": 2090,
+     "stone": 0,
+     "water": 2143,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "DECLINE": 77,
+     "FIRST_CONTACT": 15,
+     "GATHERED": 242,
+     "GIFT": 8,
+     "HEALING": 63,
+     "INCAPACITATED": 14,
+     "LAST_UNIT_LOST": 23,
+     "LAST_UNIT_TAKEN": 23,
+     "NEED_CRITICAL": 824,
+     "RECOVERED": 1,
+     "RELIEF": 931,
+     "SHELTER": 27
+    },
+    "candidates_considered": 26,
+    "candidates_qualified": 2,
+    "longest_causal_chain_links": 3,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 22,
+     "dưới 2 nhân vật có tương tác được ghi nhận": 1,
+     "hậu quả dưới 2/5": 8,
+     "tổng điểm dưới 15/30": 19
+    }
+   }
+  },
+  {
+   "name": "balanced-p100-s42",
+   "scenario": "island-balanced-v1",
+   "population": 100,
+   "seed": 42,
+   "run_id": "e5a41d5b-b15c-459e-bd93-b85376938bda",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "e0addbf9654780852d39002e77a3b4ccd418738d0bf093c96f397c0a372c8767",
+    "final_state": "23d4bdef6819d810b51a09acd7b881a763e7ea380ff6c3103df13a1a73f4d1cc",
+    "event_head": "5057d54b2f6076d0ba7385ccaca0216ee3d617b56bac69cd13557993b079be19"
+   },
+   "events": 107634,
+   "database": "balanced-p100-s42.db",
+   "database_sha256": "0c4e5c5238f846d03100770fd72666491f64997fa2933f1d2c33ed328000c9a4",
+   "supply": {
+    "food": {
+     "tiles": 420,
+     "share_of_land": 0.1699,
+     "start_per_tile": 6,
+     "cap_per_tile": 12,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 2520,
+     "max_regeneration_per_day": 420,
+     "minimum_need_per_day": 274.3,
+     "supply_to_need_ratio": 1.531,
+     "initial_stock_in_days_of_need": 9.2,
+     "npcs_per_tile": 0.238,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 1,
+      "max": 5
+     }
+    },
+    "water": {
+     "tiles": 425,
+     "share_of_land": 0.1719,
+     "start_per_tile": 10,
+     "cap_per_tile": 20,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 4250,
+     "max_regeneration_per_day": 425,
+     "minimum_need_per_day": 266.7,
+     "supply_to_need_ratio": 1.594,
+     "initial_stock_in_days_of_need": 15.9,
+     "npcs_per_tile": 0.235,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 1,
+      "max": 3
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 55,
+     "incapacitated_at_end": 45,
+     "ever_incapacitated": 45,
+     "recoveries_from_zero": 0,
+     "ever_lost_health": 63,
+     "first_incapacitation_tick": 239,
+     "incapacitated_npc_ticks_share": 0.1655
+    },
+    "failed_actions": {
+     "by_reason": {
+      "BUILD_SHELTER:SHELTER_EXISTS": 1,
+      "GATHER:CONFLICT": 223,
+      "GIFT:CONFLICT": 5,
+      "TALK:INVALID_TARGET": 23,
+      "TRADE:CONFLICT": 2,
+      "TRADE:INVALID_TARGET": 5,
+      "TRADE:RESERVE": 52
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 223,
+      "SIMULTANEOUS_SAME_SWAP": 47,
+      "OUTDATED_INTENT": 41,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 1226,
+     "gift:up": 50,
+     "talk:up": 772,
+     "trade:up": 184
+    },
+    "shelter_ownership": {
+     "owners": 99,
+     "share": 0.99
+    },
+    "gini_units_held": 0.175,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.233,
+     "max": 1.4
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.067,
+     "max": 0.233
+    },
+    "npcs_without_any_interaction": 4,
+    "repeated_action_rate": 0.3233
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 92,
+     "rejected": {
+      "TRADE:CONFLICT": 2,
+      "TRADE:INVALID_TARGET": 5,
+      "TRADE:RESERVE": 52
+     }
+    },
+    "shelters_built": 99,
+    "gifts": {
+     "completed": 25,
+     "givers": 16
+    },
+    "talks": 386,
+    "actions_completed": {
+     "BUILD_SHELTER": 99,
+     "DRINK": 8514,
+     "EAT": 8062,
+     "GATHER": 10762,
+     "GIFT": 25,
+     "MOVE": 23185,
+     "REST": 20564,
+     "TALK": 386,
+     "TRADE": 92
+    },
+    "actions_rejected": {
+     "BUILD_SHELTER:SHELTER_EXISTS": 1,
+     "GATHER:CONFLICT": 223,
+     "GIFT:CONFLICT": 5,
+     "TALK:INVALID_TARGET": 23,
+     "TRADE:CONFLICT": 2,
+     "TRADE:INVALID_TARGET": 5,
+     "TRADE:RESERVE": 52
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 5
+      },
+      "water": {
+       "min": 0,
+       "median": 1,
+       "max": 4
+      },
+      "wood": {
+       "min": 0,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 0,
+      "median": 9,
+      "max": 17
+     },
+     "gini_total_units": 0.175,
+     "shelter_owners": 99
+    },
+    "trust": {
+     "directed_edges": 20,
+     "possible_edges": 9900,
+     "histogram": {
+      "1": 5,
+      "2": 8,
+      "4": 2,
+      "5": 2,
+      "7": 1,
+      "9": 2
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 2.2438,
+     "per_npc": {
+      "min": 1.3557,
+      "median": 2.2069,
+      "max": 2.3833
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 3087,
+     "water": 5200,
+     "wood": 19720,
+     "stone": 13680
+    },
+    "regenerated": {
+     "food": 8464,
+     "stone": 7222,
+     "water": 9306,
+     "wood": 10830
+    },
+    "consumed": {
+     "food": 8062,
+     "stone": 0,
+     "water": 8514,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 7,
+     "COMMUNITY_FORMED": 1,
+     "DECLINE": 219,
+     "FIRST_CONTACT": 151,
+     "GATHERED": 792,
+     "GIFT": 25,
+     "HEALING": 171,
+     "INCAPACITATED": 45,
+     "LAST_UNIT_LOST": 223,
+     "LAST_UNIT_TAKEN": 212,
+     "NEED_CRITICAL": 2180,
+     "RELIEF": 2319,
+     "SHELTER": 99,
+     "TRADE": 1
+    },
+    "candidates_considered": 94,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 3,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 92,
+     "hậu quả dưới 2/5": 38,
+     "tổng điểm dưới 15/30": 51
+    }
+   }
+  },
+  {
+   "name": "balanced-p100-s7",
+   "scenario": "island-balanced-v1",
+   "population": 100,
+   "seed": 7,
+   "run_id": "54fb6916-aecc-497b-8c48-cbcdf1c678a7",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "ec1978d0c10aad16df02319cec5ebf7b4bf7e90509d02c9bb88e8ca68cf576ae",
+    "final_state": "0136967e3dc5837d7f74b53d246ae72be769606a677e9bfebed3465faf0cbf91",
+    "event_head": "fc21a3587e2f87407a87567f3d904022370783cde5f2e21f12c1b3fb9ae579de"
+   },
+   "events": 110945,
+   "database": "balanced-p100-s7.db",
+   "database_sha256": "e9fe4b6605d75ccb11d9b03942a1bc835a8c0de9a83bd2150d1552c86cacca83",
+   "supply": {
+    "food": {
+     "tiles": 407,
+     "share_of_land": 0.1646,
+     "start_per_tile": 6,
+     "cap_per_tile": 12,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 2442,
+     "max_regeneration_per_day": 407,
+     "minimum_need_per_day": 274.3,
+     "supply_to_need_ratio": 1.484,
+     "initial_stock_in_days_of_need": 8.9,
+     "npcs_per_tile": 0.246,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 1,
+      "max": 4
+     }
+    },
+    "water": {
+     "tiles": 425,
+     "share_of_land": 0.1719,
+     "start_per_tile": 10,
+     "cap_per_tile": 20,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 4250,
+     "max_regeneration_per_day": 425,
+     "minimum_need_per_day": 266.7,
+     "supply_to_need_ratio": 1.594,
+     "initial_stock_in_days_of_need": 15.9,
+     "npcs_per_tile": 0.235,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 1,
+      "max": 4
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 50,
+     "incapacitated_at_end": 50,
+     "ever_incapacitated": 50,
+     "recoveries_from_zero": 1,
+     "ever_lost_health": 65,
+     "first_incapacitation_tick": 348,
+     "incapacitated_npc_ticks_share": 0.1693
+    },
+    "failed_actions": {
+     "by_reason": {
+      "BUILD_SHELTER:SHELTER_EXISTS": 1,
+      "GATHER:CONFLICT": 241,
+      "GIFT:CONFLICT": 4,
+      "TALK:INVALID_TARGET": 33,
+      "TRADE:CONFLICT": 13,
+      "TRADE:INVALID_TARGET": 9,
+      "TRADE:RESERVE": 35
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 241,
+      "SIMULTANEOUS_SAME_SWAP": 30,
+      "OUTDATED_INTENT": 65,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 1838,
+     "gift:up": 118,
+     "talk:up": 1302,
+     "trade:up": 186
+    },
+    "shelter_ownership": {
+     "owners": 100,
+     "share": 1.0
+    },
+    "gini_units_held": 0.1447,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.367,
+     "max": 2.033
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.067,
+     "max": 0.4
+    },
+    "npcs_without_any_interaction": 4,
+    "repeated_action_rate": 0.3193
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 93,
+     "rejected": {
+      "TRADE:CONFLICT": 13,
+      "TRADE:INVALID_TARGET": 9,
+      "TRADE:RESERVE": 35
+     }
+    },
+    "shelters_built": 100,
+    "gifts": {
+     "completed": 59,
+     "givers": 21
+    },
+    "talks": 651,
+    "actions_completed": {
+     "BUILD_SHELTER": 100,
+     "DRINK": 8548,
+     "EAT": 8100,
+     "GATHER": 10829,
+     "GIFT": 59,
+     "MOVE": 22557,
+     "REST": 20727,
+     "TALK": 651,
+     "TRADE": 93
+    },
+    "actions_rejected": {
+     "BUILD_SHELTER:SHELTER_EXISTS": 1,
+     "GATHER:CONFLICT": 241,
+     "GIFT:CONFLICT": 4,
+     "TALK:INVALID_TARGET": 33,
+     "TRADE:CONFLICT": 13,
+     "TRADE:INVALID_TARGET": 9,
+     "TRADE:RESERVE": 35
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 2,
+      "median": 8,
+      "max": 16
+     },
+     "gini_total_units": 0.1447,
+     "shelter_owners": 100
+    },
+    "trust": {
+     "directed_edges": 39,
+     "possible_edges": 9900,
+     "histogram": {
+      "1": 9,
+      "2": 7,
+      "3": 7,
+      "4": 5,
+      "5": 1,
+      "6": 3,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "29": 2
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 2.2717,
+     "per_npc": {
+      "min": 1.739,
+      "median": 2.2381,
+      "max": 2.4609
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 2982,
+     "water": 5285,
+     "wood": 20920,
+     "stone": 15798
+    },
+    "regenerated": {
+     "food": 8458,
+     "stone": 8296,
+     "water": 9396,
+     "wood": 11456
+    },
+    "consumed": {
+     "food": 8100,
+     "stone": 0,
+     "water": 8548,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 13,
+     "COMMUNITY_FORMED": 1,
+     "DECLINE": 174,
+     "FIRST_CONTACT": 177,
+     "GATHERED": 777,
+     "GIFT": 59,
+     "HEALING": 119,
+     "INCAPACITATED": 51,
+     "LAST_UNIT_LOST": 241,
+     "LAST_UNIT_TAKEN": 225,
+     "NEED_CRITICAL": 2145,
+     "RECOVERED": 1,
+     "RELIEF": 2246,
+     "SHELTER": 100
+    },
+    "candidates_considered": 95,
+    "candidates_qualified": 2,
+    "longest_causal_chain_links": 3,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 93,
+     "hậu quả dưới 2/5": 34,
+     "tổng điểm dưới 15/30": 48
+    }
+   }
+  },
+  {
+   "name": "balanced-p100-s2026",
+   "scenario": "island-balanced-v1",
+   "population": 100,
+   "seed": 2026,
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "3b128c00bb552374db3209bcfa2eeb363c14225e5f5d4d98c41fc48e8d312383",
+    "final_state": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+    "event_head": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec"
+   },
+   "events": 109756,
+   "database": "balanced-p100-s2026.db",
+   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "supply": {
+    "food": {
+     "tiles": 407,
+     "share_of_land": 0.1646,
+     "start_per_tile": 6,
+     "cap_per_tile": 12,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 2442,
+     "max_regeneration_per_day": 407,
+     "minimum_need_per_day": 274.3,
+     "supply_to_need_ratio": 1.484,
+     "initial_stock_in_days_of_need": 8.9,
+     "npcs_per_tile": 0.246,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 1,
+      "max": 5
+     }
+    },
+    "water": {
+     "tiles": 436,
+     "share_of_land": 0.1764,
+     "start_per_tile": 10,
+     "cap_per_tile": 20,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 4360,
+     "max_regeneration_per_day": 436,
+     "minimum_need_per_day": 266.7,
+     "supply_to_need_ratio": 1.635,
+     "initial_stock_in_days_of_need": 16.4,
+     "npcs_per_tile": 0.229,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 1,
+      "max": 5
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 49,
+     "incapacitated_at_end": 51,
+     "ever_incapacitated": 51,
+     "recoveries_from_zero": 3,
+     "ever_lost_health": 69,
+     "first_incapacitation_tick": 194,
+     "incapacitated_npc_ticks_share": 0.1757
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 254,
+      "GIFT:CONFLICT": 10,
+      "TALK:INVALID_TARGET": 23,
+      "TRADE:CONFLICT": 4,
+      "TRADE:INVALID_TARGET": 4,
+      "TRADE:RESERVE": 51
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 254,
+      "SIMULTANEOUS_SAME_SWAP": 44,
+      "OUTDATED_INTENT": 48,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 1657,
+     "gift:up": 64,
+     "talk:up": 1210,
+     "trade:up": 192
+    },
+    "shelter_ownership": {
+     "owners": 98,
+     "share": 0.98
+    },
+    "gini_units_held": 0.1521,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.333,
+     "max": 2.0
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.067,
+     "max": 0.333
+    },
+    "npcs_without_any_interaction": 4,
+    "repeated_action_rate": 0.3291
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 96,
+     "rejected": {
+      "TRADE:CONFLICT": 4,
+      "TRADE:INVALID_TARGET": 4,
+      "TRADE:RESERVE": 51
+     }
+    },
+    "shelters_built": 98,
+    "gifts": {
+     "completed": 32,
+     "givers": 23
+    },
+    "talks": 605,
+    "actions_completed": {
+     "BUILD_SHELTER": 98,
+     "DRINK": 8469,
+     "EAT": 7962,
+     "GATHER": 10618,
+     "GIFT": 32,
+     "MOVE": 22634,
+     "REST": 21140,
+     "TALK": 605,
+     "TRADE": 96
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 254,
+     "GIFT:CONFLICT": 10,
+     "TALK:INVALID_TARGET": 23,
+     "TRADE:CONFLICT": 4,
+     "TRADE:INVALID_TARGET": 4,
+     "TRADE:RESERVE": 51
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "wood": {
+       "min": 2,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 2,
+      "median": 8,
+      "max": 16
+     },
+     "gini_total_units": 0.1521,
+     "shelter_owners": 98
+    },
+    "trust": {
+     "directed_edges": 19,
+     "possible_edges": 9900,
+     "histogram": {
+      "1": 2,
+      "2": 1,
+      "3": 4,
+      "5": 1,
+      "6": 3,
+      "7": 1,
+      "8": 2,
+      "10": 2,
+      "13": 1,
+      "17": 2
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 2.2582,
+     "per_npc": {
+      "min": 1.1838,
+      "median": 2.1839,
+      "max": 2.4659
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 3130,
+     "water": 5613,
+     "wood": 20400,
+     "stone": 14359
+    },
+    "regenerated": {
+     "food": 8457,
+     "stone": 7567,
+     "water": 9533,
+     "wood": 11180
+    },
+    "consumed": {
+     "food": 7962,
+     "stone": 0,
+     "water": 8469,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 19,
+     "COMMUNITY_FORMED": 2,
+     "DECLINE": 208,
+     "FIRST_CONTACT": 151,
+     "GATHERED": 857,
+     "GIFT": 32,
+     "HEALING": 149,
+     "INCAPACITATED": 54,
+     "LAST_UNIT_LOST": 254,
+     "LAST_UNIT_TAKEN": 243,
+     "NEED_CRITICAL": 2361,
+     "RECOVERED": 3,
+     "RELIEF": 2454,
+     "SHELTER": 98
+    },
+    "candidates_considered": 99,
+    "candidates_qualified": 3,
+    "longest_causal_chain_links": 3,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 95,
+     "hậu quả dưới 2/5": 34,
+     "tổng điểm dưới 15/30": 49
+    }
+   }
+  },
+  {
+   "name": "scarcity-p30-s42",
+   "scenario": "island-scarcity-v1",
+   "population": 30,
+   "seed": 42,
+   "run_id": "84e9d2d7-dc21-49a1-805c-7ebe25599d04",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "de40b89dc9d5709ad136d8b014e4bc7fdbd9e74bdf6e48aa7723bdb2dd5ec6d1",
+    "final_state": "e45f3fc3996d926ace23df5a5b9ad9692dcc02f7378e4cefb4b9c4eb7059cf96",
+    "event_head": "256ae535866d5cf92ee4ebf3b31a5d20d8a2d22ae56354a805ec58b5d0f192f2"
+   },
+   "events": 37716,
+   "database": "scarcity-p30-s42.db",
+   "database_sha256": "22f175d678c094a2708e88d00170882ced6f79a1d34152a266271140fdfe4bb1",
+   "supply": {
+    "food": {
+     "tiles": 81,
+     "share_of_land": 0.0328,
+     "start_per_tile": 3,
+     "cap_per_tile": 6,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 243,
+     "max_regeneration_per_day": 81,
+     "minimum_need_per_day": 82.3,
+     "supply_to_need_ratio": 0.984,
+     "initial_stock_in_days_of_need": 3.0,
+     "npcs_per_tile": 0.37,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 4,
+      "max": 9
+     }
+    },
+    "water": {
+     "tiles": 100,
+     "share_of_land": 0.0405,
+     "start_per_tile": 5,
+     "cap_per_tile": 10,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 500,
+     "max_regeneration_per_day": 100,
+     "minimum_need_per_day": 80.0,
+     "supply_to_need_ratio": 1.25,
+     "initial_stock_in_days_of_need": 6.2,
+     "npcs_per_tile": 0.3,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 3,
+      "max": 6
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 5,
+     "incapacitated_at_end": 25,
+     "ever_incapacitated": 25,
+     "recoveries_from_zero": 3,
+     "ever_lost_health": 29,
+     "first_incapacitation_tick": 112,
+     "incapacitated_npc_ticks_share": 0.5117
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 7
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 7,
+      "SIMULTANEOUS_SAME_SWAP": 0,
+      "OUTDATED_INTENT": 0,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 16,
+     "trade:up": 8
+    },
+    "shelter_ownership": {
+     "owners": 15,
+     "share": 0.5
+    },
+    "gini_units_held": 0.2512,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.1
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.1
+    },
+    "npcs_without_any_interaction": 26,
+    "repeated_action_rate": 0.6704
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 4,
+     "rejected": {}
+    },
+    "shelters_built": 15,
+    "gifts": {
+     "completed": 0,
+     "givers": 0
+    },
+    "talks": 0,
+    "actions_completed": {
+     "BUILD_SHELTER": 15,
+     "DRINK": 1159,
+     "EAT": 1144,
+     "GATHER": 1404,
+     "MOVE": 5380,
+     "REST": 12487,
+     "TRADE": 4
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 7
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 2
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 3
+      },
+      "wood": {
+       "min": 0,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 0,
+      "median": 6,
+      "max": 12
+     },
+     "gini_total_units": 0.2512,
+     "shelter_owners": 15
+    },
+    "trust": {
+     "directed_edges": 0,
+     "possible_edges": 870,
+     "histogram": {}
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 1.6735,
+     "per_npc": {
+      "min": 0.7647,
+      "median": 1.2307,
+      "max": 2.0977
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 416,
+     "water": 884,
+     "wood": 19720,
+     "stone": 13680
+    },
+    "regenerated": {
+     "food": 1234,
+     "stone": 6888,
+     "water": 1461,
+     "wood": 10040
+    },
+    "consumed": {
+     "food": 1144,
+     "stone": 0,
+     "water": 1159,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "DECLINE": 130,
+     "FIRST_CONTACT": 2,
+     "GATHERED": 355,
+     "HEALING": 101,
+     "INCAPACITATED": 28,
+     "LAST_UNIT_LOST": 7,
+     "LAST_UNIT_TAKEN": 6,
+     "NEED_CRITICAL": 1158,
+     "RECOVERED": 3,
+     "RELIEF": 1231,
+     "SHELTER": 15
+    },
+    "candidates_considered": 29,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 2,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 29,
+     "dưới 2 nhân vật có tương tác được ghi nhận": 15,
+     "tổng điểm dưới 15/30": 23
+    }
+   }
+  },
+  {
+   "name": "scarcity-p30-s7",
+   "scenario": "island-scarcity-v1",
+   "population": 30,
+   "seed": 7,
+   "run_id": "9afed580-8795-453e-86de-2dff49d5af24",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "626dd01890dbdbfc5f47ff67813f7feda9ef1bbc1de7d2237ef797cf05eca91b",
+    "final_state": "7a1e96e294ffed11c134a5f6d27ee3e6f74423e306b002322455293da283b104",
+    "event_head": "0e06741658b340b6857ee24810f5ecbd26776df00717a47cd5a596cf04bc658c"
+   },
+   "events": 38619,
+   "database": "scarcity-p30-s7.db",
+   "database_sha256": "efbf0a9d86220f535e9bdfd801426489f1231c14818cad4f54570692a7a7b5c5",
+   "supply": {
+    "food": {
+     "tiles": 66,
+     "share_of_land": 0.0267,
+     "start_per_tile": 3,
+     "cap_per_tile": 6,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 198,
+     "max_regeneration_per_day": 66,
+     "minimum_need_per_day": 82.3,
+     "supply_to_need_ratio": 0.802,
+     "initial_stock_in_days_of_need": 2.4,
+     "npcs_per_tile": 0.455,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 4,
+      "max": 8
+     }
+    },
+    "water": {
+     "tiles": 98,
+     "share_of_land": 0.0396,
+     "start_per_tile": 5,
+     "cap_per_tile": 10,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 490,
+     "max_regeneration_per_day": 98,
+     "minimum_need_per_day": 80.0,
+     "supply_to_need_ratio": 1.225,
+     "initial_stock_in_days_of_need": 6.1,
+     "npcs_per_tile": 0.306,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 3,
+      "max": 6
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 3,
+     "incapacitated_at_end": 27,
+     "ever_incapacitated": 27,
+     "recoveries_from_zero": 1,
+     "ever_lost_health": 29,
+     "first_incapacitation_tick": 96,
+     "incapacitated_npc_ticks_share": 0.6219
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 15,
+      "GIFT:CONFLICT": 3
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 15,
+      "SIMULTANEOUS_SAME_SWAP": 0,
+      "OUTDATED_INTENT": 3,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 54,
+     "gift:up": 24
+    },
+    "shelter_ownership": {
+     "owners": 11,
+     "share": 0.367
+    },
+    "gini_units_held": 0.3603,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.2
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.2
+    },
+    "npcs_without_any_interaction": 22,
+    "repeated_action_rate": 0.7445
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 0,
+     "rejected": {}
+    },
+    "shelters_built": 11,
+    "gifts": {
+     "completed": 12,
+     "givers": 4
+    },
+    "talks": 0,
+    "actions_completed": {
+     "BUILD_SHELTER": 11,
+     "DRINK": 917,
+     "EAT": 871,
+     "GATHER": 1076,
+     "GIFT": 12,
+     "MOVE": 4190,
+     "REST": 14505
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 15,
+     "GIFT:CONFLICT": 3
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 3
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 3
+      },
+      "wood": {
+       "min": 0,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 0,
+      "median": 6,
+      "max": 14
+     },
+     "gini_total_units": 0.3603,
+     "shelter_owners": 11
+    },
+    "trust": {
+     "directed_edges": 2,
+     "possible_edges": 870,
+     "histogram": {
+      "9": 2
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 1.4522,
+     "per_npc": {
+      "min": 0.6689,
+      "median": 1.134,
+      "max": 2.1834
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 350,
+     "water": 914,
+     "wood": 20918,
+     "stone": 15800
+    },
+    "regenerated": {
+     "food": 942,
+     "stone": 7932,
+     "water": 1259,
+     "wood": 10584
+    },
+    "consumed": {
+     "food": 871,
+     "stone": 0,
+     "water": 917,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "DECLINE": 89,
+     "GATHERED": 271,
+     "GIFT": 12,
+     "HEALING": 61,
+     "INCAPACITATED": 28,
+     "LAST_UNIT_LOST": 15,
+     "LAST_UNIT_TAKEN": 15,
+     "NEED_CRITICAL": 861,
+     "RECOVERED": 1,
+     "RELIEF": 857,
+     "SHELTER": 11
+    },
+    "candidates_considered": 30,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 2,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 30,
+     "dưới 2 nhân vật có tương tác được ghi nhận": 11,
+     "hậu quả dưới 2/5": 1,
+     "tổng điểm dưới 15/30": 20
+    }
+   }
+  },
+  {
+   "name": "scarcity-p30-s2026",
+   "scenario": "island-scarcity-v1",
+   "population": 30,
+   "seed": 2026,
+   "run_id": "b010ceec-804f-4fd1-ab25-e778a728a39b",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "fc01268ca559fca46c1d9876bfa9165cc5f04912eb18389472ca69671da3e29e",
+    "final_state": "bd60820f33e8d9bfbf857bfa3f5ba7ebebafd67f2ff93fe3c87e708f584549d3",
+    "event_head": "f3ab67d26644b62bf5447fb064b135c5299057c7fbaa8bfb1a4a90bd3bddfe70"
+   },
+   "events": 38128,
+   "database": "scarcity-p30-s2026.db",
+   "database_sha256": "bcf439b5db3ea26ddbb31b300ec72e9f6bf738aa8e525c2c7661ae2d3f064f52",
+   "supply": {
+    "food": {
+     "tiles": 60,
+     "share_of_land": 0.0243,
+     "start_per_tile": 3,
+     "cap_per_tile": 6,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 180,
+     "max_regeneration_per_day": 60,
+     "minimum_need_per_day": 82.3,
+     "supply_to_need_ratio": 0.729,
+     "initial_stock_in_days_of_need": 2.2,
+     "npcs_per_tile": 0.5,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 5,
+      "max": 11
+     }
+    },
+    "water": {
+     "tiles": 108,
+     "share_of_land": 0.0437,
+     "start_per_tile": 5,
+     "cap_per_tile": 10,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 540,
+     "max_regeneration_per_day": 108,
+     "minimum_need_per_day": 80.0,
+     "supply_to_need_ratio": 1.35,
+     "initial_stock_in_days_of_need": 6.8,
+     "npcs_per_tile": 0.278,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 3,
+      "max": 8
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 7,
+     "incapacitated_at_end": 23,
+     "ever_incapacitated": 23,
+     "recoveries_from_zero": 0,
+     "ever_lost_health": 27,
+     "first_incapacitation_tick": 106,
+     "incapacitated_npc_ticks_share": 0.5226
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 13,
+      "GIFT:CONFLICT": 1
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 13,
+      "SIMULTANEOUS_SAME_SWAP": 0,
+      "OUTDATED_INTENT": 1,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 29,
+     "gift:up": 12,
+     "trade:up": 2
+    },
+    "shelter_ownership": {
+     "owners": 16,
+     "share": 0.533
+    },
+    "gini_units_held": 0.4322,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.133
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.133
+    },
+    "npcs_without_any_interaction": 22,
+    "repeated_action_rate": 0.6748
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 1,
+     "rejected": {}
+    },
+    "shelters_built": 16,
+    "gifts": {
+     "completed": 6,
+     "givers": 3
+    },
+    "talks": 0,
+    "actions_completed": {
+     "BUILD_SHELTER": 16,
+     "DRINK": 1135,
+     "EAT": 1096,
+     "GATHER": 1419,
+     "GIFT": 6,
+     "MOVE": 5217,
+     "REST": 12696,
+     "TRADE": 1
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 13,
+     "GIFT:CONFLICT": 1
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "wood": {
+       "min": 0,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 0,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 0,
+      "median": 6,
+      "max": 14
+     },
+     "gini_total_units": 0.4322,
+     "shelter_owners": 16
+    },
+    "trust": {
+     "directed_edges": 1,
+     "possible_edges": 870,
+     "histogram": {
+      "11": 1
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 1.6571,
+     "per_npc": {
+      "min": 0.7228,
+      "median": 1.4526,
+      "max": 2.1128
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 268,
+     "water": 932,
+     "wood": 20400,
+     "stone": 14360
+    },
+    "regenerated": {
+     "food": 1112,
+     "stone": 7234,
+     "water": 1453,
+     "wood": 10358
+    },
+    "consumed": {
+     "food": 1096,
+     "stone": 0,
+     "water": 1135,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "DECLINE": 84,
+     "FIRST_CONTACT": 1,
+     "GATHERED": 237,
+     "GIFT": 6,
+     "HEALING": 61,
+     "INCAPACITATED": 23,
+     "LAST_UNIT_LOST": 13,
+     "LAST_UNIT_TAKEN": 13,
+     "NEED_CRITICAL": 926,
+     "RELIEF": 985,
+     "SHELTER": 16
+    },
+    "candidates_considered": 29,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 2,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 29,
+     "dưới 2 nhân vật có tương tác được ghi nhận": 7,
+     "hậu quả dưới 2/5": 4,
+     "tổng điểm dưới 15/30": 19
+    }
+   }
+  },
+  {
+   "name": "scarcity-p100-s42",
+   "scenario": "island-scarcity-v1",
+   "population": 100,
+   "seed": 42,
+   "run_id": "9bcd2402-4c89-41d5-8862-46abd745e03f",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "744f9e8ce2355850f8ae230633d24fb6e90969d37e2c9fb01399a5b9fd38d66f",
+    "final_state": "604811d66ceec56e645e4acef98d1696095aa6eed00324e63f95eb22cfe14cea",
+    "event_head": "2adb26af6ceb445d62e3852322c17e0a40679244340738d4c59840e38e664910"
+   },
+   "events": 98336,
+   "database": "scarcity-p100-s42.db",
+   "database_sha256": "ee0168f191d182fb073bbc0686dcdc0ec9ec1b375109828cd8da3a95196b8fe9",
+   "supply": {
+    "food": {
+     "tiles": 252,
+     "share_of_land": 0.1019,
+     "start_per_tile": 3,
+     "cap_per_tile": 6,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 756,
+     "max_regeneration_per_day": 252,
+     "minimum_need_per_day": 274.3,
+     "supply_to_need_ratio": 0.919,
+     "initial_stock_in_days_of_need": 2.8,
+     "npcs_per_tile": 0.397,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 2,
+      "max": 5
+     }
+    },
+    "water": {
+     "tiles": 338,
+     "share_of_land": 0.1367,
+     "start_per_tile": 5,
+     "cap_per_tile": 10,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 1690,
+     "max_regeneration_per_day": 338,
+     "minimum_need_per_day": 266.7,
+     "supply_to_need_ratio": 1.268,
+     "initial_stock_in_days_of_need": 6.3,
+     "npcs_per_tile": 0.296,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 6
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 36,
+     "incapacitated_at_end": 64,
+     "ever_incapacitated": 64,
+     "recoveries_from_zero": 7,
+     "ever_lost_health": 82,
+     "first_incapacitation_tick": 99,
+     "incapacitated_npc_ticks_share": 0.3804
+    },
+    "failed_actions": {
+     "by_reason": {
+      "GATHER:CONFLICT": 183,
+      "GIFT:CONFLICT": 8,
+      "TALK:INVALID_TARGET": 5,
+      "TRADE:CONFLICT": 3,
+      "TRADE:INVALID_TARGET": 1,
+      "TRADE:RESERVE": 4
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 183,
+      "SIMULTANEOUS_SAME_SWAP": 3,
+      "OUTDATED_INTENT": 18,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 359,
+     "gift:up": 82,
+     "talk:up": 158,
+     "trade:up": 26
+    },
+    "shelter_ownership": {
+     "owners": 81,
+     "share": 0.81
+    },
+    "gini_units_held": 0.3114,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.033,
+     "max": 1.167
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.333
+    },
+    "npcs_without_any_interaction": 45,
+    "repeated_action_rate": 0.5315
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 13,
+     "rejected": {
+      "TRADE:CONFLICT": 3,
+      "TRADE:INVALID_TARGET": 1,
+      "TRADE:RESERVE": 4
+     }
+    },
+    "shelters_built": 81,
+    "gifts": {
+     "completed": 41,
+     "givers": 15
+    },
+    "talks": 79,
+    "actions_completed": {
+     "BUILD_SHELTER": 81,
+     "DRINK": 5414,
+     "EAT": 5231,
+     "GATHER": 7354,
+     "GIFT": 41,
+     "MOVE": 19928,
+     "REST": 33655,
+     "TALK": 79,
+     "TRADE": 13
+    },
+    "actions_rejected": {
+     "GATHER:CONFLICT": 183,
+     "GIFT:CONFLICT": 8,
+     "TALK:INVALID_TARGET": 5,
+     "TRADE:CONFLICT": 3,
+     "TRADE:INVALID_TARGET": 1,
+     "TRADE:RESERVE": 4
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "wood": {
+       "min": 0,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 0,
+      "median": 8,
+      "max": 15
+     },
+     "gini_total_units": 0.3114,
+     "shelter_owners": 81
+    },
+    "trust": {
+     "directed_edges": 18,
+     "possible_edges": 9900,
+     "histogram": {
+      "1": 4,
+      "2": 5,
+      "3": 1,
+      "4": 1,
+      "5": 2,
+      "9": 1,
+      "10": 1,
+      "15": 2,
+      "17": 1
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 1.9491,
+     "per_npc": {
+      "min": 0.6823,
+      "median": 1.7933,
+      "max": 2.3517
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 952,
+     "water": 2429,
+     "wood": 19720,
+     "stone": 13680
+    },
+    "regenerated": {
+     "food": 5216,
+     "stone": 7116,
+     "water": 5939,
+     "wood": 10646
+    },
+    "consumed": {
+     "food": 5231,
+     "stone": 0,
+     "water": 5414,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "BOND": 1,
+     "DECLINE": 338,
+     "FIRST_CONTACT": 32,
+     "GATHERED": 1253,
+     "GIFT": 41,
+     "HEALING": 264,
+     "INCAPACITATED": 71,
+     "LAST_UNIT_LOST": 183,
+     "LAST_UNIT_TAKEN": 176,
+     "NEED_CRITICAL": 3506,
+     "RECOVERED": 7,
+     "RELIEF": 3715,
+     "SHELTER": 81,
+     "TRADE": 1
+    },
+    "candidates_considered": 97,
+    "candidates_qualified": 5,
+    "longest_causal_chain_links": 3,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 90,
+     "dưới 2 nhân vật có tương tác được ghi nhận": 3,
+     "hậu quả dưới 2/5": 21,
+     "tổng điểm dưới 15/30": 49
+    }
+   }
+  },
+  {
+   "name": "scarcity-p100-s7",
+   "scenario": "island-scarcity-v1",
+   "population": 100,
+   "seed": 7,
+   "run_id": "d290fcf8-d741-4464-bccc-87580218fa83",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "aa88a9cbdcd9568bbed8a4ee35106c695d22fbecb021ade6bf452d862bb5a736",
+    "final_state": "be4c81e2edf2e0beb682ad17f58cde3234cc6ce7faa1353ddec478e2e0726c00",
+    "event_head": "ada83b77c2f64e0583df5227307f54353a286d04d12b9b8ec957c82a2963aaec"
+   },
+   "events": 98965,
+   "database": "scarcity-p100-s7.db",
+   "database_sha256": "e63cab7c4a5ced8dadebd8fd15aeaaab82eadfdaef04ee8e68ef0efe9fc20c61",
+   "supply": {
+    "food": {
+     "tiles": 229,
+     "share_of_land": 0.0926,
+     "start_per_tile": 3,
+     "cap_per_tile": 6,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 687,
+     "max_regeneration_per_day": 229,
+     "minimum_need_per_day": 274.3,
+     "supply_to_need_ratio": 0.835,
+     "initial_stock_in_days_of_need": 2.5,
+     "npcs_per_tile": 0.437,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 2,
+      "max": 4
+     }
+    },
+    "water": {
+     "tiles": 318,
+     "share_of_land": 0.1286,
+     "start_per_tile": 5,
+     "cap_per_tile": 10,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 1590,
+     "max_regeneration_per_day": 318,
+     "minimum_need_per_day": 266.7,
+     "supply_to_need_ratio": 1.193,
+     "initial_stock_in_days_of_need": 6.0,
+     "npcs_per_tile": 0.314,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 6
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 30,
+     "incapacitated_at_end": 70,
+     "ever_incapacitated": 70,
+     "recoveries_from_zero": 3,
+     "ever_lost_health": 81,
+     "first_incapacitation_tick": 106,
+     "incapacitated_npc_ticks_share": 0.4013
+    },
+    "failed_actions": {
+     "by_reason": {
+      "BUILD_SHELTER:SHELTER_EXISTS": 1,
+      "GATHER:CONFLICT": 142,
+      "GIFT:CONFLICT": 2,
+      "TALK:INVALID_TARGET": 1,
+      "TRADE:CONFLICT": 1,
+      "TRADE:RESERVE": 6
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 142,
+      "SIMULTANEOUS_SAME_SWAP": 4,
+      "OUTDATED_INTENT": 7,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 301,
+     "gift:up": 80,
+     "talk:up": 34,
+     "trade:up": 36
+    },
+    "shelter_ownership": {
+     "owners": 77,
+     "share": 0.77
+    },
+    "gini_units_held": 0.2741,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.033,
+     "max": 0.5
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.033,
+     "max": 0.3
+    },
+    "npcs_without_any_interaction": 46,
+    "repeated_action_rate": 0.554
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 18,
+     "rejected": {
+      "TRADE:CONFLICT": 1,
+      "TRADE:RESERVE": 6
+     }
+    },
+    "shelters_built": 77,
+    "gifts": {
+     "completed": 40,
+     "givers": 16
+    },
+    "talks": 17,
+    "actions_completed": {
+     "BUILD_SHELTER": 77,
+     "DRINK": 5236,
+     "EAT": 5006,
+     "GATHER": 6960,
+     "GIFT": 40,
+     "MOVE": 19581,
+     "REST": 34912,
+     "TALK": 17,
+     "TRADE": 18
+    },
+    "actions_rejected": {
+     "BUILD_SHELTER:SHELTER_EXISTS": 1,
+     "GATHER:CONFLICT": 142,
+     "GIFT:CONFLICT": 2,
+     "TALK:INVALID_TARGET": 1,
+     "TRADE:CONFLICT": 1,
+     "TRADE:RESERVE": 6
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "wood": {
+       "min": 0,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 0,
+      "median": 8,
+      "max": 16
+     },
+     "gini_total_units": 0.2741,
+     "shelter_owners": 77
+    },
+    "trust": {
+     "directed_edges": 11,
+     "possible_edges": 9900,
+     "histogram": {
+      "1": 4,
+      "2": 1,
+      "3": 2,
+      "4": 1,
+      "5": 1,
+      "9": 1,
+      "15": 1
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 1.9089,
+     "per_npc": {
+      "min": 0.7447,
+      "median": 1.8742,
+      "max": 2.2556
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 897,
+     "water": 2366,
+     "wood": 20918,
+     "stone": 15796
+    },
+    "regenerated": {
+     "food": 4991,
+     "stone": 8164,
+     "water": 5785,
+     "wood": 11246
+    },
+    "consumed": {
+     "food": 5006,
+     "stone": 0,
+     "water": 5236,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "DECLINE": 309,
+     "FIRST_CONTACT": 21,
+     "GATHERED": 1041,
+     "GIFT": 40,
+     "HEALING": 233,
+     "INCAPACITATED": 73,
+     "LAST_UNIT_LOST": 142,
+     "LAST_UNIT_TAKEN": 138,
+     "NEED_CRITICAL": 2972,
+     "RECOVERED": 3,
+     "RELIEF": 3101,
+     "SHELTER": 77
+    },
+    "candidates_considered": 100,
+    "candidates_qualified": 0,
+    "longest_causal_chain_links": 3,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 98,
+     "dưới 2 nhân vật có tương tác được ghi nhận": 10,
+     "hậu quả dưới 2/5": 23,
+     "tổng điểm dưới 15/30": 54
+    }
+   }
+  },
+  {
+   "name": "scarcity-p100-s2026",
+   "scenario": "island-scarcity-v1",
+   "population": 100,
+   "seed": 2026,
+   "run_id": "22fc0c4d-3dcf-4a6f-8877-f51f0493e475",
+   "engine_version": "0.3.0-vs1",
+   "hashes": {
+    "config": "8c5e4b14be26409a8ff98bc7a3889514ecee3ab78e18013b131be8632446de1f",
+    "final_state": "d5f615376c459abe5091a057338432a15db1f1c991c3cdc204fbaf3702f3b1bb",
+    "event_head": "c577dfc339255c7065d815a9df5b6f102f14e6861b753bea4e50859af1778c5b"
+   },
+   "events": 98321,
+   "database": "scarcity-p100-s2026.db",
+   "database_sha256": "9d71a4e18fad58264b795f3ccf871186beb627803da20dc3547f2d7c02d4e36b",
+   "supply": {
+    "food": {
+     "tiles": 237,
+     "share_of_land": 0.0959,
+     "start_per_tile": 3,
+     "cap_per_tile": 6,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 711,
+     "max_regeneration_per_day": 237,
+     "minimum_need_per_day": 274.3,
+     "supply_to_need_ratio": 0.864,
+     "initial_stock_in_days_of_need": 2.6,
+     "npcs_per_tile": 0.422,
+     "steps_from_spawn_to_nearest": {
+      "min": 0,
+      "median": 2,
+      "max": 6
+     }
+    },
+    "water": {
+     "tiles": 314,
+     "share_of_land": 0.127,
+     "start_per_tile": 5,
+     "cap_per_tile": 10,
+     "regeneration_per_tile_per_day": 1,
+     "initial_stock": 1570,
+     "max_regeneration_per_day": 314,
+     "minimum_need_per_day": 266.7,
+     "supply_to_need_ratio": 1.178,
+     "initial_stock_in_days_of_need": 5.9,
+     "npcs_per_tile": 0.318,
+     "steps_from_spawn_to_nearest": {
+      "min": 1,
+      "median": 2,
+      "max": 5
+     }
+    }
+   },
+   "behavior": {
+    "survival": {
+     "note": "V1 không có cái chết; 'kiệt sức' là máu bằng 0.",
+     "active_at_end": 28,
+     "incapacitated_at_end": 72,
+     "ever_incapacitated": 73,
+     "recoveries_from_zero": 4,
+     "ever_lost_health": 88,
+     "first_incapacitation_tick": 166,
+     "incapacitated_npc_ticks_share": 0.4163
+    },
+    "failed_actions": {
+     "by_reason": {
+      "BUILD_SHELTER:SHELTER_EXISTS": 1,
+      "GATHER:CONFLICT": 149,
+      "GIFT:CONFLICT": 5,
+      "TALK:INVALID_TARGET": 2,
+      "TRADE:CONFLICT": 2,
+      "TRADE:INVALID_TARGET": 2,
+      "TRADE:RESERVE": 10
+     },
+     "by_class": {
+      "RESOURCE_COMPETITION": 149,
+      "SIMULTANEOUS_SAME_SWAP": 9,
+      "OUTDATED_INTENT": 13,
+      "SOCIAL_REFUSAL": 0
+     }
+    },
+    "relationship_changes": {
+     "decay:down": 476,
+     "gift:up": 142,
+     "talk:up": 86,
+     "trade:up": 28
+    },
+    "shelter_ownership": {
+     "owners": 86,
+     "share": 0.86
+    },
+    "gini_units_held": 0.319,
+    "interactions_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.067,
+     "max": 0.467
+    },
+    "trades_and_gifts_per_npc_per_day": {
+     "min": 0.0,
+     "median": 0.033,
+     "max": 0.467
+    },
+    "npcs_without_any_interaction": 33,
+    "repeated_action_rate": 0.5671
+   },
+   "statistics": {
+    "tick": 720,
+    "trades": {
+     "completed": 14,
+     "rejected": {
+      "TRADE:CONFLICT": 2,
+      "TRADE:INVALID_TARGET": 2,
+      "TRADE:RESERVE": 10
+     }
+    },
+    "shelters_built": 86,
+    "gifts": {
+     "completed": 71,
+     "givers": 22
+    },
+    "talks": 43,
+    "actions_completed": {
+     "BUILD_SHELTER": 86,
+     "DRINK": 5029,
+     "EAT": 4813,
+     "GATHER": 6750,
+     "GIFT": 71,
+     "MOVE": 19238,
+     "REST": 35785,
+     "TALK": 43,
+     "TRADE": 14
+    },
+    "actions_rejected": {
+     "BUILD_SHELTER:SHELTER_EXISTS": 1,
+     "GATHER:CONFLICT": 149,
+     "GIFT:CONFLICT": 5,
+     "TALK:INVALID_TARGET": 2,
+     "TRADE:CONFLICT": 2,
+     "TRADE:INVALID_TARGET": 2,
+     "TRADE:RESERVE": 10
+    },
+    "holdings": {
+     "note": "units held; not money. Shelters are counted separately.",
+     "per_resource": {
+      "food": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "water": {
+       "min": 0,
+       "median": 0,
+       "max": 4
+      },
+      "wood": {
+       "min": 0,
+       "median": 6,
+       "max": 6
+      },
+      "stone": {
+       "min": 0,
+       "median": 2,
+       "max": 2
+      }
+     },
+     "total_units": {
+      "min": 0,
+      "median": 8,
+      "max": 16
+     },
+     "gini_total_units": 0.319,
+     "shelter_owners": 86
+    },
+    "trust": {
+     "directed_edges": 13,
+     "possible_edges": 9900,
+     "histogram": {
+      "1": 3,
+      "2": 4,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "16": 1,
+      "21": 1,
+      "32": 1
+     }
+    },
+    "communities": {
+     "definition": "3+ NPCs connected by mutual trust >= 10",
+     "count": 0,
+     "groups": []
+    },
+    "action_diversity_bits": {
+     "all": 1.8906,
+     "per_npc": {
+      "min": 1.0483,
+      "median": 1.7433,
+      "max": 2.256
+     }
+    }
+   },
+   "resources": {
+    "final_world_stock": {
+     "food": 999,
+     "water": 2436,
+     "wood": 20396,
+     "stone": 14358
+    },
+    "regenerated": {
+     "food": 4857,
+     "stone": 7460,
+     "water": 5659,
+     "wood": 10996
+    },
+    "consumed": {
+     "food": 4813,
+     "stone": 0,
+     "water": 5029,
+     "wood": 0
+    }
+   },
+   "stories": {
+    "beats_by_type": {
+     "DECLINE": 280,
+     "FIRST_CONTACT": 29,
+     "GATHERED": 965,
+     "GIFT": 71,
+     "HEALING": 200,
+     "INCAPACITATED": 76,
+     "LAST_UNIT_LOST": 149,
+     "LAST_UNIT_TAKEN": 145,
+     "NEED_CRITICAL": 2888,
+     "RECOVERED": 4,
+     "RELIEF": 3034,
+     "SHELTER": 86
+    },
+    "candidates_considered": 98,
+    "candidates_qualified": 2,
+    "longest_causal_chain_links": 3,
+    "failed_criteria_counts": {
+     "chuỗi nhân quả dưới 3 liên kết": 96,
+     "dưới 2 nhân vật có tương tác được ghi nhận": 1,
+     "hậu quả dưới 2/5": 16,
+     "tổng điểm dưới 15/30": 61
+    }
+   }
+  }
+ ]
+}

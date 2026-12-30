@@ -1,0 +1,41 @@
+{
+ "name": "pytest_persistence",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_persistence.py -k \"not t13\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS1\\pytest_persistence.xml",
+ "started_utc": "2026-12-30T03:02:04+00:00",
+ "elapsed_s": 21.66,
+ "exit": 0
+}
+--- stdout
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\Project-Genesis-V1\Project-Genesis-V1\.venv\Scripts\python.exe
+rootdir: E:\Project-Genesis-V1\Project-Genesis-V1\backend
+configfile: pyproject.toml
+plugins: anyio-4.17.0
+collecting ... collected 36 items / 15 deselected / 21 selected
+
+backend\tests\integration\test_persistence.py::test_t10_two_fresh_databases_are_identical PASSED [  4%]
+backend\tests\integration\test_persistence.py::test_database_run_equals_headless_run PASSED [  9%]
+backend\tests\integration\test_persistence.py::test_verify_and_replay_pass_without_changing_the_database PASSED [ 14%]
+backend\tests\integration\test_persistence.py::test_t11_restart_continues_exactly[1] PASSED [ 19%]
+backend\tests\integration\test_persistence.py::test_t11_restart_continues_exactly[23] PASSED [ 23%]
+backend\tests\integration\test_persistence.py::test_t11_restart_continues_exactly[24] PASSED [ 28%]
+backend\tests\integration\test_persistence.py::test_t11_restart_continues_exactly[25] PASSED [ 33%]
+backend\tests\integration\test_persistence.py::test_t11_restart_continues_exactly[37] PASSED [ 38%]
+backend\tests\integration\test_persistence.py::test_t11_killed_process_recovers PASSED [ 42%]
+backend\tests\integration\test_persistence.py::test_t12_failure_before_commit_rolls_back_the_whole_tick[5-_advance_run] PASSED [ 47%]
+backend\tests\integration\test_persistence.py::test_t12_failure_before_commit_rolls_back_the_whole_tick[24-_insert_checkpoint] PASSED [ 52%]
+backend\tests\integration\test_persistence.py::test_t12_failure_before_commit_rolls_back_the_whole_tick[24-_advance_run] PASSED [ 57%]
+backend\tests\integration\test_persistence.py::test_t23_backup_can_resume_without_touching_the_original PASSED [ 61%]
+backend\tests\integration\test_persistence.py::test_only_one_process_may_write PASSED [ 66%]
+backend\tests\integration\test_persistence.py::test_advance_stops_at_max_ticks PASSED [ 71%]
+backend\tests\integration\test_persistence.py::test_every_event_is_described_completely PASSED [ 76%]
+backend\tests\integration\test_persistence.py::test_view_totals_match_the_ledger_and_final_trust PASSED [ 80%]
+backend\tests\integration\test_persistence.py::test_conflict_is_linked_only_to_gathers_that_took_from_that_tile PASSED [ 85%]
+backend\tests\integration\test_persistence.py::test_events_of_one_character PASSED [ 90%]
+backend\tests\integration\test_persistence.py::test_statistics_match_independent_counts PASSED [ 95%]
+backend\tests\integration\test_persistence.py::test_gini_and_diversity_on_known_values PASSED [100%]
+
+- generated xml file: E:\Project-Genesis-V1\Project-Genesis-V1\artifacts\evidence\VS1\pytest_persistence.xml -
+===================== 21 passed, 15 deselected in 21.02s ======================
+
+--- stderr

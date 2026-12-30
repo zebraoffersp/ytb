@@ -1,0 +1,28 @@
+{
+ "name": "reexport",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m story.report --dir data/vs1 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\round3\\vs1\\export --workers 6",
+ "started_utc": "2026-12-30T03:02:22+00:00",
+ "elapsed_s": 54.62,
+ "exit": 0
+}
+--- stdout
+{
+ "verdict": "STORY_POTENTIAL_PASS",
+ "best": [
+  [
+   "balanced-p100-s2026-npc-083",
+   22
+  ],
+  [
+   "scarcity-p100-s42-npc-083",
+   21
+  ],
+  [
+   "balanced-p30-s2026-npc-021",
+   20
+  ]
+ ],
+ "claims_checked": 608
+}
+
+--- stderr

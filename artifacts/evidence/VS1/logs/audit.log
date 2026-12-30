@@ -1,0 +1,30 @@
+raw SQL check ok: evidence 786 timeline 7137 moments 17377
+abundant equals M2
+balanced-p30-s42 {'đói+khát': 5, 'đói': 7, 'khát': 5} final food/water 1178 1711 regen 2276 2458 eaten 1936 2012
+balanced-p30-s7 {'đói': 7, 'khát': 5, 'đói+khát': 4} final food/water 980 1455 regen 2220 2341 eaten 2000 2064
+balanced-p30-s2026 {'đói': 6, 'đói+khát': 4, 'khát': 4} final food/water 848 1814 regen 2229 2635 eaten 2090 2143
+balanced-p100-s42 {'khát': 12, 'đói': 20, 'đói+khát': 13} final food/water 3087 5200 regen 8464 9306 eaten 8062 8514
+balanced-p100-s7 {'khát': 22, 'đói': 19, 'đói+khát': 10} final food/water 2982 5285 regen 8458 9396 eaten 8100 8548
+balanced-p100-s2026 {'đói+khát': 13, 'đói': 28, 'khát': 13} final food/water 3130 5613 regen 8457 9533 eaten 7962 8469
+scarcity-p30-s42 {'khát': 14, 'đói': 12, 'đói+khát': 2} final food/water 416 884 regen 1234 1461 eaten 1144 1159
+scarcity-p30-s7 {'đói+khát': 11, 'đói': 11, 'khát': 6} final food/water 350 914 regen 942 1259 eaten 871 917
+scarcity-p30-s2026 {'đói': 10, 'đói+khát': 8, 'khát': 5} final food/water 268 932 regen 1112 1453 eaten 1096 1135
+scarcity-p100-s42 {'đói': 30, 'đói+khát': 21, 'khát': 20} final food/water 952 2429 regen 5216 5939 eaten 5231 5414
+scarcity-p100-s7 {'khát': 16, 'đói+khát': 25, 'đói': 32} final food/water 897 2366 regen 4991 5785 eaten 5006 5236
+scarcity-p100-s2026 {'đói': 42, 'đói+khát': 13, 'khát': 21} final food/water 999 2436 regen 4857 5659 eaten 4813 5029
+balanced-p100-s2026-npc-083 22 [5, 2, 5, 5, 3, 2] ['npc-083', 'npc-030', 'npc-086', 'npc-057', 'npc-075']
+scarcity-p100-s42-npc-083 21 [5, 3, 5, 3, 3, 2] ['npc-083', 'npc-054', 'npc-003', 'npc-042', 'npc-092']
+balanced-p30-s2026-npc-021 20 [4, 4, 5, 2, 3, 2] ['npc-021', 'npc-017', 'npc-007', 'npc-003', 'npc-010']
+scarcity-p100-s42-npc-089 19 [3, 4, 5, 1, 3, 3] ['npc-089', 'npc-066', 'npc-097', 'npc-040', 'npc-093']
+balanced-p100-s7-npc-021 18 [2, 5, 5, 1, 3, 2] ['npc-021', 'npc-058', 'npc-043', 'npc-037', 'npc-068']
+scarcity-p100-s42-npc-042 18 [3, 5, 3, 2, 3, 2] ['npc-042', 'npc-018', 'npc-061', 'npc-069', 'npc-081']
+scarcity-p100-s2026-npc-014 17 [2, 4, 5, 3, 3, 0] ['npc-014', 'npc-068', 'npc-095', 'npc-010']
+balanced-p30-s2026-npc-017 16 [4, 2, 3, 2, 3, 2] ['npc-017', 'npc-013', 'npc-021', 'npc-027']
+balanced-p100-s7-npc-068 16 [2, 3, 3, 3, 3, 2] ['npc-068', 'npc-006', 'npc-037', 'npc-002', 'npc-021']
+balanced-p100-s2026-npc-084 16 [2, 3, 5, 3, 3, 0] ['npc-084', 'npc-016', 'npc-093', 'npc-013', 'npc-056']
+balanced-p100-s2026-npc-093 16 [2, 3, 5, 3, 3, 0] ['npc-093', 'npc-001', 'npc-084', 'npc-073', 'npc-087']
+scarcity-p100-s42-npc-066 16 [3, 5, 2, 0, 3, 3] ['npc-066', 'npc-089', 'npc-011', 'npc-023', 'npc-015']
+scarcity-p100-s2026-npc-095 16 [2, 4, 5, 0, 3, 2] ['npc-095', 'npc-092', 'npc-063', 'npc-014', 'npc-006']
+balanced-p30-s42-npc-012 15 [3, 0, 5, 4, 3, 0] ['npc-012', 'npc-001']
+balanced-p30-s7-npc-016 15 [4, 3, 2, 1, 3, 2] ['npc-016', 'npc-017', 'npc-015']
+scarcity-p100-s42-npc-093 15 [3, 4, 2, 1, 3, 2] ['npc-093', 'npc-089', 'npc-000', 'npc-044', 'npc-046']
