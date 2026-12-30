@@ -9,7 +9,7 @@ export type View = {
   camera: { x: number; y: number; zoom: number };
   hero: number;
   names: string[];
-  springs: { tile: number; label: string; alpha: number; gauge?: boolean; beside?: boolean }[];
+  springs: { tile: number; label: string; alpha: number; gauge?: boolean; beside?: boolean; big?: boolean }[];
   goal: boolean;
   gift: number | null;
   chart: { spec: ChartSpec; alpha: number } | null;
@@ -25,10 +25,18 @@ export type View = {
   trail?: number;
   focus?: number;
   collapses?: { alpha: number; stocked: number };
-  panel?: { spec: PanelSpec; alpha: number; second: boolean };
+  panel?: { spec: PanelSpec; alpha: number; second: boolean; rows: number };
+  show?: string[];
+  below?: string[];
+  status?: string[];
+  vitals?: number;
+  outro?: { alpha: number; texts: string[] };
 };
 
 const inside = (span: { from: number; to: number }, seconds: number) => seconds >= span.from && seconds < span.to;
+
+/** What belongs to the first picture of a scene is there in its first frame. */
+const atOnce = (scene: Scene, span: { from: number; to: number }) => ({ from: span.from === scene.start ? span.from - 1 : span.from, to: span.to === scene.end ? span.to + 1 : span.to });
 
 const CAMERA_WINDOW = 0.7; // seconds; hides the stop at every hour when following a resident
 
@@ -70,10 +78,10 @@ export function viewAt(replay: Replay, cut: Cut, seconds: number): View {
     seconds,
     camera: cameraAt(replay, scene, seconds),
     hero: Number(cut.hero.slice(4)),
-    names: scene.names,
+    names: scene.names.filter((n) => seconds >= (scene.names_from?.[n] ?? 0) && seconds < (scene.names_to?.[n] ?? Infinity)),
     springs: scene.springs
       .filter((s) => seconds >= s.from && seconds < s.to)
-      .map((s) => ({ tile: s.tile[1] * replay.bundle.size + s.tile[0], label: s.label, alpha: clamp01((seconds - s.from) / 0.25 + 0.05), gauge: s.gauge, beside: s.beside })),
+      .map((s) => ({ tile: s.tile[1] * replay.bundle.size + s.tile[0], label: s.label, alpha: s.big ? shown(atOnce(scene, s), seconds) : clamp01((seconds - s.from) / 0.25 + 0.05), gauge: s.gauge, beside: s.beside, big: s.big })),
     goal: scene.goal,
     gift: scene.gift,
     chart: scene.chart && seconds >= scene.chart.from ? { spec: scene.chart, alpha: clamp01((seconds - scene.chart.from) / 0.3) } : null,
@@ -87,9 +95,14 @@ export function viewAt(replay: Replay, cut: Cut, seconds: number): View {
     headline: null,
     heatmap: scene.heatmap && inside(scene.heatmap, seconds) ? shown(scene.heatmap, seconds, 0.6) : undefined,
     trail: scene.trail,
-    focus: scene.focus && inside(scene.focus, seconds) ? shown(scene.focus, seconds, 0.6) : undefined,
+    focus: scene.focus && inside(scene.focus, seconds) ? shown(cut.hud === "contextual" ? atOnce(scene, scene.focus) : scene.focus, seconds, 0.6) : undefined,
     collapses: scene.collapses && inside(scene.collapses, seconds) ? { alpha: shown(scene.collapses, seconds), stocked: clamp01((seconds - scene.collapses.stocked_from) / 0.4) } : undefined,
-    panel: scene.panel && inside(scene.panel, seconds) ? { spec: scene.panel, alpha: shown(scene.panel, seconds, 0.3), second: seconds >= (scene.panel.second_from ?? Infinity) } : undefined,
+    panel: scene.panel && inside(scene.panel, seconds) ? { spec: scene.panel, alpha: shown(scene.panel, seconds, 0.3), second: seconds >= (scene.panel.second_from ?? Infinity), rows: scene.panel.rows?.filter((r) => seconds >= r).length ?? Infinity } : undefined,
+    show: scene.show,
+    below: Object.keys(scene.name_below ?? {}).filter((n) => seconds >= scene.name_below![n]),
+    status: scene.status,
+    vitals: scene.vitals && inside(scene.vitals, seconds) ? shown(atOnce(scene, scene.vitals), seconds) : undefined,
+    outro: cut.outro && seconds >= cut.outro.from ? { alpha: clamp01((seconds - cut.outro.from) / 0.6), texts: cut.outro.texts } : undefined,
   };
 }
 

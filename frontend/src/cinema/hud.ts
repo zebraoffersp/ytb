@@ -92,12 +92,20 @@ export class Hud extends Container {
   private readonly legendArt = new Graphics();
   private readonly legendTexts: Text[] = [];
   shownValues: Record<string, unknown> = {};
+  private readonly large: boolean;
+  private readonly contextual: boolean;
+  private readonly statusBack = new Graphics();
+  private readonly outro = new Container();
 
-  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number, private readonly large = false) {
+  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number, size?: "large" | "contextual") {
     super();
-    this.subtitleTexts = [0, 1].map(() => label(large ? 48 : 40, "600"));
-    this.status.addChild(new Graphics().roundRect(40, h - 288, 390, 204, 16).fill({ color: PANEL, alpha: 0.8 }));
-    this.clock.addChild(new Graphics().roundRect(w - 270, 36, 230, 116, 16).fill({ color: PANEL, alpha: 0.8 }));
+    const large = (this.large = !!size);
+    this.contextual = size === "contextual";
+    this.subtitleTexts = [0, 1].map(() => label(this.contextual ? 56 : large ? 48 : 40, "600"));
+    this.statusBack.roundRect(40, h - 288, 390, 204, 16).fill({ color: PANEL, alpha: 0.8 });
+    this.status.addChild(this.statusBack);
+    const room = this.contextual ? 14 : 0; // "Day 20" touches the edge otherwise
+    this.clock.addChild(new Graphics().roundRect(w - 270 - room, 36, 230 + room, 116, 16).fill({ color: PANEL, alpha: 0.8 }));
     this.disclosure.set("COMPUTER SIMULATION");
     this.disclosure.position.set(40 + this.disclosure.width / 2, 62);
     this.day.position.set(w - 246, 44);
@@ -116,6 +124,10 @@ export class Hud extends Container {
     this.carried.position.set(62, h - 120);
     this.status.addChild(this.heading, this.bars, ...this.barNames, ...this.barValues, this.carried);
     this.clock.addChild(this.day, this.hour, this.lapse);
+    this.day.x -= room;
+    this.hour.x -= room;
+    if (this.contextual) this.day.y -= 5;
+    if (this.contextual) this.hour.y += 3;
     this.fixed.addChild(this.disclosure, this.clock, this.status, this.timeline);
     for (const d of [1, 10, 20, 30]) {
       const t = label(large ? 24 : 18, "500", SOFT);
@@ -141,14 +153,23 @@ export class Hud extends Container {
     this.legend.addChild(this.legendArt);
     this.legend.position.set(40, 104);
     if (large) this.enlarge();
-    this.addChild(this.anchored, this.gauges, this.fixed, this.legend, this.chart, this.panel, this.abilities, this.stats, this.chip, this.subtitle, this.headline);
+    this.addChild(this.anchored, this.gauges, this.outro, this.fixed, this.legend, this.chart, this.panel, this.abilities, this.stats, this.chip, this.subtitle, this.headline);
+  }
+
+  /** With fewer things on screen, those that stay can be larger. */
+  private get block() {
+    return this.contextual ? 1.5 : LARGE.block;
+  }
+  private get bottom() {
+    return this.h - (this.contextual ? 262 : 232);
   }
 
   /** Bigger blocks. Those in the lower corners move above the subtitles, which now need the whole width. */
   private enlarge() {
     const { w, h } = this;
-    const { block, clock, notice, abilities } = LARGE;
-    const bottom = h - 232;
+    const { clock, notice, abilities } = LARGE;
+    const block = this.block;
+    const bottom = this.bottom;
     this.status.scale.set(block);
     this.status.position.set(40 * (1 - block), bottom - (h - 84) * block);
     for (const c of [this.chart, this.panel]) {
@@ -188,10 +209,77 @@ export class Hud extends Container {
     });
   }
 
-  private tag(key: string, size: number): Tag {
+  private placed: { tag: Tag; fixed: boolean }[] = [];
+
+  /** The card of the resident shows only the needs this scene is about. */
+  private layStatus(fields: string[]) {
+    const top = this.h - 84 - (64 + 36 * fields.length);
+    this.statusBack.clear().roundRect(40, top, 390, 64 + 36 * fields.length, 16).fill({ color: PANEL, alpha: 0.8 });
+    this.heading.y = top + 14;
+    this.carried.visible = false;
+    Object.keys(FIELD).forEach((key, i) => {
+      const row = fields.indexOf(key);
+      this.barNames[i].visible = this.barValues[i].visible = row >= 0;
+      this.barNames[i].y = top + 54 + row * 36;
+      this.barValues[i].y = this.barNames[i].y - 1;
+    });
+  }
+
+  /** Moves name tags sideways until none covers another. The push grows from zero while two tags come close, so nothing jumps. */
+  private separate() {
+    const near = 24;
+    for (let pass = 0; pass < 12; pass++)
+      this.placed.forEach((a, i) =>
+        this.placed.slice(i + 1).forEach((b) => {
+          if (a.fixed && b.fixed) return;
+          const high = (a.tag.height + b.tag.height) / 2 + near - Math.abs(a.tag.y - b.tag.y);
+          const wide = (a.tag.width + b.tag.width) / 2 + 6 - Math.abs(a.tag.x - b.tag.x);
+          if (high <= 0 || wide <= 0) return;
+          const push = wide * Math.min(1, high / near);
+          const side = a.tag.x <= b.tag.x ? 1 : -1;
+          a.tag.x -= side * push * (a.fixed ? 0 : b.fixed ? 1 : 0.5);
+          b.tag.x += side * push * (b.fixed ? 0 : a.fixed ? 1 : 0.5);
+        }),
+      );
+  }
+
+  private parts = () => ["clock", "status", "timeline"].filter((n) => ({ clock: this.clock, status: this.status, timeline: this.timeline })[n]!.visible);
+
+  /** Where every visible block of text is, for the check that nothing covers anything. */
+  private boxes(): Record<string, number[]> {
+    const found: [string, Container][] = [["notice", this.disclosure], ["clock", this.clock], ["status", this.status], ["timeline", this.timeline], ["chart", this.chart], ["panel", this.panel], ["legend", this.legend],
+      ["chip", this.chip], ["abilities", this.abilities], ["subtitle", this.subtitle]]; // prettier-ignore
+    for (const [key, tag] of this.tags) found.push([`tag ${key}`, tag]);
+    return Object.fromEntries(found.filter(([, c]) => c.visible).map(([n, c]) => {
+      const b = c.getBounds();
+      return [n, [b.x, b.y, b.x + b.width, b.y + b.height].map(Math.round)];
+    }));
+  }
+
+  /** Name of the series at the end. The picture stays alive behind it. */
+  private drawOutro(view: View) {
+    this.outro.visible = !!view.outro;
+    if (!view.outro) return;
+    if (!this.outro.children.length) {
+      const [cx, cy] = [this.w / 2, this.h / 2];
+      const tile = new Graphics();
+      tile.poly([cx, cy - 250, cx + 96, cy - 202, cx, cy - 154, cx - 96, cy - 202]).fill(0x86b05a).poly([cx - 96, cy - 202, cx, cy - 154, cx, cy - 122, cx - 96, cy - 170]).fill(0x8a5f3c).poly([cx + 96, cy - 202, cx, cy - 154, cx, cy - 122, cx + 96, cy - 170]).fill(0x6e4a2e);
+      tile.ellipse(cx, cy - 202, 34, 17).fill(0x46aeda);
+      this.outro.addChild(new Graphics().rect(0, 0, this.w, this.h).fill({ color: 0x0b1117, alpha: 0.82 }), tile);
+      view.outro.texts.forEach((text, i) => {
+        const t = new Text({ text, style: { fontFamily: FONT, fontSize: i ? 46 : 128, fontWeight: i ? "500" : "700", fill: i ? SOFT : INK, letterSpacing: i ? 0 : 4 } });
+        t.anchor.set(0.5);
+        t.position.set(cx, cy + (i ? 100 : -10));
+        this.outro.addChild(t);
+      });
+    }
+    this.outro.alpha = view.outro.alpha;
+  }
+
+  private tag(key: string, size: number, color = PANEL): Tag {
     let tag = this.tags.get(key);
     if (!tag) {
-      tag = new Tag(size);
+      tag = new Tag(size, color);
       this.tags.set(key, tag);
       this.anchored.addChild(tag);
     }
@@ -207,9 +295,17 @@ export class Hud extends Container {
     this.shownValues = { seq, labels: {} };
     this.fixed.visible = !view.headline;
     // The collapse map needs the lower right corner, so its large panel takes the place of the resident's values.
-    const swapped = this.large && view.panel?.spec.kind === "collapses";
+    const swapped = this.large && (view.panel?.spec.kind === "collapses" || view.panel?.spec.kind === "totals" || (this.contextual && view.panel?.spec.kind === "springs"));
     this.status.visible = !swapped;
-    if (this.large) this.panel.x = swapped ? 40 - (this.w - 490) * LARGE.block : (this.w - 40) * (1 - LARGE.block);
+    if (this.large) this.panel.x = swapped ? 40 - (this.w - 490) * this.block : (this.w - 40) * (1 - this.block);
+    if (this.contextual) {
+      const parts = view.outro ? [] : (view.show ?? []);
+      this.clock.visible = parts.includes("clock");
+      this.status.visible = parts.includes("status");
+      this.timeline.visible = parts.includes("timeline");
+      this.dayMarks.forEach((t) => (t.visible = this.timeline.visible));
+      this.layStatus(view.status ?? []);
+    }
     write(this.day, `Day ${replay.day(view.time)}`);
     write(this.hour, `Hour ${replay.hour(view.time)}`);
     this.lapse.visible = view.speed > 5;
@@ -217,11 +313,13 @@ export class Hud extends Container {
     write(this.heading, `Resident ${hero.id.slice(4)}`);
     write(this.carried, `Carries: water ${held[1]}, food ${held[0]}`);
     this.bars.clear().circle(70, this.h - 256, 9).fill(clothOf(hero.id));
+    if (this.contextual) this.bars.clear().circle(70, this.heading.y + 16, 9).fill(clothOf(hero.id));
     const widths: Record<string, number> = {};
     Object.entries(FIELD).forEach(([key, f], i) => {
       const value = needs[f.index];
       write(this.barValues[i], String(value));
-      const y = this.h - 219 + i * 36;
+      if (this.contextual && !view.status?.includes(key)) return void (widths[key] = 2 * value);
+      const y = this.contextual ? this.barNames[i].y + 9 : this.h - 219 + i * 36;
       this.bars.roundRect(150, y, 200, 12, 4).fill(shade(f.color, 0.35));
       widths[key] = 2 * value;
       if (value) this.bars.roundRect(150, y, 2 * value, 12, Math.min(4, value)).fill(f.color);
@@ -229,13 +327,28 @@ export class Hud extends Container {
     this.drawTimeline(view, seq);
     for (const tag of this.tags.values()) tag.visible = false;
     const labels: Record<string, string> = {};
-    if (!view.headline)
-      for (const id of new Set([hero.id, ...view.names])) {
+    this.placed = [];
+    let vital: string | undefined;
+    if (view.vitals) {
+      const p = feet(view.hero);
+      const s = project(p.x, p.y);
+      const tag = this.tag("vital", 60, 0xa93226);
+      vital = `${hero.id.slice(4)} health: ${needs[0]}`;
+      tag.set(vital);
+      tag.alpha = view.vitals;
+      tag.position.set(s.x, s.y - 262);
+      this.placed.push({ tag, fixed: true });
+    }
+    if (!view.headline && !view.outro)
+      for (const id of new Set(this.contextual ? view.names : [hero.id, ...view.names])) {
+        if (view.vitals && id === hero.id) continue;
         const p = feet(Number(id.slice(4)));
         const s = project(p.x, p.y - 44 * Math.min(2.1, Math.max(1, 1.05 / view.camera.zoom)));
         const tag = this.tag(id, this.large ? 36 : 26); // one size: a tag is made once, so a size by zoom would depend on the frame drawn first
         tag.set(id.slice(4), clothOf(id));
-        tag.position.set(s.x, s.y - (this.large ? 26 : 18));
+        if (view.below?.includes(id)) tag.position.set(s.x, project(p.x, p.y).y + 62);
+        else tag.position.set(s.x, s.y - (this.large ? 26 : 18));
+        this.placed.push({ tag, fixed: false });
       }
     this.gauges.clear();
     const gauges: Record<string, number> = {};
@@ -245,9 +358,9 @@ export class Hud extends Container {
       // On the side of the tile that faces away from the followed resident
       const above = feet(view.hero).y > c.y + 20;
       const s = project(c.x, c.y + (above ? -26 : 20));
-      const tag = this.tag(`spring${spring.tile}`, this.large ? 40 : 28);
+      const tag = spring.big ? this.tag(`big${spring.tile}`, 60, 0x1c5f9c) : this.tag(`spring${spring.tile}`, this.large ? 40 : 28);
       labels[spring.tile] = `${spring.label}: ${replay.stock[spring.tile].at(seq)}`;
-      tag.set(labels[spring.tile], 0x46aeda);
+      tag.set(labels[spring.tile], spring.big ? undefined : 0x46aeda);
       tag.alpha = spring.alpha;
       const k = this.large ? 1.4 : 1;
       tag.position.set(s.x, s.y + (above ? -26 : 26) * k);
@@ -255,6 +368,8 @@ export class Hud extends Container {
         const p = project(c.x, c.y);
         tag.position.set(p.x + 52 * view.camera.zoom + tag.width / 2, p.y);
       }
+      if (spring.big) tag.position.set(s.x, project(c.x, c.y).y + 150);
+      this.placed.push({ tag, fixed: true });
       if (spring.gauge) {
         const [stock, cap] = [replay.stock[spring.tile].at(seq), replay.bundle.cap[spring.tile]];
         const width = this.large ? 220 : 160;
@@ -263,6 +378,7 @@ export class Hud extends Container {
         this.bar(this.gauges, tag.x - width / 2, top, width, gauges[spring.tile], HEAT[heatStep(stock, cap)], this.large ? 18 : 12);
       }
     }
+    if (this.contextual) this.separate();
     this.drawChart(view, seq);
     this.chip.visible = !!view.chip;
     if (view.chip) {
@@ -276,12 +392,13 @@ export class Hud extends Container {
     const legend = this.drawLegend(view);
     this.drawSubtitle(view);
     this.drawHeadline(view);
+    this.drawOutro(view);
     this.shownValues = {
       seq, day: this.day.text, hour: this.hour.text, name: this.heading.text, carried: this.carried.text, bars: this.barValues.map((t) => Number(t.text)), widths, labels,
       chip: view.chip && this.chip.text.text, subtitle: this.subtitle.visible ? this.subtitleTexts.filter((t) => t.visible).map((t) => t.text) : null,
       stats: this.stats.visible ? this.statTexts.map((t) => t.text) : null,
       disclosure: this.fixed.visible && this.disclosure.text.text,
-      ...(this.status.visible ? {} : { resident_values: false }), ...(panel ? { panel } : {}), ...(legend ? { legend } : {}), ...(Object.keys(gauges).length ? { gauges } : {}),
+      ...(this.contextual || this.status.visible ? {} : { resident_values: false }), ...(this.contextual && !view.headline ? { parts: this.parts(), needs: view.status ?? [], boxes: this.boxes(), ...(vital ? { vital } : {}), ...(view.outro ? { outro: view.outro.texts } : {}) } : {}), ...(panel ? { panel } : {}), ...(legend ? { legend } : {}), ...(Object.keys(gauges).length ? { gauges } : {}),
     };
   }
 
@@ -412,14 +529,23 @@ export class Hud extends Container {
       rows.push({ value: number(fallen.length), note: "collapses so far", ink: FALLEN.empty }, { value: number(new Set(fallen.map((c) => c.npc)).size), note: "different residents", ink: INK });
       if (second) rows.push({ value: number(fallen.filter((c) => c.stocked).length), note: "on a tile that held food or water", ink: FALLEN.stocked });
     }
+    if (spec.kind === "totals") {
+      const fallen = replay.collapses.filter((c) => c.seq <= seq);
+      rows.push({ value: number(new Set(fallen.map((c) => c.npc)).size), note: "residents collapsed", ink: INK }, { value: number(fallen.length), note: "collapses in all", ink: FALLEN.empty });
+      rows.push({ value: number(fallen.filter((c) => c.stocked).length), note: "with food or water beneath", ink: FALLEN.stocked });
+    }
     if (spec.kind === "springs") {
       const springs = replay.stock.filter((_, tile) => bundle.terrain[tile] === 5);
       const full = springs.filter((s, i) => s.at(seq) === bundle.cap[bundle.terrain.map((t, tile) => (t === 5 ? tile : -1)).filter((t) => t >= 0)[i]]).length;
       rows.push({ value: number(replay.total(5, seq)), note: "units of water in the springs", ink: INK }, { value: `${full} of ${springs.length}`, note: "springs are full", ink: 0x86bdf5 });
     }
     const step = spec.kind === "compare" ? 118 : 88;
+    const top = this.h - 84 - (28 + rows.length * step);
+    rows.splice(view.panel.rows); // a value appears when it is spoken
+    this.panel.visible = rows.length > 0;
+    if (!rows.length) return null;
     const height = 28 + rows.length * step;
-    const [left, top] = [this.w - 490, this.h - 84 - height];
+    const left = this.w - 490;
     this.panel.alpha = alpha;
     const g = this.panelArt.clear().roundRect(left, top, 450, height, 16).fill({ color: PANEL, alpha: 0.9 });
     this.panelTexts.forEach((t) => (t.visible = false));
@@ -472,8 +598,8 @@ export class Hud extends Container {
     this.subtitle.visible = !!view.subtitle;
     if (!view.subtitle) return;
     const lines = view.subtitle;
-    const base = this.h - (this.large ? 124 : 118);
-    const row = this.large ? 60 : 52;
+    const base = this.h - (this.contextual ? 128 : this.large ? 124 : 118);
+    const row = this.contextual ? 70 : this.large ? 60 : 52;
     this.subtitleTexts.forEach((t, i) => {
       t.visible = i < lines.length;
       if (!t.visible) return;

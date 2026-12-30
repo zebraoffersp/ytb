@@ -1,0 +1,68 @@
+{
+ "overall": "PASS",
+ "human_listening": "PENDING",
+ "checks": {
+  "1_picture_matches_data": {
+   "result": "PASS",
+   "note": "721 ticks x 100 residents and all resource tiles; 3367 frames of HUD, labels and camera subject, compared with the database",
+   "problems": [],
+   "problem_count": 0
+  },
+  "2_narration_matches_evidence": {
+   "result": "PASS",
+   "note": "All sentences equal the text of the storyboard; cited events are on screen before the sentence ends or belong to another scene",
+   "problems": [],
+   "problem_count": 0
+  },
+  "3_nothing_invented": {
+   "result": "PASS",
+   "note": "Shown text comes only from the storyboard or from replay values; events are shown in stored order",
+   "problems": [],
+   "problem_count": 0
+  },
+  "4_audio_clean": {
+   "result": "PASS",
+   "note": "Peaks, clipping, drop-outs, overlaps, level of every sentence, and ambience under speech. Measured only: how it sounds awaits a human listener",
+   "problems": [],
+   "problem_count": 0
+  },
+  "5_subtitles_match_audio": {
+   "result": "PASS",
+   "note": "Cues follow the measured sentences",
+   "problems": [],
+   "problem_count": 0
+  },
+  "6_no_broken_frames": {
+   "result": "PASS",
+   "note": "Format, frame count, black, frozen, repeated and empty frames; the last 0.7 s fade out on purpose",
+   "problems": [],
+   "problem_count": 0
+  },
+  "7_consistent_look": {
+   "result": "PASS",
+   "note": "One figure per resident ID and one drawing rule per tile for the whole run; looks are also covered by unit tests",
+   "problems": [],
+   "problem_count": 0
+  },
+  "8_simulation_disclosed": {
+   "result": "PASS",
+   "note": "The notice is visible in every frame; the narration says 'simulated island'",
+   "problems": [],
+   "problem_count": 0
+  },
+  "9_can_be_rendered_again": {
+   "result": "PASS",
+   "note": "A second full render gave the same picture hashes",
+   "problems": [],
+   "problem_count": 0
+  }
+ },
+ "thumbnail": {
+  "result": "PASS",
+  "text": "1 UNIT LEFT",
+  "event_seq": 82140,
+  "tick": 503,
+  "units_on_tile": 1,
+  "health": 0
+ }
+}

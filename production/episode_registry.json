@@ -94,7 +94,7 @@
    "storyboard": "artifacts/evidence/EP001-FINAL/story/storyboard.json",
    "script_fingerprint": "ea987b83bf499451d24708456ea49cbd27cc2744be5c177e598122dc29081f6c",
    "story_signature": "750f468e35dcca909ff337d2934b93c26809048eac8e1044e86e811a5824955e",
-   "video_fingerprint": "824218d8ee201d27cda5e36c74e3f0eaf0b55a7b9e339c90598b737a2e860668",
+   "video_fingerprint": "0f3f4f447efea033556c90930e7ce2d71f3b961b28bfb89ad9a51625d5611029",
    "assets": "production/episodes/EP001-resident-083/assets.json",
    "revisions": [
     {

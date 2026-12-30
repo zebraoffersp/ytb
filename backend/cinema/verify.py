@@ -1,6 +1,7 @@
 """Compare what the renderer reports as visible with the state rebuilt from the database (not from the replay bundle)."""
 import json
 import re
+from itertools import combinations
 from pathlib import Path
 
 from app.persistence.store import RunStore, event_core
@@ -10,7 +11,7 @@ from .bundle import NEEDS_PHASE, TICKS_PER_DAY, action_phase
 from .cut import sim_time
 
 TERRAIN_WITH_LEVEL = ("forest", "quarry", "fertile", "spring")
-GAUGE = {None: 160, "large": 220}  # width of a full stock gauge in pixels
+GAUGE = {None: 160, "large": 220, "contextual": 220}  # width of a full stock gauge in pixels
 COLLAPSE_HOURS = 0.12  # a figure takes this long to lie down; staging
 
 
@@ -165,12 +166,39 @@ def check_frame(truth: Truth, cut: dict, storyboard: dict, frame: dict, places: 
         expect("water left", [hud["stats"][0], hud["stats"][2]], totals)
     else:
         expect("water left", hud["stats"], None)
-    return found + check_layers(truth, scene, frame, seconds, time, hero, stock, GAUGE[cut.get("hud")])
+    if cut.get("hud") == "contextual":
+        found += check_contextual(cut, scene, frame, seconds, health)
+    return found + check_layers(truth, scene, frame, seconds, time, hero, stock, cut.get("hud"))
 
 
-def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: float, hero: int, stock: list[int], width: int = 160) -> list[str]:
+def check_contextual(cut: dict, scene: dict, frame: dict, seconds: float, health: int) -> list[str]:
+    """Only what the scene asks for is on screen, the right residents are named, and no text covers another."""
+    found, hud, hero = [], frame["hud"], cut["hero"]
+    closing = bool(cut.get("outro")) and seconds >= cut["outro"]["from"]
+    vital = bool(scene.get("vitals")) and scene["vitals"]["from"] <= seconds < scene["vitals"]["to"]
+    names = {n for n in scene["names"] if scene.get("names_from", {}).get(n, 0) <= seconds < scene.get("names_to", {}).get(n, float("inf"))}
+    expected = {
+        "parts": [] if closing else [p for p in ("clock", "status", "timeline") if p in scene["show"]],
+        "needs": scene.get("status", []),
+        "vital": f"{hero[4:]} health: {health}" if vital else None,
+        "outro": cut["outro"]["texts"] if closing else None,
+    }
+    found += [f"frame {frame['frame']}: {k} shows {hud.get(k)!r}, expected {v!r}" for k, v in expected.items() if hud.get(k) != v]
+    boxes = hud["boxes"]
+    named = {b[4:] for b in boxes if b.startswith("tag npc-")}
+    if named != (set() if closing else names - ({hero} if vital else set())):
+        found.append(f"frame {frame['frame']}: names shown {sorted(named)}")
+    if "notice" not in boxes:
+        found.append(f"frame {frame['frame']}: the notice is missing")
+    for (a, p), (b, q) in combinations(boxes.items(), 2):
+        if min(p[2], q[2]) - max(p[0], q[0]) > 2 and min(p[3], q[3]) - max(p[1], q[1]) > 2:
+            found.append(f"frame {frame['frame']}: {a} and {b} cover each other")
+    return found
+
+
+def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: float, hero: int, stock: list[int], size: str | None = None) -> list[str]:
     """Heatmap, walked route, spotlight, collapse map, gauges and value panel; each must be there exactly when the cut asks for it."""
-    found, hud, seq = [], frame["hud"], frame["hud"]["seq"]
+    found, hud, seq, width = [], frame["hud"], frame["hud"]["seq"], GAUGE[size]
 
     def on(item: dict | None) -> bool:
         return bool(item) and item["from"] <= seconds < item["to"]
@@ -197,7 +225,7 @@ def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: f
     gauges = {str(s["tile"][1] * truth.size + s["tile"][0]) for s in scene["springs"] if s.get("gauge") and s["from"] <= seconds < s["to"]}
     expect("gauges", hud.get("gauges"), {t: width * stock[int(t)] / cap[int(t)] for t in gauges} or None)
     panel, texts = scene.get("panel"), None
-    expect("block of resident values", hud.get("resident_values"), False if width == GAUGE["large"] and on(panel) and panel["kind"] == "collapses" else None)
+    expect("block of resident values", hud.get("resident_values"), False if size == "large" and on(panel) and panel["kind"] == "collapses" else None)
     if on(panel):
         second = "second_from" in panel and seconds >= panel["second_from"]
         if panel["kind"] == "compare":
@@ -208,8 +236,12 @@ def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: f
         elif panel["kind"] == "collapses":
             texts = [str(len(fallen)), "collapses so far", str(len({c[1] for c in fallen})), "different residents"]
             texts += [str(sum(c[3] for c in fallen)), "on a tile that held food or water"] if second else []
+        elif panel["kind"] == "totals":
+            texts = [str(len({c[1] for c in fallen})), "residents collapsed", str(len(fallen)), "collapses in all", str(sum(c[3] for c in fallen)), "with food or water beneath"]
         else:
             texts = [f"{sum(stock[i] for i in springs):,}", "units of water in the springs", f"{sum(stock[i] == cap[i] for i in springs)} of {len(springs)}", "springs are full"]
+        if "rows" in panel:  # a value may not be there before it is spoken
+            texts = texts[: 2 * sum(seconds >= r for r in panel["rows"])] or None
     expect("value panel", hud.get("panel"), texts)
     legend = None
     if on(scene.get("heatmap")):

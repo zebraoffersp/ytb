@@ -68,6 +68,14 @@ def pauses(scenes: list[dict], seconds: dict[str, float]) -> float:
     return min(1.0, max(LEAST_PAUSE, (MAX_SECONDS - 0.5 - sum(seconds.values())) / planned))
 
 
+def word_at(sentence: dict, words: str, start: float, length: float, letters: list[float] | None) -> float:
+    """The moment at which these words are spoken: measured when the recording has letter times, otherwise by their place in the text."""
+    text = spoken(sentence["en"])
+    need(text.count(words) == 1, f"{sentence['sentence_id']}: {words!r} is not there exactly once")
+    i = text.index(words)
+    return start + (letters[i] if letters else length * i / len(text))
+
+
 def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | None = None, letters: dict[str, list[float] | None] | None = None) -> dict:
     """`seconds` holds measured speech lengths and `letters` the start of every character in them; without it the approved estimate is used and the cut is marked as silent."""
     need(storyboard["run_id"] == bundle["run_id"], "the storyboard belongs to another run")
@@ -87,6 +95,9 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             subtitles += cues(sentence, now, length, (letters or {}).get(sentence["sentence_id"]))
             now += length
         now += tail
+        outro = now
+        if scene is storyboard["scenes"][-1]:
+            now += getattr(staging, "OUTRO", 0.0)
         end = now
 
         def sim(value) -> float:
@@ -99,14 +110,19 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
                 return end
             if value[0] == "seq":
                 return _when(times, sim(value))
+            if value == ("outro",):
+                return outro
             a, b = spans[value[0]]
+            if isinstance(value[1], str):
+                sentence = scene["narration"][value[0]]
+                return word_at(sentence, value[1], a, b - a, (letters or {}).get(sentence["sentence_id"]))
             return a + (b - a) * value[1]
 
         times = [[moment(m), sim(v)] for m, v in shot["time"]]
         need(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(times, times[1:])), f"scene {scene['scene']}: time does not run forward")
 
         def span(item: dict) -> dict:
-            return item | {k: moment(item[k]) for k in ("from", "near_from", "second_from", "stocked_from", "to") if k in item}
+            return item | {k: moment(item[k]) for k in ("from", "near_from", "second_from", "stocked_from", "to") if k in item} | ({"rows": [moment(m) for m in item["rows"]]} if "rows" in item else {})
 
         scenes.append({
             "scene": scene["scene"], "start": start, "end": end, "time": times,
@@ -123,8 +139,10 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             "light_hour": shot.get("light_hour"),
             "fade_out": shot.get("fade_out", 0.0),
             # Written only when used, so the cut of the first pilot stays as it was
-            **{k: span(shot[k]) for k in ("heatmap", "focus", "collapses", "panel") if k in shot},
+            **{k: span(shot[k]) for k in ("heatmap", "focus", "collapses", "panel", "vitals") if k in shot},
             **({"trail": shot["trail"]} if "trail" in shot else {}),
+            **{k: shot[k] for k in ("show", "status") if k in shot},
+            **{k: {f"npc-{n}": moment(m) for n, m in shot[k].items()} for k in ("names_from", "names_to", "name_below") if k in shot},
             **({"quiet": span(shot["quiet"])} if "quiet" in shot else {}),
             **({"sounds": [{"kind": kind, "seq": seq, "at": moment(("seq", seq))} for kind, seq in shot["sounds"]]} if "sounds" in shot else {}),
         })  # fmt: skip
@@ -136,6 +154,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
         "scenes": scenes, "subtitles": subtitles, "speech": speech,
         "thumbnail": {"time": staging.THUMBNAIL["time"], "camera": [_camera(staging.THUMBNAIL["camera"][0]), staging.THUMBNAIL["camera"][1]],
                       "text": staging.THUMBNAIL["text"], "tile": tile[1] * bundle["size"] + tile[0]},
+        **({"outro": {"from": outro, "to": now, "texts": list(staging.OUTRO_TEXTS)}} if hasattr(staging, "OUTRO") else {}),
         **({"hud": staging.HUD} if hasattr(staging, "HUD") else {}),
     }  # fmt: skip
 

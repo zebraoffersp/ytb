@@ -1,0 +1,20 @@
+[WebServer] INFO:     Started server process [38284]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+
+Running 11 tests using 2 workers
+
+  ok  1 tests\smoke.spec.ts:3:1 › built page reaches the real local API and starts PixiJS (480ms)
+  ok  3 tests\smoke.spec.ts:13:1 › page reports disconnected when the API is unreachable (190ms)
+  ok  2 tests\cinema.spec.ts:43:1 › seek shows the stored state of a tick (968ms)
+  ok  4 tests\cinema.spec.ts:62:1 › play, pause and speed (996ms)
+  ok  5 tests\cinema.spec.ts:73:1 › track, zoom, pan and mark a spring (677ms)
+  ok  6 tests\cinema.spec.ts:98:1 › the episode plays inside the viewer (420ms)
+  ok  7 tests\cinema.spec.ts:104:1 › added layers show stored values (376ms)
+  ok  8 tests\cinema.spec.ts:120:1 › the large HUD shows the same values (393ms)
+  ok  9 tests\cinema.spec.ts:134:1 › the contextual HUD shows only what the scene asks for (4.3s)
+  ok 10 tests\cinema.spec.ts:151:1 › health of the followed resident in large type replaces the name (389ms)
+  ok 11 tests\cinema.spec.ts:160:1 › missing replay data is reported (141ms)
+
+  11 passed (12.9s)

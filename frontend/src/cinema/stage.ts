@@ -27,15 +27,15 @@ export class Stage {
   private readonly focus = new Sprite(spotlight());
   private view: View | null = null;
 
-  constructor(readonly replay: Replay, readonly width: number, readonly height: number, private readonly large = false) {}
+  constructor(readonly replay: Replay, readonly width: number, readonly height: number, private readonly size?: "large" | "contextual") {}
 
   async start(host: HTMLElement) {
     await Promise.all(["500", "600", "700"].map((w) => document.fonts.load(`${w} 40px Inter`)));
     await this.app.init({ width: this.width, height: this.height, background: SEA, antialias: true, autoStart: false, preference: "webgl", preserveDrawingBuffer: true });
     host.appendChild(this.app.canvas);
     this.world = new World(this.replay);
-    textDetail(this.large);
-    this.hud = new Hud(this.replay, this.width, this.height, this.large);
+    textDetail(!!this.size);
+    this.hud = new Hud(this.replay, this.width, this.height, this.size);
     this.scene.addChild(this.world);
     this.light.rect(0, 0, this.width, this.height).fill(0xffffff);
     this.light.blendMode = "multiply";
