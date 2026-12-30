@@ -9,6 +9,7 @@ Version 1.0 | 2026-12-30 | Windows-first | EP001 has narration and a finished vi
 | EP001 hoàn thiện hình ảnh | chờ người dùng nghe, xem và duyệt xuất bản. Chưa đăng ở đâu |
 | VS4.1, pipeline chung cho nhiều tập (ADR 0012, 0014) | đã làm, chờ duyệt; báo cáo ở `artifacts/evidence/VS4.1/report.md` |
 | EP002, thí nghiệm cách chọn suối (ADR 0013, VS4.2) | đã chạy đủ 38 run, giả thuyết được hỗ trợ; báo cáo ở `artifacts/evidence/EP002-EXPERIMENT/experiment_report.md`. Chưa có kịch bản hay video |
+| EP002, brief biên tập (VS4.3) | chờ duyệt: `production/episodes/EP002-one-rule/episode_brief.md`; ADR 0015 mới là đề xuất |
 | M3, Cloud AI, dashboard | chưa bắt đầu |
 
 Trên GitHub, dự án nằm trong thư mục `ProjectGenesis/` của repo `zebraoffersp/ytb`. Sau khi clone, chạy mọi lệnh dưới đây từ thư mục `ytb\ProjectGenesis`.

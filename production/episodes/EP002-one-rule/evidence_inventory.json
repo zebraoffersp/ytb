@@ -1,0 +1,753 @@
+{
+ "format": "genesis-evidence-inventory-v1",
+ "episode_id": "EP002",
+ "scopes": {
+  "EP001_WORLD": "một thế giới, seed 2026, cùng hòn đảo với EP001",
+  "TWELVE_SEEDS": "12 seed đăng ký, không gồm seed 2026",
+  "METHOD": "cách làm"
+ },
+ "labels": {
+  "PROVEN_BY_DESIGN": "hệ quả của luật, vì mọi thứ khác giống nhau; không nói qua con đường nào",
+  "RECOMPUTED": "đã tính lại với một thay đổi duy nhất",
+  "STORED_EVENT": "đọc hoặc đếm từ sự kiện đã lưu",
+  "OBSERVED_ASSOCIATION": "thấy đi cùng nhau; không được kể như nguyên nhân"
+ },
+ "rule": "Mỗi câu có số phải nêu phạm vi: 'on this island' cho EP001_WORLD, 'across twelve islands' cho TWELVE_SEEDS.",
+ "words_not_to_use": [
+  "saved",
+  "save",
+  "rescue",
+  "rescued",
+  "survive",
+  "die",
+  "death",
+  "cured",
+  "solution",
+  "proves that people",
+  "better than C",
+  "farther is better"
+ ],
+ "totals": {
+  "trips_of_A_that_found_the_spring_empty": 6050,
+  "share_of_them_that_aimed_at_1_or_2_units": 0.9686
+ },
+ "items": [
+  {
+   "id": "E01",
+   "scope": "METHOD",
+   "label": "STORED_EVENT",
+   "claim": "Mỗi seed có một trạng thái đầu chung cho A, B và C. Trong thế giới EP001 cũng vậy.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "path": "technical/status",
+     "value": "TECHNICAL_PASS"
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "path": "technical_story_world/status",
+     "value": "TECHNICAL_PASS"
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "path": "start_state_hashes/2026",
+     "value": 1
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "id": "E02",
+   "scope": "METHOD",
+   "label": "STORED_EVENT",
+   "claim": "A đi tới suối gần nhất còn nước. B chọn lượng nước trừ số bước lớn nhất. C như B, trừ thêm 2 cho mỗi người khác đang hướng tới.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_protocol.json",
+     "path": "policies/A/goal",
+     "value": "fewest steps; tie: lowest tile index"
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_protocol.json",
+     "path": "policies/B/goal",
+     "value": "greatest stock - 1 x steps; ties: fewer steps, then lowest index"
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_protocol.json",
+     "path": "policies/C/goal",
+     "value": "greatest stock - 1 x steps - 2 x others; same ties"
+    }
+   ],
+   "limit": "B và C dùng lượng nước chính xác ở mọi suối; A chỉ dùng còn hay hết. Phải nói trong tập."
+  },
+  {
+   "id": "E03",
+   "scope": "EP001_WORLD",
+   "label": "STORED_EVENT",
+   "claim": "083 gục 3 lần ở A, lần đầu ở tick 480; nằm gục 226 giờ.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "versions/A/summary/collapses",
+     "value": 3
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "versions/A/summary/first_collapse",
+     "value": 480
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "versions/A/summary/hours_at_zero",
+     "value": 226
+    }
+   ],
+   "limit": "Đã kể ở EP001; chỉ nhắc ngắn."
+  },
+  {
+   "id": "E04",
+   "scope": "EP001_WORLD",
+   "label": "STORED_EVENT",
+   "claim": "083 gục 0 lần ở B và 0 lần ở C.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "versions/B/summary/collapses",
+     "value": 0
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "versions/C/summary/collapses",
+     "value": 0
+    }
+   ],
+   "limit": "Không nói 083 được cứu: 083 chưa từng gục ở B và C."
+  },
+  {
+   "id": "E05",
+   "scope": "EP001_WORLD",
+   "label": "RECOMPUTED",
+   "claim": "083 hành động khác lần đầu ở tick 50 (B) và 50 (C). Riêng luật đã đủ gây ra lựa chọn khác.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "first_other_action_than_A/B/tick",
+     "value": 50
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "first_other_action_than_A/C/tick",
+     "value": 50
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "first_other_action_than_A/B/each_alone_is_enough/0",
+     "value": "rule"
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "first_other_action_than_A/C/each_alone_is_enough/0",
+     "value": "rule"
+    }
+   ],
+   "limit": "Chỉ đúng cho quyết định ở tick 50. Thế giới xung quanh đã khác từ E06."
+  },
+  {
+   "id": "E06",
+   "scope": "EP001_WORLD",
+   "label": "RECOMPUTED",
+   "claim": "Thế giới B tách khỏi A ở tick 7, C ở tick 4, do quyết định của những người khác.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/causal_evidence.json",
+     "path": "items/24/first_tick",
+     "value": 7
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/causal_evidence.json",
+     "path": "items/25/first_tick",
+     "value": 4
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "id": "E07",
+   "scope": "EP001_WORLD",
+   "label": "STORED_EVENT",
+   "claim": "Tick 50, 083 đứng ở cùng ô với cùng nhu cầu. Suối A chọn có 10 đơn vị, suối B và C chọn có 12.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "first_other_action_than_A/B/stocks_of_the_goals/0/stock/0",
+     "value": 10
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json",
+     "path": "first_other_action_than_A/B/stocks_of_the_goals/1/stock/0",
+     "value": 12
+    }
+   ],
+   "limit": "Cách 1 và 2 bước trên bản đồ: A chọn gần hơn; B tính 10-1=9 và 12-2=10. Chỉ là một bước chân khác nhau, không phải một quyết định cứu mạng."
+  },
+  {
+   "id": "E08",
+   "scope": "EP001_WORLD",
+   "label": "OBSERVED_ASSOCIATION",
+   "claim": "Từ tick 50 tới tick 480, 083 ở vị trí khác A trong phần lớn thời gian (cả run: 0.928 số giờ ở B).",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/story_potential.json",
+     "path": "scores/B/criteria/can_be_shown/share_of_hours_elsewhere",
+     "value": 0.928
+    }
+   ],
+   "limit": "KHÔNG kể đoạn này như một chuỗi nguyên nhân. Chưa có phép thử nào cho nó."
+  },
+  {
+   "id": "E09",
+   "scope": "EP001_WORLD",
+   "label": "PROVEN_BY_DESIGN",
+   "claim": "Trong thế giới EP001, số cư dân từng gục: A 51, B 31, C 33 trên 100.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "path": "story_world_policy_A/residents_affected",
+     "value": 51
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "path": "runs/36/residents_affected",
+     "value": 31
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "path": "runs/37/residents_affected",
+     "value": 33
+    }
+   ],
+   "limit": "Một thế giới. Không trộn với số của 12 seed."
+  },
+  {
+   "id": "E10",
+   "scope": "EP001_WORLD",
+   "label": "PROVEN_BY_DESIGN",
+   "claim": "Dưới B: 33 cư dân không còn gục, 13 cư dân mới gục, 18 gục ở cả hai, 36 không gục ở cả hai.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/by_seed/2026/no_longer",
+     "value": 33
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/by_seed/2026/newly",
+     "value": 13
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/by_seed/2026/in_both",
+     "value": 18
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/by_seed/2026/in_neither",
+     "value": 36
+    }
+   ],
+   "limit": "Luôn nói hai số cùng nhau."
+  },
+  {
+   "id": "E11",
+   "scope": "EP001_WORLD",
+   "label": "PROVEN_BY_DESIGN",
+   "claim": "Dưới C: 29 không còn gục, 11 mới gục.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/C against A/by_seed/2026/no_longer",
+     "value": 29
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/C against A/by_seed/2026/newly",
+     "value": 11
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "id": "E12",
+   "scope": "EP001_WORLD",
+   "label": "STORED_EVENT",
+   "claim": "060 lấy đơn vị cuối trên ô 083 nằm ở A (EP001) và không gục ở A. Ở B, 060 gục ở tick 471 và 481, và vẫn gục ở cuối. Ở C, 060 có 0 lần gục.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/B/people/npc-060/falls/0/tick",
+     "value": 471
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/B/people/npc-060/falls/1/tick",
+     "value": 481
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/C/people/npc-060/falls",
+     "value": 0
+    }
+   ],
+   "limit": "Hai kết quả song song. Không nói số phận của 083 và 060 đổi chỗ vì nhau, và không gọi là công lý hay trả giá."
+  },
+  {
+   "id": "E13",
+   "scope": "EP001_WORLD",
+   "label": "STORED_EVENT",
+   "claim": "097 gục ở tick 321 dưới B, không gục ở A và C.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/B/people/npc-097/falls/0/tick",
+     "value": 321
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "id": "E14",
+   "scope": "EP001_WORLD",
+   "label": "STORED_EVENT",
+   "claim": "030, người tặng nước ở EP001, không gục ở cả ba. 086 gục 1 lần ở C.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/C/people/npc-086/falls",
+     "value": 1
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/A/people/npc-030/falls",
+     "value": 0
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/B/people/npc-030/falls",
+     "value": 0
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/C/people/npc-030/falls",
+     "value": 0
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "id": "E15",
+   "scope": "TWELVE_SEEDS",
+   "label": "PROVEN_BY_DESIGN",
+   "claim": "Cư dân từng gục, median của 12 seed: A 50 (44 đến 57), B 13 (0 đến 28), C 17 (1 đến 27).",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "residents_affected/A/median",
+     "value": 50
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "residents_affected/A/min",
+     "value": 44
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "residents_affected/A/max",
+     "value": 57
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "residents_affected/B/median",
+     "value": 13
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "residents_affected/B/min",
+     "value": 0
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "residents_affected/B/max",
+     "value": 28
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "residents_affected/C/median",
+     "value": 17
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "residents_affected/C/min",
+     "value": 1
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "residents_affected/C/max",
+     "value": 27
+    }
+   ],
+   "limit": "Nói kèm khoảng nhỏ nhất và lớn nhất."
+  },
+  {
+   "id": "E16",
+   "scope": "TWELVE_SEEDS",
+   "label": "PROVEN_BY_DESIGN",
+   "claim": "Ít người gục hơn A ở 12/12 seed (B) và 12/12 seed (C).",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "path": "hypothesis/B against A/seeds_better",
+     "value": 12
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "path": "hypothesis/C against A/seeds_better",
+     "value": 12
+    }
+   ],
+   "limit": "Tiêu chí đăng ký trước khi chạy: ít nhất 10/12."
+  },
+  {
+   "id": "E17",
+   "scope": "TWELVE_SEEDS",
+   "label": "PROVEN_BY_DESIGN",
+   "claim": "Mỗi seed, dưới B có 39 người không còn gục (27 đến 57) và 4 người mới gục (0 đến 11). Chỉ seed 212 không có ai mới gục.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/twelve_seeds/no_longer/median",
+     "value": 39
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/twelve_seeds/no_longer/min",
+     "value": 27
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/twelve_seeds/no_longer/max",
+     "value": 57
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/twelve_seeds/newly/median",
+     "value": 4
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/twelve_seeds/newly/min",
+     "value": 0
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "who_changed_sides/B against A/twelve_seeds/newly/max",
+     "value": 11
+    }
+   ],
+   "limit": "Đây là câu trả lời ở cấp 12 seed cho câu hỏi phụ. Thế giới EP001 có 13 người mới gục, nhiều hơn mọi seed trong 12 seed; không dùng nó làm ví dụ điển hình."
+  },
+  {
+   "id": "E18",
+   "scope": "TWELVE_SEEDS",
+   "label": "PROVEN_BY_DESIGN",
+   "claim": "Số lần suối cạn trước khi tới nơi, median: A 431, B 0, C 0.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "springs_emptied_before_arrival/A/median",
+     "value": 431
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "springs_emptied_before_arrival/B/median",
+     "value": 0
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "springs_emptied_before_arrival/C/median",
+     "value": 0
+    }
+   ],
+   "limit": "Luôn đi kèm E20."
+  },
+  {
+   "id": "E19",
+   "scope": "TWELVE_SEEDS",
+   "label": "STORED_EVENT",
+   "claim": "Tỉ lệ chuyến đi bắt đầu tới suối chỉ còn 1 hoặc 2 đơn vị: A 0.4748, B 0.0013, C 0.002.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "trips/A twelve_seeds/share_started_to_1_or_2_units",
+     "value": 0.4748
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "trips/B twelve_seeds/share_started_to_1_or_2_units",
+     "value": 0.0013
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "trips/C twelve_seeds/share_started_to_1_or_2_units",
+     "value": 0.002
+    }
+   ],
+   "limit": "Một lần lấy tốn tối đa 2 đơn vị, nên một người tới trước là đủ làm cạn suối này."
+  },
+  {
+   "id": "E20",
+   "scope": "TWELVE_SEEDS",
+   "label": "STORED_EVENT",
+   "claim": "Tỉ lệ chuyến đổi sang suối khác trước khi suối cũ cạn: A 0.0456, B 0.3889, C 0.4508.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "trips/A twelve_seeds/share_changed_before_empty",
+     "value": 0.0456
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "trips/B twelve_seeds/share_changed_before_empty",
+     "value": 0.3889
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "trips/C twelve_seeds/share_changed_before_empty",
+     "value": 0.4508
+    }
+   ],
+   "limit": "B và C chọn lại mỗi giờ. Gần 0 lần gặp suối cạn KHÔNG có nghĩa là không ai đi phí công."
+  },
+  {
+   "id": "E21",
+   "scope": "TWELVE_SEEDS",
+   "label": "STORED_EVENT",
+   "claim": "Trong 6050 chuyến gặp suối cạn ở A, 5860 chuyến nhắm tới suối chỉ còn 1 hoặc 2 đơn vị lúc bắt đầu.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "trips/A twelve_seeds/how_trips_ended/1-2 | found empty",
+     "value": 5860
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "trips/A twelve_seeds/trips_started",
+     "value": 66869
+    }
+   ],
+   "limit": "Số thứ hai là tổng số chuyến; tổng số chuyến gặp suối cạn nằm trong `totals`."
+  },
+  {
+   "id": "E22",
+   "scope": "TWELVE_SEEDS",
+   "label": "PROVEN_BY_DESIGN",
+   "claim": "Số lần gục chỉ do đói, median: A 24, B 7.5, C 10.5.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "collapses_hunger_only/A/median",
+     "value": 24
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "collapses_hunger_only/B/median",
+     "value": 7.5
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "collapses_hunger_only/C/median",
+     "value": 10.5
+    }
+   ],
+   "limit": "Nguyên nhân tính ở đúng giờ gục. Vì sao đói cũng giảm: chỉ quan sát (nhiều thức ăn hơn được lấy)."
+  },
+  {
+   "id": "E23",
+   "scope": "TWELVE_SEEDS",
+   "label": "OBSERVED_ASSOCIATION",
+   "claim": "Nước mỗi lần lấy, median: A 1.6615, B 1.952. Thức ăn lấy được, median: A 7612.5, B 9537.5.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "water_per_gather/A/median",
+     "value": 1.6615
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "water_per_gather/B/median",
+     "value": 1.952
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "food_gathered/A/median",
+     "value": 7612.5
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "food_gathered/B/median",
+     "value": 9537.5
+    }
+   ],
+   "limit": "Giải thích hợp lý, chưa thử riêng. Trong lời kể phải là 'may' hoặc 'consistent with'."
+  },
+  {
+   "id": "E24",
+   "scope": "TWELVE_SEEDS",
+   "label": "STORED_EVENT",
+   "claim": "Bước đi, median: A 22655, B 26266, C 25837.5.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "steps/A/median",
+     "value": 22655
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "steps/B/median",
+     "value": 26266
+    },
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/summary.json",
+     "path": "steps/C/median",
+     "value": 25837.5
+    }
+   ],
+   "limit": "Không kết luận đi xa hơn là tốt hơn."
+  },
+  {
+   "id": "E25",
+   "scope": "EP001_WORLD",
+   "label": "OBSERVED_ASSOCIATION",
+   "claim": "Ở B, 24 trong 30 người đang gục cuối run nằm trong một vùng phía bắc giữa đảo; ở A là 20 trong 51. Thức ăn trong vùng giảm mạnh ở cả ba thế giới.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "north_central_area_world_of_EP001/B/of_these_inside",
+     "value": 24
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "north_central_area_world_of_EP001/B/down_at_the_end",
+     "value": 30
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "north_central_area_world_of_EP001/A/of_these_inside",
+     "value": 20
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "north_central_area_world_of_EP001/A/down_at_the_end",
+     "value": 51
+    }
+   ],
+   "limit": "THĂM DÒ: vùng được chọn sau khi đã xem kết quả, một thế giới. Chỉ dùng như hình ảnh hoặc câu hỏi, không như nguyên nhân."
+  },
+  {
+   "id": "E26",
+   "scope": "EP001_WORLD",
+   "label": "STORED_EVENT",
+   "claim": "Ngày 15 trong thế giới EP001 chưa có lợi thế: đang gục A 8, B 9, C 10. Ngày 30: 51, 30, 33.",
+   "sources": [
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/A/down_by_day/15",
+     "value": 8
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/B/down_by_day/15",
+     "value": 9
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/C/down_by_day/15",
+     "value": 10
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/A/down_by_day/30",
+     "value": 51
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/B/down_by_day/30",
+     "value": 30
+    },
+    {
+     "file": "production/episodes/EP002-one-rule/evidence/derived.json",
+     "path": "world_of_EP001/C/down_by_day/30",
+     "value": 33
+    }
+   ],
+   "limit": "Khác biệt xuất hiện muộn. Sau ngày 30 không có dữ liệu."
+  },
+  {
+   "id": "E27",
+   "scope": "TWELVE_SEEDS",
+   "label": "STORED_EVENT",
+   "claim": "C có ít người gục hơn B ở 3 seed và nhiều hơn ở 9 seed.",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "path": "runs/*/residents_affected",
+     "value": "C below B in seeds [201, 210, 211]"
+    }
+   ],
+   "limit": "Chỉ mô tả; so sánh này không có tiêu chí đăng ký. KHÔNG tuyên bố B tốt hơn C."
+  },
+  {
+   "id": "E28",
+   "scope": "METHOD",
+   "label": "STORED_EVENT",
+   "claim": "EP001 kết thúc bằng câu: \"What if residents chose fuller springs instead?\"",
+   "sources": [
+    {
+     "file": "artifacts/evidence/EP001-FINAL/story/storyboard.json",
+     "path": "scenes/10/narration/2/en",
+     "value": "What if residents chose fuller springs instead?"
+    }
+   ],
+   "limit": "Điểm nối tự nhiên sang EP002."
+  }
+ ],
+ "not_available": [
+  {
+   "id": "M1",
+   "need": "Phép thử cho đoạn từ tick 50 tới tick 480",
+   "why": "không có; cần run mới chỉ đổi luật của 083, chưa được phép",
+   "handling": "chỉ kể như hai con đường song song"
+  },
+  {
+   "id": "M2",
+   "need": "Tách phần do biết lượng nước và phần do cách tính điểm",
+   "why": "không có run nào dùng luật trung gian",
+   "handling": "nói rõ là giới hạn"
+  },
+  {
+   "id": "M3",
+   "need": "Proof tự động cho câu so sánh nhiều run",
+   "why": "pipeline chỉ chứng minh câu trong một run",
+   "handling": "xem multi_run_renderer_gap_report.md"
+  }
+ ],
+ "files": {
+  "artifacts/evidence/EP001-FINAL/story/storyboard.json": "432b7dca904023e2ea7121c161a4616e2d5c8b0ffa5942007ef1ceabf4ed56fa",
+  "artifacts/evidence/EP002-EXPERIMENT/causal_evidence.json": "36dbd4e16e89c363b0cff5447c5966ada59e1ab47ca491f9b93269601816536d",
+  "artifacts/evidence/EP002-EXPERIMENT/experiment_protocol.json": "a31ae4d4eb883e5d65f9ddbe5a92f6c61f2537a013134b66e560180465185176",
+  "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+  "artifacts/evidence/EP002-EXPERIMENT/resident_083_comparison.json": "2b0bbaea5e0d93b30e9e560b5b49180d78d4c01f41ff7a14b90d322026a163bb",
+  "artifacts/evidence/EP002-EXPERIMENT/story_potential.json": "bd873d61db329fe347f2ffeac14a8502aced867e428c78a072d9574df2e54893",
+  "artifacts/evidence/EP002-EXPERIMENT/summary.json": "f26c0e47e2e05fbd352162a44f2416184195ce6ec5d38b2499aa644e9a0e26f3",
+  "production/episodes/EP002-one-rule/evidence/derived.json": "41e76906fc8b1168e3c69a06399188edd62affca4910e5b462cf320a4963b5e3"
+ }
+}

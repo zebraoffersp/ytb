@@ -1,0 +1,71 @@
+{
+ "format": "genesis-originality-precheck-v1",
+ "episode_id": "EP002",
+ "status": "PRECHECK_ONLY",
+ "official_status": null,
+ "note": "Chưa có kịch bản nên Originality Gate chưa chạy được. Đây không phải ORIGINALITY_PASS. Ngưỡng không đổi. Không con số nào bảo đảm YouTube bật kiếm tiền.",
+ "thresholds_unchanged": {
+  "review": 0.35
+ },
+ "compared_with": "EP001",
+ "computed_now": {
+  "labels_planned": {
+   "conflict": "experiment",
+   "cause": "changed_rule",
+   "turning_point": "population_shift",
+   "outcome": "hypothesis_supported"
+  },
+  "labels_of_EP001": {
+   "conflict": "competition_for_resource",
+   "cause": "goal_emptied_by_others",
+   "turning_point": "collapse",
+   "outcome": "stays_collapsed"
+  },
+  "same_labels": [],
+  "editorial_contribution_wording": 0.014,
+  "contribution_kinds_new": [
+   "compares_runs",
+   "tests_hypothesis"
+  ],
+  "contribution_kinds_shared": [
+   "community_analysis",
+   "explains_mechanism"
+  ]
+ },
+ "estimated_from_the_plan": {
+  "story_beats": 0.186,
+  "planned_order": [
+   "collapse",
+   "introduction",
+   "rule_nearest",
+   "changed_rule",
+   "first_difference",
+   "worlds_compared",
+   "whole_run",
+   "twelve_worlds",
+   "goal_lost",
+   "collapse",
+   "who_changed_sides",
+   "limits"
+  ],
+  "events_of_EP001_repeated_in_the_recap": [
+   78810,
+   82140,
+   107385
+  ],
+  "same_events_if_nothing_else_is_repeated": "3 trong 35 sự kiện EP001 đã dùng",
+  "note": "Thứ tự dự kiến do người viết brief liệt kê bằng tay, chỉ để thấy rủi ro."
+ },
+ "not_computable_yet": [
+  "script wording",
+  "semantic similarity",
+  "causal graph similarity",
+  "final story beats"
+ ],
+ "risks": [
+  "Cảnh 083 ở thế giới A trùng hình với EP001: giữ phần nhắc lại dưới 10 giây và không dựng lại chuỗi năm con suối",
+  "Mechanism 'suối cạn trước khi tới' đã có ở EP001: ở đây phải là số liệu so sánh, không kể lại từng con suối",
+  "Cùng giọng đọc, bản đồ và nhân vật là nhất quán series, không tính là đóng góp mới"
+ ],
+ "other_works": "Không tìm kiếm video hay bài viết của người khác."
+}

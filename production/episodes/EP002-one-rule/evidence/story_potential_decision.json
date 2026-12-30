@@ -1,0 +1,36 @@
+{
+ "format": "genesis-story-potential-decision-v1",
+ "decided_by": "the user, message 'APPROVAL - VS4.2 & EP002 Editorial Brief', 2026-12-30",
+ "human_points": {
+  "surprise": 4,
+  "new_analysis": 5
+ },
+ "result": {
+  "B": {
+   "points": {
+    "fate_difference": 5,
+    "causal_evidence": 5,
+    "community_effect": 5,
+    "surprise": 4,
+    "new_analysis": 5,
+    "can_be_shown": 5
+   },
+   "total": 29,
+   "grade": "STRONG_PASS"
+  },
+  "C": {
+   "points": {
+    "fate_difference": 5,
+    "causal_evidence": 5,
+    "community_effect": 5,
+    "surprise": 4,
+    "new_analysis": 5,
+    "can_be_shown": 5
+   },
+   "total": 29,
+   "grade": "STRONG_PASS"
+  }
+ },
+ "story_potential_json_sha256": "bd873d61db329fe347f2ffeac14a8502aced867e428c78a072d9574df2e54893",
+ "note": "The files of the experiment are unchanged; the decision is kept here."
+}
