@@ -7,5 +7,66 @@
   "reject": 0.8,
   "basis": "judgement, not measured"
  },
- "compared": []
+ "compared": [],
+ "advisory": {
+  "note": "Changes no verdict. Built from proven claims and stated causes only. No number here shows that YouTube will accept the channel for monetization.",
+  "contribution_of_this_episode": [
+   "analyses_decision",
+   "community_analysis",
+   "explains_mechanism"
+  ],
+  "earlier_episodes": [],
+  "revisions": [
+   {
+    "episode_id": "EP001",
+    "revision": "V1",
+    "semantic_similarity": 0.622,
+    "shared_claims": [
+     "act(hero, DRINK)",
+     "act(hero, MOVE, water)",
+     "act(other, GIFT, hero, water)",
+     "at(hero, place)",
+     "before(2)",
+     "before(3)",
+     "before(4)",
+     "cannot_walk_or_gather(hero)",
+     "collapse(hero)",
+     "day()",
+     "fact(before.hero.inventory.water, none)",
+     "goal_number()",
+     "heals(hero)",
+     "hours()",
+     "island(water)",
+     "population()",
+     "received(hero)",
+     "redirected()",
+     "resident(hero)",
+     "resident(other)",
+     "rest_blocked_by(hero, hunger)",
+     "run_ends()",
+     "same_hour()",
+     "steady(hero, health, none)",
+     "stock(place, one or two)",
+     "takes_last(other, place)",
+     "units(place)",
+     "value(after.hero.needs.health)"
+    ],
+    "claims": [
+     38,
+     35
+    ],
+    "causal_graph_similarity": 0.75,
+    "shared_causes": [
+     "goal emptied by other -[goal_emptied]-> looks for another goal",
+     "health of hero is zero -[forbids]-> hero walks or gathers",
+     "hunger of hero -[blocks]-> rest does not heal hero"
+    ],
+    "causes": [
+     4,
+     3
+    ],
+    "causes_from": "checks only"
+   }
+  ]
+ }
 }

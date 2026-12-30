@@ -1,13 +1,13 @@
 ---
 name: storytelling
-description: "Write narration scripts with proof for every fact and without stock AI phrasing. Use when working on story/resident_*.py or any narration text."
+description: "Write narration scripts with proof for every fact and without stock AI phrasing. Use when working on the sentences of an episode manifest or any narration text."
 ---
 
 # storytelling
 Read ADR 0009, docs/EDITORIAL_RULES.md section 4 and the approved brief before writing.
 
 ## Procedure
-1. Write sentences as templates with checks and build with `python -m story.narrative --script <module>`. A failed check means the sentence is wrong.
+1. Write sentences as templates with checks and build with `python -m story.narrative --manifest <file>` (ADR 0012). The modules story/resident_*.py are frozen. A failed check means the sentence is wrong.
 2. Classes: OBSERVED recorded; INFERRED needs an engine rule and names it; DRAMATIZED claims nothing; QUESTION is open or untested, ends with a question mark and cites nothing.
 3. The hook raises the central question; the video must answer it, or say that the run cannot.
 4. Show cause and consequence only where a rule or a check proves them. Two events after each other are not a cause.

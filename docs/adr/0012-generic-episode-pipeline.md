@@ -46,6 +46,13 @@ Decision proposed: option 2.
 Its modules, storyboard, videos, evidence and script lock are frozen. The registry entry is not moved to a manifest.
 For the test only, EP001 is also written as a manifest in `backend/tests/fixtures/`. It must give the same storyboard and the same three cuts, byte for byte.
 
+## As built in VS4.1
+- Schema in use: `spec/episode/episode_manifest.schema.json`. The draft folder stays as the record of what was approved.
+- EP001 has its own `manifest.json` beside its brief, because the user asked for its data to move out of Python. The registry entry and the frozen modules are unchanged. V1 and the first V2 staging are manifests in `backend/tests/fixtures/episodes/`.
+- `gauge` is an option of `spring_label`, not an overlay of its own. `water_left`, `goal_line` and `gift` were added, because EP001 uses them. `gate.extra_checks` was dropped: a list of free words checks nothing.
+- One run per manifest for now; more than one is refused until step VS4c.
+- Colours reach the cut only when they differ from series.json. Otherwise the approved cuts of EP001 could not stay byte-identical.
+
 ## Steps, each ending with a stop
 | Step | Content | Proof that it is done |
 |---|---|---|

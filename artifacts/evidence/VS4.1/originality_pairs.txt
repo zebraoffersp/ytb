@@ -1,0 +1,10 @@
+EP001 V2 / V1 (same episode)
+  deciding, unchanged: wording 0.269 | order 0.848 | events 0.824
+  advisory: semantic 0.622 (28 shared of [38, 35]) | causal graph 0.75 (checks only)
+    shared cause: goal emptied by other -[goal_emptied]-> looks for another goal
+    shared cause: health of hero is zero -[forbids]-> hero walks or gathers
+    shared cause: hunger of hero -[blocks]-> rest does not heal hero
+TEST001 / EP001 V2 (other resident, run, resource)
+  deciding, unchanged: wording 0.211 | order 0.458 | events 0.0
+  advisory: semantic 0.413 (19 shared of [27, 38]) | causal graph 0.25 (checks only)
+    shared cause: health of hero is zero -[forbids]-> hero walks or gathers

@@ -11,7 +11,7 @@
 | Pilot V2 | new script, seven evidence pictures, preview without speech | script, evidence and preview reviewed; user approves the final script before any voice |
 | EP001 final | locked script, narrator voice, phone HUD, event sounds, finished video | all quality gates run; user watches and listens before anything is published |
 | EP001 polish | clearer opening, contextual HUD, values timed to words, closing card | same script and voice; all gates run; user watches and listens |
-| VS4 (proposed, ADR 0012 to 0014) | one pipeline for every episode, water policy experiment, originality by meaning and cause | audit and ADRs approved before any code or run |
+| VS4 (ADR 0012 to 0014 approved; VS4.1 built, EP002 not run) | one pipeline for every episode, water policy experiment, originality by meaning and cause | audit and ADRs approved before any code or run |
 | M3 days 13–16 | optional cloud LLM provider adapter, budget and replay (ADR 0003) | T14–15 always with fake provider, T21 only with user approval and budget; default no calls |
 | M4 days 17–22 | FastAPI & React/PixiJS | T16–18, end-to-end, local-only controls, build |
 | M5 days 23–30 | export, soak, verification, user review | T19,T22, benchmark gates, story potential check, clean start docs |
