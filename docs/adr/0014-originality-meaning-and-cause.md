@@ -1,5 +1,5 @@
 # ADR 0014: originality by meaning and by cause
-Status: proposed on 2026-12-30. Not approved; nothing is implemented. Thresholds of ADR 0011 stay as they are.
+Status: approved by the user on 2026-12-30. Thresholds of ADR 0011 stay as they are.
 
 ## Context
 Today four numbers are compared: wording, order of events, shared events, wording of the contribution. Two gaps follow.

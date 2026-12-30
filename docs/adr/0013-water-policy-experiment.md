@@ -1,5 +1,5 @@
 # ADR 0013: experiment on how residents choose water (EP002)
-Status: proposed on 2026-12-30. Not approved. No run of policy B or C exists, and none may be made before approval.
+Status: approved by the user on 2026-12-30. Running it needs a separate approval. No run of policy B or C exists, and none may be made before approval.
 On approval the rules below are committed first; that commit is the registration. The runs come after it.
 
 ## Question
