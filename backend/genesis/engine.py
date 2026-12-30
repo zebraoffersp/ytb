@@ -29,7 +29,7 @@ def initial_state(config: RunConfig) -> State:
     if config.mode != "rule":
         raise ConfigError("hybrid mode is not implemented before M3")
     rng = Random(config.seed)
-    world = generate_world(rng)
+    world = generate_world(rng, config.scenario)
     spawns = [i for i in range(len(world.terrain)) if world.is_land(i) and world.terrain[i] != "spring"]
     rng.shuffle(spawns)
     npcs = [

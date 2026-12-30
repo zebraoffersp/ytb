@@ -73,7 +73,7 @@ def _advance(store: RunStore, session: Session, ticks: int, first: dict) -> None
 def _run(args: argparse.Namespace) -> None:
     raw = json.loads(args.config.read_text(encoding="utf-8"))
     if isinstance(raw, dict):
-        overrides = {"seed": args.seed, "population": args.population}
+        overrides = {"seed": args.seed, "population": args.population, "scenario_version": args.scenario}
         raw = raw | {key: value for key, value in overrides.items() if value is not None}
     if args.db is None:
         _print(run_headless(raw, args.ticks, args.out))
@@ -115,10 +115,11 @@ def _cores(store: RunStore, run_id: str):
 def _stats(args: argparse.Namespace) -> None:
     with RunStore(args.db) as store:
         check_stored(store, args.run_id)
+        scenario = RunConfig.from_dict(json.loads(store.run(args.run_id)["config_json"])).scenario
         projection = Projection(json.loads(next(iter(store.checkpoints(args.run_id)))["state_json"]))
         for core in _cores(store, args.run_id):
             projection.apply(core)
-        _print({"run_id": args.run_id} | summarize(State.from_canonical(projection.state), _cores(store, args.run_id)))
+        _print({"run_id": args.run_id} | summarize(State.from_canonical(projection.state, scenario), _cores(store, args.run_id)))
 
 
 def _events(args: argparse.Namespace) -> None:
@@ -166,6 +167,7 @@ def _parser() -> argparse.ArgumentParser:
     runner.add_argument("--ticks", type=int, required=True)
     runner.add_argument("--seed", type=int, help="override the config seed")
     runner.add_argument("--population", type=int, help="override the config population (30 or 100)")
+    runner.add_argument("--scenario", help="override the config scenario_version, e.g. island-balanced-v1")
     target = runner.add_mutually_exclusive_group()
     target.add_argument("--db", type=Path, help="store the run in this SQLite database (created if missing)")
     target.add_argument("--out", type=Path, help="without a database: new directory for per-tick data")

@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from .canonical import digest
+from .scenarios import SCENARIOS, Scenario
 
 ALLOWED_POPULATIONS = (30, 100)  # ADR 0002
 MAP_SIZE = 64
@@ -33,6 +34,7 @@ def _constant(raw: dict, key: str, expected: object) -> None:
 
 @dataclass(frozen=True, slots=True)
 class RunConfig:
+    scenario_version: str
     seed: int
     population: int
     max_ticks: int
@@ -47,7 +49,8 @@ class RunConfig:
             "config",
         )
         _constant(raw, "schema_version", 1)
-        _constant(raw, "scenario_version", "island-v1")
+        if not isinstance(raw["scenario_version"], str) or raw["scenario_version"] not in SCENARIOS:
+            raise ConfigError(f"scenario_version must be one of {tuple(SCENARIOS)}")
         _constant(raw, "width", MAP_SIZE)
         _constant(raw, "height", MAP_SIZE)
         if type(raw["population"]) is not int or raw["population"] not in ALLOWED_POPULATIONS:
@@ -59,9 +62,14 @@ class RunConfig:
         _integer(hybrid, "max_candidates", 2, 8)
         _constant(hybrid, "prompt_version", "choose-v1")
         return cls(
+            scenario_version=raw["scenario_version"],
             seed=_integer(raw, "seed", 0, MAX_SEED),
             population=raw["population"],
             max_ticks=_integer(raw, "max_ticks", 1, MAX_TICKS),
             mode=raw["mode"],
             config_hash=digest(raw),
         )
+
+    @property
+    def scenario(self) -> Scenario:
+        return SCENARIOS[self.scenario_version][self.population]

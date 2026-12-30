@@ -16,6 +16,7 @@ from genesis.invariants import InvariantError, check_state
 from genesis.models import RESOURCES, Action, Memory, State
 from genesis.policy import candidates, decide
 from genesis.reducer import Projection
+from genesis.scenarios import ABUNDANT, SCENARIOS
 
 ROOT = Path(__file__).resolve().parents[3]
 GOLDEN = json.loads((ROOT / "backend/tests/fixtures/golden_hashes.json").read_text(encoding="utf-8"))
@@ -156,7 +157,7 @@ def test_t07_events_alone_explain_every_state_and_resource(raw_config, populatio
             projection.apply(event.core)
         rebuilt = projection.state
         assert rebuilt == result.state.to_canonical()
-        assert State.from_canonical(rebuilt).to_canonical() == rebuilt
+        assert State.from_canonical(rebuilt, ABUNDANT).to_canonical() == rebuilt
         ledger = rebuilt["ledger"]
         for r in RESOURCES:
             stock = sum(t["stock"] for t in rebuilt["tiles"] if t["resource"] == r)
@@ -209,3 +210,44 @@ def test_cli_refuses_bad_input_and_existing_output(tmp_path):
         assert result.returncode == 1
         assert "RUN FAIL" in result.stderr
     assert list(tmp_path.iterdir()) == []
+
+
+NEW_SCENARIOS = [name for name in SCENARIOS if name != "island-v1"]
+
+
+def test_scenarios_differ_only_in_food_and_water():
+    for by_population in SCENARIOS.values():
+        for scenario in by_population.values():
+            assert sum(scenario.percent.values()) < 100
+            assert {t: scenario.percent[t] for t in ("forest", "quarry")} == {"forest": 20, "quarry": 15}
+            assert scenario.yields["forest"] == ABUNDANT.yields["forest"]
+            assert scenario.yields["quarry"] == ABUNDANT.yields["quarry"]
+
+
+@pytest.mark.parametrize("population", [30, 100])
+@pytest.mark.parametrize("scenario", NEW_SCENARIOS)
+def test_new_scenarios_keep_t01_t02_and_t10(raw_config, scenario, population):
+    raw = raw_config(scenario_version=scenario, population=population, seed=100)
+    config = RunConfig.from_dict(raw)
+    state = initial_state(config)
+    fertile = [i for i, t in enumerate(state.world.terrain) if t == "fertile"]
+    food = config.scenario.yields["fertile"]
+    assert {state.stocks[i] for i in fertile} == {food.start}
+    first = [(r.state_hash, r.event_head_hash) for _, r in simulate(raw, 26)]
+    assert first == [(r.state_hash, r.event_head_hash) for _, r in simulate(raw, 26)]
+    regenerated = {
+        e.core["payload"]["delta"]
+        for _, r in simulate(raw, 25)
+        for e in r.events
+        if e.core["kind"] == "resource_regenerated" and e.core["payload"]["resource"] == "food"
+    }
+    assert regenerated == {food.daily}
+
+
+@pytest.mark.parametrize("population", [30, 100])
+@pytest.mark.parametrize("scenario", NEW_SCENARIOS)
+@pytest.mark.parametrize("seed", [100, 101, 102])
+def test_new_scenarios_keep_t20(raw_config, seed, scenario, population):
+    raw = raw_config(scenario_version=scenario, seed=seed, population=population)
+    *_, (_, last) = simulate(raw, 96)
+    assert last.state.tick == 96

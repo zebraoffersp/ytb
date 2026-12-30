@@ -56,7 +56,7 @@ class Session:
         start = next(ticks)
         _require(start["state_hash"] == checkpoint["state_hash"], f"checkpoint {checkpoint['tick']} differs from its tick")
         state, head, metrics = _re_execute(
-            store, run_id, State.from_canonical(raw_state), start["event_head_hash"], json.loads(start["metrics_json"]), ticks
+            store, run_id, State.from_canonical(raw_state, config.scenario), start["event_head_hash"], json.loads(start["metrics_json"]), ticks
         )
         return cls(store, run_id, state, run["state_hash"], head, metrics, config.max_ticks)
 

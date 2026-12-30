@@ -1,6 +1,7 @@
 """Integer-only simulation state. Layout of the canonical form: spec/STATE.md."""
 from dataclasses import dataclass, field, replace
 
+from .scenarios import Scenario
 from .world import World
 
 RESOURCES = ("food", "water", "wood", "stone")
@@ -188,13 +189,13 @@ class State:
         }
 
     @classmethod
-    def from_canonical(cls, raw: dict) -> "State":
-        """Restore a state written by to_canonical(). Callers must verify its hash."""
+    def from_canonical(cls, raw: dict, scenario: Scenario) -> "State":
+        """Restore a state written by to_canonical(). Callers must verify its hash and pass the run's scenario."""
         size = raw["width"]
         return cls(
             config_hash=raw["config_hash"],
             tick=raw["tick"],
-            world=World([tile["terrain"] for tile in raw["tiles"]], size),
+            world=World([tile["terrain"] for tile in raw["tiles"]], scenario, size),
             stocks=[tile["stock"] for tile in raw["tiles"]],
             npcs=[
                 Npc(

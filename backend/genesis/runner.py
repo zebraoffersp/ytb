@@ -39,6 +39,7 @@ def identity(config: RunConfig) -> dict:
         "schema_version": SCHEMA_VERSION,
         "rng_algorithm": RNG_ALGORITHM_ID,
         "python": platform.python_version(),
+        "scenario": config.scenario_version,
         "seed": config.seed,
         "population": config.population,
     }

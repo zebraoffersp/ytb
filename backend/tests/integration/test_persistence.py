@@ -20,6 +20,7 @@ from genesis.event_view import event_views, involving
 from genesis.models import Action, State
 from genesis.reducer import Projection
 from genesis.runner import run as run_headless
+from genesis.scenarios import ABUNDANT
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -350,7 +351,7 @@ def test_statistics_match_independent_counts(views):
     projection = Projection(initial)
     for core in cores:
         projection.apply(core)
-    stats = summarize(State.from_canonical(projection.state), cores)
+    stats = summarize(State.from_canonical(projection.state, ABUNDANT), cores)
     count = lambda kind: sum(core["kind"] == kind for core in cores)  # noqa: E731
     assert stats["trades"]["completed"] == count("trade_completed")
     assert stats["shelters_built"] == count("shelter_built") == len(projection.state["shelters"])

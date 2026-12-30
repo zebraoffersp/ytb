@@ -2,28 +2,23 @@
 from random import Random
 
 from .config import MAP_SIZE
+from .scenarios import ABUNDANT, Scenario
 
 RNG_ALGORITHM_ID = "python312-mt19937-v1"
 CENTER = 32 * MAP_SIZE + 32
-
-# terrain -> (resource, initial stock, cap, daily regeneration)
-TERRAIN = {
-    "forest": ("wood", 20, 40, 2),
-    "quarry": ("stone", 20, 40, 1),
-    "fertile": ("food", 12, 24, 4),
-    "spring": ("water", 40, 80, 20),
-}
 
 
 class World:
     """Immutable terrain. Stocks live in State because they change."""
 
-    def __init__(self, terrain: list[str], size: int = MAP_SIZE):
+    def __init__(self, terrain: list[str], scenario: Scenario = ABUNDANT, size: int = MAP_SIZE):
+        yields = [scenario.yields.get(t) for t in terrain]
         self.size = size
         self.terrain = tuple(terrain)
-        self.resource = tuple(TERRAIN[t][0] if t in TERRAIN else None for t in terrain)
-        self.cap = tuple(TERRAIN[t][2] if t in TERRAIN else 0 for t in terrain)
-        self.regen = tuple(TERRAIN[t][3] if t in TERRAIN else 0 for t in terrain)
+        self.resource = tuple(y.resource if y else None for y in yields)
+        self.start = tuple(y.start if y else 0 for y in yields)
+        self.cap = tuple(y.cap if y else 0 for y in yields)
+        self.regen = tuple(y.daily if y else 0 for y in yields)
         self.resource_tiles = tuple((i, r) for i, r in enumerate(self.resource) if r is not None)
         self.neighbors = tuple(self._land_neighbors(i) for i in range(len(terrain)))
 
@@ -40,7 +35,7 @@ class World:
         return 0 <= tile < len(self.terrain) and self.terrain[tile] != "water"
 
     def initial_stocks(self) -> list[int]:
-        return [TERRAIN[t][1] if t in TERRAIN else 0 for t in self.terrain]
+        return list(self.start)
 
     def nearest_stocked(self, start: int, wanted: set[str], stocks: list[int]) -> dict[str, int]:
         """Nearest reachable tile with stock per wanted resource; ties go to the lowest tile index."""
@@ -81,15 +76,12 @@ class World:
         return None
 
 
-def _draw_terrain(roll: int) -> str:
-    if roll < 20:
-        return "forest"
-    if roll < 35:
-        return "quarry"
-    if roll < 50:
-        return "fertile"
-    if roll < 60:
-        return "spring"
+def _draw_terrain(roll: int, scenario: Scenario) -> str:
+    limit = 0
+    for terrain, percent in scenario.percent.items():
+        limit += percent
+        if roll < limit:
+            return terrain
     return "plain"
 
 
@@ -108,11 +100,11 @@ def ensure_required(terrain: list[str], size: int = MAP_SIZE) -> None:
             terrain[tile] = required
 
 
-def generate_world(rng: Random) -> World:
+def generate_world(rng: Random, scenario: Scenario = ABUNDANT) -> World:
     terrain = []
     for y in range(MAP_SIZE):
         for x in range(MAP_SIZE):
             land = (2 * x - 63) ** 2 + (2 * y - 63) ** 2 <= 56**2
-            terrain.append(_draw_terrain(rng.randrange(100)) if land else "water")
+            terrain.append(_draw_terrain(rng.randrange(100), scenario) if land else "water")
     ensure_required(terrain)
-    return World(terrain)
+    return World(terrain, scenario)

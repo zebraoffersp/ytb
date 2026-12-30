@@ -26,6 +26,7 @@ def test_population_30_is_allowed_and_changes_the_config_hash(raw_config):
         {"schema_version": 2},
         {"schema_version": True},
         {"scenario_version": "island-v2"},
+        {"scenario_version": []},
         {"unexpected": 1},
         {"hybrid": {}},
         {"hybrid": {"decision_interval_ticks": 24, "max_candidates": 9, "prompt_version": "choose-v1"}},
