@@ -1,0 +1,103 @@
+{
+ "source": "data/vs1",
+ "backup": "data/backups/vs1-2026-12-30",
+ "checked": "source, copy and the SHA256 recorded in the VS1 export are equal",
+ "not_copied": "SQLite -shm, empty -wal and .lock files, which hold no data",
+ "files": [
+  {
+   "file": "abundant-p100-s2026.db",
+   "bytes": 102019072,
+   "sha256": "d072444d1c18508ca543e816440512e84ed95968a8382f35f9d732313fb794e3"
+  },
+  {
+   "file": "abundant-p100-s42.db",
+   "bytes": 104771584,
+   "sha256": "00b84ba54c14bf126c48a06baa258aa2e84ce4567af0af3f3b77ee0cbee08e9b"
+  },
+  {
+   "file": "abundant-p100-s7.db",
+   "bytes": 102006784,
+   "sha256": "d7e4f89ea521af454c0dc3147cf48fa6bb8c9c6f775e76f9655c1215ea233147"
+  },
+  {
+   "file": "abundant-p30-s2026.db",
+   "bytes": 40792064,
+   "sha256": "659f57f1060e7c236270e7aed693ae0000553eb637fb6e2302c7877c0eb2d361"
+  },
+  {
+   "file": "abundant-p30-s42.db",
+   "bytes": 41328640,
+   "sha256": "f9765d48996d35bb2f703ca0f0697437e3089edeb8fd1b4f6045e618b3241ce7"
+  },
+  {
+   "file": "abundant-p30-s7.db",
+   "bytes": 41263104,
+   "sha256": "68c4155d350087f4fde25e27977a17926f0927f5f369c2296eb5f6030a744d11"
+  },
+  {
+   "file": "balanced-p100-s2026.db",
+   "bytes": 99852288,
+   "sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8"
+  },
+  {
+   "file": "balanced-p100-s42.db",
+   "bytes": 98197504,
+   "sha256": "0c4e5c5238f846d03100770fd72666491f64997fa2933f1d2c33ed328000c9a4"
+  },
+  {
+   "file": "balanced-p100-s7.db",
+   "bytes": 100683776,
+   "sha256": "e9fe4b6605d75ccb11d9b03942a1bc835a8c0de9a83bd2150d1552c86cacca83"
+  },
+  {
+   "file": "balanced-p30-s2026.db",
+   "bytes": 39571456,
+   "sha256": "d3dee1cd570c90849cd5ccfdddcbdd3e22eb6b8f20a05b1e8acca6ec3a8147dc"
+  },
+  {
+   "file": "balanced-p30-s42.db",
+   "bytes": 39219200,
+   "sha256": "19907649b71ee5196263f7ae7ac32ca2fdab9e928d6c12d6ca15144eafdab1bd"
+  },
+  {
+   "file": "balanced-p30-s7.db",
+   "bytes": 39555072,
+   "sha256": "6e517ecc8fdc57a0c2bfcdd09159f280c5d32a27fa9b083f5550bf9ffdc0c722"
+  },
+  {
+   "file": "manifest.json",
+   "bytes": 19667,
+   "sha256": "688204b5b50d3f429659131626954bc0cd062a896daf753177b969a96a5f18df"
+  },
+  {
+   "file": "scarcity-p100-s2026.db",
+   "bytes": 90873856,
+   "sha256": "9d71a4e18fad58264b795f3ccf871186beb627803da20dc3547f2d7c02d4e36b"
+  },
+  {
+   "file": "scarcity-p100-s42.db",
+   "bytes": 90976256,
+   "sha256": "ee0168f191d182fb073bbc0686dcdc0ec9ec1b375109828cd8da3a95196b8fe9"
+  },
+  {
+   "file": "scarcity-p100-s7.db",
+   "bytes": 90886144,
+   "sha256": "e63cab7c4a5ced8dadebd8fd15aeaaab82eadfdaef04ee8e68ef0efe9fc20c61"
+  },
+  {
+   "file": "scarcity-p30-s2026.db",
+   "bytes": 37756928,
+   "sha256": "bcf439b5db3ea26ddbb31b300ec72e9f6bf738aa8e525c2c7661ae2d3f064f52"
+  },
+  {
+   "file": "scarcity-p30-s42.db",
+   "bytes": 37433344,
+   "sha256": "22f175d678c094a2708e88d00170882ced6f79a1d34152a266271140fdfe4bb1"
+  },
+  {
+   "file": "scarcity-p30-s7.db",
+   "bytes": 37875712,
+   "sha256": "efbf0a9d86220f535e9bdfd801426489f1231c14818cad4f54570692a7a7b5c5"
+  }
+ ]
+}

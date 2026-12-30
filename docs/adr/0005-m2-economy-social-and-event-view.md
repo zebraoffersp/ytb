@@ -1,5 +1,5 @@
 # ADR 0005: M2 economy, social rules, persistence and the event view
-Status: scope accepted by the user on 2026-12-30; remaining details under review at the VS1 gate. Engine version `0.2.0-m2`. M1 stays available at Git tag `m1-approved`.
+Status: accepted by the user on 2026-12-30. Engine version `0.2.0-m2`. M1 stays available at Git tag `m1-approved`.
 
 ## Context
 M2 adds BUILD_SHELTER, TRADE, GIFT, TALK, trust, memory and SQLite storage. docs/03 leaves details open that change hashes. The user also

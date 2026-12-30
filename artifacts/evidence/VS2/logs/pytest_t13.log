@@ -1,0 +1,35 @@
+{
+ "name": "pytest_t13",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_persistence.py -k t13 --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_t13.xml",
+ "started_utc": "2026-12-30T03:49:55+00:00",
+ "elapsed_s": 11.04,
+ "exit": 0
+}
+--- stdout
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\Project-Genesis-V1\Project-Genesis-V1\.venv\Scripts\python.exe
+rootdir: E:\Project-Genesis-V1\Project-Genesis-V1\backend
+configfile: pyproject.toml
+plugins: anyio-4.17.0
+collecting ... collected 36 items / 21 deselected / 15 selected
+
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[payload] PASSED [  6%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[event hash] PASSED [ 13%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[previous hash] PASSED [ 20%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[actor] PASSED [ 26%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[sequence gap] PASSED [ 33%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[missing tail] PASSED [ 40%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[tick state hash] PASSED [ 46%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[run head] PASSED [ 53%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[config] PASSED [ 60%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[engine version] PASSED [ 66%]
+backend\tests\integration\test_persistence.py::test_t13_corruption_is_detected_and_never_repaired[last checkpoint] PASSED [ 73%]
+backend\tests\integration\test_persistence.py::test_t13_verify_also_covers_old_checkpoints_and_metrics[DELETE FROM checkpoints WHERE tick=24] PASSED [ 80%]
+backend\tests\integration\test_persistence.py::test_t13_verify_also_covers_old_checkpoints_and_metrics[UPDATE checkpoints SET state_hash=printf('%064d',0) WHERE tick=24] PASSED [ 86%]
+backend\tests\integration\test_persistence.py::test_t13_verify_also_covers_old_checkpoints_and_metrics[UPDATE ticks SET metrics_json='{}' WHERE tick=10] PASSED [ 93%]
+backend\tests\integration\test_persistence.py::test_t13_forged_history_with_valid_hashes_is_caught_by_replay PASSED [100%]
+
+- generated xml file: E:\Project-Genesis-V1\Project-Genesis-V1\artifacts\evidence\VS2\pytest_t13.xml -
+===================== 15 passed, 21 deselected in 10.57s ======================
+
+--- stderr

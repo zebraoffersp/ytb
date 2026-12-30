@@ -1,0 +1,201 @@
+{
+ "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+ "scenario": "island-balanced-v1",
+ "population": 100,
+ "seed": 2026,
+ "cast": [
+  {
+   "npc_id": "npc-083",
+   "role": "Tâm điểm",
+   "note": "Mọi cảnh.",
+   "state_at_end": {
+    "x": 53,
+    "y": 16,
+    "health": 0,
+    "hunger": 100,
+    "thirst": 100,
+    "energy": 100
+   },
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 461,
+     "event_seq": 76856,
+     "description": "npc-083 MOVE [54, 16] → [54, 15], mục tiêu water tại (52,13)"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 480,
+     "event_seq": 78810,
+     "description": "npc-083: máu 1 → 0, đói 66, khát 100"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 487,
+     "event_seq": 80574,
+     "description": "npc-083 REST; máu 4, đói 24, khát 60"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82140,
+     "description": "npc-083: máu 1 → 0, đói 88, khát 95"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 720,
+     "event_seq": 109720,
+     "description": "npc-083 REST; máu 0, đói 100, khát 100"
+    }
+   ]
+  },
+  {
+   "npc_id": "npc-030",
+   "role": "Người lấy phần cuối của suối thứ tư, rồi tặng nước",
+   "note": "Hai việc cách nhau 12 giờ. Dữ liệu không cho biết lý do, nên lời kể chỉ nêu cả hai sự kiện.",
+   "state_at_end": {
+    "x": 53,
+    "y": 15,
+    "health": 100,
+    "hunger": 36,
+    "thirst": 5,
+    "energy": 69
+   },
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 473,
+     "event_seq": 78150,
+     "description": "npc-030 GATHER water tại (54,21); ô còn 0"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 485,
+     "event_seq": 80312,
+     "description": "npc-030 GIFT 1 water cho npc-083"
+    }
+   ]
+  },
+  {
+   "npc_id": "npc-097",
+   "role": "Người lấy phần cuối của suối thứ năm và của hai suối khác mà 083 đang đi tới",
+   "note": "Không có chủ đích nào được ghi nhận; đây là cạnh tranh tài nguyên.",
+   "state_at_end": {
+    "x": 43,
+    "y": 14,
+    "health": 38,
+    "hunger": 56,
+    "thirst": 55,
+    "energy": 15
+   },
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 477,
+     "event_seq": 78523,
+     "description": "npc-097 GATHER water tại (54,22); ô còn 0"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 489,
+     "event_seq": 80692,
+     "description": "npc-097 GATHER water tại (54,21); ô còn 0"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 497,
+     "event_seq": 81511,
+     "description": "npc-097 GATHER water tại (55,18); ô còn 0"
+    }
+   ]
+  },
+  {
+   "npc_id": "npc-060",
+   "role": "Người lấy phần cuối của suối thứ ba và của ô suối nơi 083 gục",
+   "note": "Như trên.",
+   "state_at_end": {
+    "x": 30,
+    "y": 18,
+    "health": 87,
+    "hunger": 42,
+    "thirst": 40,
+    "energy": 58
+   },
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 469,
+     "event_seq": 77762,
+     "description": "npc-060 GATHER water tại (50,19); ô còn 0"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82199,
+     "description": "npc-060 GATHER water tại (53,16); ô còn 0"
+    }
+   ]
+  },
+  {
+   "npc_id": "npc-086",
+   "role": "Người tặng nước lần hai",
+   "note": "Lấy nước từ chính ô suối nơi 083 nằm, một giờ sau tặng 1 đơn vị.",
+   "state_at_end": {
+    "x": 50,
+    "y": 19,
+    "health": 100,
+    "hunger": 40,
+    "thirst": 25,
+    "energy": 81
+   },
+   "evidence": [
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 632,
+     "event_seq": 99154,
+     "description": "npc-086 GATHER water tại (53,16); ô còn 0"
+    },
+    {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 633,
+     "event_seq": 99256,
+     "description": "npc-086 GIFT 1 water cho npc-083"
+    }
+   ]
+  }
+ ],
+ "minor": [
+  {
+   "npc_id": "npc-051",
+   "role": "Lấy cạn suối đầu tiên; lời kể không nêu tên",
+   "evidence": [
+    {
+     "tick": 463,
+     "event_seq": 77134,
+     "description": "npc-051 GATHER water tại (52,13); ô còn 0"
+    }
+   ]
+  },
+  {
+   "npc_id": "npc-063",
+   "role": "Lấy cạn suối thứ hai; lời kể không nêu tên",
+   "evidence": [
+    {
+     "tick": 465,
+     "event_seq": 77352,
+     "description": "npc-063 GATHER water tại (50,11); ô còn 0"
+    }
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "npc_id": "npc-057",
+   "reason": "Có trong nhóm nhân vật VS1 vì một lần tranh thức ăn ở tick 313, trước câu chuyện này 148 giờ."
+  },
+  {
+   "npc_id": "npc-075",
+   "reason": "Có trong nhóm nhân vật VS1 vì trò chuyện ở tick 77 đến 83; không liên quan tới chuỗi sự kiện này."
+  }
+ ]
+}

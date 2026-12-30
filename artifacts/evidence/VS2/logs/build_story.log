@@ -1,0 +1,21 @@
+{
+ "scenes": 12,
+ "sentences": 28,
+ "words": 239,
+ "spoken_words": 257,
+ "seconds_at_145_wpm_with_pauses": 118.3,
+ "seconds_at_130_and_160_wpm_with_pauses": [
+  130.6,
+  108.4
+ ],
+ "by_classification": {
+  "OBSERVED": 21,
+  "INFERRED": 6,
+  "DRAMATIZED": 1
+ },
+ "factual_sentences_without_evidence": 0,
+ "evidence_items": 66,
+ "distinct_events": 34,
+ "longest_sentence_words": 17,
+ "repeated_three_word_phrases_percent": 5.5
+}

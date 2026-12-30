@@ -1,0 +1,11 @@
+{
+ "name": "schema_check",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli schema-check",
+ "started_utc": "2026-12-30T03:49:55+00:00",
+ "elapsed_s": 0.15,
+ "exit": 0
+}
+--- stdout
+SCHEMA OK: version 1 (fresh temporary database)
+
+--- stderr

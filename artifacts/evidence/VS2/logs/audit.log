@@ -1,0 +1,4 @@
+narration facts confirmed with SQL: 25
+evidence items that match a stored event: 66
+all 18 runs: {'collapses': 496, 'recovered': 24, 'down_at_end': 472, 'gifts_while_down': 226, 'gifts_other_need_70': 215}
+diagnosis totals equal SQL

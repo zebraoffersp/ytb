@@ -1,0 +1,33 @@
+{
+ "name": "pytest_story",
+ "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_story.py --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_story.xml",
+ "started_utc": "2026-12-30T03:49:55+00:00",
+ "elapsed_s": 2.74,
+ "exit": 0
+}
+--- stdout
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\Project-Genesis-V1\Project-Genesis-V1\.venv\Scripts\python.exe
+rootdir: E:\Project-Genesis-V1\Project-Genesis-V1\backend
+configfile: pyproject.toml
+plugins: anyio-4.17.0
+collecting ... collected 13 items
+
+backend\tests\integration\test_story.py::test_rescue_is_found_as_one_proven_chain PASSED [  7%]
+backend\tests\integration\test_story.py::test_every_claim_is_cited_classified_and_verifiable PASSED [ 15%]
+backend\tests\integration\test_story.py::test_report_lists_every_claim_of_a_presented_candidate PASSED [ 23%]
+backend\tests\integration\test_story.py::test_altered_claims_are_rejected PASSED [ 30%]
+backend\tests\integration\test_story.py::test_a_second_source_removes_the_sole_source_claim PASSED [ 38%]
+backend\tests\integration\test_story.py::test_mixed_sources_are_never_claimed PASSED [ 46%]
+backend\tests\integration\test_story.py::test_contest_bond_and_community_are_derived_from_events PASSED [ 53%]
+backend\tests\integration\test_story.py::test_failures_are_classified_by_cause PASSED [ 61%]
+backend\tests\integration\test_story.py::test_a_quiet_world_yields_no_candidate PASSED [ 69%]
+backend\tests\integration\test_story.py::test_band_and_distinct PASSED   [ 76%]
+backend\tests\integration\test_story.py::test_every_qualified_candidate_is_exported_even_below_the_best_scores PASSED [ 84%]
+backend\tests\integration\test_story.py::test_supply_matches_the_abundant_parameters PASSED [ 92%]
+backend\tests\integration\test_story.py::test_analysis_of_a_stored_run_never_writes PASSED [100%]
+
+- generated xml file: E:\Project-Genesis-V1\Project-Genesis-V1\artifacts\evidence\VS2\pytest_story.xml -
+============================= 13 passed in 2.31s ==============================
+
+--- stderr

@@ -1,5 +1,5 @@
 # ADR 0008: story discovery criteria
-Status: criteria fixed and committed before the experiment runs; awaiting user review at the VS1 gate.
+Status: criteria fixed and committed before the experiment runs; full text under user review at the VS2 gate.
 The author had already seen M2 results for Abundant, not for Balanced or Scarcity.
 
 ## Decision

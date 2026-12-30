@@ -1,0 +1,118 @@
+{
+ "commit": "5faa98ca3b793ead8656f4f56b4e0d7846065db9",
+ "reexport_files_differing": [],
+ "commands": [
+  {
+   "name": "package_check",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe tools/check_package.py",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 0.07,
+   "exit": 0,
+   "summary": "PACKAGE PASS: 10 skill frontmatters, config, event hash, SQLite DDL. Engine NOT implemented/tested."
+  },
+  {
+   "name": "schema_check",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m genesis.cli schema-check",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 0.15,
+   "exit": 0,
+   "summary": "SCHEMA OK: version 1 (fresh temporary database)"
+  },
+  {
+   "name": "pytest_collect",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest backend/tests --collect-only -q -p no:cacheprovider",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 1.04,
+   "exit": 0,
+   "summary": "322 tests collected in 0.52s"
+  },
+  {
+   "name": "pytest_story",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_story.py --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_story.xml",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 2.74,
+   "exit": 0,
+   "summary": "============================= 13 passed in 2.31s =============================="
+  },
+  {
+   "name": "pytest_unit",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/unit backend/tests/integration/test_migrations.py backend/tests/integration/test_smoke.py --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_unit.xml",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 2.91,
+   "exit": 0,
+   "summary": "======================= 164 passed, 1 warning in 2.32s ========================"
+  },
+  {
+   "name": "pytest_t13",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_persistence.py -k t13 --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_t13.xml",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 11.04,
+   "exit": 0,
+   "summary": "===================== 15 passed, 21 deselected in 10.57s ======================"
+  },
+  {
+   "name": "frontend",
+   "command": "cmd /c \"npm.cmd --prefix frontend run build && npm.cmd --prefix frontend run smoke\"",
+   "started_utc": "2026-12-30T03:49:56+00:00",
+   "elapsed_s": 13.62,
+   "exit": 0,
+   "summary": "  2 passed (11.8s)"
+  },
+  {
+   "name": "pytest_narrative",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_narrative.py --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_narrative.xml",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 17.02,
+   "exit": 0,
+   "summary": "============================= 15 passed in 16.51s ============================="
+  },
+  {
+   "name": "pytest_t20_pop100_a",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 100] and ([0- or [1- or [2- or [3- or [4- or [5- or [6- or [7- or [8- or [9-)\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_t20_pop100_a.xml",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 19.46,
+   "exit": 0,
+   "summary": "===================== 10 passed, 84 deselected in 19.00s ======================"
+  },
+  {
+   "name": "pytest_t20_pop100_b",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 100] and ([10- or [11- or [12- or [13- or [14- or [15- or [16- or [17- or [18- or [19-)\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_t20_pop100_b.xml",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 19.6,
+   "exit": 0,
+   "summary": "===================== 10 passed, 84 deselected in 19.15s ======================"
+  },
+  {
+   "name": "pytest_t20_pop30",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"t20_inv and 30]\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_t20_pop30.xml",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 20.14,
+   "exit": 0,
+   "summary": "===================== 20 passed, 74 deselected in 19.66s ======================"
+  },
+  {
+   "name": "pytest_persistence",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_persistence.py -k \"not t13\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_persistence.xml",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 24.01,
+   "exit": 0,
+   "summary": "===================== 21 passed, 15 deselected in 23.55s ======================"
+  },
+  {
+   "name": "pytest_simulation",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m pytest -v -p no:cacheprovider backend/tests/integration/test_simulation.py -k \"not t20_inv\" --junitxml E:\\Project-Genesis-V1\\Project-Genesis-V1\\artifacts\\evidence\\VS2\\pytest_simulation.xml",
+   "started_utc": "2026-12-30T03:49:55+00:00",
+   "elapsed_s": 51.46,
+   "exit": 0,
+   "summary": "===================== 54 passed, 40 deselected in 51.01s ======================"
+  },
+  {
+   "name": "reexport",
+   "command": "E:\\Project-Genesis-V1\\Project-Genesis-V1\\.venv\\Scripts\\python.exe -m story.report --dir data/vs1 --out C:\\Users\\Hi\\AppData\\Local\\Temp\\claude\\s\\560973013259\\scratchpad\\round4\\vs1\\export --workers 6",
+   "started_utc": "2026-12-30T03:49:58+00:00",
+   "elapsed_s": 58.31,
+   "exit": 0,
+   "summary": "}"
+  }
+ ]
+}

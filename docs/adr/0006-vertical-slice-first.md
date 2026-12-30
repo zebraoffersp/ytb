@@ -1,5 +1,5 @@
 # ADR 0006: vertical slice first
-Status: direction and order accepted by the user on 2026-12-30; remaining details under review at the VS1 gate. VS1 ran 18 worlds (30 and 100 NPCs) at the user's request, wider than the single 30 NPC run below.
+Status: accepted by the user on 2026-12-30. VS1 ran 18 worlds (30 and 100 NPCs) at the user's request, wider than the single 30 NPC run below.
 
 ## Context
 The handoff puts story work in V2, after dashboard and export. The user wants one complete story backed by verifiable simulation data first.
