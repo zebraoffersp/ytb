@@ -200,6 +200,27 @@ test("a scene shows its own world, and nothing of the one before stays", async (
   expect(errors).toEqual([]);
 });
 
+test("signs of actions follow the stored events, and a frame repeats whatever was drawn before it", async ({ playwright, baseURL }) => {
+  // Drawn on the processor, as a release is: a graphics card may round single pixels differently each time
+  const browser = await playwright.chromium.launch({ channel: "msedge", args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+  const page = await browser.newPage({ baseURL });
+  const { bundle, cut } = synthetic();
+  // Hour 6: resident 001 takes water at 5.95, the last action of the hour; resident 000 walks in every hour and arrives at 0.7 of it
+  Object.assign(cut.scenes[0], { time: [[0, 5], [4, 6]], camera: [[0, { npc: "npc-001" }, 3], [4, { npc: "npc-001" }, 3]] });
+  await page.route("**/replay-data/replay.json", (r) => r.fulfill({ json: bundle }));
+  await page.route("**/replay-data/cut.json", (r) => r.fulfill({ json: cut }));
+  await page.goto("/replay.html?render");
+  await page.waitForFunction(() => (window as any).cinema);
+  const frame = (i: number) => page.evaluate((n) => (window as any).cinema.frame(n), i);
+  const [walk, take] = bundle.ticks[5].actions;
+  const early = await frame(45);
+  expect(early.probe.signs).toEqual([["walk", walk.seq, 0]]);
+  expect((await frame(100)).probe).not.toHaveProperty("signs"); // arrived, and nothing taken yet
+  expect((await frame(117)).probe.signs).toEqual([["gather", take.seq, 1]]);
+  expect(await frame(45)).toEqual(early);
+  await browser.close();
+});
+
 test("a chart of the experiment shows no value before it is spoken, and draws every value in its place", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));

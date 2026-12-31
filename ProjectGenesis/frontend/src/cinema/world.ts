@@ -1,11 +1,12 @@
 /** The island and its residents. Every visible change here is a value read from the replay. */
 import { Container, Graphics, Sprite, Texture } from "pixi.js";
-import { clothOf, drawGround, drop, Figure, fromIso, house, isCast, iso, level, pick, placeArt, tileArt, TILE_H, TILE_W } from "./art";
+import { clothOf, drawGround, drawTufts, drop, Figure, fromIso, house, isCast, iso, level, pick, placeArt, springLevel, tileArt, type Piece, TILE_H, TILE_W, WATER } from "./art";
 import { clamp01 } from "./cut";
-import type { Replay } from "./replay";
+import type { Action, Replay } from "./replay";
 import type { View } from "./view";
 
 const COLLAPSE_HOURS = 0.12;
+const EFFECT_HOURS = 0.3; // how long the sign of an action stays after its event; staging
 const RESOURCE_COLOR: Record<string, number> = { water: 0x8fe3ff, food: 0xf0c95a, wood: 0xb98a5a, stone: 0xd0d3cd };
 /** Where residents stand when several share a tile. The tile is data; the spot on it is staging. */
 const SPOTS: [number, number][] = [[0, 3], [-29, 3], [29, 3], [-15, 13], [15, 13], [-15, -8], [15, -8]];
@@ -45,6 +46,12 @@ export class World extends Container {
   heat: string | null = null;
   trail: number[] | null = null;
   fallen: [number, number][] | null = null;
+  /** Signs of actions in this frame: kind, event and resident. Every one belongs to a stored event of this hour. */
+  signs: [string, number, number][] = [];
+  private readonly tufts: Container;
+  private readonly water = new Graphics();
+  private readonly dust = new Graphics();
+  private readonly heroGlow = new Sprite(glowTexture("rgba(255,255,255,0.9)", "rgba(255,255,255,0)"));
   private readonly heatLayer = new Graphics();
   private readonly trailLayer = new Graphics();
   private readonly fallenLayer = new Graphics();
@@ -57,7 +64,7 @@ export class World extends Container {
   private readonly faded: Graphics[] = [];
   private readonly glints: { art: Graphics; phase: number; rate: number }[] = [];
   private readonly marks = new Container();
-  private readonly ground: Container;
+  private readonly pieces: Piece[] = [];
   private readonly sparks = new Container();
   private readonly glows: Sprite[] = [];
   private readonly glow = glowTexture("rgba(140,225,255,0.95)", "rgba(60,170,255,0)");
@@ -81,8 +88,11 @@ export class World extends Container {
       sea.addChild(art);
     }
     const flat = new Container();
-    this.ground = drawGround(bundle.terrain, bundle.size);
-    this.addChild(sea, this.ground, flat, this.region, this.trailLayer, this.ring, this.path, this.marks);
+    const ground = drawGround(bundle.terrain, bundle.size, this.pieces);
+    this.tufts = drawTufts(bundle.terrain, bundle.size, this.pieces);
+    this.heroGlow.anchor.set(0.5);
+    this.heroGlow.blendMode = "add";
+    this.addChild(sea, ground, this.tufts, flat, this.water, this.region, this.trailLayer, this.heroGlow, this.ring, this.path, this.marks, this.dust);
     for (let d = 0; d < 2 * bundle.size; d++) {
       const row = new Container();
       row.sortableChildren = true;
@@ -150,12 +160,12 @@ export class World extends Container {
   /** Leave out what lies wholly outside the frame. Margins are larger than any drawing, so the picture stays the same. */
   private skipOutside(view: View, scale: number) {
     const { x, y, zoom } = view.camera;
-    const [w, h] = [960 / zoom + 110, 640 / zoom + 110];
-    const inside = (o: { x: number; y: number }, extra = 0) => Math.abs(o.x - x) < w + extra && Math.abs(o.y - y) < h + extra;
+    const [w, h] = [960 / zoom, 640 / zoom];
+    const inside = (o: { x: number; y: number }, extra = 0) => Math.abs(o.x - x) < w + 110 + extra && Math.abs(o.y - y) < h + 110 + extra;
     for (const g of this.objects.values()) g.visible = inside(g);
     for (const { art } of this.houses) art.visible &&= inside(art);
     for (const figure of this.figures) figure.visible = inside(figure, 60 * scale);
-    for (const row of this.ground.children) if (row.label && row.y === 0) row.visible = Math.abs(Number(row.label) - y) < h;
+    for (const p of this.pieces) p.art.visible = Math.abs(p.x - x) < w + p.reach[0] && Math.abs(p.y - y) < h + p.reach[1];
   }
 
   /** Trees and houses standing in front of a named resident become transparent in close-ups. */
@@ -218,7 +228,12 @@ export class World extends Container {
       if (figure.parent !== row) row.addChild(figure);
       figure.pose(this.posture(npc, view.time, seq), place.walking && view.speed < 12, view.seconds * 9 + npc, scale * (npc === view.hero && zoom < 1 ? 1.25 : 1));
     });
+    this.tufts.alpha = clamp01((zoom - 1) / 0.8); // from afar they would only be noise
+    this.tufts.visible = this.tufts.alpha > 0;
+    this.signs = [];
     this.skipOutside(view, scale);
+    this.drawWater(view, seq);
+    this.drawDust(view);
     this.reveal(view);
     this.drawRing(view, scale);
     this.drawPath(view, seq);
@@ -286,6 +301,13 @@ export class World extends Container {
     const { size } = this.replay.bundle;
     const count = new Map<number, number>();
     const r = 9 / view.camera.zoom;
+    const places = new Set(this.replay.collapses.filter((c) => c.seq <= seq).map((c) => c.tile));
+    const beat = 1 + 0.14 * Math.sin(view.seconds * 3);
+    for (const [wide, alpha] of [[3.4, 0.16], [2.2, 0.24]]) // behind all marks: where they lie close together the light adds up
+      for (const tile of places) {
+        const c = iso(tile % size, Math.floor(tile / size));
+        g.ellipse(c.x, c.y, r * wide * beat, r * wide * beat * 0.75).fill({ color: FALLEN.empty, alpha });
+      }
     for (const { seq: at, tile, stocked } of this.replay.collapses) {
       if (at > seq) continue;
       const n = count.get(tile) ?? 0;
@@ -299,8 +321,61 @@ export class World extends Container {
     }
   }
 
+  /** Light moving over every spring that holds water. Its size is the level already drawn; the movement says nothing. */
+  private drawWater(view: View, seq: number) {
+    const g = this.water.clear();
+    const near = clamp01((view.camera.zoom - 1) / 0.6);
+    if (!near) return;
+    const { size, terrain, cap } = this.replay.bundle;
+    for (const [tile, art] of this.objects) {
+      const stock = terrain[tile] === 5 && art.visible ? this.replay.stock[tile].at(seq) : 0;
+      if (stock <= 0) continue;
+      const c = iso(tile % size, Math.floor(tile / size));
+      const r = 25 * WATER[springLevel(stock, cap[tile])];
+      for (const k of [0, 0.5]) {
+        const u = (view.seconds * 0.22 + pick(tile, 25) + k) % 1;
+        g.ellipse(c.x, c.y + 1.2, r * (0.3 + 0.55 * u), r * (0.15 + 0.27 * u)).stroke({ width: 0.55, color: 0xe6fdff, alpha: near * 0.5 * Math.sin(u * Math.PI) });
+      }
+    }
+  }
+
+  /** Dust behind a walking figure, in step with its legs. */
+  private drawDust(view: View) {
+    const g = this.dust.clear();
+    if (view.camera.zoom < 1.5 || view.speed >= 12 || view.speed === 0) return;
+    const tick = this.replay.tick(view.time);
+    this.figures.forEach((figure, npc) => {
+      if (!figure.visible || !this.replay.place(npc, view.time).walking) return;
+      const [from, to] = [this.replay.tileAt(npc, tick - 1), this.replay.tileAt(npc, tick)].map(([x, y]) => iso(x, y));
+      const far = Math.hypot(to.x - from.x, to.y - from.y);
+      const stride = (view.seconds * 9 + npc) / Math.PI;
+      const { x, y } = this.feet(npc);
+      for (const back of [0, 1]) {
+        const age = (stride - Math.floor(stride) + back) / 2;
+        const side = (Math.floor(stride) - back) % 2 ? 2 : -2;
+        const behind = 3 + 9 * age;
+        g.ellipse(x - ((to.x - from.x) / far) * behind + side, y - ((to.y - from.y) / far) * behind - 1.5 * age, 1.2 + 2.4 * age, 0.8 + 1.4 * age).fill({ color: 0xeadfc4, alpha: 0.42 * (1 - age) });
+      }
+      this.signs.push(["walk", this.replay.action(npc, view.time)!.seq, npc]);
+    });
+  }
+
   private drawRing(view: View, scale: number) {
     this.ring.clear();
+    // From afar the followed resident stands in a soft light, and a ring runs outwards
+    const far = clamp01((1.3 - view.camera.zoom) / 0.4);
+    const shown = far > 0 && !view.collapses && !view.study;
+    this.heroGlow.visible = shown;
+    if (shown) {
+      const { x, y } = this.feet(view.hero);
+      const color = clothOf(bundleId(this.replay, view.hero));
+      const u = (view.seconds * 0.7) % 1;
+      this.heroGlow.position.set(x, y);
+      this.heroGlow.setSize(190 * scale, 95 * scale);
+      this.heroGlow.tint = color;
+      this.heroGlow.alpha = far * (0.5 + 0.12 * Math.sin(view.seconds * 4));
+      this.ring.ellipse(x, y + 1, 17 * scale * (1.6 + 2 * u), 8.5 * scale * (1.6 + 2 * u)).stroke({ width: 2 * scale, color, alpha: far * 0.8 * (1 - u) });
+    }
     for (const id of new Set([bundleId(this.replay, view.hero), ...view.names])) {
       if (!isCast(id) && Number(id.slice(4)) !== view.hero) continue;
       const { x, y } = this.feet(Number(id.slice(4)));
@@ -411,7 +486,7 @@ export class World extends Container {
           this.sparks.addChild(halo, d);
         }
     }
-    if (view.speed > 6) return;
+    if (view.speed > 6 || view.headline) return; // a still picture shows a state, not what somebody just did
     const put = (color: number, x: number, y: number, alpha: number) => {
       const d = drop(6.5, color);
       d.position.set(x, y);
@@ -421,13 +496,34 @@ export class World extends Container {
     for (const action of this.replay.actions(view.time)) {
       const since = view.time - this.replay.eventTime(action.seq);
       const { x, y } = this.feet(action.npc);
-      if (action.type === "GATHER" && action.ok && since >= 0 && since < 0.3) put(RESOURCE_COLOR[action.resource!], x, y - 14 - 90 * since, 1 - since / 0.3);
+      if (action.ok && since >= 0 && since < EFFECT_HOURS && this.figures[action.npc].visible) this.sign(action, since / EFFECT_HOURS, x, y, put);
       if (action.seq === view.gift && since >= -0.25 && since < 0.2) {
         const u = clamp01(1 + since / 0.25); // arrives exactly when the event happens
         const end = this.feet(action.target!);
         put(RESOURCE_COLOR[action.resource!], x + (end.x + 8 - x) * u, y - 22 + (end.y + 8 - y) * u - Math.sin(u * Math.PI) * 14, clamp01((0.2 - since) / 0.1));
       }
     }
+  }
+
+  /** The sign of one action, `u` from 0 at its event to 1: taking something, drinking, eating. */
+  private sign(action: Action, u: number, x: number, y: number, put: (color: number, x: number, y: number, alpha: number) => void) {
+    // Rings lie on the ground or the water, under every figure
+    const ring = (layer: Graphics, cx: number, cy: number, r: number, color: number, alpha: number) => layer.ellipse(cx, cy, r, r / 2).stroke({ width: 1.2, color, alpha });
+    if (action.type === "GATHER") {
+      put(RESOURCE_COLOR[action.resource!], x + 13, y - 12 - 20 * u, 1 - u); // beside the figure, clear of its name
+      if (action.resource === "water") {
+        const { size } = this.replay.bundle;
+        const c = iso(action.tile! % size, Math.floor(action.tile! / size));
+        for (const late of [0, 0.25]) if (u > late) ring(this.water, c.x, c.y + 1, 7 + 25 * (u - late), 0xeafcff, 0.9 * (1 - u));
+      }
+    } else if (action.type === "DRINK" || action.type === "EAT") {
+      const color = RESOURCE_COLOR[action.type === "DRINK" ? "water" : "food"];
+      ring(this.dust, x, y + 1, 9 + 9 * u, color, 0.75 * (1 - u));
+      const motes = new Graphics();
+      for (const [dx, late] of [[-10, 0], [10, 0.2]]) if (u >= late) motes.circle(x + dx, y - 12 - 11 * (u - late), 1.5).fill({ color, alpha: 0.9 * (1 - u) });
+      this.sparks.addChild(motes);
+    } else return;
+    this.signs.push([action.type.toLowerCase(), action.seq, action.npc]);
   }
 }
 

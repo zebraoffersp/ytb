@@ -6,9 +6,9 @@ import { Replay } from "./replay";
 import { thumbnailView, viewAt, type View } from "./view";
 import { glowTexture, spotlight, World } from "./world";
 
-const SEA = 0x1c6478;
+const SEA = 0x155b72;
 /** Light by hour of the simulated day. The simulation has hours but no light, so this is staging. */
-const LIGHT: [number, number][] = [[0, 0x9aa7d4], [4, 0xa3add6], [6, 0xe3c4b4], [8, 0xfff6e6], [16, 0xfff3dc], [18, 0xf2c4a0], [20, 0xb0afd4], [24, 0x9aa7d4]];
+const LIGHT: [number, number][] = [[0, 0x9bb2de], [4, 0xa5bae2], [6, 0xebd0ba], [8, 0xfffaf0], [16, 0xfff6e2], [18, 0xffd1a3], [20, 0xb3bce0], [24, 0x9bb2de]];
 
 function lightAt(hour: number): number {
   const i = LIGHT.findIndex(([h]) => h > hour) || 1;
@@ -137,6 +137,7 @@ export class Stage {
       ...(world.heat ? { heat: world.heat } : {}),
       ...(world.trail ? { trail: world.trail } : {}),
       ...(world.fallen ? { fallen: world.fallen } : {}),
+      ...(world.signs.length ? { signs: world.signs } : {}),
       ...(full ? { people, levels: [...world.levels].sort((a, b) => a[0] - b[0]) } : {}),
     };
   }

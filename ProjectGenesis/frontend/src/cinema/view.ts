@@ -123,6 +123,6 @@ export function thumbnailView(replay: Replay, cut: Cut, shown = cut.thumbnail): 
   const { time, camera, text, tile, world } = shown;
   return {
     time, seconds: 1.5, camera: { ...point(replay, camera[0], [time]), zoom: camera[1] }, hero: Number((shown.hero ?? cut.hero).slice(4)), names: [], goal: false, gift: null,
-    springs: [{ tile, label: "", alpha: 1 }], chart: null, abilities: 0, waterLeft: null, chip: null, subtitle: null, lightHour: 17.5, speed: 0, fade: 0, headline: text, world,
+    springs: [{ tile, label: "", alpha: 1 }], chart: null, abilities: 0, waterLeft: null, chip: null, subtitle: null, lightHour: 17, speed: 0, fade: 0, headline: text, focus: 0.75, world, // the light around the resident survives a small picture
   };
 }

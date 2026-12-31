@@ -276,7 +276,7 @@
    "storyboard": "production/episodes/EP002-one-rule/storyboard.json",
    "script_fingerprint": "041491a33c63726b93b051db9b6fd8b8b94094befbd58e49ba82161bf16fcd63",
    "story_signature": "94c99e932feed79261e91727e273453bfac20488b1ba5ed439c687131721a8de",
-   "video_fingerprint": "6282c0aa3d71dd510e94ff10c5deb598b8bb89a540455a9b057aadc0f71a97ed",
+   "video_fingerprint": "50cf67d2731d7924be772171e60227203368bad768ebc740018da077bd7cbc36",
    "assets": "production/episodes/EP002-one-rule/assets.json",
    "revisions": []
   }

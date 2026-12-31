@@ -1,0 +1,146 @@
+1
+00:00:00,400 --> 00:00:03,690
+Ở thế giới này, cư dân 083 gục.
+
+2
+00:00:04,690 --> 00:00:08,783
+Ở một thế giới khác, cùng thời điểm,
+chính cư dân ấy hoàn toàn khỏe mạnh.
+
+3
+00:00:09,100 --> 00:00:13,350
+Giữa các thế giới này chỉ có một
+điều khác: cách cư dân tìm nước.
+
+4
+00:00:14,350 --> 00:00:19,253
+Đây là mô phỏng máy tính: 100
+cư dân, một hòn đảo, 30 ngày.
+
+5
+00:00:19,570 --> 00:00:21,550
+3 thế giới bắt đầu giống hệt nhau.
+
+6
+00:00:22,550 --> 00:00:26,420
+Luật A: đi tới suối gần nhất
+còn nước, bất kể còn bao nhiêu.
+
+7
+00:00:28,578 --> 00:00:32,251
+Luật B tính lượng nước
+còn lại, trừ đi từng bước.
+
+8
+00:00:32,568 --> 00:00:36,858
+Vậy là 083 bỏ qua 10 đơn
+vị ở gần, để tới 12 đơn vị.
+
+9
+00:00:37,868 --> 00:00:41,261
+Luật C cũng làm vậy, và
+còn tính cả đám đông.
+
+10
+00:00:41,578 --> 00:00:46,218
+Đã có 1 cư dân đang tới suối
+gần, vậy là 083 đi xa hơn.
+
+11
+00:00:49,243 --> 00:00:54,926
+Ở World A, 083 gục 3 lần. Ở
+World B và World C, chưa lần nào.
+
+12
+00:00:55,243 --> 00:00:56,683
+Nhưng còn mọi cư dân khác?
+
+13
+00:00:57,683 --> 00:01:04,851
+Giờ là 12 hòn đảo khác. Kết quả ở giữa,
+tức trung vị: 50 cư dân gục với Luật A,
+
+14
+00:01:04,918 --> 00:01:11,603
+13 với Luật B, 17 với Luật C. Cả hai
+luật mới: ít hơn trên cả 12 hòn đảo.
+
+15
+00:01:15,203 --> 00:01:16,626
+Trên các hòn đảo này,
+
+16
+00:01:16,693 --> 00:01:21,024
+47 phần trăm số chuyến theo Luật
+A hướng tới một suối gần cạn.
+
+17
+00:01:21,090 --> 00:01:23,573
+Với Luật B, chưa tới một phần trăm.
+
+18
+00:01:26,273 --> 00:01:30,168
+Nhưng cư dân trên các hòn
+đảo này đổi suối giữa đường ở
+
+19
+00:01:30,235 --> 00:01:34,053
+39 phần trăm số chuyến theo
+Luật B. Theo Luật A là 5.
+
+20
+00:01:37,053 --> 00:01:41,843
+Ở World A, 083 gục tại suối
+này. Cũng trong giờ đó,
+
+21
+00:01:41,910 --> 00:01:45,243
+cư dân 060 lấy phần nước cuối cùng.
+
+22
+00:01:46,243 --> 00:01:49,696
+Ở World B, 083 chưa lần nào gục.
+
+23
+00:01:50,013 --> 00:01:51,763
+Nhưng 060 thì có.
+
+24
+00:01:54,363 --> 00:02:00,513
+Trên hòn đảo gốc của chúng ta, 51 cư
+dân gục ở World A, và 31 ở World B.
+
+25
+00:02:03,313 --> 00:02:09,055
+Nhưng không hoàn toàn là cùng
+những cư dân. 33 chỉ gục ở World A.
+
+26
+00:02:09,122 --> 00:02:14,506
+13 chỉ gục ở World B. 18 gục ở
+cả hai, 36 không gục ở đâu cả.
+
+27
+00:02:14,823 --> 00:02:18,333
+Vậy World B nhìn chung tốt hơn World A,
+nhưng không phải với mọi cư dân.
+
+28
+00:02:21,443 --> 00:02:28,583
+Trên 11 trong 12 hòn đảo khác, cũng có
+cư dân chỉ gục với Luật B. Trung vị: 4.
+
+29
+00:02:31,683 --> 00:02:35,660
+Một giới hạn: trên các hòn đảo này,
+mọi cư dân dùng chung một luật,
+
+30
+00:02:35,726 --> 00:02:38,556
+nên chưa lựa chọn riêng
+lẻ nào được thử tách ra.
+
+31
+00:02:38,873 --> 00:02:42,193
+Cư dân sẽ chọn gì nếu không
+ai biết còn bao nhiêu nước?

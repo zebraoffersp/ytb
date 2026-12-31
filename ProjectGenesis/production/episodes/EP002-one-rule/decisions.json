@@ -1,10 +1,38 @@
 {
  "decisions": [
   {
+   "id": "final_video_v2",
+   "question": "**Video vẽ lại theo Visual Identity V2:** duyệt bản này thay cho bản bạn đã duyệt?",
+   "recommendation": "xem hết một lần trên máy tính, một lần trên điện thoại. Lời kể, giọng, nhịp phim và số liệu không đổi; chỉ hình đổi. Nếu bạn duyệt, ba mục chính sách bạn đã chấp nhận vẫn giữ.",
+   "cost": "0 USD",
+   "status": "pending"
+  },
+  {
+   "id": "thumbnail_v2",
+   "question": "**Thumbnail 1 (NOT EVERYONE) vẽ lại:** duyệt hình mới?",
+   "recommendation": "duyệt; vẫn là 060 nằm trên ruộng, cùng giờ, cùng chữ.",
+   "cost": "0 USD",
+   "status": "pending"
+  },
+  {
    "id": "scores",
    "question": "**Điểm của bạn cho bảy tiêu chí:** độ nguyên bản (20), câu chuyện (20), giá trị biên tập (15), kể bằng hình (15), giọng và âm thanh (15), giữ chân khán giả (10), liên tục series (5)?",
    "recommendation": "chấm theo cảm nhận thật của bạn; cổng cần tổng từ 85 trên 100.",
    "cost": "0 USD",
+   "status": "pending"
+  },
+  {
+   "id": "merge",
+   "question": "**Gộp nhánh vs4.5 vào main:** cho phép với bản hình mới?",
+   "recommendation": "sau khi bạn duyệt video mới và cho điểm. Lần cho phép trước là cho bản hình cũ.",
+   "cost": "0 USD",
+   "status": "pending"
+  },
+  {
+   "id": "ep003",
+   "question": "**Đề xuất cho EP003:** tên cư dân theo phương án A (màu + số) hay B (tên ngắn)? Có làm bản đồ `island-biomes-v2` và lối mòn từ dữ liệu không?",
+   "recommendation": "B, có, có. Chi tiết: `docs/proposals/EP003_VISUAL_AND_NAMING_PROPOSAL.md`. Không ảnh hưởng EP002.",
+   "cost": "0 USD ở bước đề xuất",
    "status": "pending"
   },
   {
@@ -41,22 +69,17 @@
   },
   {
    "id": "phone_and_disclosure",
-   "question": "**Bản cuối có giọng đọc và ba mục chính sách:** duyệt?",
+   "question": "**Bản cuối hình cũ và ba mục chính sách:** duyệt?",
    "recommendation": "nghe một lần bằng loa điện thoại, một lần bằng tai nghe; chú ý câu ở 0:55 (\"But what about everyone else?\") vì nó đọc nhanh nhất.",
    "cost": "0 USD",
    "status": "answered",
    "answer": "Duyệt, đã xem và nghe thực tế. Chấp nhận ba mục chính sách; tự chọn khai báo khi đăng. (2026-12-31)"
-  },
-  {
-   "id": "merge",
-   "question": "**Gộp nhánh vs4.5 vào main:** cho phép?",
-   "recommendation": "sau khi bạn đã xem và nghe bản cuối.",
-   "cost": "0 USD",
-   "status": "answered",
-   "answer": "Cho phép, sau khi có điểm và cổng biên tập báo sẵn sàng đăng. (2026-12-31)"
   }
  ],
  "open_issues": [
+  "EP002 chỉ có hai thumbnail. Thumbnail thứ ba (ONE RULE) đã bỏ từ RC2 vì rối và dùng lại hình của EP001.",
+  "EP001 giữ hình cũ vì đã khóa, nên hai tập sẽ khác nhau về hình.",
+  "Bản đồ rút thăm địa hình cho từng ô, nên EP002 không thể có vùng rừng hay đồng lớn dù vẽ đẹp hơn.",
   "Chưa có người xem thử. Tôi không chấm điểm giữ chân khán giả.",
   "Lời kể có bảy con số trong khoảng 40 giây (cảnh 8 đến 10), và năm biểu đồ cùng một kiểu nền.",
   "EP001 cũng chưa được duyệt để đăng. EP002 xem độc lập được, nhưng World A là thế giới của EP001.",
