@@ -14,6 +14,7 @@ from .cut import sim_time
 TERRAIN_WITH_LEVEL = ("forest", "quarry", "fertile", "spring")
 GAUGE = {None: 160, "large": 220, "contextual": 220}  # width of a full stock gauge in pixels
 COLLAPSE_HOURS = 0.12  # a figure takes this long to lie down; staging
+SIGN_HOURS = 0.3  # so long the sign of an action may stay after its event; staging
 
 
 def level(terrain: str, stock: int, cap: int) -> int:
@@ -32,6 +33,7 @@ class Truth:
         self.run_id = run_id
         self.states, self.tick_of, self.committed = {}, {}, {}
         self.needs, self.actions = {}, {}  # tick -> event numbers
+        self.acted = {}  # event -> (action in small letters, resident, tick), only for actions that succeeded
         self.heard = set()  # (kind, event, resident or None) of everything that may have a sound
         self.collapses = []  # (event, resident, tile, food or water on that tile) each time a health reached zero
         self.choosing = {}  # tick -> (health of everyone, water per spring) after the needs of the hour were counted, which is when residents choose
@@ -59,6 +61,7 @@ class Truth:
                             self.heard.add(("fall", seq, fallen["id"]))
                 elif core["kind"] in ("action_completed", "action_rejected"):
                     if core["kind"] == "action_completed":
+                        self.acted[seq] = core["payload"]["action"]["type"].lower(), int(core["actor_id"][4:]), core["tick"]
                         if core["payload"]["action"]["type"] == "GIFT":
                             self.heard.add(("gift", seq, None))
                         if any(d["location"] == "tile" and d["delta"] < 0 and projection.state["tiles"][int(d["id"])]["stock"] == 0 for d in core["payload"].get("resource_deltas", [])):
@@ -216,7 +219,27 @@ def check_frame(truth: "Truth | dict[str, Truth]", cut: dict, storyboard: dict, 
         expect("water left", hud["stats"], None)
     if cut.get("hud") == "contextual":
         found += check_contextual(cut, scene, frame, seconds, health)
+    found += check_signs(truth, frame, time, seq, tick)
     return found + check_layers(truth, scene, frame, seconds, time, hero, stock, cut.get("hud")) + study.check(cut, scene, frame, seconds)
+
+
+def check_signs(truth: Truth, frame: dict, time: float, seq: int, tick: int) -> list[str]:
+    """Dust, drops and rings belong to a stored action of that very resident in this hour. Walking shows until the event, everything else only after it."""
+    found = []
+    for kind, event, npc in frame.get("signs", []):
+        name = f"frame {frame['frame']}: the sign '{kind}' of npc-{npc:03d} for event {event}"
+        if kind == "walk":
+            a, b = (truth.committed[t]["people"][npc][:2] for t in (tick - 1, tick))
+            if a == b or truth.acted.get(event) != ("move", npc, tick):
+                found.append(f"{name}: the resident does not walk in this hour")
+        elif kind not in ("gather", "drink", "eat") or truth.acted.get(event) != (kind, npc, tick):
+            found.append(f"{name}: no such action is stored")
+        else:
+            order = truth.actions[tick]
+            since = time - (tick - 1 + action_phase(order.index(event), len(order)))
+            if event > seq or not -1e-6 <= since < SIGN_HOURS + 1e-6:
+                found.append(f"{name}: shown {since:.2f} hours after it")
+    return found
 
 
 def check_contextual(cut: dict, scene: dict, frame: dict, seconds: float, health: int) -> list[str]:

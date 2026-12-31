@@ -117,6 +117,30 @@ def test_displayed_states_are_compared_with_the_database(stored, truth):
         assert verify.check_states(truth, bundle, wrong), damage.__name__
 
 
+def test_a_sign_of_an_action_needs_its_stored_event(stored, truth):
+    """Dust, drops and rings: right resident, right hour, right kind, not before the event and not long after it."""
+    _, _, bundle = stored
+    clock, tick = bundling.Clock(bundle), bundle["ticks"][100]
+    shown = {kind: next(a for t in bundle["ticks"] for a in t["actions"] if a["type"] == kind.upper() and a["ok"]) for kind in ("gather", "drink", "eat")}
+    for kind, a in shown.items():
+        at, hour = clock.times[a["seq"]], next(t["tick"] for t in bundle["ticks"] if a in t["actions"])
+
+        def found(signs, time=min(at + 0.01, hour), seq=a["seq"]):
+            return verify.check_signs(truth, {"frame": 0, "signs": signs}, time, seq, hour)
+
+        right = [kind, a["seq"], a["npc"]]
+        assert found([right]) == [] == found([])
+        other = (a["npc"] + 1) % 30
+        assert found([[kind, a["seq"], other]]) and found([[kind, a["seq"] + 1, a["npc"]]]) and found([["trade", a["seq"], a["npc"]]])
+        assert found([["eat" if kind != "eat" else "drink", a["seq"], a["npc"]]])
+        assert found([right], time=at - 0.01, seq=a["seq"] - 1) and found([right], time=at + 0.31)
+    walk = next(a for a in tick["actions"] if a["type"] == "MOVE" and a["ok"])
+    still = next(a for a in tick["actions"] if a["type"] != "MOVE")
+    assert verify.check_signs(truth, {"frame": 0, "signs": [["walk", walk["seq"], walk["npc"]]]}, 100.5, 0, 101) == []
+    assert verify.check_signs(truth, {"frame": 0, "signs": [["walk", still["seq"], still["npc"]]]}, 100.5, 0, 101)
+    assert verify.check_signs(truth, {"frame": 0, "signs": [["walk", walk["seq"], walk["npc"]]]}, 99.5, 0, 100)
+
+
 def test_displayed_frame_is_compared_with_the_database(stored, truth):
     _, _, bundle = stored
     tick = bundle["ticks"][100]
