@@ -56,6 +56,10 @@ WORLD_PROOFS: dict[str, tuple[str, ...]] = {
     "chose_by_rule": ("event",),
     "never_at_zero": ("npc",),
     "collapses_of": ("slot", "npc"),
+    "ignores_stock": ("event",),
+    "uses_stock": ("event",),
+    "uses_others": ("event",),
+    "days_in_run": ("slot",),
 }
 # These name the worlds or the experiment they speak of themselves.
 COMPARISONS: dict[str, tuple[str, ...]] = {
@@ -64,11 +68,24 @@ COMPARISONS: dict[str, tuple[str, ...]] = {
     "changed_sides": ("slot", "slot", "world", "world"),
     "seeds_fewer": ("slot", "slot", "dataset", "policy", "policy"),
     "median_fewer": ("slot", "dataset", "policy", "policy"),
+    "same_moment": ("anyevent", "anyevent"),
+    "first_apart": ("npc", "anyevent", "anyevent"),
+    "only_water_goal": ("anyevent", "worlds"),
+    "islands": ("slot", "dataset"),
+    "both_fewer_everywhere": ("slot", "dataset", "policy", "policy", "policy"),
+    "median_affected": ("slot", "dataset", "policy"),
+    "seeds_newly": ("slot", "slot", "dataset", "policy", "policy"),
+    "median_newly": ("slot", "dataset", "policy", "policy"),
+    "share_of_trips": ("slot", "dataset", "policy", "trips"),
+    "share_under_one": ("dataset", "policy", "trips"),
+    "one_rule_per_run": ("dataset",),
 }
 
-WORDS = {"need": get_args(Need), "resource": get_args(Resource), "action": get_args(ActionName)}
+TripShare = Literal["started_to_little", "changed_before_empty"]
+WORDS = {"need": get_args(Need), "resource": get_args(Resource), "action": get_args(ActionName), "trips": get_args(TripShare)}
 PATTERNS = {
     "event": r"@[a-z][a-z0-9_]*",
+    "anyevent": r"@[a-z][a-z0-9_]*",  # an event of whichever world it belongs to
     "tile": r"@[a-z][a-z0-9_]*",
     "npc": r"npc-\d{3}",
     "slot": r"[a-z][a-z0-9_]*",

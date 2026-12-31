@@ -4,19 +4,29 @@ Every sentence has one scope: `one_world`, `worlds` (two or more runs of this ep
 What the picture shows is always one world; a sentence that speaks of another one has to name it.
 """
 import json
+import math
 import re
 from pathlib import Path
 from statistics import median
 
 from app.services.rules import decide_of
 
+from genesis import policy
+from genesis.engine import TICKS_PER_DAY
+
+from . import trips
 from .beats import INFERRED, OBSERVED
 from .narrative import DRAMATIZED, MAX_SCENES, QUESTION, build_scene, check_wording, render, spoken_words
 from .proof import ROOT, RULES, Proof, ProofError, Run, need
 
 ONE, SEVERAL, SEEDS = "one_world", "worlds", "seed_set"
 RESULTS = "genesis-experiment-result-v1"
-WORLD_RULES = RULES | {"rule_choice": "Đã chạy lại hàm quyết định mà run ghi nhận, trên trạng thái lúc NPC quyết định; kết quả đúng là hành động đã lưu."}
+WORLD_RULES = RULES | {"rule_choice": "Đã chạy lại hàm quyết định mà run ghi nhận, trên trạng thái lúc NPC quyết định; kết quả đúng là hành động đã lưu.",
+                       "stock_ignored": "Đã chạy lại hàm quyết định của run với mọi suối còn nước chỉ còn một đơn vị, rồi với mọi suối đó đầy; lựa chọn của mọi cư dân đang đi lấy nước không đổi.",
+                       "stock_used": "Đã chạy lại hàm quyết định của run với mọi suối còn nước chỉ còn một đơn vị; lựa chọn đổi.",
+                       "others_used": "Đã chạy lại hàm quyết định của run như thể không ai khác vừa đi lấy nước; lựa chọn đổi.",
+                       "water_goal_only": "Đã chạy các hàm quyết định của những run này trên cùng một trạng thái, cho mọi cư dân; khác biệt chỉ đến từ suối được chọn, kể cả khi đi lấy nước và một việc khác có điểm bằng nhau."}
+WATER = "water"
 
 # Runs next to each other show what differs, not by which path one thing led to another. One world is not a sample.
 CAUSAL = re.compile(r"\b(caus\w*|leads? to|led to|due to|therefore|thus|hence|thanks to|results? in|resulted in|makes?|made|prov(?:e|es|ed|en)|"
@@ -24,7 +34,8 @@ CAUSAL = re.compile(r"\b(caus\w*|leads? to|led to|due to|therefore|thus|hence|th
 GENERAL = re.compile(r"\b(typical\w*|usual\w*|in general|generally|always|normally|on average|everywhere|most islands|every island|any island|real (?:world|life|people|society)|"
                      r"thường|luôn|nói chung|trung bình|mọi hòn đảo|ngoài đời|xã hội thật)\b", re.I)  # fmt: skip
 MANY = {"en": re.compile(r"\b(islands|seeds)\b", re.I), "vi": re.compile(r"\b(hòn đảo|seed)\b", re.I)}
-UNITS = {"residents": {"en": "residents", "vi": "cư dân"}}
+UNITS = {"residents": {"en": "residents", "vi": "cư dân"}, "trips": {"en": "trips", "vi": "chuyến"}}
+CLOCK = {"day": re.compile(r"\b(?:day|ngày)\s+\{(\w+)\}", re.I), "hour_of_day": re.compile(r"\b(?:hour|giờ)\s+\{(\w+)\}", re.I)}  # "in 30 days" is a length and has the number first
 
 
 def check_claims(text: str, words: list[str]) -> None:
@@ -80,9 +91,41 @@ class Study:
             wrong = [k for k in found if stored.get(k) != found[k]]
             need(not wrong, f"{name}: {title}: {', '.join(wrong)} does not follow from the rows")
 
+    def medians(self, policies: list[str]) -> dict[str, float]:
+        return {p: median(self.rows[p, s]["residents_affected"] for s in self.seeds) for p in policies}
+
+    def newly(self, policy: str, base: str) -> list[int]:
+        """Per seed: residents who collapse under `policy` and never under `base`."""
+        return [len(set(self.rows[policy, s]["affected"]) - set(self.rows[base, s]["affected"])) for s in self.seeds]
+
     def result(self, policy: str, base: str) -> dict:
         need((policy, base) in self.results, f"{self.name}: {policy} against {base} is not a comparison of this experiment")
         return self.results[policy, base]
+
+
+class Trips:
+    """Counts of story.trips, refused unless they are those of the same runs. Shares are worked out from the rows."""
+
+    results: dict = {}
+
+    def __init__(self, name: str, file: Path, stated, studies: list[Study]):
+        data = json.loads(file.read_text(encoding="utf-8"))
+        self.name, self.stated, self.sha256, self.seeds = name, stated, stated.sha256, stated.seeds
+        self.file = file.relative_to(ROOT).as_posix() if file.is_relative_to(ROOT) else file.name
+        need(data.get("format") == trips.FORMAT, f"{name}: does not hold counted trips")
+        self.rows = {(r["policy"], r["seed"]): r for r in data["runs"] if r["seed"] in self.seeds}
+        need(self.rows.keys() == {(p, s) for p in stated.policies for s in self.seeds}, f"{name}: not every seed has a run of every policy")
+        twin = next((s for s in studies if s.seeds == self.seeds and s.stated.policies == stated.policies), None)
+        need(twin is not None, f"{name}: there is no result file of the same experiment to compare with")
+        for key, r in self.rows.items():
+            need((r["run_id"], r["event_head_hash"], r["rules"]) == tuple(twin.rows[key][k] for k in ("run_id", "event_head_hash", "rules")), f"{name}: {key} counts another run than the experiment has")
+            need(r["finished"] == r["took_water"] + r["refused"] + r["found_empty"] + r["changed_before_empty"] <= r["started"] and r["started_to_little"] <= r["started"], f"{name}: the counts of {key} do not add up")
+
+    def share(self, policy: str, field: str) -> float:
+        """Percent of all trips of all seeds: those that begin towards little water, or that end by a change of goal."""
+        whole = {"started_to_little": "started", "changed_before_empty": "finished"}[field]
+        rows = [self.rows[policy, s] for s in self.seeds]
+        return 100 * sum(r[field] for r in rows) / sum(r[whole] for r in rows)
 
 
 class WorldProof(Proof):
@@ -107,6 +150,63 @@ class WorldProof(Proof):
         self._whole_run(npc)
         self.methods.append(f"Máu của {npc} trên 0 sau mọi tick từ 1 đến {self.run.last_tick}; hai sự kiện được dẫn là hành động đầu và cuối.")
 
+    def _days_in_run(self, slot: str) -> None:
+        events = [s for s, v in self.run.views.items() if v["kind"] == "metabolism_changed"]
+        self.cite(events[0], events[-1])
+        need(self.run.last_tick % TICKS_PER_DAY == 0, "the run does not end with a day")
+        self.methods.append("Số tick của run chia cho 24.")
+        self.slots[slot] = ("number", self.run.last_tick // TICKS_PER_DAY)
+
+    # --- which information a rule uses: the same decision again, with one thing changed. No simulation step is made.
+    def _again(self, seq: int, change) -> tuple[dict, dict]:
+        """(decision as recorded, decision after `change`) of the resident of a MOVE to water."""
+        self._chose_by_rule(seq)
+        action = self.run.view(seq)["action"]
+        need((action["type"], action["resource"]) == ("MOVE", WATER), f"event {seq} is not a walk to water")
+        return action, self._choice(self.run.view(seq), change)
+
+    def _choice(self, view: dict, change) -> dict:
+        state = self.run.decisions[view["tick"]].copy()
+        change(state)
+        return decide_of(self.run.rules)(state, state.find(view["actor_id"])).to_dict()
+
+    def _fill(self, full: bool):
+        def change(state) -> None:
+            for tile, resource in self.run.resources.items():
+                if resource == WATER and state.stocks[tile] > 0:
+                    state.stocks[tile] = state.world.cap[tile] if full else 1
+
+        return change
+
+    def _ignores_stock(self, seq: int) -> None:
+        """For everyone who walks to water in that hour, not only the resident of the event."""
+        for full in (False, True):
+            action, other = self._again(seq, self._fill(full))
+            need(action == other, f"event {seq}: with other amounts of water the choice is {other}")
+            state, changed = self.run.decisions[self.run.view(seq)["tick"]], self.run.decisions[self.run.view(seq)["tick"]].copy()
+            self._fill(full)(changed)
+            decide = decide_of(self.run.rules)
+            for npc in state.npcs:
+                first = decide(state, npc).to_dict()
+                if (first["type"], first["resource"]) == ("MOVE", WATER):
+                    need(decide(changed, changed.find(npc.id)).to_dict() == first, f"event {seq}: {npc.id} would choose otherwise with other amounts")
+        self.rules.append("stock_ignored")
+
+    def _uses_stock(self, seq: int) -> None:
+        action, other = self._again(seq, self._fill(False))
+        need(action != other, f"event {seq}: the amounts of water make no difference to this choice")
+        self.rules.append("stock_used")
+
+    def _uses_others(self, seq: int) -> None:
+        def alone(state) -> None:
+            for npc in state.npcs:
+                if npc.id != self.run.view(seq)["actor_id"]:
+                    npc.last_action = None
+
+        action, other = self._again(seq, alone)
+        need(action != other, f"event {seq}: the others make no difference to this choice")
+        self.rules.append("others_used")
+
     def collapses(self, npc: str) -> list[int]:
         return [seq for seq, who, _ in self.run.collapses if who == npc]
 
@@ -125,7 +225,7 @@ class Telling:
 
     def __init__(self, book: "Book", home: str):
         self.book, self.home, self.proofs, self.studies = book, home, {}, []
-        self.slots, self.rules, self.methods = {}, [], []
+        self.slots, self.rules, self.methods, self.filled_by = {}, [], [], {}
 
     def proof(self, world: str) -> WorldProof:
         return self.proofs.setdefault(world, WorldProof(self.book.runs[world]))
@@ -138,6 +238,7 @@ class Telling:
             except (LookupError, TypeError, AttributeError, StopIteration) as exc:
                 raise ProofError(f"check {name}{args} does not fit the runs: {exc!r}") from exc
             need(all(self.slots[k] == v for k, v in before.items()), f"{name}: a slot is filled twice")
+            self.filled_by |= {k: name for k in self.slots.keys() - before.keys()}
             return
         proof = self.proof(world)
         have = len(proof.rules), len(proof.methods), dict(proof.slots)
@@ -145,6 +246,7 @@ class Telling:
         fresh = {k: v for k, v in proof.slots.items() if k not in have[2]}
         need(not fresh.keys() & self.slots.keys() and all(proof.slots[k] == v for k, v in have[2].items()), f"{name}: a slot is filled twice")
         self.slots |= fresh
+        self.filled_by |= dict.fromkeys(fresh, name)
         self.rules += proof.rules[have[0] :]
         self.methods += proof.methods[have[1] :]
 
@@ -180,6 +282,105 @@ class Telling:
             self.proof(key).cite(events[0][0], events[-1][0])
         self.methods.append("Một cư dân được tính khi có ít nhất một lần gục trong run này và không lần nào trong run kia; sự kiện được dẫn là lần gục đầu và cuối của mỗi run.")
         self.slots[only_a], self.slots[only_b] = ("number", len(fallen[a] - fallen[b])), ("number", len(fallen[b] - fallen[a]))
+
+    def _same_moment(self, a: tuple[str, int], b: tuple[str, int]) -> None:
+        need(a[0] != b[0], "a world is not compared with itself")
+        ticks = {self.book.runs[world].view(seq)["tick"] for world, seq in (a, b)}
+        need(len(ticks) == 1, f"the events belong to the ticks {sorted(ticks)}")
+        for world, seq in (a, b):
+            self.proof(world).cite(seq)
+
+    def _first_apart(self, npc: str, a: tuple[str, int], b: tuple[str, int]) -> None:
+        """These two events are the first in which the resident does something else, from the same tile and with the same needs."""
+        self._same_moment(a, b)
+        kept, self.slots = self.slots, {}
+        self._first_difference("tick", npc, a[0], b[0])
+        found, self.slots = self.slots["tick"][1], kept
+        need(all(self.book.runs[w].view(s)["actor_id"] == npc and self.book.runs[w].view(s)["tick"] == found for w, s in (a, b)), f"{npc} acts otherwise for the first time at tick {found}")
+
+    def _only_water_goal(self, event: tuple[str, int], keys: tuple[str, ...]) -> None:
+        """The rules of these worlds, given the same state, differ in nothing but the spring somebody walks to. Tried for every resident."""
+        world, seq = event
+        state = self.book.runs[world].decisions[self.book.runs[world].view(seq)["tick"]]
+        rules, different = [decide_of(self.book.runs[k].rules) for k in keys], 0
+        for npc in state.npcs:
+            found = [decide(state, npc).to_dict() for decide in rules]
+            if any(f != found[0] for f in found):
+                # What a resident may do and how much each thing counts is the same for all rules. When walking to water counts exactly as much
+                # as something else, the engine takes the lower tile number, so another spring can also turn that draw.
+                worth = {}
+                for score, option in policy.candidates(state, npc):
+                    worth.setdefault("water" if (option.type, option.resource) == ("MOVE", WATER) else json.dumps(option.to_dict(), sort_keys=True), score)
+                named = ["water" if (f["type"], f["resource"]) == ("MOVE", WATER) else json.dumps(f, sort_keys=True) for f in found]
+                need("water" in named and set(named) <= worth.keys() and len({worth[n] for n in named}) == 1, f"{npc.id}: the rules differ in more than the spring: {found}")
+                different += 1
+        need(different > 0, "the rules give the same everywhere in this state")
+        for key in keys:
+            self.proof(key).cite(next(s for s, v in self.book.runs[key].views.items() if v["kind"] == "metabolism_changed"))
+        self.proof(world).cite(seq)
+        self.rules.append("water_goal_only")
+
+    def _seeds(self, name: str, policies: list[str], measure: str, unit: str, value) -> Study | Trips:
+        """Notes from which runs a figure over all seeds was worked out."""
+        study = self.book.studies[name]
+        self.studies.append({"dataset": name, "file": study.file, "sha256": study.sha256, "path": "worked out from the rows", "value": value, "unit": unit, "measure": measure, "policy": study.stated.policies[policies[0]],
+                             "against": study.stated.policies[policies[-1]], "seeds": study.seeds, "run_ids": [study.rows[p, s]["run_id"] for s in study.seeds for p in dict.fromkeys(reversed(policies))], "recomputed_from_rows": True})  # fmt: skip
+        return study
+
+    def _median(self, slot: str, value: float) -> None:
+        self.slots[slot] = ("number", int(value)) if value == int(value) else ("decimal", value)
+
+    def _islands(self, slot: str, name: str) -> None:
+        study = self._seeds(name, list(self.book.studies[name].stated.policies), "islands with a run of every rule", "seeds", len(self.book.studies[name].seeds))
+        self.methods.append("Đếm seed; mỗi seed có một run cho mỗi luật và cùng một trạng thái đầu.")
+        self.slots[slot] = ("number", len(study.seeds))
+
+    def _both_fewer_everywhere(self, slot: str, name: str, first: str, second: str, base: str) -> None:
+        """Two rules, each compared with the third by itself: fewer residents collapse on every single seed."""
+        need(len({first, second, base}) == 3, "three different policies are compared")
+        for policy in (first, second):
+            result = self._study(name, policy, base, "seeds_better")
+            need(result["seeds_better"] == len(self.book.studies[name].seeds), f"{policy} is better on {result['seeds_better']} seeds only")
+        self.slots[slot] = ("number", len(self.book.studies[name].seeds))
+
+    def _median_affected(self, slot: str, name: str, policy: str) -> None:
+        value = self.book.studies[name].medians([policy])[policy]
+        self._seeds(name, [policy], "residents affected, median of the seeds", "residents", value)
+        self.methods.append(f"Trung vị trên {len(self.book.studies[name].seeds)} seed của số cư dân gục ít nhất một lần.")
+        self._median(slot, value)
+
+    def _seeds_newly(self, slot: str, every: str, name: str, policy: str, base: str) -> None:
+        """Seeds in which somebody collapses under the first policy who never does under the second."""
+        newly = self.book.studies[name].newly(policy, base)
+        self._seeds(name, [policy, base], "seeds with a resident affected only under the first policy", "seeds", sum(n > 0 for n in newly))
+        self.methods.append("So danh sách cư dân từng gục của hai run cùng seed.")
+        self.slots[slot], self.slots[every] = ("number", sum(n > 0 for n in newly)), ("number", len(newly))
+
+    def _median_newly(self, slot: str, name: str, policy: str, base: str) -> None:
+        value = median(self.book.studies[name].newly(policy, base))
+        self._seeds(name, [policy, base], "residents affected only under the first policy, median of the seeds", "residents", value)
+        self.methods.append("So danh sách cư dân từng gục của hai run cùng seed; lấy trung vị.")
+        self._median(slot, value)
+
+    def _share_of_trips(self, slot: str, name: str, policy: str, field: str) -> None:
+        value = self.book.studies[name].share(policy, field)
+        need(value >= 1, f"{value:.2f} percent rounds to a misleading number; use share_under_one")
+        self._seeds(name, [policy], f"percent of trips: {field}", "trips", round(value, 2))
+        self.methods.append("Cộng số chuyến của mọi seed rồi chia; làm tròn tới phần trăm.")
+        self.slots[slot] = ("number", round(value))
+
+    def _share_under_one(self, name: str, policy: str, field: str) -> None:
+        value = self.book.studies[name].share(policy, field)
+        need(0 < value < 1, f"{value:.2f} percent is not between zero and one")
+        self._seeds(name, [policy], f"percent of trips: {field}", "trips", round(value, 2))
+        self.methods.append("Cộng số chuyến của mọi seed rồi chia; kết quả dưới một phần trăm.")
+
+    def _one_rule_per_run(self, name: str) -> None:
+        """No run of the experiment gives some residents another rule than the others, so none shows what a single choice did."""
+        study = self.book.studies[name]
+        need({r["rules"] for r in study.rows.values()} == set(study.stated.policies.values()), f"{name}: a run has another rule")
+        self._seeds(name, list(study.stated.policies), "runs in which all residents have the same rule", "runs", len(study.rows))
+        self.methods.append("Mỗi run ghi đúng một phiên bản luật cho mọi cư dân.")
 
     def _study(self, name: str, policy: str, base: str, field: str) -> dict:
         study = self.book.studies[name]
@@ -225,12 +426,14 @@ class Book:
         self.worlds, self.words = story.WORLDS, story.WORDS
         people = {story.HERO, *story.MINOR, *(c[0] for c in story.CAST)}
         checks = [c for scene in story.SCENES for s in (*(x[3] for x in scene["sentences"]), scene["screen"][2]) for c in s]
-        recomputed = {"nearest": 2, "nearest_not_fullest": 2, "chose_by_rule": 2, "redirected": 4}  # place of the event whose decision is made again
-        decided = {(c[1], c[recomputed[c[0]]]) for c in checks if c[0] in recomputed}
+        recomputed = {"nearest": 2, "nearest_not_fullest": 2, "chose_by_rule": 2, "ignores_stock": 2, "uses_stock": 2, "uses_others": 2, "redirected": 4}  # place of the event whose decision is made again
+        decided = {(c[1], c[recomputed[c[0]]]) for c in checks if c[0] in recomputed} | {c[2] for c in checks if c[0] == "only_water_goal"}
         self.runs = {k: Run(w.database, w.stored.run_id, people, {seq for key, seq in decided if key == k}, story.FIGURES) for k, w in self.worlds.items()}
         for (key, seq), tick in story.EVENTS.items():
             need(self.runs[key].view(seq)["tick"] == tick, f"event {seq} of {key} belongs to tick {self.runs[key].view(seq)['tick']}, not {tick}")
-        self.studies = {k: Study(k, file, stated, self.worlds) for k, (file, stated) in story.DATASETS.items()}
+        self.studies = {k: Study(k, file, stated, self.worlds) for k, (file, stated) in story.DATASETS.items() if stated.unit != "trips"}
+        self.studies |= {k: Trips(k, file, stated, list(self.studies.values())) for k, (file, stated) in story.DATASETS.items() if stated.unit == "trips"}
+        self.day_and_hour = getattr(story, "DAY_AND_HOUR", False)
 
     def label(self, key: str) -> str:
         return self.worlds[key].stored.label
@@ -240,6 +443,30 @@ class Book:
         for name, world, *args in checks:
             telling.check(name, world, *args)
         return telling
+
+    def check_clock(self, telling: Telling, templates: tuple[str, str]) -> None:
+        """Hours are those of the clock in the picture: a day, and an hour from 0 to 23. The number of a tick stays in the evidence."""
+        for text in templates if self.day_and_hour else ():
+            need(not re.search(r"\btick", text, re.I), f"a tick is not told to viewers: {text}")
+            for proof, pattern in CLOCK.items():
+                for slot in pattern.findall(text):
+                    need(telling.filled_by.get(slot) == proof, f"{{{slot}}} is not what the clock in the picture shows; it needs the check {proof}: {text}")
+
+    def chart(self, spec: dict) -> dict:
+        """The values of a chart, worked out from the rows of the experiment or from two stored runs."""
+        kind = spec["kind"]
+        if kind == "sides":
+            a, b = spec["worlds"]
+            fallen = [{who for _, who, _ in self.runs[k].collapses} for k in (a, b)]
+            return {"kind": kind, "worlds": [a, b], "only_first": len(fallen[0] - fallen[1]), "only_second": len(fallen[1] - fallen[0]), "both": len(fallen[0] & fallen[1]), "population": self.runs[a].population}
+        study = self.studies[spec["dataset"]]
+        need(isinstance(study, Trips) == (kind == "trips"), f"{kind}: {spec['dataset']} holds other figures")
+        shown = {p: next((k for k, w in self.worlds.items() if w.stored.rules == study.stated.policies[p]), None) for p in spec["policies"]}
+        need(None not in shown.values() and len(set(shown.values())) == len(shown), f"{kind}: a rule of the chart is not that of a world of the episode")
+        head = {"kind": kind, "dataset": spec["dataset"], "file": study.file, "sha256": study.sha256, "policies": shown, "seeds": study.seeds}
+        if kind == "trips":
+            return head | {"shares": {f: {p: round(study.share(p, f), 2) for p in shown} for f in ("started_to_little", "changed_before_empty")}, "little": trips.LITTLE}
+        return head | {"rows": [[study.rows[p, s]["residents_affected"] for p in shown] for s in study.seeds], "medians": list(study.medians(list(shown)).values()), "population": self.runs[next(iter(self.runs))].population}
 
     def check_scope(self, telling: Telling, texts: dict[str, str]) -> None:
         """The text has to say of what it speaks: other worlds by name, an experiment as many islands, and never the one for the other."""
@@ -277,6 +504,7 @@ class Book:
             need((classification == INFERRED) == bool(told.rules), f"{sentence_id}: a line is INFERRED exactly when it uses an engine rule")
         texts = {"en": render(en, told.slots, "en"), "vi": render(vi, told.slots, "vi")}
         self.check_scope(told, texts)
+        self.check_clock(told, (en, vi))
         return {"sentence_id": sentence_id, **texts, "classification": classification, "scope": told.scope, "worlds": sorted(told.proofs), "rules": [{"rule": r, "text": WORLD_RULES[r]} for r in dict.fromkeys(told.rules)],
                 "methods": told.methods, "evidence": told.rows(), "datasets": told.studies, "checks": [{"check": name, "world": world, "arguments": args} for name, world, *args in checks]}  # fmt: skip
 
@@ -286,6 +514,13 @@ class Book:
         screen = self.prove(home, scene["screen"][2])
         self.check_scope(screen, {k: built["on_screen_text"][k] for k in ("en", "vi")})
         built["on_screen_text"] |= {"scope": screen.scope, "worlds": sorted(screen.proofs), "evidence": screen.rows(), "datasets": screen.studies}
+        self.check_clock(screen, scene["screen"][:2])
+        if about := scene.get("about"):
+            first, last = (self.runs[home].view(t[1])["tick"] if isinstance(t, tuple) else t for t in (about["from"], about["to"]))
+            place = lambda t: {"day": (max(1, math.ceil(t)) - 1) // TICKS_PER_DAY + 1, "hour": (max(1, math.ceil(t)) - 1) % TICKS_PER_DAY}  # noqa: E731
+            built = {"scene_id": f"S{number:02d}"} | built | {"tick_range": [first, last], "clock_range": [place(first), place(last)], **{k: about[k] for k in ("camera_presets", "overlays", "visualization", "editorial_purpose")}}
+        if chart := scene.get("chart"):
+            built["chart"] = self.chart(chart)
         return {"scene": number, "world": home, "run_id": self.runs[home].run_id, "follow": hero} | built
 
 

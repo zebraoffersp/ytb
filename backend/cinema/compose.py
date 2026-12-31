@@ -3,6 +3,7 @@ import json
 import math
 import re
 import subprocess
+import wave
 from array import array
 from pathlib import Path
 
@@ -52,10 +53,21 @@ def narration(cut: dict, voice: Path, out: Path) -> Path:
     return path
 
 
+def samples(path: Path) -> int:
+    with wave.open(str(path), "rb") as file:
+        return file.getnframes()
+
+
 def duck(bed: Path, speech: Path, out: Path) -> Path:
-    """Ambience that steps back while the narrator speaks."""
-    path = out / "ambience_ducked.wav"
-    ffmpeg("-n", "-i", bed, "-i", speech, "-filter_complex", "[1]aformat=channel_layouts=stereo[k];[0][k]sidechaincompress=threshold=0.015:ratio=4:attack=60:release=500[out]", "-map", "[out]", "-c:a", "pcm_s16le", "-fflags", "+bitexact", path)
+    """Ambience that steps back while the narrator speaks; exactly as long as the bed.
+
+    The compressor stops at the end of whichever input FFmpeg finishes first, which differed from run to run by up to 0.6 s.
+    Both inputs are therefore continued with silence, and the result is cut at the last sample of the bed.
+    """
+    path, length = out / "ambience_ducked.wav", samples(bed)
+    chain = f"[0]apad[b];[1]aformat=channel_layouts=stereo,apad[k];[b][k]sidechaincompress=threshold=0.015:ratio=4:attack=60:release=500,atrim=end_sample={length}[out]"
+    ffmpeg("-n", "-i", bed, "-i", speech, "-filter_complex", chain, "-map", "[out]", "-c:a", "pcm_s16le", "-fflags", "+bitexact", path)
+    need(samples(path) == length, f"the lowered ambience has {samples(path)} samples, the bed {length}")
     return path
 
 

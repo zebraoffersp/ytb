@@ -512,8 +512,43 @@ class TemplateV2(Template):
     checks: list[CheckV2] = Field(max_length=20)
 
 
+class StudyPanel(Span):
+    """A chart of figures that were worked out from the experiment, or from two worlds of the episode. `rows`: when each group of values appears."""
+
+    kind: Literal["study_panel"]
+    panel: Literal["seeds", "trips", "sides"]
+    dataset: Key | None = Field(None, description="For seeds and trips")
+    policies: list[Annotated[str, StringConstraints(pattern=r"^[A-Z]$")]] | None = Field(None, min_length=2, max_length=3, description="For seeds and trips; each must be the rule of a world of the episode")
+    worlds: list[Key] | None = Field(None, min_length=2, max_length=2, description="For sides")
+    rows: list[Moment] = Field(min_length=2, max_length=3)
+
+    @model_validator(mode="after")
+    def _shape(self):
+        sides = self.panel == "sides"
+        if sides != (self.worlds is not None) or sides == (self.dataset is not None) or sides == (self.policies is not None):
+            raise ValueError("sides needs two worlds; seeds and trips need a dataset and its policies")
+        if len(self.rows) != (2 if sides or self.panel == "trips" else len(self.policies)):
+            raise ValueError(f"{self.panel}: needs a moment for every group of values")
+        return self
+
+
+OverlayV2 = Annotated[
+    Union[SpringLabel, Vitals, StatusCard, Chart, Heatmap, Trail, GoalLine, GiftDrop, Spotlight, CollapseMap, Abilities, WaterLeft, Chip, Panel, StudyPanel], Field(discriminator="kind")
+]
+
+
+class DirectionV2(Direction):
+    """For people who read the storyboard: what the picture explains, and why the scene is there."""
+
+    visualization: Text | None = None
+    purpose: Text | None = None
+
+
 class SceneV2(Scene):
     """Shows one world. Events, tiles, times and values on screen are those of its run."""
+
+    direction: DirectionV2
+    overlays: list[OverlayV2] = Field(default_factory=list)
 
     follow: NpcId | None = Field(None, description="Resident followed in this scene; without it the hero of the episode")
     sentences: list[TemplateV2] = Field(min_length=1, max_length=8)
@@ -531,7 +566,7 @@ class Dataset(Record):
     sha256: Sha
     seeds: list[int] = Field(min_length=2, description="All seeds of the comparison; every other row must be a world of this episode")
     policies: dict[Annotated[str, StringConstraints(pattern=r"^[A-Z]$")], Text] = Field(min_length=2, description="Name in the file and recorded rules")
-    unit: Literal["residents"] = Field(description="What one unit of the figures is; the sentence must say it")
+    unit: Literal["residents", "trips"] = Field(description="What one unit of the figures is; the sentence must say it")
 
 
 class GateV2(Record):
@@ -555,6 +590,8 @@ class ManifestV2(Manifest):
         test = self.episode_id.startswith("TEST")
         if not test and (self.gate.min_seconds < 60 or len(self.scenes) < 8):
             raise ValueError("only a TEST may be shorter than 60 seconds or have fewer than 8 scenes")
+        if not test and (bare := [s.title for s in self.scenes if not (s.direction.visualization and s.direction.purpose and s.direction.sound)]):
+            raise ValueError(f"scenes without visualization, sound or purpose: {bare}")
         if self.gate.max_seconds > 120 and not self.gate.longer_approved:
             raise ValueError("more than 120 seconds need the approval of the user")
         worlds = list(self.runs.values())

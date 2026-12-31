@@ -1,0 +1,6 @@
+{
+ "batch": "EP002 VS4.5-VS4.7", "branch": "vs4.5", "updated": "2026-12-31",
+ "done": ["ambience_ducked.wav length fixed + test", "trip shares counted (artifacts/evidence/VS4.5/trips.json)", "new proofs and study panel in the manifest", "12-scene script proven, 170.0 s", "editorial gate v2: models, review, branches (tests pending)"],
+ "doing": "EP002 editorial files; study panel in cut, verify and frontend",
+ "blocked": {"voice": "no approved TTS budget for EP002", "human_review": "the user decides"}
+}

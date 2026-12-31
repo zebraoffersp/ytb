@@ -1,0 +1,161 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "BranchWorld": {
+   "additionalProperties": false,
+   "description": "`main`: the canonical timeline. `experiment`: a stored run that starts in the same state as its parent and follows another rule.",
+   "properties": {
+    "world_id": {
+     "minLength": 1,
+     "title": "World Id",
+     "type": "string"
+    },
+    "run_id": {
+     "minLength": 1,
+     "title": "Run Id",
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "main",
+      "other",
+      "experiment"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "scenario": {
+     "minLength": 1,
+     "title": "Scenario",
+     "type": "string"
+    },
+    "seed": {
+     "title": "Seed",
+     "type": "integer"
+    },
+    "engine_version": {
+     "minLength": 1,
+     "title": "Engine Version",
+     "type": "string"
+    },
+    "database_sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Database Sha256",
+     "type": "string"
+    },
+    "start_state_hash": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Start State Hash",
+     "type": "string"
+    },
+    "branch_of": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "world_id of the timeline it is compared with; only and always for an experiment",
+     "title": "Branch Of"
+    },
+    "changed": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Recorded rules of the branch; only and always for an experiment",
+     "title": "Changed"
+    }
+   },
+   "required": [
+    "world_id",
+    "run_id",
+    "role",
+    "scenario",
+    "seed",
+    "engine_version",
+    "database_sha256",
+    "start_state_hash"
+   ],
+   "title": "BranchWorld",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "format": {
+   "const": "genesis-series-v2",
+   "title": "Format",
+   "type": "string"
+  },
+  "name": {
+   "minLength": 1,
+   "title": "Name",
+   "type": "string"
+  },
+  "worlds": {
+   "items": {
+    "$ref": "#/$defs/BranchWorld"
+   },
+   "minItems": 1,
+   "title": "Worlds",
+   "type": "array"
+  },
+  "cast_colours": {
+   "patternProperties": {
+    "^npc-\\d{3}$": {
+     "pattern": "^#[0-9a-f]{6}$",
+     "type": "string"
+    }
+   },
+   "title": "Cast Colours",
+   "type": "object"
+  },
+  "narrator_voice": {
+   "anyOf": [
+    {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "propertyNames": {
+      "enum": [
+       "provider",
+       "model",
+       "voice"
+      ]
+     },
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Narrator Voice"
+  },
+  "disclosure": {
+   "minLength": 1,
+   "title": "Disclosure",
+   "type": "string"
+  }
+ },
+ "required": [
+  "format",
+  "name",
+  "worlds",
+  "cast_colours",
+  "narrator_voice",
+  "disclosure"
+ ],
+ "title": "SeriesV2",
+ "type": "object"
+}
