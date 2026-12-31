@@ -1,0 +1,15 @@
+{
+ "episode_id": "EP002",
+ "revision": "V2",
+ "locked_on": "2026-12-31",
+ "storyboard": "production/episodes/EP002-one-rule/storyboard.json",
+ "files": {
+  "production/episodes/EP002-one-rule/storyboard.json": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
+  "production/episodes/EP002-one-rule/script_en.md": "85296066bee82575f9097a7c441b6839f94f23d5fd4c7b4d9839e251fc1f00d7",
+  "production/episodes/EP002-one-rule/script_vi.md": "3d4b74161a7ce2552468698a33add0e0d5d52116bfd4e503fb16664e3a323b4c"
+ },
+ "spoken_text_sha256": "3e01106d83c08d3d27b9a78b092ffdcf7eb7e3a847768e8eb966ea19af6a7e63",
+ "characters_to_be_spoken": 1897,
+ "sentences": 24,
+ "basis": "The user approved script RC2 on 2026-12-31 and ordered the lock. The files are the approved ones, unchanged; the line in them that says 'waits for approval' was true when they were written. A different text needs a new approval and a new lock."
+}

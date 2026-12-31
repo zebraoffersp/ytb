@@ -2775,5 +2775,8 @@
   "min_seconds": 150,
   "max_seconds": 180,
   "longer_approved": "APPROVAL VS4.5, section 2: target 150 to 170 seconds, hard limit 180 seconds"
+ },
+ "voice": {
+  "settings": "spec/voice.ep002.json"
  }
 }

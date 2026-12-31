@@ -4,28 +4,46 @@
  "thumbnail": "production/episodes/EP002-one-rule/thumbnails/thumbnail_1.png",
  "approvals": {
   "episode_brief": {
-   "note": "Waits for the user"
+   "decision": "approved",
+   "on": "2026-12-31",
+   "sha256": "9f611c1555951d7c2b29abe5c8e81d503c482f0f6bee2c2b9b8255b4a8014a58",
+   "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). Approved with RC2."
   },
   "hook": {
-   "note": "Waits for the user"
+   "decision": "approved",
+   "on": "2026-12-31",
+   "sha256": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
+   "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). Approved with RC2."
   },
   "editorial_value": {
-   "note": "Waits for the user"
+   "decision": "approved",
+   "on": "2026-12-31",
+   "sha256": "9f611c1555951d7c2b29abe5c8e81d503c482f0f6bee2c2b9b8255b4a8014a58",
+   "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). Approved with RC2."
   },
   "script": {
-   "note": "Waits for the user"
+   "decision": "approved",
+   "on": "2026-12-31",
+   "sha256": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
+   "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). Approved and locked: script_lock.json."
   },
   "storyboard": {
-   "note": "Waits for the user"
+   "decision": "approved",
+   "on": "2026-12-31",
+   "sha256": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
+   "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). Approved with RC2."
   },
   "final_video": {
-   "note": "Waits for the user"
+   "note": "The user will watch and listen to the video with speech on a phone."
   },
   "title_and_thumbnail": {
-   "note": "Waits for the user"
+   "decision": "approved",
+   "on": "2026-12-31",
+   "sha256": "bb0ccc1c5d0c671fd2ada5f762349e52addb404c02fcd461ed62c87be2aef5ae",
+   "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). Title 1 with NOT EVERYONE."
   },
   "rights_and_policy": {
-   "note": "Waits for the user"
+   "note": "The user keeps the notice in the picture and the synthetic voice in the description, and decides about the YouTube setting when uploading. Not decided yet."
   }
  },
  "scores": {
@@ -53,5 +71,11 @@
    "ai_review": 4,
    "basis": "World A is the run of EP001; same map, colour of 083, figures and disclosure. Worlds B and C are marked as experiment branches. The voice is not recorded, so its continuity is open."
   }
+ },
+ "originality_accepted": {
+  "decision": "approved",
+  "on": "2026-12-31",
+  "sha256": "9f611c1555951d7c2b29abe5c8e81d503c482f0f6bee2c2b9b8255b4a8014a58",
+  "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). 0.32 for the same events is accepted; scene 11 is a short reminder that resident 060 needs."
  }
 }
