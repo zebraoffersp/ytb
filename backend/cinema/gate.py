@@ -20,7 +20,8 @@ def picture(out: Path, name: str, cut: dict, frames: list[dict], faults: dict, i
     video = next(s for s in info["streams"] if s["codec_type"] == "video")
     wanted = {"codec_name": "h264", "width": 1920, "height": 1080, "pix_fmt": "yuv420p", "r_frame_rate": "30/1", "nb_read_frames": str(cut["frames"])}
     found += [f"{name}: {k} is {video.get(k)}, not {v}" for k, v in wanted.items() if video.get(k) != v]
-    if not 60 <= float(info["format"]["duration"]) <= 120:
+    least, most = cut.get("limits", (60, 120))
+    if not least <= float(info["format"]["duration"]) <= most:
         found.append(f"{name}: lasts {info['format']['duration']} s")
     limit = cut["seconds"] - FADE_START
     found += [f"black from {a} to {b} s" for a, b in faults["black"] if a < limit]
@@ -96,12 +97,19 @@ def speech(cut: dict, recorded: dict, speech_levels: list[float], bed: list[floa
 
 
 def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict], states: list[dict], out: Path, segments: Path, voice: Path | None, again: list[dict] | None, final: str, draft: bool = False) -> tuple[dict, dict, list[dict]]:
+    """An episode of several runs gives `truth` and `bundle` by the name of the world."""
     names = [compose.SILENT, compose.AMBIENT] + ([final] if voice else [])
     infos = {n: compose.probe(out / n) for n in names}
     faults = compose.picture_faults(out / compose.SILENT)
     levels = {n: compose.loudness(out / n) for n in names[1:]}
     measured = {"files": infos, "picture": faults, "sound": levels, "ssim_against_lossless_frames": compose.similarity(out / compose.SILENT, segments), "frames_checked": len(frames), "states_checked": len(states)}
-    drawn = verify.check_states(truth, bundle, states)
+    if isinstance(truth, dict):
+        parts = {k: [s for s in states if s["world"] == k] for k in truth}
+        drawn = [f"{cut['worlds'][k]['label']}: {p}" for k in truth for p in verify.check_states(truth[k], bundle[k], parts[k])]
+        drawn += [f"{cut['worlds'][k]['label']}: a state was drawn from another run" for k in truth if {s["run_id"] for s in parts[k]} != {truth[k].run_id}]
+        residents = len(next(iter(bundle.values()))["npcs"])
+    else:
+        drawn, residents = verify.check_states(truth, bundle, states), len(bundle["npcs"])
     shown = verify.check_frames(truth, cut, storyboard, frames)
     scenes, mapping = verify.check_scenes(cut, storyboard, frames)
     narration, subtitles = text_checks(cut, storyboard, (out / "subtitles_en.srt").read_text(encoding="utf-8"))
@@ -124,14 +132,14 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
         pictures.append("the silent preview has more than a video stream")
     blocked = {"result": BLOCKED, "problems": noises, "problem_count": len(noises)}
     checks = {
-        "1_picture_matches_data": _result(drawn + shown, f"{len(states)} ticks x {len(bundle['npcs'])} residents and all resource tiles; {len(frames)} frames of HUD, labels and camera subject, compared with the database"),
+        "1_picture_matches_data": _result(drawn + shown, f"{len(states)} ticks x {residents} residents and all resource tiles; {len(frames)} frames of HUD, labels and camera subject, compared with the database"),
         "2_narration_matches_evidence": _result(narration + scenes, "All sentences equal the text of the storyboard; cited events are on screen before the sentence ends or belong to another scene"),
         "3_nothing_invented": _result([p for p in shown if "event" in p or "text" in p] + narration, "Shown text comes only from the storyboard or from replay values; events are shown in stored order"),
         "4_audio_clean": _result(noises + overlaps, "Peaks, clipping, drop-outs, overlaps, level of every sentence, and ambience under speech. Measured only: how it sounds awaits a human listener") if voice else (_result(noises, "") if noises else blocked) | {"note": "No narration was recorded. The generated ambience and event sounds pass their own checks." if not noises else "Ambience or event sounds have faults"},
         "5_subtitles_match_audio": _result(subtitles, "Cues follow the measured sentences") if voice else {"result": FAIL if subtitles else BLOCKED, "problems": subtitles, "problem_count": len(subtitles), "note": "There is no speech to compare with. Text, order, reading speed and planned times are correct."},
         "6_no_broken_frames": _result(pictures, "Format, frame count, black, frozen, repeated and empty frames; the last 0.7 s fade out on purpose"),
         "7_consistent_look": _result([p for p in drawn if "drawn" in p], "One figure per resident ID and one drawing rule per tile for the whole run; looks are also covered by unit tests"),
-        "8_simulation_disclosed": _result([f"frame {f['frame']}: no notice" for f in frames if f["hud"]["disclosure"] != "COMPUTER SIMULATION"], "The notice is visible in every frame; the narration says 'simulated island'"),
+        "8_simulation_disclosed": _result([f"frame {f['frame']}: no notice" for f in frames if f["hud"]["disclosure"] != "COMPUTER SIMULATION"], "The notice is visible in every frame" if isinstance(truth, dict) else "The notice is visible in every frame; the narration says 'simulated island'"),
         "9_can_be_rendered_again": _result([f"frame {a['frame']} differs" for a, b in zip(frames, again) if a["png_sha256"] != b["png_sha256"]] + ([] if len(again) == len(frames) else ["another number of frames"]), "A second full render gave the same picture hashes") if again and not draft else {"result": BLOCKED, "note": "Draft on the graphics card: a preview, not a release" if draft else "No second render was made", "problems": [], "problem_count": 0},
     }  # fmt: skip
     results = {c["result"] for c in checks.values()}

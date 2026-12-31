@@ -1,21 +1,23 @@
-"""The episode manifest (ADR 0012). spec/episode/episode_manifest.schema.json is written from these models.
+"""The episode manifest (ADR 0012) and its version for several runs (ADR 0015). The two schemas in spec/episode are written from these models.
 
-Usage: python -m episode.manifest                  (writes the schema)
+Usage: python -m episode.manifest                  (writes the schemas)
        python -m episode.manifest --check <file>   (validates one manifest against the files and the run it names)
 """
 import argparse
 import json
 import re
 from pathlib import Path
-from typing import Annotated, Literal, Union
+from typing import Annotated, ClassVar, Literal, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, model_validator
 
-from .components import PATTERNS, PROOFS, WORDS, Hud, HudPart, Need, SoundName
+from .components import COMPARISONS, PATTERNS, PROOFS, WORDS, WORLD_PROOFS, Hud, HudPart, Need, SoundName
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = ROOT / "spec" / "episode" / "episode_manifest.schema.json"
-FORMAT = "genesis-episode-manifest-v1"
+SCHEMA_V2 = ROOT / "spec" / "episode" / "episode_manifest_v2.schema.json"
+FORMAT, FORMAT_V2 = "genesis-episode-manifest-v1", "genesis-episode-manifest-v2"
+BASE_POLICY = "base"  # the rules of the engine itself; its version is recorded without a policy
 
 Text = Annotated[str, StringConstraints(min_length=1, max_length=600)]
 Sha = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
@@ -63,12 +65,14 @@ class Span(Record):
 
 
 class Check(Record):
+    signatures: ClassVar[dict[str, tuple[str, ...]]] = PROOFS
+
     check: Literal[tuple(PROOFS)]
     args: list[Union[str, int, None, list[Union[str, int]]]] = Field(max_length=12)
 
     @model_validator(mode="after")
     def _signature(self):
-        wanted, args = PROOFS[self.check], self.args
+        wanted, args = self.signatures[self.check], self.args
         if wanted and wanted[-1].endswith("*"):
             if not args:
                 raise ValueError(f"{self.check}: at least one argument is needed")
@@ -89,8 +93,8 @@ def _fits(kind: str, value) -> bool:
         return True
     if kind in ("int", "tick"):
         return type(value) is int and value >= 0
-    if kind == "npcs":
-        return isinstance(value, list) and bool(value) and len(set(value)) == len(value) and all(_fits("npc", v) for v in value)
+    if kind in ("npcs", "worlds"):
+        return isinstance(value, list) and bool(value) and len(set(value)) == len(value) and all(_fits(kind[:-1], v) for v in value)
     if kind in WORDS:
         return value in WORDS[kind]
     return isinstance(value, str) and re.fullmatch(PATTERNS[kind], value) is not None
@@ -467,6 +471,101 @@ class Manifest(Record):
         return self
 
 
+# --- several runs in one episode (ADR 0015)
+class StoredWorld(Record):
+    """One stored run and what the picture calls it. Everything but the two labels is compared with the database."""
+
+    run_id: Text
+    policy_id: Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9-]*$")] = Field(description=f"Rules added to the engine; `{BASE_POLICY}` for the engine's own")
+    engine_version: Annotated[str, StringConstraints(pattern=r"^[0-9a-z][0-9a-z.\-]*$")] = Field(description="Without the policy")
+    seed: int = Field(ge=0)
+    island: Key = Field(description="Worlds with the same name here must have the same state at tick 0")
+    database: local_path("data", r"\.db")
+    database_sha256: Sha
+    state_hash: Sha
+    event_head_hash: Sha
+    start_state_hash: Sha
+    ticks: list[int] = Field(min_length=2, max_length=2, description="First and last tick of the stored run")
+    label: Annotated[str, StringConstraints(pattern=r"^[^\d{}]{1,24}$")]
+    policy_label: Annotated[str, StringConstraints(pattern=r"^[^\d{}]{1,40}$")]
+
+    @property
+    def rules(self) -> str:
+        """The version as the run records it."""
+        return self.engine_version if self.policy_id == BASE_POLICY else f"{self.engine_version}+{self.policy_id}"
+
+
+class CheckV2(Check):
+    signatures: ClassVar[dict[str, tuple[str, ...]]] = PROOFS | WORLD_PROOFS | COMPARISONS
+
+    check: Literal[tuple(PROOFS | WORLD_PROOFS | COMPARISONS)]
+    run: Key | None = Field(None, description="World in which the check is made; without it the world of the scene")
+
+    @model_validator(mode="after")
+    def _where(self):
+        if self.run and self.check in COMPARISONS:
+            raise ValueError(f"{self.check}: names its worlds itself and takes no run")
+        return self
+
+
+class TemplateV2(Template):
+    checks: list[CheckV2] = Field(max_length=20)
+
+
+class SceneV2(Scene):
+    """Shows one world. Events, tiles, times and values on screen are those of its run."""
+
+    follow: NpcId | None = Field(None, description="Resident followed in this scene; without it the hero of the episode")
+    sentences: list[TemplateV2] = Field(min_length=1, max_length=8)
+    screen: TemplateV2
+
+
+class NamedEventV2(NamedEvent):
+    tick: int = Field(ge=1)
+
+
+class Dataset(Record):
+    """Result file of an experiment. Its aggregates are worked out again from its rows before a sentence may state one."""
+
+    file: local_path("artifacts/evidence", r"\.json")
+    sha256: Sha
+    seeds: list[int] = Field(min_length=2, description="All seeds of the comparison; every other row must be a world of this episode")
+    policies: dict[Annotated[str, StringConstraints(pattern=r"^[A-Z]$")], Text] = Field(min_length=2, description="Name in the file and recorded rules")
+    unit: Literal["residents"] = Field(description="What one unit of the figures is; the sentence must say it")
+
+
+class GateV2(Record):
+    min_seconds: int = Field(60, ge=15, le=180)
+    max_seconds: int = Field(120, ge=15, le=180)
+    longer_approved: Text | None = Field(None, description="Which message of the user allows more than 120 seconds")
+
+
+class ManifestV2(Manifest):
+    format: Literal["genesis-episode-manifest-v2"]
+    runs: dict[Key, StoredWorld] = Field(min_length=1, max_length=4)
+    events: dict[Key, NamedEventV2]
+    hud: Literal["contextual"]
+    scenes: list[SceneV2] = Field(min_length=3, max_length=12)
+    datasets: dict[Key, Dataset] = Field(default_factory=dict)
+    words_not_to_use: list[Text] = Field(default_factory=list, description="In addition to those that are never allowed")
+    gate: GateV2 = Field(default_factory=GateV2)
+
+    @model_validator(mode="after")
+    def _worlds(self):
+        test = self.episode_id.startswith("TEST")
+        if not test and (self.gate.min_seconds < 60 or len(self.scenes) < 8):
+            raise ValueError("only a TEST may be shorter than 60 seconds or have fewer than 8 scenes")
+        if self.gate.max_seconds > 120 and not self.gate.longer_approved:
+            raise ValueError("more than 120 seconds need the approval of the user")
+        worlds = list(self.runs.values())
+        for name in ("run_id", "database", "label"):
+            if len({getattr(w, name) for w in worlds}) != len(worlds):
+                raise ValueError(f"two worlds have the same {name}")
+        if len({(w.rules, w.policy_label) for w in worlds}) != len({w.rules for w in worlds}) or len({w.policy_label for w in worlds}) != len({w.rules for w in worlds}):
+            raise ValueError("a policy has one policy_label, and no two policies share it")
+        return self
+
+
 def _once(pairs: list[tuple]) -> dict:
     result = dict(pairs)
     if len(result) != len(pairs):
@@ -480,12 +579,13 @@ def _constant(name: str):
 
 def read(path: Path) -> Manifest:
     text = path.read_text(encoding="utf-8")
-    json.loads(text, object_pairs_hook=_once, parse_constant=_constant)  # the validator below would keep the last of two equal keys
-    return Manifest.model_validate_json(text)
+    value = json.loads(text, object_pairs_hook=_once, parse_constant=_constant)  # the validator below would keep the last of two equal keys
+    several = isinstance(value, dict) and value.get("format") == FORMAT_V2
+    return (ManifestV2 if several else Manifest).model_validate_json(text)
 
 
-def schema() -> str:
-    return json.dumps({"$schema": "https://json-schema.org/draft/2020-12/schema"} | Manifest.model_json_schema(by_alias=True), indent=1, ensure_ascii=False) + "\n"
+def schema(model: type[Manifest] = Manifest) -> str:
+    return json.dumps({"$schema": "https://json-schema.org/draft/2020-12/schema"} | model.model_json_schema(by_alias=True), indent=1, ensure_ascii=False) + "\n"
 
 
 def main() -> int:
@@ -495,6 +595,7 @@ def main() -> int:
     if not args.check:
         SCHEMA.parent.mkdir(parents=True, exist_ok=True)
         SCHEMA.write_text(schema(), encoding="utf-8", newline="\n")
+        SCHEMA_V2.write_text(schema(ManifestV2), encoding="utf-8", newline="\n")
         return 0
     from .loader import load
 

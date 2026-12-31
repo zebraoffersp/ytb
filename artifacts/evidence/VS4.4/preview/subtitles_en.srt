@@ -1,0 +1,28 @@
+1
+00:00:00,400 --> 00:00:03,230
+Three worlds start from the same state.
+
+2
+00:00:03,297 --> 00:00:07,782
+In World A, 083 walks
+to the nearest spring.
+
+3
+00:00:08,848 --> 00:00:13,747
+At hour fifty, its spring in
+World B differs from World A.
+
+4
+00:00:14,814 --> 00:00:17,644
+Fewer residents collapse
+on twelve of twelve
+
+5
+00:00:17,710 --> 00:00:21,368
+other islands with this
+rule than with World A's.
+
+6
+00:00:22,434 --> 00:00:28,575
+083 collapses three times in World
+A, and zero times in World B.

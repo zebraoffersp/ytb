@@ -48,6 +48,9 @@ def render(template: str, slots: dict, language: str, digits: bool = False) -> s
     def text(kind: str, value) -> str:
         if kind == "name":
             return f"Resident {value}" if language == "en" else f"Cư dân {value}"
+        if kind == "decimal":  # one half, from a median of whole numbers
+            whole, _, part = str(value).partition(".")
+            return f"{value}" if digits and language == "en" else f"{whole},{part}" if language == "vi" else f"{english(int(whole))} point {english(int(part))}"
         if digits:
             return f"{value:,}" if language == "en" else f"{value:,}".replace(",", ".")
         if kind == "ordinal":
@@ -103,12 +106,13 @@ def spoken_words(text: str) -> int:
     return sum(3 if re.fullmatch(r"0\d\d", w) else 1 for w in re.findall(r"[\w'-]+", text))
 
 
-def build_scene(run: Run, number: int, scene: dict, main: str) -> dict:
-    sentences = [build_sentence(run, f"S{number:02d}-{i}", s, main[4:]) for i, s in enumerate(scene["sentences"], start=1)]
+def build_scene(run: Run, number: int, scene: dict, main: str, tell=None, prove=prove) -> dict:
+    """`tell` and `prove` replace those of this module when an episode has several runs (story.worlds); the scene itself shows `run`."""
+    sentences = [(tell or build_sentence)(run, f"S{number:02d}-{i}", s, main[4:]) for i, s in enumerate(scene["sentences"], start=1)]
     en, vi, checks, *kind = scene["screen"]  # a fourth item replaces the class OBSERVED
     screen = prove(run, checks)
     focus = run.view(scene["focus"])
-    seqs = sorted({e["event_seq"] for s in sentences for e in s["evidence"]} | set(screen.evidence))
+    seqs = sorted({e["event_seq"] for s in sentences for e in s["evidence"] if e["run_id"] == run.run_id} | set(screen.evidence))
     hero = run.history[main][focus["tick"]]
     where = focus["location"] or [hero["x"], hero["y"]]
     places = {tuple(run.views[s]["location"] or ()) for s in seqs} | {(p[t]["x"], p[t]["y"]) for p in run.history.values() for t in {run.views[s]["tick"] for s in seqs}}
@@ -116,7 +120,7 @@ def build_scene(run: Run, number: int, scene: dict, main: str) -> dict:
         need((int(x), int(y)) in places | {(where[0], where[1])}, f"scene {number}: nobody is at ({x},{y}) in its events")
     actors = sorted({p for s in seqs for p in (run.views[s]["actor_id"], run.views[s]["target_id"]) if p} | {main})
     words = sum(spoken_words(s["en"]) for s in sentences)
-    ticks = [run.views[s]["tick"] for s in seqs]
+    ticks = [run.views[s]["tick"] for s in seqs] or [focus["tick"]]  # a sentence may speak only of an experiment
     return {
         "scene": number,
         "title": scene["title"],
@@ -325,6 +329,13 @@ def main() -> int:
             from episode.loader import load  # here, because the loader uses the word lists of this module
 
             episode = load(args.manifest)
+            if episode.several:
+                from . import worlds
+
+                result = worlds.build(episode.script)
+                worlds.write(result, args.out)
+                print(f"{result['seconds']} s, {len(result['scenes'])} scenes in {len(result['head']['worlds'])} worlds")
+                return 0
             story, folder = episode.script, episode.root
         else:
             story, folder = importlib.import_module(f"story.{args.script}"), args.dir

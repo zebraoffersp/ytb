@@ -35,7 +35,15 @@ export type Scene = {
   names_to?: Record<string, number>;
   name_below?: Record<string, number>; // from this second the name is written under the feet, where it hides nobody
   vitals?: Span; // health of the followed resident in large type instead of the name tag
+  // Present only in cuts of several runs (ADR 0015): one scene, one world
+  world?: string;
+  hero?: string;
+  banner_to?: number | null; // until then the name of a world that was just entered is large
+  dip_in?: number;
+  dip_out?: number;
 };
+/** A stored run and what the picture calls it. */
+export type WorldSpec = { run_id: string; label: string; policy_label: string; replay: string };
 export type Cut = {
   hero: string;
   fps: number;
@@ -48,7 +56,8 @@ export type Cut = {
   frames: number;
   scenes: Scene[];
   subtitles: { from: number; to: number; lines: string[] }[];
-  thumbnail: { time: number; camera: [Target, number]; text: string; tile: number };
+  thumbnail: { time: number; camera: [Target, number]; text: string; tile: number; world?: string };
+  worlds?: Record<string, WorldSpec>;
 };
 
 export const smooth = (u: number) => u * u * (3 - 2 * u);

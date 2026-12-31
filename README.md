@@ -10,8 +10,8 @@ Version 1.0 | 2026-12-30 | Windows-first | EP001 has narration and a finished vi
 | VS4.1, pipeline chung cho nhiều tập (ADR 0012, 0014) | đã duyệt; báo cáo ở `artifacts/evidence/VS4.1/report.md` |
 | EP002, thí nghiệm cách chọn suối (ADR 0013, VS4.2) | đã chạy đủ 38 run, giả thuyết được hỗ trợ; báo cáo ở `artifacts/evidence/EP002-EXPERIMENT/experiment_report.md`. Chưa có kịch bản hay video |
 | EP002, brief biên tập (VS4.3) | đã duyệt: `production/episodes/EP002-one-rule/episode_brief.md` |
-| Pipeline cho nhiều thế giới trong một tập (ADR 0015) | bước 1 đã duyệt, chưa triển khai; các bước sau mới là đề xuất. VS4.4 tạm dừng ở bước sao lưu |
-| Xử lý review độc lập | `REVIEW.md` và `REVIEW_RESPONSE.md`; ADR 0016 (khóa thí nghiệm) đã duyệt và đã làm; phần cuối chờ kiểm tra độc lập trước khi gộp |
+| Pipeline cho nhiều thế giới trong một tập (ADR 0015) | bước 1 đã làm (VS4.4), chờ duyệt; báo cáo ở `artifacts/evidence/VS4.4/report.md`. Các bước sau mới là đề xuất |
+| Xử lý review độc lập | `REVIEW.md` và `REVIEW_RESPONSE.md`; ADR 0016 (khóa thí nghiệm) đã duyệt và đã làm; review độc lập xác nhận P0-2 đã sửa, đã gộp vào main |
 | Skill và hợp đồng agent (V1.1) | 26 skill, kiểm tra bằng `tools/check_skills.py`; báo cáo ở `artifacts/evidence/SKILLS-V1.1/report.md` |
 | M3, Cloud AI, dashboard | chưa bắt đầu |
 
