@@ -1,5 +1,5 @@
 # EP002 bản cuối: báo cáo chất lượng
-Ngày 2026-12-31, nhánh `vs4.5`. Người làm và người tự kiểm tra là Claude. **Bản cuối chưa được người nào nghe hoặc duyệt.** Kịch bản, tiêu đề, thumbnail 1 và ngân sách giọng đã được người dùng duyệt.
+Ngày 2026-12-31, nhánh `vs4.5`. Người làm và người tự kiểm tra là Claude. **Người dùng đã xem, nghe và duyệt bản cuối ngày 2026-12-31**, cùng kịch bản, tiêu đề, thumbnail 1 và ba mục chính sách. Còn thiếu điểm bảy tiêu chí.
 
 ## Chín kiểm tra kỹ thuật
 Render exact, hai lượt đầy đủ, 43 phút: **9 PASS, 0 BLOCKED, 0 FAIL.** 4.944 khung hình được so với database. Lượt thứ hai cho cùng mã ảnh ở mọi khung.
@@ -13,16 +13,15 @@ Thumbnail render lại lệch file đã duyệt 16 trên 921.600 điểm ảnh, 
 | Âm lượng | −16,6 LUFS, đỉnh −2,2 dBFS |
 | Đã dùng | 2.245 trên 5.000 ký tự; 0,2245 trên 0,50 USD |
 
-Máy đo được âm lượng, cắt tiếng và độ khớp phụ đề. Phát âm, nhịp và cảm xúc cần người nghe.
+Máy đo được âm lượng, cắt tiếng và độ khớp phụ đề. Phát âm, nhịp và cảm xúc do người dùng nghe và chấp nhận.
 
 ## Cổng biên tập
 | Cổng | Kết quả | Còn thiếu |
 |---|---|---|
-| Bằng chứng, kỹ thuật, bản quyền, độ giống EP001, liên tục series | PASS | |
-| Chính sách | BLOCKED | Ba mục cần người xem: nội dung rập khuôn, nội dung tổng hợp, phù hợp quảng cáo |
-| Phê duyệt | BLOCKED | Video cuối; quyền và chính sách |
+| Cả bảy cổng, gồm chính sách và phê duyệt | PASS | |
+| Điểm của người | BLOCKED | Bảy điểm của người dùng |
 
-Điểm của người chưa có. Cổng cần ít nhất 85 trên 100 trước khi báo sẵn sàng đăng.
+Tổng điểm cần ít nhất 85 trên 100 thì cổng mới báo sẵn sàng đăng.
 
 Độ giống EP001 không đổi so với RC2; mức 0,32 ở phần sự kiện đã được người dùng chấp nhận.
 
@@ -64,5 +63,5 @@ Hai file chỉ nằm trên máy của người dùng. Bản ghi render: `artifac
 ## Điểm yếu đã biết
 - "But what about everyone else?" ở 0:55 chỉ dài 1,4 giây, dù đã thu 13 lần.
 - Bảy con số trong khoảng 40 giây ở cảnh 8 đến 10; năm biểu đồ cùng một kiểu nền.
-- Chưa có người xem thử trên điện thoại.
+- Chưa có người xem nào ngoài người dùng.
 - Người khác không render lại được từ GitHub, vì database của World B và C không nằm ở đó.

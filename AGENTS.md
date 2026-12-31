@@ -7,7 +7,7 @@ Working code, not only a specification. This list says what exists; an ADR or a 
 |---|---|
 | Implemented | Simulation, persistence, replay and verification (M0 to M2); story discovery, proven scripts, cinematic replay and video (VS1 to VS3); editorial gate (ADR 0011); one manifest per episode (ADR 0012), with up to four stored runs, one world per scene, charts of an experiment, and brief, registry and series records that keep the canonical timeline apart from comparison worlds (ADR 0015 steps 1 and 2); water policy experiment, 38 runs (ADR 0013); originality by claim and cause, advisory only (ADR 0014) |
 | Approved, not implemented | Cloud AI adapter for residents (ADR 0003, M3) |
-| In review | EP002: final video with speech (VS4.5 to VS4.8). The user approved script, title 1 and thumbnail 1; the final video and the policy checks are not approved |
+| In review | EP002: final video with speech (VS4.5 to VS4.8). The user approved all eight items including the final video; the seven human scores are missing, so it is not ready to publish |
 | Proposed, not approved | ADR 0015 step 3: split screen |
 | Not started | M3, M4 dashboard, M5 export bundle, publishing |
 

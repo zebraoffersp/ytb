@@ -8,9 +8,9 @@ Status: **IN_REVIEW**. Overall: **BLOCKED**. A score never outweighs a hard gate
 | technical | PASS |  |
 | copyright | PASS |  |
 | originality | PASS | ORIGINALITY_PASS |
-| policy | BLOCKED | inauthentic_content: REVIEW_REQUIRED<br>synthetic_content_disclosure: REVIEW_REQUIRED<br>advertiser_friendly: REVIEW_REQUIRED |
+| policy | PASS | Says nothing about whether YouTube will accept the channel for monetization. |
 | series continuity | PASS |  |
-| human approval | BLOCKED | final_video: not decided<br>rights_and_policy: not decided |
+| human approval | PASS |  |
 
 ## Scores
 Human total: not given (needs 85 of 100): **BLOCKED**. AI review, advice only: 29 of 35 points that could be judged.
@@ -21,6 +21,6 @@ Human total: not given (needs 85 of 100): **BLOCKED**. AI review, advice only: 2
 | story | 20 | - | - | Whether the story works needs people who watch it. Not scored |
 | editorial value | 15 | 13.0 | - | Checked against the script: three rules shown as real decisions with the whole sum, results from 36 runs on 12 islands kept apart from the original island, the cost of the new rule and the 13 residents who collapse only in World B are stated, the limit is spoken. Points off: seven figures within about 40 seconds in scenes 8 to 10, and no viewer has tried it. |
 | visual storytelling | 15 | 12.0 | - | Checked in the frames at four sizes down to 640x360: matched framing in the opening, sums that build up line by line, one message per chart on a neutral ground, the collapse map uncovered. Points off: five charts of the same look, and no test on a phone with a person. |
-| voice and sound | 15 | - | - | A synthetic voice is recorded and measured, but no person has listened to it. Not scored |
+| voice and sound | 15 | - | - | A synthetic voice is recorded and measured; the user listened to it and approved the video. No points given yet |
 | audience retention | 10 | - | - | No viewers yet; not guessed |
 | series continuity | 5 | 4.0 | - | World A is the run of EP001; same map, colour of 083, figures and disclosure. Worlds B and C are marked as experiment branches. Same narrator and voice settings as EP001; no person has compared them by ear. |

@@ -1,5 +1,5 @@
 # Giọng đọc EP002
-Đã thu ngày 2026-12-31, sau khi người dùng duyệt kịch bản và ngân sách. **Chưa có người nào nghe.**
+Đã thu ngày 2026-12-31, sau khi người dùng duyệt kịch bản và ngân sách. Người dùng đã nghe và duyệt trong video cuối.
 
 | | |
 |---|---|

@@ -1,5 +1,5 @@
 # Next tasks (EP002 final)
-1. **Waits for the user:** watch and listen to `review/EP002_final_1080p.mp4` on a phone; approve it or name what to change; judge the three policy checks that need a person (`compliance.json`).
-2. If a sentence has to be read again: only that sentence, `python -m cinema.voice` with `spec/voice.ep002.json`; 2,755 characters of the budget are left. Then a new exact render.
-3. After the approval: record it in `review.json`, run `editorial.review --register`.
-4. Merge into main only when the user says so. The user uploads; the project does not.
+The user approved the final video, the policy checks and the merge into main on 2026-12-31. The seven scores in that message were left empty.
+1. **Waits for the user:** the seven human scores (`review.json`, `scores.*.human`). They are never filled in by an agent.
+2. With them: `editorial.review --register`. If it says READY_FOR_THE_USER_TO_PUBLISH, merge `vs4.5` into `main` and push, no force. If the total is below 85, stop and tell the user.
+3. The user uploads by hand and chooses the disclosure setting; the project does not upload.
