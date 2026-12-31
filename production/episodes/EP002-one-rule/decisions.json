@@ -5,39 +5,43 @@
    "question": "**Kịch bản và mạch kể RC2:** duyệt để khóa, hay nêu câu cần sửa? Gồm hook, brief, giá trị biên tập và storyboard. Bản tiếng Anh là bản được đọc.",
    "recommendation": "đọc phần Kịch bản bên dưới, xem hết video một lần rồi duyệt.",
    "cost": "0 USD",
-   "status": "pending"
+   "status": "answered",
+   "answer": "Duyệt, khóa kịch bản. (2026-12-31)"
   },
   {
    "id": "voice_budget",
    "question": "**Giọng đọc:** duyệt ngân sách riêng cho EP002, tối đa 5.000 ký tự và 0,50 USD, giọng Darian?",
    "recommendation": "duyệt; một lượt cần 1.897 ký tự, phần còn lại để thu lại.",
    "cost": "khoảng 0,19 USD một lượt, tối đa 0,50 USD",
-   "status": "pending"
+   "status": "answered",
+   "answer": "Duyệt tối đa 5.000 ký tự và 0,50 USD, giọng Darian. (2026-12-31)"
   },
   {
    "id": "title_thumbnail",
    "question": "**Tiêu đề và thumbnail:** cặp 1 (We Changed One Rule… với NOT EVERYONE) hay cặp 2 (100 People… với WHICH SPRING?)?",
    "recommendation": "cặp 1.",
    "cost": "0 USD",
-   "status": "pending"
+   "status": "answered",
+   "answer": "Cặp 1. (2026-12-31)"
   },
   {
    "id": "similarity",
    "question": "**Độ giống EP001:** tập này có đủ khác không? Cảnh 11 cố ý quay lại suối của 083.",
    "recommendation": "chấp nhận nếu bạn thấy cảnh 11 là lời nhắc ngắn, không phải kể lại EP001.",
    "cost": "0 USD",
-   "status": "pending"
+   "status": "answered",
+   "answer": "Chấp nhận 0,32; cảnh 11 là lời nhắc ngắn cần thiết. (2026-12-31)"
   },
   {
    "id": "phone_and_disclosure",
-   "question": "**Điện thoại và khai báo:** bạn đọc được biểu đồ ở 1:03 đến 1:42 và 2:08 đến 2:35 trên máy thật không? Khi đăng, có bật mục nội dung tổng hợp của YouTube không?",
-   "recommendation": "xem trên điện thoại trước khi thu giọng; quyết định khai báo khi đăng.",
+   "question": "**Duyệt video cuối trên điện thoại:** hình, giọng đọc và biểu đồ có ổn trên máy thật không? Mục nội dung tổng hợp của YouTube do bạn chọn khi đăng.",
+   "recommendation": "nghe một lần bằng loa điện thoại, một lần bằng tai nghe.",
    "cost": "0 USD",
    "status": "pending"
   },
   {
    "id": "merge",
-   "question": "**Gộp nhánh vs4.5 vào main:** gộp bây giờ, hay sau khi có bản cuối với giọng đọc?",
+   "question": "**Gộp nhánh vs4.5 vào main:** bạn đã quyết định chờ. Gộp sau khi xem và nghe bản cuối có được không?",
    "recommendation": "sau khi bạn đã xem và nghe bản cuối.",
    "cost": "0 USD",
    "status": "pending"

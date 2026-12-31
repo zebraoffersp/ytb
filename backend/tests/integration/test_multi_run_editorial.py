@@ -9,8 +9,8 @@ import pytest
 from pydantic import ValidationError
 
 from editorial import branches, meaning, originality
-from editorial.models import BriefV2, Registry, RegistryV2, SeriesV2
-from editorial.review import check_brief, check_registry, continuity, entry, evaluate, read, read_any
+from editorial.models import APPROVALS, BriefV2, Registry, RegistryV2, Review, SeriesV2
+from editorial.review import approvals, check_brief, check_registry, continuity, entry, evaluate, read, read_any
 
 ROOT = Path(__file__).resolve().parents[3]
 FOLDER = "production/episodes/EP002-one-rule"
@@ -161,4 +161,12 @@ def test_the_new_episode_waits_for_people(series):
     quality, _ = evaluate(EPISODE, read_any(ROOT / "production/episode_registry.json"), SeriesV2.model_validate(series), date(2026, 12, 31))
     gates = quality["hard_gates"]
     assert quality["overall"] != "PASS" and gates["evidence"]["result"] == "PASS" and gates["human_approval"]["result"] == "BLOCKED"
-    assert quality["scores"]["human_total"] is None and len(gates["human_approval"]["problems"]) == 8
+    assert quality["scores"]["human_total"] is None
+    # What the user has not decided is named; what is approved holds only for the very files that were approved
+    given = read(EPISODE / "review.json", Review)
+    wanted = quality["approval_checksums"]
+    open_points = [n for n in APPROVALS if given.approvals[n].decision is None]
+    assert open_points and [p.split(":")[0] for p in gates["human_approval"]["problems"]] == open_points
+    assert len(approvals(Review.model_validate(given.model_dump() | {"approvals": {}}), wanted)["problems"]) == len(APPROVALS) == 8
+    changed = approvals(given, {n: "0" * 64 for n in APPROVALS})["problems"]
+    assert len(changed) == 8 and sum("does not refer to the present version" in p for p in changed) == 8 - len(open_points)

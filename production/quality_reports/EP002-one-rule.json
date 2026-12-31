@@ -48,13 +48,7 @@
   "human_approval": {
    "result": "BLOCKED",
    "problems": [
-    "episode_brief: not decided",
-    "hook: not decided",
-    "editorial_value: not decided",
-    "script: not decided",
-    "storyboard: not decided",
     "final_video: not decided",
-    "title_and_thumbnail: not decided",
     "rights_and_policy: not decided"
    ],
    "note": ""

@@ -10,7 +10,7 @@ Status: **IN_REVIEW**. Overall: **BLOCKED**. A score never outweighs a hard gate
 | originality | PASS | ORIGINALITY_PASS |
 | policy | BLOCKED | inauthentic_content: REVIEW_REQUIRED<br>commercial_usage_rights: REVIEW_REQUIRED<br>synthetic_content_disclosure: REVIEW_REQUIRED<br>advertiser_friendly: REVIEW_REQUIRED |
 | series continuity | PASS |  |
-| human approval | BLOCKED | episode_brief: not decided<br>hook: not decided<br>editorial_value: not decided<br>script: not decided<br>storyboard: not decided<br>final_video: not decided<br>title_and_thumbnail: not decided<br>rights_and_policy: not decided |
+| human approval | BLOCKED | final_video: not decided<br>rights_and_policy: not decided |
 
 ## Scores
 Human total: not given (needs 85 of 100): **BLOCKED**. AI review, advice only: 29 of 35 points that could be judged.

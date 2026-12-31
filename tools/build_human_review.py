@@ -92,7 +92,7 @@ def page(folder: Path, video: str, cut: dict, costs: str) -> str:
     alike = "".join(f"<tr><td>{esc(k.replace('_', ' '))}</td><td>{esc(v)}</td></tr>" for k, v in compared["similarity"].items()) if compared else ""
     thumbs = "".join(f'<figure><img src="thumbnails/thumbnail_{n}.png" alt="Thumbnail {n}: {esc(t["text"])}"><figcaption>{n}. {esc(t["text"])}</figcaption></figure>' for n, t in enumerate([manifest["thumbnail"], *manifest.get("thumbnail_candidates", [])], start=1))
     titles = "".join(f"<tr><td>{n}</td><td><strong>{esc(t['en'])}</strong><br>{esc(t['vi'])}</td><td>{esc(t['note'])}</td></tr>" for n, t in enumerate(manifest["titles"], start=1))
-    ask = "".join(f'<li>{inline(d["question"])}<br><span class="soft">Đề xuất: {inline(d["recommendation"])} Chi phí: {esc(d["cost"])}.</span> {mark(STATUS[d["status"]])}</li>' for d in read("decisions.json")["decisions"])
+    ask = "".join(f'<li>{inline(d["question"])}<br><span class="soft">Đề xuất: {inline(d["recommendation"])} Chi phí: {esc(d["cost"])}.</span> {mark(STATUS[d["status"]])} {inline(d.get("answer", ""))}</li>' for d in read("decisions.json")["decisions"])
     issues = "".join(f"<li>{inline(x)}</li>" for x in read("decisions.json")["open_issues"])
     package = "".join(markdown((folder / "publishing" / n).read_text(encoding="utf-8")) for n in ("disclosure.md", "checklist.md"))
     description, pinned = ((folder / "publishing" / n).read_text(encoding="utf-8") for n in ("description.md", "pinned_comment.md"))
