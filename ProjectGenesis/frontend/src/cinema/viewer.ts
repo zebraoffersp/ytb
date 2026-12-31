@@ -1,6 +1,6 @@
 /** Controls for free viewing: seek by tick, pause, play, speed, camera tracking, zoom, pan, and marking a resident or tile. */
 import { fromIso, iso } from "./art";
-import { viewAt, type View } from "./view";
+import type { View } from "./view";
 import type { Cut } from "./cut";
 import type { Stage } from "./stage";
 
@@ -17,7 +17,7 @@ export function startViewer(stage: Stage, cut: Cut) {
   document.body.classList.add("viewer");
 
   const view = (): View => {
-    if (state.episode) return viewAt(replay, cut, state.seconds);
+    if (state.episode) return stage.viewAt(cut, state.seconds);
     if (state.follow) {
       const p = replay.place(state.hero, state.time);
       Object.assign(state.camera, iso(p.x, p.y));
@@ -40,7 +40,7 @@ export function startViewer(stage: Stage, cut: Cut) {
     if (document.activeElement !== seek) seek.value = String(Math.floor(v.time));
     play.textContent = state.playing ? "Pause" : "Play";
     episode.textContent = state.episode ? "Leave episode" : "Watch episode";
-    info.textContent = `Tick ${v.time.toFixed(2)} of ${last}, event ${replay.cursor(v.time)}`;
+    info.textContent = `Tick ${v.time.toFixed(2)} of ${last}, event ${stage.replay.cursor(v.time)}`;
     requestAnimationFrame(loop);
   };
   play.onclick = () => (state.playing = !state.playing);

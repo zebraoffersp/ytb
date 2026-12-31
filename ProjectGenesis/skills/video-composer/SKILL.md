@@ -18,7 +18,7 @@ Read ADR 0009, ADR 0010, ADR 0012 and ADR 0015 before editing.
 No final render before the user has approved script and storyboard. Cut for the story, not every so many seconds. See skills/evidence-visualization and skills/sound-design.
 
 ## State
-One run per episode. Up to 180 s and changes of world inside an episode are approved for manifest v2 (ADR 0015 step 1) and **not built** yet.
+Manifest v1: one run, 60 to 120 s. Manifest v2 (ADR 0015 step 1): up to four runs, one world per scene, up to 180 s when the user has allowed more than 120. A change of world is a cut with a short dip to dark, made by the page; never join worlds in FFmpeg.
 
 ## Exit gate
 Exit code 0, and watch the finished file from start to end, not only its measurements.

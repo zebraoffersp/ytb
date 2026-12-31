@@ -19,7 +19,7 @@ Read skills/cinematic-replay and skills/visual-identity; their rules apply. Use 
 | Value panel (`panel`) | two springs compared, or two or three totals | built |
 | Relationship graph | gifts, trades, trust over time | **not built** |
 | Before/after | two moments of one run, clearly named | **not built** |
-| Several worlds in one episode, one per scene | the same resident or hour under another policy | approved, **not built** (ADR 0015 step 1) |
+| Several worlds in one episode, one per scene | the same resident or hour under another policy | built (ADR 0015 step 1); the name of the world stays on screen |
 | Two worlds in one picture, comparison panels | the difference itself | proposed, **not built** (ADR 0015 steps 2 and 3) |
 | Kinetic typography, stressed words in subtitles | one number or word that matters | **not built** |
 

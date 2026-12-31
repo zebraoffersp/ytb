@@ -84,8 +84,8 @@ try {
   }
   if (options.states) {
     const lines = [];
-    const ticks = await page.evaluate(() => window.cinema.ticks);
-    for (let tick = 0; tick <= ticks; tick++) lines.push(JSON.stringify(await page.evaluate((t) => window.cinema.state(t), tick)));
+    const [ticks, worlds] = await page.evaluate(() => [window.cinema.ticks, window.cinema.worlds]);
+    for (const world of worlds ?? [undefined]) for (let tick = 0; tick <= ticks; tick++) lines.push(JSON.stringify(await page.evaluate(([t, w]) => window.cinema.state(t, w), [tick, world])));
     save("states.ndjson", `${lines.join("\n")}\n`);
   }
   await page.close();

@@ -1,0 +1,681 @@
+{
+ "format": "genesis-episode-manifest-v2",
+ "episode_id": "TEST002",
+ "revision": "V1",
+ "brief": null,
+ "runs": {
+  "a": {
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "policy_id": "base",
+   "engine_version": "0.3.0-vs1",
+   "seed": 2026,
+   "island": "island_one",
+   "database": "data/vs1/balanced-p100-s2026.db",
+   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "state_hash": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+   "event_head_hash": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "ticks": [
+    0,
+    720
+   ],
+   "label": "World A",
+   "policy_label": "nearest spring"
+  },
+  "b": {
+   "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+   "policy_id": "water-reserve-v1",
+   "engine_version": "0.3.0-vs1",
+   "seed": 2026,
+   "island": "island_one",
+   "database": "data/ep002/B-s2026.db",
+   "database_sha256": "7bb6c092c5c332e2f7572c8d068fb661e2fb151ce3c2fa58124555ad928b2c50",
+   "state_hash": "c7efde5ff70459915e5fbecaf5203fe1bfdd1accd5f807c96fdad35acd858809",
+   "event_head_hash": "7aef25f92f988aff4edc5baafb38b1532d9392fca8dad27a20b1fb9907a092e7",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "ticks": [
+    0,
+    720
+   ],
+   "label": "World B",
+   "policy_label": "most water minus steps"
+  },
+  "c": {
+   "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+   "policy_id": "water-crowd-v1",
+   "engine_version": "0.3.0-vs1",
+   "seed": 2026,
+   "island": "island_one",
+   "database": "data/ep002/C-s2026.db",
+   "database_sha256": "7265799c9326bafc3c4e9ba04e42ebdd22faa85365cae37d63034bffdb65d9db",
+   "state_hash": "e96d3f0f506d118733ace24994eedb844b505f99bb9df3f2c0588b3bbcb11b16",
+   "event_head_hash": "36d12a589d3c1c8dc185dc63726b0a69dde2bd3a26f00cbd8139f95b2c75e5d5",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "ticks": [
+    0,
+    720
+   ],
+   "label": "World C",
+   "policy_label": "as B, minus others heading there"
+  }
+ },
+ "hero": "npc-083",
+ "cast": [
+  {
+   "npc": "npc-083",
+   "role": "Cư dân được so sánh giữa các thế giới",
+   "note": "Mọi cảnh.",
+   "evidence": [
+    "@a_first",
+    "@b_first",
+    "@c_drinks",
+    "@a_collapse"
+   ],
+   "colour": "#ff7a45"
+  }
+ ],
+ "events": {
+  "a_first": {
+   "run": "a",
+   "seq": 8655,
+   "tick": 50
+  },
+  "a_collapse": {
+   "run": "a",
+   "seq": 78810,
+   "tick": 480
+  },
+  "b_first": {
+   "run": "b",
+   "seq": 8638,
+   "tick": 50
+  },
+  "c_drinks": {
+   "run": "c",
+   "seq": 78898,
+   "tick": 480
+  }
+ },
+ "tiles": {
+  "near_spring": [
+   20,
+   31
+  ],
+  "other_spring": [
+   22,
+   32
+  ],
+  "last_tile": [
+   54,
+   23
+  ]
+ },
+ "datasets": {
+  "study": {
+   "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+   "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212
+   ],
+   "policies": {
+    "A": "0.3.0-vs1",
+    "B": "0.3.0-vs1+water-reserve-v1",
+    "C": "0.3.0-vs1+water-crowd-v1"
+   },
+   "unit": "residents"
+  }
+ },
+ "words_not_to_use": [
+  "survive",
+  "survives",
+  "solution"
+ ],
+ "hud": "contextual",
+ "scenes": [
+  {
+   "run": "a",
+   "follow": "npc-083",
+   "title": "Thế giới A, giờ 50",
+   "focus": "@a_first",
+   "sentences": [
+    {
+     "en": "{n} worlds start from the same state.",
+     "vi": "{n} thế giới bắt đầu từ cùng một trạng thái.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "same_start",
+       "args": [
+        "n",
+        [
+         "a",
+         "b",
+         "c"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "en": "In World A, 083 walks to the nearest spring.",
+     "vi": "Trong World A, 083 đi tới suối gần nhất.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "nearest",
+       "args": [
+        "@a_first"
+       ]
+      },
+      {
+       "check": "chose_by_rule",
+       "args": [
+        "@a_first"
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Hour {h} · {n} units",
+    "vi": "Giờ {h} · {n} đơn vị",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "value",
+      "args": [
+       "h",
+       "@a_first",
+       "tick"
+      ]
+     },
+     {
+      "check": "units",
+      "args": [
+       "n",
+       "@near_spring",
+       "@a_first"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "083 đi tới suối gần nhất còn nước.",
+    "camera": "Theo 083, đẩy chậm vào."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     49.1
+    ],
+    [
+     {
+      "at": "end"
+     },
+     50.6
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "npc": "npc-083"
+     },
+     "zoom": 3.0,
+     "zoom_to": 3.5
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083"
+    }
+   ],
+   "show": [
+    "clock",
+    "timeline"
+   ],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@near_spring",
+     "label": "Water",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "gauge": true,
+     "beside": true
+    },
+    {
+     "kind": "status_card",
+     "fields": [
+      "health",
+      "thirst"
+     ]
+    },
+    {
+     "kind": "goal_line"
+    },
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 0,
+      "part": 0.3
+     },
+     "to": {
+      "at": "end"
+     }
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "b",
+   "follow": "npc-083",
+   "title": "Thế giới B, cùng giờ",
+   "focus": "@b_first",
+   "sentences": [
+    {
+     "en": "At hour {h}, its spring in World B differs from World A.",
+     "vi": "Ở giờ {h}, suối của nó trong World B khác với World A.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "first_difference",
+       "args": [
+        "h",
+        "npc-083",
+        "a",
+        "b"
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Hour {h} · {n} units",
+    "vi": "Giờ {h} · {n} đơn vị",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "value",
+      "args": [
+       "h",
+       "@b_first",
+       "tick"
+      ]
+     },
+     {
+      "check": "units",
+      "args": [
+       "n",
+       "@other_spring",
+       "@b_first"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Cùng ô, cùng giờ; 083 đi về một suối khác.",
+    "camera": "Theo 083, đẩy chậm vào."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     49.1
+    ],
+    [
+     {
+      "at": "end"
+     },
+     50.6
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "npc": "npc-083"
+     },
+     "zoom": 3.0,
+     "zoom_to": 3.5
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083"
+    }
+   ],
+   "show": [
+    "clock",
+    "timeline"
+   ],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@other_spring",
+     "label": "Water",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "gauge": true,
+     "beside": true
+    },
+    {
+     "kind": "status_card",
+     "fields": [
+      "health",
+      "thirst"
+     ]
+    },
+    {
+     "kind": "goal_line"
+    },
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 0,
+      "part": 0.3
+     },
+     "to": {
+      "at": "end"
+     }
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "c",
+   "follow": "npc-083",
+   "title": "Thế giới C, giờ 480",
+   "focus": "@c_drinks",
+   "sentences": [
+    {
+     "en": "Fewer residents collapse on {m} of {all} other islands with this rule than with World A's.",
+     "vi": "Với luật này, ít cư dân gục hơn so với luật của World A ở {m} trên {all} hòn đảo khác.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "seeds_fewer",
+       "args": [
+        "m",
+        "all",
+        "study",
+        "C",
+        "A"
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Median: {n} fewer residents on other islands",
+    "vi": "Trung vị: ít hơn {n} cư dân ở các hòn đảo khác",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "median_fewer",
+      "args": [
+       "n",
+       "study",
+       "C",
+       "A"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "083 bên suối, vẫn đủ máu.",
+    "camera": "Theo 083, đẩy chậm vào."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     478.2
+    ],
+    [
+     {
+      "at": "end"
+     },
+     481.0
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "npc": "npc-083"
+     },
+     "zoom": 2.4,
+     "zoom_to": 2.9
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083"
+    }
+   ],
+   "show": [
+    "clock",
+    "timeline"
+   ],
+   "overlays": [
+    {
+     "kind": "status_card",
+     "fields": [
+      "health",
+      "thirst"
+     ]
+    },
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 0,
+      "part": 0.3
+     },
+     "to": {
+      "at": "end"
+     }
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "a",
+   "follow": "npc-083",
+   "title": "Trở lại thế giới A, cùng giờ",
+   "focus": "@a_collapse",
+   "sentences": [
+    {
+     "en": "083 collapses {a} times in World A, and {b} times in World B.",
+     "vi": "083 gục {a} lần trong World A, và {b} lần trong World B.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "collapses_of",
+       "args": [
+        "a",
+        "npc-083"
+       ],
+       "run": "a"
+      },
+      {
+       "check": "collapses_of",
+       "args": [
+        "b",
+        "npc-083"
+       ],
+       "run": "b"
+      },
+      {
+       "check": "never_at_zero",
+       "args": [
+        "npc-083"
+       ],
+       "run": "b"
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "World A: {a} collapses · World B: {b}",
+    "vi": "World A: {a} lần gục · World B: {b}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "collapses_of",
+      "args": [
+       "a",
+       "npc-083"
+      ],
+      "run": "a"
+     },
+     {
+      "check": "collapses_of",
+      "args": [
+       "b",
+       "npc-083"
+      ],
+      "run": "b"
+     }
+    ]
+   },
+   "direction": {
+    "visual": "083 gục lần đầu ở giờ 480.",
+    "camera": "Theo 083, đẩy chậm vào."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     478.2
+    ],
+    [
+     {
+      "at": "end"
+     },
+     480.6
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "npc": "npc-083"
+     },
+     "zoom": 3.0,
+     "zoom_to": 3.8
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083"
+    }
+   ],
+   "show": [
+    "clock",
+    "timeline"
+   ],
+   "overlays": [
+    {
+     "kind": "status_card",
+     "fields": [
+      "health",
+      "thirst"
+     ]
+    },
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 0,
+      "part": 0.3
+     },
+     "to": {
+      "at": "end"
+     }
+    }
+   ],
+   "light_hour": 10
+  }
+ ],
+ "titles": [
+  {
+   "en": "Technical preview: three worlds",
+   "vi": "Bản thử kỹ thuật: ba thế giới",
+   "note": "Không dùng để đăng.",
+   "evidence": [
+    "@a_collapse"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "run": "a",
+  "time": 480,
+  "target": {
+   "npc": "npc-083"
+  },
+  "zoom": 4.0,
+  "text": "TECHNICAL TEST",
+  "tile": "@last_tile",
+  "claims": [
+   {
+    "claim": "health",
+    "value": 0
+   },
+   {
+    "claim": "on_tile"
+   }
+  ]
+ },
+ "gate": {
+  "min_seconds": 20,
+  "max_seconds": 30
+ }
+}

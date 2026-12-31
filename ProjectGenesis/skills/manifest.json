@@ -45,7 +45,7 @@
    "not_built": []
   },
   "cinematic-replay": {
-   "version": "1.1",
+   "version": "1.2",
    "state": "partly_implemented",
    "adrs": [
     "0005",
@@ -56,12 +56,12 @@
    "code": [
     "backend/cinema/bundle.py",
     "backend/cinema/verify.py",
+    "backend/episode/registry.py",
     "backend/episode/loader.py",
     "frontend/src/cinema/stage.ts"
    ],
    "not_built": [
-    "several runs in one episode (ADR 0015 step 1, approved)",
-    "split screen and comparison panels (proposed)"
+    "split screen and comparison panels (ADR 0015 steps 2 and 3, proposed)"
    ]
   },
   "economy": {
@@ -119,7 +119,7 @@
    "not_built": []
   },
   "evidence-visualization": {
-   "version": "1.1",
+   "version": "1.2",
    "state": "partly_implemented",
    "adrs": [
     "0015"
@@ -130,7 +130,6 @@
    ],
    "not_built": [
     "relationship graph, before/after, kinetic typography",
-    "several worlds in one episode (approved)",
     "two worlds in one picture, comparison panels (proposed)"
    ]
   },
@@ -230,13 +229,14 @@
    ],
    "code": [
     "backend/story/narrative.py",
-    "backend/story/proof.py"
+    "backend/story/proof.py",
+    "backend/story/worlds.py"
    ],
    "not_built": []
   },
   "video-composer": {
-   "version": "1.2",
-   "state": "partly_implemented",
+   "version": "1.3",
+   "state": "implemented",
    "adrs": [
     "0009",
     "0010",
@@ -248,9 +248,7 @@
     "backend/cinema/compose.py",
     "backend/cinema/produce.py"
    ],
-   "not_built": [
-    "several runs and up to 180 s (ADR 0015 step 1, approved)"
-   ]
+   "not_built": []
   },
   "visual-identity": {
    "version": "1.1",
@@ -369,7 +367,7 @@
   },
   "0012": {
    "state": "partly_implemented",
-   "note": "steps VS4a and VS4b are built; step VS4c (several runs) continues as ADR 0015"
+   "note": "steps VS4a and VS4b are built; step VS4c (several runs) is step 1 of ADR 0015"
   },
   "0013": {
    "state": "implemented_and_verified",
@@ -381,12 +379,12 @@
    "evidence": "artifacts/evidence/VS4.1/report.md"
   },
   "0015": {
-   "state": "approved",
-   "note": "only step 1 is approved and nothing of it is built yet; steps 2 to 4 are proposed"
+   "state": "partly_implemented",
+   "note": "step 1 is built, without the brief and series entries of a real episode; steps 2 to 4 are proposed"
   },
   "0016": {
    "state": "partly_implemented",
-   "note": "lock, start guard, gate and archive check are built and tested; the independent check of them is open and no experiment uses format 2 yet"
+   "note": "lock, start guard, gate and archive check are built, tested and independently confirmed; no experiment uses format 2 yet"
   }
  }
 }

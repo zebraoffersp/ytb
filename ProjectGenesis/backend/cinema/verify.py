@@ -28,6 +28,7 @@ class Truth:
     """State after chosen events, straight from the stored event log."""
 
     def __init__(self, database: Path, run_id: str, seqs: set[int]):
+        self.run_id = run_id
         self.states, self.tick_of, self.committed = {}, {}, {}
         self.needs, self.actions = {}, {}  # tick -> event numbers
         self.heard = set()  # (kind, event, resident or None) of everything that may have a sound
@@ -92,6 +93,11 @@ def read_lines(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
+def of_scene(truth: "Truth | dict[str, Truth]", scene: dict) -> Truth:
+    """The stored run a scene has to show. The cut says which, never the picture."""
+    return truth[scene["world"]] if isinstance(truth, dict) else truth
+
+
 def check_states(truth: Truth, bundle: dict, states: list[dict]) -> list[str]:
     """Every resident and every tile, on screen, after every tick."""
     problems = []
@@ -119,10 +125,38 @@ def _near(terrain: list[str], size: int, x: int, y: int, steps: int) -> set[int]
     return {b * size + a for a, b in reached}
 
 
-def check_frame(truth: Truth, cut: dict, storyboard: dict, frame: dict, places: dict[int, set]) -> list[str]:
+def check_world(truth: Truth, cut: dict, scene: dict, frame: dict) -> list[str]:
+    """With several runs in one video: the picture was drawn from this run and says so, and right after a change nothing of the world before is left."""
+    world, name = cut["worlds"][scene["world"]], f"frame {frame['frame']}"
+    found, text = [], f"{world['label']} · {world['policy_label']}"
+    if frame.get("run_id") != world["run_id"] or world["run_id"] != truth.run_id:
+        return [f"{name}: drawn from the run {frame.get('run_id')}, the scene shows {world['run_id']}"]
+    if frame["hud"].get("world") != text or "world" not in frame["hud"].get("boxes", {}):
+        found.append(f"{name}: the world is called {frame['hud'].get('world')!r}, not {text!r}")
+    seconds, whole = frame["frame"] / cut["fps"], "people" in frame
+    if (frame["frame"] == 0 or (frame["frame"] - 1) / cut["fps"] < scene["start"]) and not whole:
+        found.append(f"{name}: the first frame of a scene does not report everyone")
+    if whole and frame["hud"]["seq"] in truth.states:
+        time, stock = sim_time(cut, seconds)[1], truth.states[frame["hud"]["seq"]]["stock"]
+        tick = min(max(1, -int(-time // 1)), max(truth.committed))
+        before, after = (truth.committed[t]["people"] for t in (tick - 1, tick))
+        for i, ((x, y, _), a, b) in enumerate(zip(frame["people"], before, after, strict=True)):
+            if not all(min(p, q) - 1e-3 <= v <= max(p, q) + 1e-3 for v, p, q in ((x, a[0], b[0]), (y, a[1], b[1]))):
+                found.append(f"{name}: npc-{i:03d} is drawn at {(x, y)}, stored {a[:2]} to {b[:2]}")
+        expected = {i: level(t, stock[i], truth.caps[i]) for i, t in enumerate(truth.terrain) if t in TERRAIN_WITH_LEVEL}
+        if dict(map(tuple, frame["levels"])) != expected:
+            found.append(f"{name}: tiles do not show the stock of this world")
+    return found
+
+
+def check_frame(truth: "Truth | dict[str, Truth]", cut: dict, storyboard: dict, frame: dict, places: dict[int, set]) -> list[str]:
     seconds, hud = frame["frame"] / cut["fps"], frame["hud"]
     scene, time = sim_time(cut, seconds)
-    hero, seq = int(cut["hero"][4:]), hud["seq"]
+    truth = of_scene(truth, scene)
+    if wrong := check_world(truth, cut, scene, frame) if "world" in scene else []:
+        return wrong
+    followed = scene.get("hero", cut["hero"])
+    hero, seq = int(followed[4:]), hud["seq"]
     if seq != truth.seq_at(time) or seq not in truth.states:
         return [f"frame {frame['frame']}: shows event {seq} at hour {time}, stored order gives {truth.seq_at(time)}"]
     x, y, health, hunger, thirst, water, food = truth.states[seq]["people"][hero]
@@ -145,7 +179,7 @@ def check_frame(truth: Truth, cut: dict, storyboard: dict, frame: dict, places: 
     a, b = (truth.committed[t]["people"][hero][:2] for t in (tick - 1, tick))
     inside = all(min(a[i], b[i]) - 1e-3 <= frame["hero"][i] <= max(a[i], b[i]) + 1e-3 for i in (0, 1))
     if not inside or (abs(frame["hero"][0] - x) + abs(frame["hero"][1] - y) > 1.001):
-        found.append(f"frame {frame['frame']}: {cut['hero']} is drawn at {frame['hero'][:2]}, stored {a} to {b}")
+        found.append(f"frame {frame['frame']}: {followed} is drawn at {frame['hero'][:2]}, stored {a} to {b}")
     settled = truth.committed[tick - 1]["people"][hero][2] == 0 if time > tick - 1 else True
     if frame["hero"][2] != int(health == 0) and (settled and health == 0 or time - (tick - 1) > 0.02 + COLLAPSE_HOURS and health == 0):
         found.append(f"frame {frame['frame']}: posture does not match health {health}")
@@ -160,7 +194,7 @@ def check_frame(truth: Truth, cut: dict, storyboard: dict, frame: dict, places: 
     expect("subtitle", hud["subtitle"], cue["lines"] if cue else None)
     if scene["water_left"] and seconds >= scene["water_left"]["from"]:
         steps = scene["water_left"]["steps"]
-        near = places.setdefault((x, y, steps), _near(truth.terrain, truth.size, x, y, steps))
+        near = places.setdefault((truth.run_id, x, y, steps), _near(truth.terrain, truth.size, x, y, steps))
         springs = [i for i, t in enumerate(truth.terrain) if t == "spring"]
         totals = [f"{sum(stock[i] for i in springs):,}", f"{sum(stock[i] for i in springs if i in near):,}"]
         expect("water left", [hud["stats"][0], hud["stats"][2]], totals)
@@ -173,7 +207,7 @@ def check_frame(truth: Truth, cut: dict, storyboard: dict, frame: dict, places: 
 
 def check_contextual(cut: dict, scene: dict, frame: dict, seconds: float, health: int) -> list[str]:
     """Only what the scene asks for is on screen, the right residents are named, and no text covers another."""
-    found, hud, hero = [], frame["hud"], cut["hero"]
+    found, hud, hero = [], frame["hud"], scene.get("hero", cut["hero"])
     closing = bool(cut.get("outro")) and seconds >= cut["outro"]["from"]
     vital = bool(scene.get("vitals")) and scene["vitals"]["from"] <= seconds < scene["vitals"]["to"]
     names = {n for n in scene["names"] if scene.get("names_from", {}).get(n, 0) <= seconds < scene.get("names_to", {}).get(n, float("inf"))}
@@ -253,13 +287,13 @@ def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: f
     return found
 
 
-def check_sounds(truth: Truth, cut: dict, frames: list[dict], levels: list[float]) -> list[str]:
+def check_sounds(truth: "Truth | dict[str, Truth]", cut: dict, frames: list[dict], levels: list[float]) -> list[str]:
     """Every sound belongs to a stored event of its kind, starts when that event appears, and nothing else is heard. `levels`: the track of sounds, per hundredth of a second."""
     found, allowed = [], set()
     for scene in cut["scenes"]:
         for sound in scene.get("sounds", []):
             name, at = f"sound '{sound['kind']}' for event {sound['seq']}", sound["at"]
-            if (sound["kind"], sound["seq"], cut["hero"] if sound["kind"] == "fall" else None) not in truth.heard:
+            if (sound["kind"], sound["seq"], scene.get("hero", cut["hero"]) if sound["kind"] == "fall" else None) not in of_scene(truth, scene).heard:
                 found.append(f"{name}: no such event is stored")
             inside = [f for f in frames if scene["start"] <= f["frame"] / cut["fps"] < scene["end"]]
             shown = next((f["frame"] / cut["fps"] for f in inside if f["hud"]["seq"] >= sound["seq"]), None)
@@ -277,11 +311,13 @@ def check_sounds(truth: Truth, cut: dict, frames: list[dict], levels: list[float
 CHIP_VALUE = re.compile(r"(Health|Thirst|Hunger|Water) (\d+)(?: → (\d+))?(?: → (\d+))?")
 
 
-def check_chips(truth: Truth, cut: dict, frames: list[dict]) -> list[str]:
+def check_chips(truth: "Truth | dict[str, Truth]", cut: dict, frames: list[dict]) -> list[str]:
     """While an approved text is on screen, the last number it states for the resident must still be the current one."""
-    found, hero = [], int(cut["hero"][4:])
+    found, runs = [], truth
     column = {"Health": 2, "Hunger": 3, "Thirst": 4, "Water": 5}
     for frame in frames:
+        scene = sim_time(cut, frame["frame"] / cut["fps"])[0]
+        truth, hero = of_scene(runs, scene), int(scene.get("hero", cut["hero"])[4:])
         for match in CHIP_VALUE.finditer(frame["hud"]["chip"] or ""):
             stated = int([g for g in match.groups()[1:] if g][-1])
             if frame["hud"]["seq"] not in truth.states:
@@ -304,17 +340,19 @@ def check_scenes(cut: dict, storyboard: dict, frames: list[dict]) -> tuple[list[
         for sentence in board["narration"]:
             spoken = next(s for s in cut["speech"] if s["sentence_id"] == sentence["sentence_id"])
             now = max(f["hud"]["seq"] for f in inside if f["frame"] / cut["fps"] <= spoken["to"])
-            cited = [e["event_seq"] for e in sentence["evidence"]]
+            elsewhere = [e for e in sentence["evidence"] if "run_id" in board and e["run_id"] != board["run_id"]]  # this video shows another run in this scene
+            cited = [e["event_seq"] for e in sentence["evidence"] if e not in elsewhere]
             late = [s for s in cited if now < s <= last]
             if late:
                 found.append(f"{sentence['sentence_id']} ends before events {late} are shown")
             rows.append({"sentence_id": sentence["sentence_id"], "classification": sentence["classification"], "scene": scene["scene"], "from": round(spoken["from"], 3), "to": round(spoken["to"], 3),
                          "frames": [round(spoken["from"] * cut["fps"]), round(spoken["to"] * cut["fps"])], "events_on_screen": [first, now],
-                         "cited_shown_in_scene": [s for s in cited if first <= s <= now], "cited_from_other_scenes_or_not_shown": [s for s in cited if not first <= s <= now]})  # fmt: skip
+                         "cited_shown_in_scene": [s for s in cited if first <= s <= now], "cited_from_other_scenes_or_not_shown": [s for s in cited if not first <= s <= now],
+                         **({"world": scene["world"], "scope": sentence["scope"], "cited_from_other_worlds": elsewhere, "datasets": sentence["datasets"]} if "world" in scene else {})})  # fmt: skip
     return found, rows
 
 
-def check_frames(truth: Truth, cut: dict, storyboard: dict, frames: list[dict]) -> list[str]:
+def check_frames(truth: "Truth | dict[str, Truth]", cut: dict, storyboard: dict, frames: list[dict]) -> list[str]:
     found, places = [], {}
     if [f["frame"] for f in frames] != list(range(cut["frames"])):
         found.append("frames are missing or out of order")

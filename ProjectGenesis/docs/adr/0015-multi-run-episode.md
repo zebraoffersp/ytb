@@ -1,5 +1,5 @@
 # ADR 0015: one episode, several runs
-Status: step 1 **approved by the user** on 2026-12-30 (message "APPROVAL — VS4.3 & VS4.4"), **not implemented** yet. Steps 2 to 4 **proposed**, not approved. Extends step VS4c of ADR 0012.
+Status: step 1 **approved by the user** on 2026-12-30 (message "APPROVAL — VS4.3 & VS4.4") and **built** on 2026-12-31 (artifacts/evidence/VS4.4/report.md). Steps 2 to 4 **proposed**, not approved. Extends step VS4c of ADR 0012.
 The same message approves up to 180 s for EP002 only (point 11), asks for a hard change of world instead of a split screen, and allows a technical preview of 20 to 30 s. The text below is as it was proposed.
 
 ## Context
@@ -45,6 +45,17 @@ Decision proposed: option 2, with option 1 as the first step, so that EP002 can 
 | 2 | five panels with checks | each panel fails on a changed value |
 | 3 | two views in one picture | both views are checked against their own database; a swapped view fails |
 | 4 | silent draft of EP002 | only after the script is approved |
+
+## Step 1 as built
+- `backend/episode/manifest.py` holds v2 beside v1; `backend/episode/registry.py` compares every world with its database: run, seed, policy and engine version, first and last tick, hashes of the start, the end and the event chain. All worlds of an episode have the same size, scenario, residents and length.
+- An event names its run and tick. A scene, or a check that names another run, finds only events of that run.
+- `backend/story/worlds.py`: a sentence has the scope `one_world`, `worlds` or `seed_set`. It must name every world it speaks of, must say "islands" and "residents" for a figure of an experiment, and may not claim a cause or a general rule. The aggregates of a result file are worked out again from its rows; one that differs stops the script.
+- `study_figure` became `seeds_fewer` and `median_fewer`, so that no free path into a result file exists. The name of a number (`one_world`, `seed_set`) replaces `this_island` and `twelve_islands`.
+- The page draws each world with objects of its own. Between two worlds the picture darkens for 0.3 s on each side; no frame holds two worlds. The name of the world stays on screen and is large for 1.6 s after a change.
+- The first frame of every scene reports all residents and tiles, and they are compared with the database of its world.
+- More than 120 s needs `longer_approved` in the manifest: which message of the user allows it.
+
+**Not built, because it belongs to EP002 itself:** point 12 (worlds B and C in `series.json`, `other_world_notice`), and a brief that names several runs. Until then the editorial gate refuses such an episode.
 
 ## Limits
 Two views at most. Population 100, map 64x64. No comparison of runs with different populations. No new kind of cause: a path between two events that was not tested stays an observation.
