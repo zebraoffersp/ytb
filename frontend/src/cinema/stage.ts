@@ -1,8 +1,9 @@
 import { Application, Container, Graphics, Sprite } from "pixi.js";
 import { fromIso, iso } from "./art";
+import { sceneAt, type Cut } from "./cut";
 import { Hud, textDetail } from "./hud";
-import type { Replay } from "./replay";
-import type { View } from "./view";
+import { Replay } from "./replay";
+import { thumbnailView, viewAt, type View } from "./view";
 import { glowTexture, spotlight, World } from "./world";
 
 const SEA = 0x1c6478;
@@ -17,26 +18,62 @@ function lightAt(hour: number): number {
   return part(16) | part(8) | part(0);
 }
 
+const DIP = 0.72; // darkest moment between two worlds; the text stays readable
+
+/** Everything that is drawn of one run. Worlds share no object that holds a value, so nothing of one can stay in another. */
+type Drawn = { replay: Replay; world: World; hud: Hud };
+
 export class Stage {
   readonly app = new Application();
-  world!: World;
-  hud!: Hud;
+  private readonly sets = new Map<string, Drawn>();
+  private set!: Drawn;
   private readonly scene = new Container();
   private readonly light = new Graphics();
   private readonly fade = new Graphics();
+  private readonly dip = new Graphics();
   private readonly focus = new Sprite(spotlight());
   private view: View | null = null;
 
-  constructor(readonly replay: Replay, readonly width: number, readonly height: number, private readonly size?: "large" | "contextual") {}
+  /** One replay, or several by the name of their world with the text that says which one it is. */
+  constructor(private readonly source: Replay | Record<string, { replay: Replay; name: string }>, readonly width: number, readonly height: number, private readonly size?: "large" | "contextual") {}
+
+  get replay() {
+    return this.set.replay;
+  }
+  get world() {
+    return this.set.world;
+  }
+  get hud() {
+    return this.set.hud;
+  }
+
+  /** The moment of a cut, seen in the world of its scene. */
+  viewAt(cut: Cut, seconds: number): View {
+    return viewAt(this.of(sceneAt(cut, seconds).world).replay, cut, seconds);
+  }
+  thumbnail(cut: Cut): View {
+    return thumbnailView(this.of(cut.thumbnail.world).replay, cut);
+  }
+
+  private of(world?: string): Drawn {
+    const found = world === undefined ? [...this.sets.values()][0] : this.sets.get(world);
+    if (!found) throw new Error(`There is no world ${world}`);
+    return found;
+  }
 
   async start(host: HTMLElement) {
     await Promise.all(["500", "600", "700"].map((w) => document.fonts.load(`${w} 40px Inter`)));
     await this.app.init({ width: this.width, height: this.height, background: SEA, antialias: true, autoStart: false, preference: "webgl", preserveDrawingBuffer: true });
     host.appendChild(this.app.canvas);
-    this.world = new World(this.replay);
     textDetail(!!this.size);
-    this.hud = new Hud(this.replay, this.width, this.height, this.size);
-    this.scene.addChild(this.world);
+    const worlds = this.source instanceof Replay ? { "": { replay: this.source, name: undefined } } : this.source;
+    for (const [key, { replay, name }] of Object.entries(worlds)) this.sets.set(key, { replay, world: new World(replay), hud: new Hud(replay, this.width, this.height, this.size, name) });
+    this.set = this.of();
+    const huds = new Container();
+    for (const { world, hud } of this.sets.values()) {
+      this.scene.addChild(world);
+      huds.addChild(hud);
+    }
     this.light.rect(0, 0, this.width, this.height).fill(0xffffff);
     this.light.blendMode = "multiply";
     const vignette = new Sprite(glowTexture("rgba(4,12,20,0)", "rgba(4,12,20,0.62)", 0.62));
@@ -46,11 +83,16 @@ export class Stage {
     this.fade.rect(0, 0, this.width, this.height).fill(0x000000);
     this.focus.anchor.set(0.5);
     this.focus.setSize(4 * this.width);
-    this.app.stage.addChild(this.scene, this.light, vignette, this.focus, this.hud, this.fade);
+    this.dip.rect(0, 0, this.width, this.height).fill(0x04080c);
+    this.app.stage.addChild(this.scene, this.light, vignette, this.focus, this.dip, huds, this.fade);
   }
 
   draw(view: View) {
     this.view = view;
+    this.set = this.of(view.world);
+    for (const s of this.sets.values()) s.world.visible = s.hud.visible = s === this.set;
+    this.dip.visible = !!view.dip;
+    this.dip.alpha = DIP * (view.dip ?? 0);
     const seq = this.replay.cursor(view.time);
     const { x, y, zoom } = view.camera;
     // The subject sits a little above the centre, clear of the subtitles.
@@ -87,6 +129,7 @@ export class Stage {
       hero_on_screen: [this.scene.x + feet.x * view!.camera.zoom, this.scene.y + feet.y * view!.camera.zoom],
       zoom: view!.camera.zoom,
       hud: this.hud.shownValues,
+      ...(view!.world === undefined ? {} : { world: view!.world, run_id: this.replay.bundle.run_id }),
       ...(this.focus.visible ? { focus: [this.focus.x, this.focus.y] } : {}),
       ...(world.heat ? { heat: world.heat } : {}),
       ...(world.trail ? { trail: world.trail } : {}),

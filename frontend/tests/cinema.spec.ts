@@ -157,6 +157,49 @@ test("health of the followed resident in large type replaces the name", async ({
   expect(Object.keys(hud.boxes)).not.toContain("tag npc-001");
 });
 
+test("a scene shows its own world, and nothing of the one before stays", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const { bundle, cut } = synthetic();
+  const other = synthetic().bundle; // the same start, but resident 001 walks away, keeps its health, and the spring stays full
+  other.run_id = "synthetic-b";
+  for (const tick of other.ticks) {
+    tick.needs.values[1] = [80, 5, 5, 50];
+    Object.assign(tick.actions[1], { type: "MOVE", position: [5, 5], needs: [80, 5, 5, 50], moved: [] });
+  }
+  const span = { from: 0, to: 99 };
+  const base = { ...cut.scenes[0], show: ["status"], status: ["health"], names: ["npc-001"], hero: "npc-001", springs: [{ tile: [3, 3], label: "Water", ...span }], dip_in: 0, dip_out: 0, banner_to: null };
+  const scene = (scene: number, world: string, extra: object) => ({ ...base, scene, world, start: 2 * scene - 2, end: 2 * scene, time: [[2 * scene - 2, 20], [2 * scene, 20.5]], camera: [[2 * scene - 2, { npc: "npc-001" }, 2], [2 * scene, { npc: "npc-001" }, 2]], ...extra });
+  const layers = { collapses: { ...span, stocked_from: 0 }, trail: 2, heatmap: undefined };
+  const spec = (run_id: string, label: string, policy_label: string, replay: string) => ({ run_id, label, policy_label, replay });
+  Object.assign(cut, { hud: "contextual", seconds: 6, frames: 180, subtitles: [], scenes: [scene(1, "a", layers), scene(2, "b", { dip_in: 0.3, dip_out: 0.3, banner_to: 3.6 }), scene(3, "a", layers)], worlds: { a: spec("synthetic", "World A", "one rule", "replay_a.json"), b: spec("synthetic-b", "World B", "other rule", "replay_b.json") } });
+  Object.assign(cut.thumbnail, { world: "b" });
+  await page.route("**/replay-data/replay_a.json", (r) => r.fulfill({ json: bundle }));
+  await page.route("**/replay-data/replay_b.json", (r) => r.fulfill({ json: other }));
+  await page.route("**/replay-data/cut.json", (r) => r.fulfill({ json: cut }));
+  await page.goto("/replay.html?render");
+  await page.waitForFunction(() => (window as any).cinema);
+  const frame = (i: number) => page.evaluate((n) => (window as any).cinema.frame(n), i);
+  const first = await frame(30);
+  const b = (await frame(60)).probe;
+  const again = await frame(30);
+  const back = (await frame(120)).probe;
+  expect(first.probe).toMatchObject({ world: "a", run_id: "synthetic", hero: [3, 3, 1], trail: [27] });
+  expect(first.probe.fallen).toEqual([[27, 1]]);
+  expect(first.probe.hud).toMatchObject({ world: "World A · one rule", bars: [0, 40, 100], labels: { 27: "Water: 2" } });
+  expect(b).toMatchObject({ world: "b", run_id: "synthetic-b", hero: [5, 5, 0] });
+  expect(b.hud).toMatchObject({ world: "World B · other rule", bars: [80, 5, 5], labels: { 27: "Water: 3" } });
+  expect(b).not.toHaveProperty("fallen");
+  expect(b).not.toHaveProperty("trail");
+  expect(b.people).toHaveLength(2); // the first frame of a scene reports everyone
+  expect(Object.keys(b.hud.boxes)).toEqual(expect.arrayContaining(["notice", "world"]));
+  expect(again).toEqual(first); // the same picture and the same values, whatever was drawn in between
+  expect(back).toMatchObject({ world: "a", hero: [3, 3, 1], hud: { bars: [0, 40, 100], labels: { 27: "Water: 2" } } });
+  expect((await page.evaluate(() => (window as any).cinema.state(20, "b"))).run_id).toBe("synthetic-b");
+  expect((await page.evaluate(() => (window as any).cinema.thumbnail())).probe.run_id).toBe("synthetic-b");
+  expect(errors).toEqual([]);
+});
+
 test("missing replay data is reported", async ({ page }) => {
   await page.route("**/replay-data/**", (r) => r.fulfill({ status: 404 }));
   await page.goto("/replay.html");

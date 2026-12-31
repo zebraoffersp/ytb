@@ -71,7 +71,7 @@ def check_statement(name: str, s: Statement, sentences: dict, root: Path, hero: 
 
 def check_brief(brief: Brief, storyboard: dict, root: Path) -> list[str]:
     sentences = {s["sentence_id"]: s for scene in storyboard["scenes"] for s in scene["narration"]}
-    found = [] if storyboard["run_id"] == brief.run_id else ["the storyboard belongs to another run"]
+    found = [] if storyboard.get("run_id") == brief.run_id else ["the storyboard belongs to another run"]
     if any(run != brief.run_id for run, _ in originality.events(storyboard)):
         found.append("the storyboard mixes events of several runs")
     actors = {a for scene in storyboard["scenes"] for a in scene["actor_ids"]}

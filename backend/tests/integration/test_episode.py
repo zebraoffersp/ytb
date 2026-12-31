@@ -165,6 +165,8 @@ def test_the_shared_code_holds_nothing_of_one_episode():
     for path in files:
         code = re.sub(r'"""[\s\S]*?"""|/\*[\s\S]*?\*/|(^|\s)#\s.*|//.*', "", text(path))
         found += [f"{path.name}: {line.strip()}" for line in code.splitlines() if re.search(r"npc-\d{3}\b|\b083\b|eaa37ae7|\b720\b|p100-s2026|EP001", line)]
+        if path.parent.name in ("story", "cinema", "episode", "editorial"):  # nor of one group of worlds
+            found += [f"{path.name}: {line.strip()}" for line in code.splitlines() if re.search(r"\b060\b|739603af|c1d4181f|water-(reserve|crowd)|World [ABC]\b|\bEP002\b", line)]
     allowed = (
         "diagnosis.py: npc = Npc(id=\"npc-000\"",  # an invented resident of the recovery table
         "experiment.py: SEEDS, POPULATIONS, TICKS =",  # the 18 runs of VS1

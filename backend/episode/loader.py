@@ -8,13 +8,13 @@ from types import SimpleNamespace
 
 from pydantic import BaseModel
 
-from app.persistence.store import RunStore
 from cinema.bundle import TICKS_PER_DAY, sha256
 from story.narrative import FORBIDDEN_EN, FORBIDDEN_VI
+from story.worlds import check_claims
 from story.proof import need
 
-from .components import PROOFS
-from .manifest import ROOT, At, EventMoment, KeyCamera, Manifest, Part, StoredRun, Target, Word, read
+from .manifest import ROOT, At, EventMoment, KeyCamera, Manifest, ManifestV2, Part, StoredRun, Target, Word, read
+from .registry import World, open_worlds
 
 START, END, CARD = ("start",), ("end",), ("outro",)
 MOMENTS = {"start": START, "end": END, "closing": CARD}
@@ -27,15 +27,32 @@ class Episode:
     manifest: Manifest
     script: SimpleNamespace  # what story.narrative reads
     staging: SimpleNamespace  # what cinema.cut reads
-    database: Path
-    run: StoredRun
+    worlds: dict[str, World]  # by the name the manifest gives the run
+
+    @property
+    def several(self) -> bool:
+        """Made from a manifest of several runs, even when it lists only one."""
+        return isinstance(self.manifest, ManifestV2)
+
+    @property
+    def only(self) -> World:
+        (world,) = self.worlds.values()
+        return world
+
+    @property
+    def database(self) -> Path:
+        return self.only.database
+
+    @property
+    def run(self) -> StoredRun:
+        return self.only.stored
 
 
 class _Names:
-    """Looks up @names and remembers which were used."""
+    """Looks up @names and remembers which were used. An event belongs to one run and is found only while that run is `here`."""
 
     def __init__(self, manifest: Manifest, size: int):
-        self.events = {k: e.seq for k, e in manifest.events.items()}
+        self.events, self.here = manifest.events, ""
         self.tiles = {k: tuple(t) for k, t in manifest.tiles.items()}
         self.size, self.used = size, set()
         for name, (x, y) in self.tiles.items():
@@ -43,8 +60,16 @@ class _Names:
 
     def event(self, ref: str) -> int:
         need(ref[1:] in self.events, f"{ref} is not a named event")
+        event = self.events[ref[1:]]
+        need(event.run == self.here, f"{ref} is an event of the run {event.run}, not of {self.here}")
         self.used.add(ref[1:])
-        return self.events[ref[1:]]
+        return event.seq
+
+    def anywhere(self, ref: str) -> tuple[str, int]:
+        """(run, event) for places of the manifest that belong to no scene."""
+        need(ref[1:] in self.events, f"{ref} is not a named event")
+        self.used.add(ref[1:])
+        return self.events[ref[1:]].run, self.events[ref[1:]].seq
 
     def tile(self, ref: str) -> tuple[int, int]:
         need(ref[1:] in self.tiles, f"{ref} is not a named tile")
@@ -69,15 +94,6 @@ def _checked(root: Path, path: str, wanted: str) -> Path:
     return file
 
 
-def _stored(database: Path, run: StoredRun) -> tuple[dict, dict, int]:
-    """(config, first state, last tick) of the run, after comparing its identity. The chain itself is checked when the run is read."""
-    with RunStore(database) as store:
-        row = store.run(run.run_id)
-        found = (row["state_hash"], row["event_head_hash"], row["engine_version"])
-        need(found == (run.state_hash, run.event_head_hash, run.rules), f"the stored run has {found}")
-        return json.loads(row["config_json"]), json.loads(next(store.checkpoints(run.run_id))["state_json"]), row["last_tick"]
-
-
 def _brief(root: Path, manifest: Manifest) -> None:
     if manifest.brief is None:
         return
@@ -88,15 +104,15 @@ def _brief(root: Path, manifest: Manifest) -> None:
     need(set(brief["focal_characters"]) == {c.npc for c in manifest.cast}, "the brief and the manifest have another cast")
 
 
-def _colours(root: Path, manifest: Manifest, run: StoredRun) -> dict[str, str] | None:
+def _colours(root: Path, manifest: Manifest) -> dict[str, str] | None:
     """None when the renderer already has exactly these colours from series.json."""
     mine = {c.npc: c.colour for c in manifest.cast}
     series = json.loads((root / "production" / "series.json").read_text(encoding="utf-8"))
     fixed = series["cast_colours"]
-    if run.run_id in {w["run_id"] for w in series["worlds"]}:
+    if {r.run_id for r in manifest.runs.values()} & {w["run_id"] for w in series["worlds"]}:
         for npc, colour in mine.items():
             need(fixed.get(npc, colour) == colour, f"{npc} is {fixed.get(npc)} in series.json, not {colour}")
-    return None if mine == fixed else mine
+    return None if mine == fixed and not isinstance(manifest, ManifestV2) else mine
 
 
 def _slots(values: list) -> Iterator[BaseModel]:
@@ -113,6 +129,10 @@ def _wording(manifest: Manifest) -> None:
     """Every text a viewer sees outside the proven sentences keeps to the same forbidden words."""
     overlays = [o for s in manifest.scenes for o in s.overlays]
     shown = [o.label for o in overlays if o.kind == "spring_label"] + [o.title for o in overlays if o.kind == "chart"] + [manifest.thumbnail.text, *(manifest.closing.texts if manifest.closing else [])]
+    if isinstance(manifest, ManifestV2):
+        shown += [text for w in manifest.runs.values() for text in (w.label, w.policy_label)]
+        for text in [*shown, *(x for t in manifest.titles for x in (t.en, t.vi))]:
+            check_claims(text, manifest.words_not_to_use)
     for text, pattern in [(t, FORBIDDEN_EN) for t in shown + [t.en for t in manifest.titles]] + [(t.vi, FORBIDDEN_VI) for t in manifest.titles]:
         found = pattern.search(text)
         need(not found, f"forbidden word {found and found.group()!r}: {text}")
@@ -124,10 +144,11 @@ def _moments(scene) -> None:
             need(item.sentence < len(scene.sentences), f"{scene.title}: there is no sentence {item.sentence}")
 
 
-def _check_numbers(scenes: list, hero: str) -> None:
+def _check_numbers(scenes: list, main: str) -> None:
     """Numbers in titles of charts and in labels are not proven by a sentence, so they must follow from the scene itself."""
     ordinals: dict[int, str] = {}
     for scene in scenes:
+        hero = (getattr(scene, "follow", None) or main)[4:]
         for overlay in scene.overlays:
             if overlay.kind == "chart":
                 need(overlay.from_tick < overlay.to_tick, f"{overlay.title}: the chart has no length")
@@ -144,10 +165,10 @@ def _check_numbers(scenes: list, hero: str) -> None:
 
 def load(path: Path, root: Path = ROOT) -> Episode:
     manifest = read(path)
-    (run,) = manifest.runs.values()
-    database = _checked(root, run.database, run.database_sha256)
-    config, first, last_tick = _stored(database, run)
-    size, everyone = first["width"], {n["id"] for n in first["npcs"]}
+    several = isinstance(manifest, ManifestV2)
+    worlds = open_worlds(manifest, {k: _checked(root, r.database, r.database_sha256) for k, r in manifest.runs.items()})
+    first = next(iter(worlds.values()))  # all worlds of an episode have the same size and the same residents
+    size, everyone = first.size, first.residents
     listed = [c.npc for c in manifest.cast] + [m.npc for m in manifest.minor] + [n.npc for n in manifest.not_used]
     need(set(listed) <= everyone, f"residents that are not in the run: {sorted(set(listed) - everyone)}")
     _brief(root, manifest)
@@ -155,10 +176,21 @@ def load(path: Path, root: Path = ROOT) -> Episode:
         need((root / manifest.voice.settings).is_file(), f"{manifest.voice.settings} is missing")
     names, quoted = _Names(manifest, size), set()
     people = {c.npc for c in manifest.cast} | {m.npc for m in manifest.minor}
-    hero = manifest.hero[4:]
+
+    def last_tick() -> int:
+        return worlds[names.here].last_tick
 
     def check(item) -> tuple:
-        wanted = PROOFS[item.check]
+        """(check, arguments...), with the world after the name when there may be several."""
+        home = names.here
+        names.here = getattr(item, "run", None) or home
+        need(names.here in worlds, f"{item.check}: {names.here} is not a run of the manifest")
+        found = (item.check, *([names.here] if several else []), *arguments(item))
+        names.here = home
+        return found
+
+    def arguments(item) -> list:
+        wanted = item.signatures[item.check]
         kinds = (wanted[-1][:-1],) * len(item.args) if wanted and wanted[-1].endswith("*") else wanted
         found = []
         for kind, value in zip(kinds, item.args):
@@ -173,11 +205,13 @@ def load(path: Path, root: Path = ROOT) -> Episode:
                 if kind in ("npc", "npcs"):
                     need(set([value] if kind == "npc" else value) <= people, f"{item.check}: {value} has no role in the manifest")
                 if kind == "tick":
-                    need(value <= last_tick, f"{item.check}: tick {value} is after the run")
-                if kind == "figure":
+                    need(value <= last_tick(), f"{item.check}: tick {value} is after the run")
+                if kind in ("world", "worlds"):
+                    need(set([value] if kind == "world" else value) <= worlds.keys(), f"{item.check}: {value} is not a run of the manifest")
+                if kind in ("figure", "dataset"):
                     quoted.add(value)
-                found.append(tuple(value) if kind == "npcs" else value)
-        return (item.check, *found)
+                found.append(tuple(value) if kind in ("npcs", "worlds") else value)
+        return found
 
     def text(item) -> tuple:
         return (item.en, item.vi, item.classification, [check(c) for c in item.checks])
@@ -193,7 +227,7 @@ def load(path: Path, root: Path = ROOT) -> Episode:
     def hour(value):
         if isinstance(value, str):
             return ("seq", names.event(value))
-        need(0 <= value <= last_tick, f"hour {value} is not in the run")
+        need(0 <= value <= last_tick(), f"hour {value} is not in the run")
         return value
 
     def target(item: Target | None) -> dict:
@@ -226,7 +260,7 @@ def load(path: Path, root: Path = ROOT) -> Episode:
         elif kind == "status_card":
             shot["status"] = list(item.fields)
         elif kind == "chart":
-            need(item.to_tick <= last_tick, f"{item.title}: the chart ends after the run")
+            need(item.to_tick <= last_tick(), f"{item.title}: the chart ends after the run")
             shot["chart"] = {"fields": list(item.fields), "from_tick": item.from_tick, "to_tick": item.to_tick, "title": item.title} | span(item)
         elif kind == "trail":
             shot["trail"] = item.from_tick
@@ -248,8 +282,15 @@ def load(path: Path, root: Path = ROOT) -> Episode:
         else:
             shot[{"spotlight": "focus"}.get(kind, kind)] = span(item)  # heatmap, vitals, abilities, spotlight
 
+    def seen(scene) -> dict:
+        """Which world the scene shows and whom it follows; there is nothing to say when the episode has one of each."""
+        follow = getattr(scene, "follow", None) or manifest.hero
+        need(follow in people, f"{scene.title}: follows {follow}, who has no role in the manifest")
+        return {"world": scene.run, "hero": follow} if several else {}
+
     def stage(scene) -> dict:
-        shot = {"time": [(moment(m), hour(h)) for m, h in scene.time], "camera": camera(scene.camera), "names": [n.npc[4:] for n in scene.names]}
+        names.here = scene.run
+        shot = seen(scene) | {"time": [(moment(m), hour(h)) for m, h in scene.time], "camera": camera(scene.camera), "names": [n.npc[4:] for n in scene.names]}
         for n in scene.names:
             need(n.npc in people, f"{n.npc} is named on screen, but has no role in the manifest")
         for key, field in (("names_from", "start"), ("names_to", "end"), ("name_below", "below")):
@@ -270,37 +311,47 @@ def load(path: Path, root: Path = ROOT) -> Episode:
         return shot | {k: getattr(scene, k) for k in ("light_hour", "fade_out") if getattr(scene, k) is not None}
 
     def write(scene) -> dict:
+        names.here = scene.run
         screen, d = text(scene.screen), scene.direction
-        return {
+        return seen(scene) | {
             "title": scene.title, "sentences": [text(s) for s in scene.sentences], "focus": names.event(scene.focus), "visual": d.visual, "camera": d.camera,
             "screen": (screen[0], screen[1], screen[3], *([] if screen[2] == "OBSERVED" else [screen[2]])), **{k: getattr(d, k) for k in ("view", "sound") if getattr(d, k)},
         }  # fmt: skip
 
     for scene in manifest.scenes:
         _moments(scene)
-    _check_numbers(manifest.scenes, hero)
+    _check_numbers(manifest.scenes, manifest.hero)
     _wording(manifest)
     figures = {k: _checked(root, f.file, f.sha256) for k, f in manifest.figures.items()}
     limits = (manifest.gate.min_seconds, manifest.gate.max_seconds)
+
+    def cited(refs: list[str]) -> list:
+        """Events by number, or by run and number when there may be several runs."""
+        return [names.anywhere(r) if several else names.anywhere(r)[1] for r in refs]
+
+    source = {"WORLDS": worlds, "WORDS": manifest.words_not_to_use, "EVENTS": {(e.run, e.seq): e.tick for e in manifest.events.values()},
+              "DATASETS": {k: (_checked(root, d.file, d.sha256), d) for k, d in manifest.datasets.items()}} if several else {
+              "DATABASE": first.stored.database, "RUN_ID": first.stored.run_id, "SCENARIO": first.scenario, "SEED": first.seed}  # fmt: skip
     script = SimpleNamespace(
-        DATABASE=run.database, RUN_ID=run.run_id, SCENARIO=config["scenario_version"], SEED=config["seed"], HERO=manifest.hero, MINOR=tuple(m.npc for m in manifest.minor),
-        CAST=[(c.npc, c.role, c.note, [names.event(e) for e in c.evidence]) for c in manifest.cast],
-        MINOR_ROLES=[(m.npc, m.role, [names.event(e) for e in m.evidence]) for m in manifest.minor],
+        **source, HERO=manifest.hero, MINOR=tuple(m.npc for m in manifest.minor),
+        CAST=[(c.npc, c.role, c.note, cited(c.evidence)) for c in manifest.cast],
+        MINOR_ROLES=[(m.npc, m.role, cited(m.evidence)) for m in manifest.minor],
         NOT_USED=[(n.npc, n.reason) for n in manifest.not_used], SCENES=[write(s) for s in manifest.scenes],
-        TITLES=[(t.en, t.vi, t.note, [names.event(e) for e in t.evidence]) for t in manifest.titles],
+        TITLES=[(t.en, t.vi, t.note, cited(t.evidence)) for t in manifest.titles],
         THUMBNAILS=[(i.picture, i.text, i.classification, i.note) for i in manifest.thumbnail_ideas], FIGURES=figures, SECONDS=limits,
     )  # fmt: skip
     shown = manifest.thumbnail
+    names.here = shown.run
     staging = SimpleNamespace(
         START=START, END=END, HERO=manifest.hero, SCENES=[stage(s) for s in manifest.scenes], SECONDS=limits,
-        THUMBNAIL={"time": hour(shown.time), "camera": (target(shown.target), shown.zoom), "text": shown.text, "spring": names.tile(shown.tile)},
+        THUMBNAIL={"time": hour(shown.time), "camera": (target(shown.target), shown.zoom), "text": shown.text, "spring": names.tile(shown.tile), **({"world": shown.run} if several else {})},
         CLAIMS=[(c.claim, c.value) for c in shown.claims],
     )  # fmt: skip
     if manifest.hud:
         staging.HUD = manifest.hud
     if manifest.closing:
         staging.OUTRO, staging.OUTRO_TEXTS = manifest.closing.seconds, tuple(manifest.closing.texts)
-    if colours := _colours(root, manifest, run):
+    if colours := _colours(root, manifest):
         staging.COLOURS = colours
-    names.finish(set(figures), quoted)
-    return Episode(path, root, manifest, script, staging, database, run)
+    names.finish(set(figures) | set(getattr(manifest, "datasets", {})), quoted)
+    return Episode(path, root, manifest, script, staging, worlds)

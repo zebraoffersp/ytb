@@ -1,0 +1,12 @@
+{
+ "scenes": 4,
+ "sentences": 5,
+ "spoken_words": 61,
+ "seconds_at_145_wpm_with_pauses": 29.2,
+ "by_classification": {
+  "OBSERVED": 4,
+  "INFERRED": 1,
+  "DRAMATIZED": 0,
+  "QUESTION": 0
+ }
+}

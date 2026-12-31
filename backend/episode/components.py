@@ -51,6 +51,21 @@ PROOFS: dict[str, tuple[str, ...]] = {
     "run_ends": ("event",),
 }
 
+# Only for manifests of several runs (ADR 0015). Each is made in the world of its scene, or in the one that `run` names.
+WORLD_PROOFS: dict[str, tuple[str, ...]] = {
+    "chose_by_rule": ("event",),
+    "never_at_zero": ("npc",),
+    "collapses_of": ("slot", "npc"),
+}
+# These name the worlds or the experiment they speak of themselves.
+COMPARISONS: dict[str, tuple[str, ...]] = {
+    "same_start": ("slot", "worlds"),
+    "first_difference": ("slot", "npc", "world", "world"),
+    "changed_sides": ("slot", "slot", "world", "world"),
+    "seeds_fewer": ("slot", "slot", "dataset", "policy", "policy"),
+    "median_fewer": ("slot", "dataset", "policy", "policy"),
+}
+
 WORDS = {"need": get_args(Need), "resource": get_args(Resource), "action": get_args(ActionName)}
 PATTERNS = {
     "event": r"@[a-z][a-z0-9_]*",
@@ -58,5 +73,8 @@ PATTERNS = {
     "npc": r"npc-\d{3}",
     "slot": r"[a-z][a-z0-9_]*",
     "figure": r"[a-z][a-z0-9_]*",
+    "world": r"[a-z][a-z0-9_]*",
+    "dataset": r"[a-z][a-z0-9_]*",
+    "policy": r"[A-Z]",
     "path": r"[a-z][a-z0-9_]*(\.[a-z0-9][a-z0-9_-]*)*",  # keys only: no index, no call, no leading underscore
 }

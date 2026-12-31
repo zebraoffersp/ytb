@@ -31,6 +31,9 @@ export type View = {
   status?: string[];
   vitals?: number;
   outro?: { alpha: number; texts: string[] };
+  world?: string; // which replay is drawn; without it the first one
+  banner?: number; // 1 while the name of the world is large, 0 when it has its normal size
+  dip?: number;
 };
 
 const inside = (span: { from: number; to: number }, seconds: number) => seconds >= span.from && seconds < span.to;
@@ -69,6 +72,13 @@ function cameraAt(replay: Replay, scene: Scene, seconds: number) {
   return { x: p.x + (q.x - p.x) * w, y: p.y + (q.y - p.y) * w, zoom };
 }
 
+/** Darkens the last moments of one world and the first of the next. The cut itself is hard: no frame holds two worlds. */
+function dipAt(scene: Scene, seconds: number): number {
+  const before = scene.dip_in ? 1 - (seconds - scene.start) / scene.dip_in : 0;
+  const after = scene.dip_out ? 1 - (scene.end - seconds) / scene.dip_out : 0;
+  return smooth(clamp01(Math.max(before, after)));
+}
+
 export function viewAt(replay: Replay, cut: Cut, seconds: number): View {
   const scene = sceneAt(cut, seconds);
   const cue = cut.subtitles.find((c) => c.from <= seconds && seconds < c.to);
@@ -77,7 +87,7 @@ export function viewAt(replay: Replay, cut: Cut, seconds: number): View {
     time: simTime(scene, seconds),
     seconds,
     camera: cameraAt(replay, scene, seconds),
-    hero: Number(cut.hero.slice(4)),
+    hero: Number((scene.hero ?? cut.hero).slice(4)),
     names: scene.names.filter((n) => seconds >= (scene.names_from?.[n] ?? 0) && seconds < (scene.names_to?.[n] ?? Infinity)),
     springs: scene.springs
       .filter((s) => seconds >= s.from && seconds < s.to)
@@ -103,13 +113,14 @@ export function viewAt(replay: Replay, cut: Cut, seconds: number): View {
     status: scene.status,
     vitals: scene.vitals && inside(scene.vitals, seconds) ? shown(atOnce(scene, scene.vitals), seconds) : undefined,
     outro: cut.outro && seconds >= cut.outro.from ? { alpha: clamp01((seconds - cut.outro.from) / 0.6), texts: cut.outro.texts } : undefined,
+    ...(scene.world === undefined ? {} : { world: scene.world, banner: scene.banner_to ? 1 - smooth(clamp01((seconds - scene.banner_to + 0.3) / 0.3)) : 0, dip: dipAt(scene, seconds) }),
   };
 }
 
 export function thumbnailView(replay: Replay, cut: Cut): View {
-  const { time, camera, text, tile } = cut.thumbnail;
+  const { time, camera, text, tile, world } = cut.thumbnail;
   return {
     time, seconds: 1.5, camera: { ...point(replay, camera[0], [time]), zoom: camera[1] }, hero: Number(cut.hero.slice(4)), names: [], goal: false, gift: null,
-    springs: [{ tile, label: "", alpha: 1 }], chart: null, abilities: 0, waterLeft: null, chip: null, subtitle: null, lightHour: 17.5, speed: 0, fade: 0, headline: text,
+    springs: [{ tile, label: "", alpha: 1 }], chart: null, abilities: 0, waterLeft: null, chip: null, subtitle: null, lightHour: 17.5, speed: 0, fade: 0, headline: text, world,
   };
 }

@@ -1,5 +1,5 @@
 # ADR 0016: lock and amendments of experiments
-Status: **approved by the user** on 2026-12-31, option 1. Built and tested; no experiment uses format 2 yet, and `backend/experiments/ep002.py` is unchanged. The independent check of this last part is open.
+Status: **approved by the user** on 2026-12-31, option 1. Built and tested; no experiment uses format 2 yet, and `backend/experiments/ep002.py` is unchanged. The independent reviewer has confirmed the last part (P0-2, commit 1b917bb), as the user reports on 2026-12-31.
 
 ## Context
 The independent review (REVIEW.md, P0-2) found that `ep002.check_lock` takes every entry of `amendment.json` as true. Confirmed on a copy: a changed engine and a changed policy with a false `sha256_before` are accepted.

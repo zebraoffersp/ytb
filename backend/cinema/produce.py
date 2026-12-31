@@ -16,7 +16,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from story import narrative
+from story import narrative, worlds
 from story.proof import need
 
 from . import bundle as bundling, compose, cut as cutting, gate, sound as sounds, verify
@@ -75,6 +75,10 @@ def _version(command: list[str]) -> str:
 def check_thumbnail(truth, cut: dict, probe: dict, claims: list[tuple[str, int | None]]) -> dict:
     """Compares what the thumbnail claims with the state in the database at the moment it shows."""
     seq, tile, hero = probe["hud"]["seq"], cut["thumbnail"]["tile"], int(cut["hero"][4:])
+    if isinstance(truth, dict):
+        truth = truth[cut["thumbnail"]["world"]]
+        if probe["run_id"] != truth.run_id:
+            return {"result": gate.FAIL, "text": cut["thumbnail"]["text"], "event_seq": seq, "drawn_from": probe["run_id"]}
     x, y, health, *_ = truth.states[seq]["people"][hero]
     stored = {"health": health, "units": truth.states[seq]["stock"][tile], "on_tile": y * truth.size + x == tile}
     true = all(stored[name] == (True if name == "on_tile" else value) for name, value in claims) and probe["hero"] == [x, y, int(health == 0)]
@@ -103,15 +107,16 @@ def main() -> int:
         from episode.loader import load  # here, because the loader reads modules that import this package
 
         episode = load(args.manifest)
-        staging, database = episode.staging, episode.database
-        need(json.loads(args.storyboard.read_text(encoding="utf-8")) == json.loads(json.dumps(narrative.storyboard(narrative.build(episode.script, episode.root)))), "the storyboard is not the one this manifest gives")
+        staging, databases = episode.staging, {k if episode.several else None: w.database for k, w in episode.worlds.items()}
+        book = worlds if episode.several else narrative
+        need(json.loads(args.storyboard.read_text(encoding="utf-8")) == json.loads(json.dumps(book.storyboard(book.build(episode.script, episode.root)))), "the storyboard is not the one this manifest gives")
         if args.voice:
             wanted = episode.manifest.voice and episode.manifest.voice.recording_sha256
             need(bundling.sha256(args.voice / "voice.json") == wanted, "the recording is not the one named in the manifest")
         options, final = f"--manifest {args.manifest.as_posix()}", args.name or video_name(f"{episode.manifest.episode_id}_{episode.manifest.revision}_final.mp4".lower())
     else:
-        staging, database = importlib.import_module(f"cinema.{args.staging}"), args.database
-        options, final = f"--database {database.as_posix()} --staging {args.staging}", args.name or video_name(f"{args.staging}_final.mp4".lower())
+        staging, databases = importlib.import_module(f"cinema.{args.staging}"), {None: args.database}
+        options, final = f"--database {args.database.as_posix()} --staging {args.staging}", args.name or video_name(f"{args.staging}_final.mp4".lower())
     card = ["--gpu"] if args.draft else []
     out, work = args.out, args.out / "work"
     work.mkdir(parents=True)
@@ -121,12 +126,17 @@ def main() -> int:
         log.append({"step": name, "seconds": round(time.perf_counter() - start, 1)} | details)
         print(f"{name}: {log[-1]['seconds']} s", flush=True)
 
-    start, before = time.perf_counter(), bundling.sha256(database)
+    start, before = time.perf_counter(), {k: bundling.sha256(d) for k, d in databases.items()}
     storyboard = json.loads(args.storyboard.read_text(encoding="utf-8"))
-    bundle = bundling.export(database, storyboard["run_id"])
+    several = "worlds" in storyboard
+    runs = {k: w["run_id"] for k, w in storyboard["worlds"].items()} if several else {None: storyboard["run_id"]}
+    bundles = {k: bundling.export(databases[k], r) for k, r in runs.items()}
+    bundle = bundles if several else bundles[None]
     recorded = json.loads((args.voice / "voice.json").read_text(encoding="utf-8")) if args.voice else None
     cut = cutting.build(storyboard, bundle, staging, *([{k: v[f] for k, v in recorded["sentences"].items()} for f in ("seconds", "starts")] if recorded else []))
-    bundling.write_json(work / "replay.json", bundle)
+    replays = {k: work / (cut["worlds"][k]["replay"] if several else "replay.json") for k in runs}
+    for k, path in replays.items():
+        bundling.write_json(path, bundles[k])
     (work / "cut.json").write_text(gate.dump(cut), encoding="utf-8", newline="\n")
     shutil.copyfile(args.storyboard, out / "storyboard.json")
     (out / "subtitles_en.srt").write_text(cutting.srt(cut), encoding="utf-8", newline="\n")
@@ -166,16 +176,24 @@ def main() -> int:
     start = time.perf_counter()
     frames, shown = verify.read_lines(work / "a" / "frames.ndjson"), verify.read_lines(work / "s" / "states.ndjson")
     thumbnail = json.loads((work / "s" / "thumbnail_probe.json").read_text(encoding="utf-8"))
-    truth = verify.Truth(database, storyboard["run_id"], {f["hud"]["seq"] for f in frames} | {thumbnail["hud"]["seq"]})
+    seen = {k: set() for k in runs}
+    for f in frames:
+        seen[cutting.sim_time(cut, f["frame"] / cut["fps"])[0].get("world")].add(f["hud"]["seq"])
+    seen[cut["thumbnail"].get("world")].add(thumbnail["hud"]["seq"])
+    truth = {k: verify.Truth(databases[k], r, seen[k]) for k, r in runs.items()}
+    truth = truth if several else truth[None]
     result, measured, mapping = gate.run(truth=truth, bundle=bundle, cut=cut, storyboard=storyboard, frames=frames, states=shown, out=out, segments=segments, voice=args.voice, again=again, final=final, draft=args.draft)
     result["thumbnail"] = check_thumbnail(truth, cut, thumbnail, getattr(staging, "CLAIMS", FROZEN_CLAIMS))
     if result["thumbnail"]["result"] == gate.FAIL:
         result["overall"] = gate.FAIL
-    need(bundling.sha256(database) == before, "the database file changed")
+    need({k: bundling.sha256(d) for k, d in databases.items()} == before, "a database file changed")
     need(sources() == made_from, "a source file was changed while the video was made")
     step("quality gate", start)
 
-    head = {"run_id": storyboard["run_id"], "database_sha256": before, "state_hash": bundle["state_hash"], "event_head_hash": bundle["event_head_hash"], "engine_version": bundle["engine_version"]}
+    heads = {k: {"run_id": r, "database_sha256": before[k]} | {n: bundles[k][n] for n in ("state_hash", "event_head_hash", "engine_version")} for k, r in runs.items()}
+    if several:
+        heads = {k: storyboard["worlds"][k] | h | {"replay_bundle_sha256": bundling.sha256(replays[k])} for k, h in heads.items()}
+    head = {"worlds": heads} if several else heads[None]
     (out / "quality_gate.json").write_text(gate.dump(result), encoding="utf-8", newline="\n")
     (out / "quality_gate.md").write_text(gate.markdown(result), encoding="utf-8", newline="\n")
     (out / "measurements.json").write_text(gate.dump(measured), encoding="utf-8", newline="\n")
@@ -185,12 +203,14 @@ def main() -> int:
         "node": _version(["node", "--version"]), "ffmpeg": _version(["ffmpeg", "-version"]), "workers": args.workers, "graphics": rendered["graphics"],
     }), encoding="utf-8", newline="\n")  # fmt: skip
     files = sorted(p.name for p in out.iterdir() if p.is_file())
-    (out / "replay_manifest.json").write_text(gate.dump({"format": "genesis-episode-v1", **head, "storyboard_sha256": bundling.sha256(args.storyboard), "replay_bundle_sha256": bundling.sha256(work / "replay.json"),
+    (out / "replay_manifest.json").write_text(gate.dump({"format": "genesis-episode-v2" if several else "genesis-episode-v1", **head, "storyboard_sha256": bundling.sha256(args.storyboard), **({} if several else {"replay_bundle_sha256": bundling.sha256(replays[None])}),
         "cut_sha256": bundling.sha256(work / "cut.json"), "frames": cut["frames"], "fps": cut["fps"], "seconds": round(cut["seconds"], 3), "narration": recorded and {k: recorded[k] for k in ("provider", "model", "voice")} or "BLOCKED: not recorded",
         "command": f"python -m cinema.produce {options} --storyboard {args.storyboard.as_posix()} --out <new folder> --name {final}",
         **({"episode_manifest_sha256": bundling.sha256(args.manifest)} if args.manifest else {}), "cast_colours": cut.get("cast_colours") or json.loads((ROOT / "production" / "series.json").read_text(encoding="utf-8"))["cast_colours"],
         "rendering": "draft" if args.draft else "exact", "sources_version": 2, "sources": made_from, "files": _manifest(out, files)}), encoding="utf-8", newline="\n")  # fmt: skip
     print(gate.markdown(result))
+    if result["thumbnail"]["result"] == gate.FAIL:
+        print(f"  thumbnail: {result['thumbnail']}")
     for name, check in result["checks"].items():
         for problem in check["problems"]:
             print(f"  {name}: {problem}")

@@ -14,6 +14,8 @@ LEAST_PAUSE = 0.6  # share of these pauses that always stays when a recording is
 MIN_SECONDS, MAX_SECONDS = 60, 120
 LINE, CUE_LINES = 42, 2
 CUE_GAP = 2 / FPS
+DIP = 0.3  # seconds in which the picture darkens before another world is shown, and brightens after; never one world over another
+BANNER = 1.6  # seconds in which the name of a new world is written large
 
 
 def estimated(scenes: list[dict]) -> dict[str, float]:
@@ -62,10 +64,10 @@ def _camera(target: dict) -> dict:
     return {k: list(v) if k == "tile" else v for k, v in target.items()}
 
 
-def pauses(scenes: list[dict], seconds: dict[str, float]) -> float:
+def pauses(scenes: list[dict], seconds: dict[str, float], most: float = MAX_SECONDS) -> float:
     """Share of the planned pauses to keep, so that a somewhat slower voice still fits. The voice itself is never sped up."""
     planned = sum(LEAD + TAIL + GAP * (len(s["narration"]) - 1) for s in scenes)
-    return min(1.0, max(LEAST_PAUSE, (MAX_SECONDS - 0.5 - sum(seconds.values())) / planned))
+    return min(1.0, max(LEAST_PAUSE, (most - 0.5 - sum(seconds.values())) / planned))
 
 
 def word_at(sentence: dict, words: str, start: float, length: float, letters: list[float] | None) -> float:
@@ -77,15 +79,25 @@ def word_at(sentence: dict, words: str, start: float, length: float, letters: li
 
 
 def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | None = None, letters: dict[str, list[float] | None] | None = None) -> dict:
-    """`seconds` holds measured speech lengths and `letters` the start of every character in them; without it the approved estimate is used and the cut is marked as silent."""
-    need(storyboard["run_id"] == bundle["run_id"], "the storyboard belongs to another run")
+    """`seconds` holds measured speech lengths and `letters` the start of every character in them; without it the approved estimate is used and the cut is marked as silent.
+    An episode of several runs (ADR 0015) gives its bundles by the name of the world."""
+    several = "worlds" in storyboard
+    bundles = bundle if several else {None: bundle}
+    if several:
+        need({k: w["run_id"] for k, w in storyboard["worlds"].items()} == {k: b["run_id"] for k, b in bundles.items()}, "the storyboard belongs to other runs")
+        need([s["world"] for s in storyboard["scenes"]] == [s["world"] for s in staging.SCENES], "a scene is staged in another world than the storyboard says")
+    else:
+        need(storyboard["run_id"] == bundle["run_id"], "the storyboard belongs to another run")
+    least, most = getattr(staging, "SECONDS", (MIN_SECONDS, MAX_SECONDS))
     need(len(storyboard["scenes"]) == len(staging.SCENES), "every storyboard scene needs staging, and nothing else may be shown")
-    keep = pauses(storyboard["scenes"], seconds) if seconds else 1.0
+    keep = pauses(storyboard["scenes"], seconds, most if several else MAX_SECONDS) if seconds else 1.0
     lead, tail = LEAD * keep, TAIL * keep
     gap, seconds = (GAP * keep if seconds else 0.0), seconds or estimated(storyboard["scenes"])
-    clock, now, scenes, subtitles, speech = Clock(bundle), 0.0, [], [], []
-    for scene, shot in zip(storyboard["scenes"], staging.SCENES):
-        start, spans = now, []
+    clocks, now, scenes, subtitles, speech = {k: Clock(b) for k, b in bundles.items()}, 0.0, [], [], []
+    shots = staging.SCENES
+    for n, (scene, shot) in enumerate(zip(storyboard["scenes"], shots)):
+        start, spans, world, clock = now, [], shot.get("world"), clocks[shot.get("world")]
+        arrives, leaves = n == 0 or shots[n - 1].get("world") != world, n + 1 < len(shots) and shots[n + 1].get("world") != world
         now += lead
         for i, sentence in enumerate(scene["narration"]):
             now += gap if i else 0.0
@@ -124,8 +136,10 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
         def span(item: dict) -> dict:
             return item | {k: moment(item[k]) for k in ("from", "near_from", "second_from", "stocked_from", "to") if k in item} | ({"rows": [moment(m) for m in item["rows"]]} if "rows" in item else {})
 
+        need(not several or end - start >= BANNER, f"scene {scene['scene']}: is too short to read which world it shows")
         scenes.append({
             "scene": scene["scene"], "start": start, "end": end, "time": times,
+            **({"world": world, "hero": shot["hero"], "banner_to": start + BANNER if arrives else None, "dip_in": DIP if arrives and n else 0.0, "dip_out": DIP if leaves else 0.0} if several else {}),
             "camera": [[moment(m), _camera(t), z] for m, t, z in shot["camera"]],
             "names": [f"npc-{n}" for n in shot["names"]],
             "springs": [span(s) | {"tile": list(s["tile"])} for s in shot.get("springs", [])],
@@ -146,15 +160,15 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             **({"quiet": span(shot["quiet"])} if "quiet" in shot else {}),
             **({"sounds": [{"kind": kind, "seq": seq, "at": moment(("seq", seq))} for kind, seq in shot["sounds"]]} if "sounds" in shot else {}),
         })  # fmt: skip
-    least, most = getattr(staging, "SECONDS", (MIN_SECONDS, MAX_SECONDS))
     need(least <= now <= most, f"{now:.1f} s is outside the target length")
-    tile = staging.THUMBNAIL["spring"]
+    tile, pictured = staging.THUMBNAIL["spring"], staging.THUMBNAIL.get("world")
+    worlds = {k: {"run_id": w["run_id"], "label": w["label"], "policy_label": w["policy_label"], "replay": f"replay_{k}.json"} for k, w in storyboard["worlds"].items()} if several else {}
     return {
-        "format": "genesis-cut-v1", "run_id": bundle["run_id"], "hero": staging.HERO, "fps": FPS, "width": WIDTH, "height": HEIGHT,
+        **({"format": "genesis-cut-v2", "worlds": worlds, "limits": [least, most]} if several else {"format": "genesis-cut-v1", "run_id": bundle["run_id"]}), "hero": staging.HERO, "fps": FPS, "width": WIDTH, "height": HEIGHT,
         "seconds": now, "frames": round(now * FPS), "narration": "recorded" if gap else "silent (estimated timing)",
         "scenes": scenes, "subtitles": subtitles, "speech": speech,
         "thumbnail": {"time": staging.THUMBNAIL["time"], "camera": [_camera(staging.THUMBNAIL["camera"][0]), staging.THUMBNAIL["camera"][1]],
-                      "text": staging.THUMBNAIL["text"], "tile": tile[1] * bundle["size"] + tile[0]},
+                      "text": staging.THUMBNAIL["text"], "tile": tile[1] * bundles[pictured]["size"] + tile[0], **({"world": pictured} if several else {})},
         **({"outro": {"from": outro, "to": now, "texts": list(staging.OUTRO_TEXTS)}} if hasattr(staging, "OUTRO") else {}),
         **({"hud": staging.HUD} if hasattr(staging, "HUD") else {}),
         **({"cast_colours": staging.COLOURS} if hasattr(staging, "COLOURS") else {}),  # only when they are not those of series.json

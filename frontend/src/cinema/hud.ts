@@ -96,8 +96,10 @@ export class Hud extends Container {
   private readonly contextual: boolean;
   private readonly statusBack = new Graphics();
   private readonly outro = new Container();
+  private readonly worldTag: Tag | null = null;
 
-  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number, size?: "large" | "contextual") {
+  /** `worldName`: which of several worlds this is; it stays on screen all the time. */
+  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number, size?: "large" | "contextual", worldName?: string) {
     super();
     const large = (this.large = !!size);
     this.contextual = size === "contextual";
@@ -153,6 +155,12 @@ export class Hud extends Container {
     this.legend.addChild(this.legendArt);
     this.legend.position.set(40, 104);
     if (large) this.enlarge();
+    if (worldName) {
+      this.worldTag = new Tag(34, PANEL, INK, 20);
+      this.worldTag.set(worldName);
+      this.fixed.addChild(this.worldTag);
+      this.legend.y += 86;
+    }
     this.addChild(this.anchored, this.gauges, this.outro, this.fixed, this.legend, this.chart, this.panel, this.abilities, this.stats, this.chip, this.subtitle, this.headline);
   }
 
@@ -249,6 +257,7 @@ export class Hud extends Container {
   private boxes(): Record<string, number[]> {
     const found: [string, Container][] = [["notice", this.disclosure], ["clock", this.clock], ["status", this.status], ["timeline", this.timeline], ["chart", this.chart], ["panel", this.panel], ["legend", this.legend],
       ["chip", this.chip], ["abilities", this.abilities], ["subtitle", this.subtitle]]; // prettier-ignore
+    if (this.worldTag) found.push(["world", this.worldTag]);
     for (const [key, tag] of this.tags) found.push([`tag ${key}`, tag]);
     return Object.fromEntries(found.filter(([, c]) => c.visible).map(([n, c]) => {
       const b = c.getBounds();
@@ -305,6 +314,11 @@ export class Hud extends Container {
       this.timeline.visible = parts.includes("timeline");
       this.dayMarks.forEach((t) => (t.visible = this.timeline.visible));
       this.layStatus(view.status ?? []);
+    }
+    if (this.worldTag) {
+      const scale = 1 + 0.4 * (view.banner ?? 0);
+      this.worldTag.scale.set(scale);
+      this.worldTag.position.set(40 + this.worldTag.width / 2, 108 + this.worldTag.height / 2);
     }
     write(this.day, `Day ${replay.day(view.time)}`);
     write(this.hour, `Hour ${replay.hour(view.time)}`);
@@ -398,6 +412,7 @@ export class Hud extends Container {
       chip: view.chip && this.chip.text.text, subtitle: this.subtitle.visible ? this.subtitleTexts.filter((t) => t.visible).map((t) => t.text) : null,
       stats: this.stats.visible ? this.statTexts.map((t) => t.text) : null,
       disclosure: this.fixed.visible && this.disclosure.text.text,
+      ...(this.worldTag && this.fixed.visible ? { world: this.worldTag.text.text } : {}),
       ...(this.contextual || this.status.visible ? {} : { resident_values: false }), ...(this.contextual && !view.headline ? { parts: this.parts(), needs: view.status ?? [], boxes: this.boxes(), ...(vital ? { vital } : {}), ...(view.outro ? { outro: view.outro.texts } : {}) } : {}), ...(panel ? { panel } : {}), ...(legend ? { legend } : {}), ...(Object.keys(gauges).length ? { gauges } : {}),
     };
   }
