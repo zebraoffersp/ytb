@@ -1,6 +1,19 @@
 {
- "batch": "EP002 VS4.5-VS4.7", "branch": "vs4.5", "updated": "2026-12-31",
- "done": ["ambience_ducked.wav length fixed + test", "trip shares counted (artifacts/evidence/VS4.5/trips.json)", "new proofs and study panel in the manifest", "12-scene script proven, 170.0 s", "editorial gate v2: models, review, branches (tests pending)"],
- "doing": "EP002 editorial files; study panel in cut, verify and frontend",
- "blocked": {"voice": "no approved TTS budget for EP002", "human_review": "the user decides"}
+ "batch": "EP002 VS4.5-VS4.7",
+ "branch": "vs4.5",
+ "updated": "2026-12-31",
+ "done": [
+  "ambience_ducked.wav length fixed + test",
+  "editorial gate v2 for several runs + tests",
+  "12-scene script proven, 170.0 s",
+  "study panel, Vietnamese subtitles, 3 thumbnails in the pipeline",
+  "draft 2 reviewed: no FAIL; empty chart boxes shortened",
+  "backend 715/718 (3 wait for HUMAN_REVIEW.html and thumbnails), Playwright 13/13"
+ ],
+ "doing": "exact render with --check-again into artifacts/ep002/rc1",
+ "next": "copy records and thumbnails, small review video, chapters, register EP002, HUMAN_REVIEW.html, FINAL_BATCH_REPORT.md, regression, push vs4.5",
+ "blocked": {
+  "voice": "no approved TTS budget for EP002",
+  "human_review": "the user decides"
+ }
 }

@@ -4,7 +4,7 @@
  "revision": "V1",
  "brief": {
   "path": "production/episodes/EP002-one-rule/episode_brief.json",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  "sha256": "bec85f0581276988eb23d61241ce0eaa1fe018e1998cbebd15cd380cc946a7d5"
  },
  "runs": {
   "a": {
@@ -175,6 +175,10 @@
   "b_060_tile": [
    36,
    15
+  ],
+  "a_083_tile": [
+   54,
+   23
   ]
  },
  "datasets": {
@@ -758,14 +762,14 @@
     [
      {
       "sentence": 0,
-      "part": 0.55
+      "part": 0.5
      },
      49.02
     ],
     [
      {
-      "sentence": 1,
-      "part": 0.2
+      "sentence": 0,
+      "part": 0.92
      },
      "@a_first"
     ],
@@ -786,11 +790,13 @@
       "at": "end"
      },
      "target": {
-      "npc": "npc-083",
-      "tile": "@far"
+      "point": [
+       21.7,
+       30.8
+      ]
      },
-     "zoom": 2.9,
-     "zoom_to": 3.3
+     "zoom": 2.7,
+     "zoom_to": 3.0
     }
    ],
    "names": [
@@ -966,15 +972,15 @@
     ],
     [
      {
-      "sentence": 1,
-      "part": 0.0
+      "sentence": 0,
+      "part": 0.55
      },
      49.02
     ],
     [
      {
-      "sentence": 1,
-      "word": "here"
+      "sentence": 0,
+      "part": 0.95
      },
      "@b_first"
     ],
@@ -995,11 +1001,13 @@
       "at": "end"
      },
      "target": {
-      "npc": "npc-083",
-      "tile": "@far"
+      "point": [
+       21.7,
+       30.8
+      ]
      },
-     "zoom": 2.9,
-     "zoom_to": 3.3
+     "zoom": 2.7,
+     "zoom_to": 3.0
     }
    ],
    "names": [
@@ -1050,14 +1058,14 @@
      "tick": 49,
      "from": {
       "sentence": 0,
-      "part": 0.3
+      "part": 0.15
      },
      "to": {
       "at": "end"
      },
      "second_from": {
-      "sentence": 1,
-      "word": "here"
+      "sentence": 0,
+      "part": 0.6
      }
     }
    ],
@@ -1195,11 +1203,13 @@
       "at": "end"
      },
      "target": {
-      "npc": "npc-083",
-      "tile": "@c_goal"
+      "point": [
+       23.6,
+       33.0
+      ]
      },
-     "zoom": 3.0,
-     "zoom_to": 2.6
+     "zoom": 2.7,
+     "zoom_to": 2.45
     }
    ],
    "names": [
@@ -1360,9 +1370,9 @@
     [
      {
       "sentence": 0,
-      "part": 1.0
+      "part": 0.95
      },
-     716.0
+     720
     ],
     [
      {
@@ -1508,8 +1518,8 @@
     }
    ],
    "screen": {
-    "en": "{n} other islands, not this one: residents counted on each",
-    "vi": "{n} hòn đảo khác, không phải đảo này: đếm cư dân trên từng đảo",
+    "en": "{n} other islands: residents counted",
+    "vi": "{n} hòn đảo khác: số cư dân được đếm",
     "class": "OBSERVED",
     "checks": [
      {
@@ -1582,7 +1592,7 @@
      ],
      "from": {
       "sentence": 0,
-      "part": 0.02
+      "part": 0.24
      },
      "to": {
       "at": "end"
@@ -1653,15 +1663,15 @@
     }
    ],
    "screen": {
-    "en": "{n} other islands: all trips to springs, all residents",
-    "vi": "{n} hòn đảo khác: mọi chuyến đi tới suối, mọi cư dân",
+    "en": "{n} other islands: all trips to springs",
+    "vi": "{n} hòn đảo khác: mọi chuyến đi tới suối",
     "class": "OBSERVED",
     "checks": [
      {
       "check": "islands",
       "args": [
        "n",
-       "study"
+       "trips"
       ]
      }
     ]
@@ -1735,7 +1745,7 @@
      ],
      "from": {
       "sentence": 0,
-      "part": 0.05
+      "word": "forty-seven"
      },
      "to": {
       "at": "end"
@@ -2071,7 +2081,7 @@
      ],
      "from": {
       "sentence": 0,
-      "part": 0.1
+      "part": 0.22
      },
      "to": {
       "sentence": 1,
@@ -2300,9 +2310,13 @@
   "run": "b",
   "time": 471,
   "target": {
-   "npc": "npc-060"
+   "npc": "npc-060",
+   "point": [
+    35.0,
+    16.0
+   ]
   },
-  "zoom": 7.6,
+  "zoom": 8.4,
   "text": "NOT EVERYONE",
   "tile": "@b_060_tile",
   "claims": [
@@ -2315,6 +2329,55 @@
    }
   ]
  },
+ "thumbnail_candidates": [
+  {
+   "run": "a",
+   "time": 480,
+   "target": {
+    "npc": "npc-083",
+    "point": [
+     53.0,
+     24.0
+    ]
+   },
+   "zoom": 8.4,
+   "text": "ONE RULE",
+   "tile": "@a_083_tile",
+   "claims": [
+    {
+     "claim": "health",
+     "value": 0
+    },
+    {
+     "claim": "on_tile"
+    }
+   ]
+  },
+  {
+   "run": "a",
+   "time": 49,
+   "target": {
+    "npc": "npc-083",
+    "point": [
+     20.2,
+     32.2
+    ]
+   },
+   "zoom": 5.6,
+   "text": "WHICH SPRING?",
+   "tile": "@near",
+   "claims": [
+    {
+     "claim": "health",
+     "value": 100
+    },
+    {
+     "claim": "units",
+     "value": 10
+    }
+   ]
+  }
+ ],
  "closing": {
   "seconds": 2.8,
   "texts": [

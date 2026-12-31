@@ -57,6 +57,29 @@ Decision proposed: option 2, with option 1 as the first step, so that EP002 can 
 
 **Not built, because it belongs to EP002 itself:** point 12 (worlds B and C in `series.json`, `other_world_notice`), and a brief that names several runs. Until then the editorial gate refuses such an episode.
 
+## Addition of VS4.5 to VS4.7 (approved by the user on 2026-12-31)
+Points 8 and 12 and the brief for several runs. Step 3 (two views in one picture) is not built; the user decided against split-screen for EP002.
+
+**Editorial records, version 2.** Version 1 is unchanged and stays in use for an episode of one run.
+| Record | New in version 2 |
+|---|---|
+| `genesis-episode-brief-v2` | `worlds` with one `canonical` timeline and `experimental` branches; `run_groups` for aggregates; every factual statement names its worlds or its group, never both; `analytical_question`; a resident is listed with the worlds in which something is said of them |
+| `genesis-episode-registry-v2` | holds entries of version 1 unchanged beside entries with worlds and groups |
+| `genesis-series-v2` | role `experiment` with `branch_of`, `changed` and the hash of the first state; it must start like its timeline and follow other rules |
+
+`backend/editorial/branches.py` compares a brief with the storyboard: worlds and run IDs, sentences behind each statement, residents proven in each named world, seeds, rules and checksums of a group. A statement about a few worlds may not sound like a sample.
+
+**Charts.** One overlay `study_panel` with three forms, for each of which the picture is probed and `backend/cinema/study.py` works the values out again from the result file or the stored runs:
+`seeds` (every island in its order, one axis from zero, medians), `trips` (two shares of all trips), `sides` (each resident once, in four groups). `worlds_timeline`, `fates` and `rule_sum` were not needed and do not exist.
+A world has one colour, by its order in the cut, in its name tag and in every chart.
+
+**Proofs.** `ignores_stock`, `uses_stock`, `uses_others`, `days_in_run`, `same_moment`, `first_apart`, `only_water_goal`, `islands`, `both_fewer_everywhere`, `median_affected`, `seeds_newly`, `median_newly`, `share_of_trips`, `share_under_one`, `one_rule_per_run`.
+Trips are counted from the stored events by `story.trips`, which reads only. Hours in narration and on screen come from `day` and `hour_of_day`; ticks stay in the evidence.
+
+**Also:** Vietnamese subtitles in the time of the English sentences; up to four more thumbnails, each compared with the database; `episode.package` writes scripts, evidence, timing and the text for a voice.
+
+**Compatibility impact.** Schemas of version 1, the registry entry of EP001 and its reports are unchanged, and a test compares the entry with the one before. A program that reads `series.json` or the registry must accept version 2; `backend/experiments/ep002.py` reads the first world with its seed, which is still the timeline. No engine, golden hash, stored run or result changed. No new dependency.
+
 ## Limits
 Two views at most. Population 100, map 64x64. No comparison of runs with different populations. No new kind of cause: a path between two events that was not tested stays an observation.
 

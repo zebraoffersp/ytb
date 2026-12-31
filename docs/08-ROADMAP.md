@@ -11,7 +11,7 @@
 | Pilot V2 | new script, seven evidence pictures, preview without speech | script, evidence and preview reviewed; user approves the final script before any voice |
 | EP001 final | locked script, narrator voice, phone HUD, event sounds, finished video | all quality gates run; user watches and listens before anything is published |
 | EP001 polish | clearer opening, contextual HUD, values timed to words, closing card | same script and voice; all gates run; user watches and listens |
-| VS4 (ADR 0012 to 0014 approved; VS4.1 built, VS4.2 experiment run, VS4.3 brief of EP002 approved; VS4.4, step 1 of ADR 0015, built and waiting for review) | one pipeline for every episode, water policy experiment, originality by meaning and cause | audit and ADRs approved before any code or run |
+| VS4 (ADR 0012 to 0014 approved; VS4.1 built, VS4.2 experiment run, VS4.3 brief of EP002 approved; VS4.4 and VS4.5, steps 1 and 2 of ADR 0015, built; VS4.6 and VS4.7, preview and packaging of EP002, waiting for review) | one pipeline for every episode, water policy experiment, originality by meaning and cause | audit and ADRs approved before any code or run |
 | M3 days 13–16 | optional cloud LLM provider adapter, budget and replay (ADR 0003) | T14–15 always with fake provider, T21 only with user approval and budget; default no calls |
 | M4 days 17–22 | FastAPI & React/PixiJS | T16–18, end-to-end, local-only controls, build |
 | M5 days 23–30 | export, soak, verification, user review | T19,T22, benchmark gates, story potential check, clean start docs |
@@ -20,7 +20,7 @@ Strict dependency M0 -> M1 -> M2 -> VS1 -> VS2 -> VS3 -> M3 -> M4 -> M5 (ADR 000
 ## Technical debt
 | Level | Fault | Rule |
 |---|---|---|
-| P1 | `ambience_ducked.wav` ends early by chance (FFmpeg `sidechaincompress`): up to 37,184 samples, 0.77 s, in 40 repeats. The last part of the finished video then differs too, after the narration has ended. The approved EP001 is not affected (`artifacts/evidence/REVIEW-REMEDIATION/ducked_effect.txt`) | Before any sound of EP002: fixed length and number of samples, with a regression test. EP001 is not made again |
+| closed | `ambience_ducked.wav` ended early by chance (FFmpeg `sidechaincompress`). Since VS4.6 both inputs are continued with silence and the result is cut at the last sample of the bed; test: `backend/tests/integration/test_audio.py`. EP001 was not affected and is not made again | - |
 
 ## Definition of done
 A fresh operator can bootstrap on Windows, execute headless seeded run, reproduce final hashes with evidence, recover and inspect individual events, launch dashboard, export verified bundle. No paid keys needed. Hybrid optional but validated fake adapter/replay. No V2 features. Do not claim YouTube results.

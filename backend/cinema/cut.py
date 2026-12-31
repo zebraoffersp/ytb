@@ -22,42 +22,59 @@ def estimated(scenes: list[dict]) -> dict[str, float]:
     return {s["sentence_id"]: spoken_words(s["en"]) / WORDS_PER_MINUTE * 60 for scene in scenes for s in scene["narration"]}
 
 
-def _wrap(text: str) -> list[str]:
+KEPT = re.compile(r"\b(World|Resident|Day|cư dân|ngày|giờ) (?=[A-Z]\b|\d)")  # a name and its letter or number stay on one line
+
+
+def _wrap(text: str, keep: bool = False) -> list[str]:
     """Break into lines; two lines are made as equal as possible, so no word is left alone."""
-    words = text.split()
+    if keep:
+        return [line.replace("\u00a0", " ") for line in _wrap(KEPT.sub(lambda m: m[0][:-1].replace(" ", "\u00a0") + "\u00a0", text))]
+    words = text.split(" ")
     halves = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
     fitting = [h for h in halves if max(map(len, h)) <= LINE]
     if len(text) > LINE and fitting:
         return list(min(fitting, key=lambda h: abs(len(h[0]) - len(h[1]))))
     lines = [""]
-    for word in text.split():
+    for word in words:
         if lines[-1] and len(lines[-1]) + 1 + len(word) > LINE:
             lines.append("")
         lines[-1] = f"{lines[-1]} {word}".strip()
     return lines
 
 
-def _pieces(text: str) -> list[str]:
+def _pieces(text: str, keep: bool = False) -> list[str]:
     """Split a sentence into cues of at most two lines, at a comma when there is one, otherwise near the middle."""
+    if keep:
+        return [p.replace("\u00a0", " ") for p in _pieces(KEPT.sub(lambda m: m[0][:-1].replace(" ", "\u00a0") + "\u00a0", text))]
     if len(_wrap(text)) <= CUE_LINES:
         return [text]
-    words = text.split()
+    words = text.split(" ")
     middle = len(text) / 2
     cuts = [(abs(len(" ".join(words[:i])) - middle) - (30 if words[i - 1][-1] in ",." else 0), i) for i in range(1, len(words))]
     _, i = min(cuts)
     return _pieces(" ".join(words[:i])) + _pieces(" ".join(words[i:]))
 
 
-def cues(sentence: dict, start: float, seconds: float, letters: list[float] | None = None) -> list[dict]:
+def cues(sentence: dict, start: float, seconds: float, letters: list[float] | None = None, keep: bool = False) -> list[dict]:
     """`letters` holds the measured start of every spoken character; without it a sentence is divided by its number of words."""
-    pieces = _pieces(sentence["en"])
+    pieces = _pieces(sentence["en"], keep)
     total = sum(map(spoken_words, pieces))
     if letters:
         need(len(letters) == len(spoken(sentence["en"])), f"{sentence['sentence_id']}: the measured times belong to another text")
         starts = [0.0] + [letters[len(spoken(" ".join(pieces[:i]))) + 1] for i in range(1, len(pieces))]
     else:
         starts = [seconds * sum(map(spoken_words, pieces[:i])) / total for i in range(len(pieces))]
-    return [{"sentence_id": sentence["sentence_id"], "from": start + a, "to": start + b - CUE_GAP, "lines": _wrap(p)} for p, a, b in zip(pieces, starts, [*starts[1:], seconds])]
+    return [{"sentence_id": sentence["sentence_id"], "from": start + a, "to": start + b - CUE_GAP, "lines": _wrap(p, keep)} for p, a, b in zip(pieces, starts, [*starts[1:], seconds])]
+
+
+def translated_cues(sentence: dict, start: float, seconds: float) -> list[dict]:
+    """Subtitles of the reference translation, inside the time of the spoken sentence. No sound was made of it, so its parts are placed by their length."""
+    pieces, now, found = _pieces(sentence["vi"], True), start, []
+    for piece in pieces:
+        length = seconds * len(piece) / sum(map(len, pieces))
+        found.append({"sentence_id": sentence["sentence_id"], "from": now, "to": now + length - CUE_GAP, "lines": _wrap(piece, True)})
+        now += length
+    return found
 
 
 def _camera(target: dict) -> dict:
@@ -93,7 +110,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
     keep = pauses(storyboard["scenes"], seconds, most if several else MAX_SECONDS) if seconds else 1.0
     lead, tail = LEAD * keep, TAIL * keep
     gap, seconds = (GAP * keep if seconds else 0.0), seconds or estimated(storyboard["scenes"])
-    clocks, now, scenes, subtitles, speech = {k: Clock(b) for k, b in bundles.items()}, 0.0, [], [], []
+    clocks, now, scenes, subtitles, speech, translated = {k: Clock(b) for k, b in bundles.items()}, 0.0, [], [], [], []
     shots = staging.SCENES
     for n, (scene, shot) in enumerate(zip(storyboard["scenes"], shots)):
         start, spans, world, clock = now, [], shot.get("world"), clocks[shot.get("world")]
@@ -104,7 +121,8 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             length = seconds[sentence["sentence_id"]]
             spans.append((now, now + length))
             speech.append({"sentence_id": sentence["sentence_id"], "from": now, "to": now + length})
-            subtitles += cues(sentence, now, length, (letters or {}).get(sentence["sentence_id"]))
+            subtitles += cues(sentence, now, length, (letters or {}).get(sentence["sentence_id"]), several)
+            translated += translated_cues(sentence, now, length) if several else []
             now += length
         now += tail
         outro = now
@@ -154,6 +172,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             "fade_out": shot.get("fade_out", 0.0),
             # Written only when used, so the cut of the first pilot stays as it was
             **{k: span(shot[k]) for k in ("heatmap", "focus", "collapses", "panel", "vitals") if k in shot},
+            **({"study": span(shot["study"]) | {"chart": scene["chart"]}} if "study" in shot else {}),
             **({"trail": shot["trail"]} if "trail" in shot else {}),
             **{k: shot[k] for k in ("show", "status") if k in shot},
             **{k: {f"npc-{n}": moment(m) for n, m in shot[k].items()} for k in ("names_from", "names_to", "name_below") if k in shot},
@@ -161,14 +180,19 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             **({"sounds": [{"kind": kind, "seq": seq, "at": moment(("seq", seq))} for kind, seq in shot["sounds"]]} if "sounds" in shot else {}),
         })  # fmt: skip
     need(least <= now <= most, f"{now:.1f} s is outside the target length")
-    tile, pictured = staging.THUMBNAIL["spring"], staging.THUMBNAIL.get("world")
+
+    def picture(shown: dict) -> dict:
+        (x, y), (target, zoom) = shown["spring"], shown["camera"]
+        found = {"time": shown["time"], "camera": [_camera(target), zoom], "text": shown["text"], "tile": y * bundles[shown.get("world")]["size"] + x}
+        return found | {k: shown[k] for k in ("world", "hero") if k in shown}
+
     worlds = {k: {"run_id": w["run_id"], "label": w["label"], "policy_label": w["policy_label"], "replay": f"replay_{k}.json"} for k, w in storyboard["worlds"].items()} if several else {}
     return {
         **({"format": "genesis-cut-v2", "worlds": worlds, "limits": [least, most]} if several else {"format": "genesis-cut-v1", "run_id": bundle["run_id"]}), "hero": staging.HERO, "fps": FPS, "width": WIDTH, "height": HEIGHT,
         "seconds": now, "frames": round(now * FPS), "narration": "recorded" if gap else "silent (estimated timing)",
         "scenes": scenes, "subtitles": subtitles, "speech": speech,
-        "thumbnail": {"time": staging.THUMBNAIL["time"], "camera": [_camera(staging.THUMBNAIL["camera"][0]), staging.THUMBNAIL["camera"][1]],
-                      "text": staging.THUMBNAIL["text"], "tile": tile[1] * bundles[pictured]["size"] + tile[0], **({"world": pictured} if several else {})},
+        "thumbnail": picture(staging.THUMBNAIL),
+        **({"thumbnail_candidates": [picture(c) for c in staging.CANDIDATES]} if hasattr(staging, "CANDIDATES") else {}), **({"subtitles_vi": translated} if several else {}),
         **({"outro": {"from": outro, "to": now, "texts": list(staging.OUTRO_TEXTS)}} if hasattr(staging, "OUTRO") else {}),
         **({"hud": staging.HUD} if hasattr(staging, "HUD") else {}),
         **({"cast_colours": staging.COLOURS} if hasattr(staging, "COLOURS") else {}),  # only when they are not those of series.json
@@ -196,8 +220,8 @@ def _stamp(seconds: float) -> str:
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
-def srt(cut: dict) -> str:
-    return "\n".join(f"{i}\n{_stamp(c['from'])} --> {_stamp(c['to'])}\n" + "\n".join(c["lines"]) + "\n" for i, c in enumerate(cut["subtitles"], start=1))
+def srt(cut: dict, key: str = "subtitles") -> str:
+    return "\n".join(f"{i}\n{_stamp(c['from'])} --> {_stamp(c['to'])}\n" + "\n".join(c["lines"]) + "\n" for i, c in enumerate(cut[key], start=1))
 
 
 def parse_srt(text: str) -> list[dict]:

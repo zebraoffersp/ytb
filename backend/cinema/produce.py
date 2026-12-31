@@ -72,17 +72,18 @@ def _version(command: list[str]) -> str:
     return subprocess.run(command, capture_output=True, text=True, check=True).stdout.splitlines()[0]
 
 
-def check_thumbnail(truth, cut: dict, probe: dict, claims: list[tuple[str, int | None]]) -> dict:
+def check_thumbnail(truth, cut: dict, probe: dict, claims: list[tuple[str, int | None]], shown: dict | None = None) -> dict:
     """Compares what the thumbnail claims with the state in the database at the moment it shows."""
-    seq, tile, hero = probe["hud"]["seq"], cut["thumbnail"]["tile"], int(cut["hero"][4:])
+    shown = shown or cut["thumbnail"]
+    seq, tile, hero = probe["hud"]["seq"], shown["tile"], int(shown.get("hero", cut["hero"])[4:])
     if isinstance(truth, dict):
-        truth = truth[cut["thumbnail"]["world"]]
+        truth = truth[shown["world"]]
         if probe["run_id"] != truth.run_id:
-            return {"result": gate.FAIL, "text": cut["thumbnail"]["text"], "event_seq": seq, "drawn_from": probe["run_id"]}
+            return {"result": gate.FAIL, "text": shown["text"], "event_seq": seq, "drawn_from": probe["run_id"]}
     x, y, health, *_ = truth.states[seq]["people"][hero]
     stored = {"health": health, "units": truth.states[seq]["stock"][tile], "on_tile": y * truth.size + x == tile}
     true = all(stored[name] == (True if name == "on_tile" else value) for name, value in claims) and probe["hero"] == [x, y, int(health == 0)]
-    return {"result": gate.PASS if true else gate.FAIL, "text": cut["thumbnail"]["text"], "event_seq": seq, "tick": truth.tick_of[seq], "units_on_tile": stored["units"], "health": health}
+    return {"result": gate.PASS if true else gate.FAIL, "text": shown["text"], "event_seq": seq, "tick": truth.tick_of[seq], "units_on_tile": stored["units"], "health": health}
 
 
 def main() -> int:
@@ -140,6 +141,8 @@ def main() -> int:
     (work / "cut.json").write_text(gate.dump(cut), encoding="utf-8", newline="\n")
     shutil.copyfile(args.storyboard, out / "storyboard.json")
     (out / "subtitles_en.srt").write_text(cutting.srt(cut), encoding="utf-8", newline="\n")
+    if several:
+        (out / "subtitles_vi.srt").write_text(cutting.srt(cut, "subtitles_vi"), encoding="utf-8", newline="\n")
     step("verified run, replay bundle and cut", start)
 
     start = time.perf_counter()
@@ -171,6 +174,9 @@ def main() -> int:
         compose.mux(out / compose.SILENT, [spoken, compose.duck(ambience, spoken, out)], out / final)
         shutil.copyfile(args.voice / "voice.json", out / "voice_config.json")
     compose.ffmpeg("-n", "-i", work / "s" / "thumbnail_1080.png", "-vf", "scale=1280:720:flags=lanczos", "-fflags", "+bitexact", out / "thumbnail.png")
+    candidates = cut.get("thumbnail_candidates", [])
+    for n in range(2, len(candidates) + 2):
+        compose.ffmpeg("-n", "-i", work / "s" / f"thumbnail_{n}_1080.png", "-vf", "scale=1280:720:flags=lanczos", "-fflags", "+bitexact", out / f"thumbnail_{n}.png")
     step("video files", start)
 
     start = time.perf_counter()
@@ -180,11 +186,18 @@ def main() -> int:
     for f in frames:
         seen[cutting.sim_time(cut, f["frame"] / cut["fps"])[0].get("world")].add(f["hud"]["seq"])
     seen[cut["thumbnail"].get("world")].add(thumbnail["hud"]["seq"])
+    others = [json.loads((work / "s" / f"thumbnail_{n}_probe.json").read_text(encoding="utf-8")) for n in range(2, len(candidates) + 2)]
+    for shown_there, other in zip(candidates, others):
+        seen[shown_there["world"]].add(other["hud"]["seq"])
     truth = {k: verify.Truth(databases[k], r, seen[k]) for k, r in runs.items()}
     truth = truth if several else truth[None]
     result, measured, mapping = gate.run(truth=truth, bundle=bundle, cut=cut, storyboard=storyboard, frames=frames, states=shown, out=out, segments=segments, voice=args.voice, again=again, final=final, draft=args.draft)
     result["thumbnail"] = check_thumbnail(truth, cut, thumbnail, getattr(staging, "CLAIMS", FROZEN_CLAIMS))
-    if result["thumbnail"]["result"] == gate.FAIL:
+    checked = [result["thumbnail"]]
+    if candidates:
+        checked += [check_thumbnail(truth, cut, p, c["claims"], s) for p, c, s in zip(others, staging.CANDIDATES, candidates, strict=True)]
+        result["thumbnail_candidates"] = checked[1:]
+    if gate.FAIL in [c["result"] for c in checked]:
         result["overall"] = gate.FAIL
     need({k: bundling.sha256(d) for k, d in databases.items()} == before, "a database file changed")
     need(sources() == made_from, "a source file was changed while the video was made")
@@ -209,8 +222,9 @@ def main() -> int:
         **({"episode_manifest_sha256": bundling.sha256(args.manifest)} if args.manifest else {}), "cast_colours": cut.get("cast_colours") or json.loads((ROOT / "production" / "series.json").read_text(encoding="utf-8"))["cast_colours"],
         "rendering": "draft" if args.draft else "exact", "sources_version": 2, "sources": made_from, "files": _manifest(out, files)}), encoding="utf-8", newline="\n")  # fmt: skip
     print(gate.markdown(result))
-    if result["thumbnail"]["result"] == gate.FAIL:
-        print(f"  thumbnail: {result['thumbnail']}")
+    for c in checked:
+        if c["result"] == gate.FAIL:
+            print(f"  thumbnail: {c}")
     for name, check in result["checks"].items():
         for problem in check["problems"]:
             print(f"  {name}: {problem}")

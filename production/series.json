@@ -1,5 +1,5 @@
 {
- "format": "genesis-series-v1",
+ "format": "genesis-series-v2",
  "name": "Civilization Zero",
  "worlds": [
   {
@@ -9,7 +9,32 @@
    "scenario": "island-balanced-v1",
    "seed": 2026,
    "engine_version": "0.3.0-vs1",
-   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8"
+   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e"
+  },
+  {
+   "world_id": "island-one-b",
+   "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+   "role": "experiment",
+   "scenario": "island-balanced-v1",
+   "seed": 2026,
+   "engine_version": "0.3.0-vs1",
+   "database_sha256": "7bb6c092c5c332e2f7572c8d068fb661e2fb151ce3c2fa58124555ad928b2c50",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "branch_of": "island-one",
+   "changed": "0.3.0-vs1+water-reserve-v1"
+  },
+  {
+   "world_id": "island-one-c",
+   "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+   "role": "experiment",
+   "scenario": "island-balanced-v1",
+   "seed": 2026,
+   "engine_version": "0.3.0-vs1",
+   "database_sha256": "7265799c9326bafc3c4e9ba04e42ebdd22faa85365cae37d63034bffdb65d9db",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "branch_of": "island-one",
+   "changed": "0.3.0-vs1+water-crowd-v1"
   }
  ],
  "cast_colours": {

@@ -5,10 +5,11 @@ Read README and docs/08-ROADMAP first. If docs disagree with spec/schema.sql or 
 Working code, not only a specification. This list says what exists; an ADR or a plan is not proof that something runs.
 | State | What |
 |---|---|
-| Implemented | Simulation, persistence, replay and verification (M0 to M2); story discovery, proven scripts, cinematic replay and video (VS1 to VS3); editorial gate (ADR 0011); one manifest per episode (ADR 0012), with up to four stored runs, one world per scene (ADR 0015 step 1); water policy experiment, 38 runs (ADR 0013); originality by claim and cause, advisory only (ADR 0014) |
+| Implemented | Simulation, persistence, replay and verification (M0 to M2); story discovery, proven scripts, cinematic replay and video (VS1 to VS3); editorial gate (ADR 0011); one manifest per episode (ADR 0012), with up to four stored runs, one world per scene, charts of an experiment, and brief, registry and series records that keep the canonical timeline apart from comparison worlds (ADR 0015 steps 1 and 2); water policy experiment, 38 runs (ADR 0013); originality by claim and cause, advisory only (ADR 0014) |
 | Approved, not implemented | Cloud AI adapter for residents (ADR 0003, M3) |
-| Proposed, not approved | ADR 0015 steps 2 to 4: comparison panels, split screen, draft of EP002 |
-| Not started | M3, M4 dashboard, M5 export bundle, script of EP002, publishing |
+| In review | EP002: candidate script and preview without speech (VS4.5 to VS4.7). No person has approved them |
+| Proposed, not approved | ADR 0015 step 3: split screen |
+| Not started | M3, M4 dashboard, M5 export bundle, voice of EP002, publishing |
 
 States by ADR and by skill are in skills/manifest.json. Change them only together with the code and evidence that make them true.
 

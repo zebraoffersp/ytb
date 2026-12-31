@@ -5,7 +5,7 @@ from pathlib import Path
 
 from story.narrative import spoken_words
 
-from . import compose, cut as cutting, verify
+from . import compose, cut as cutting, study, verify
 
 PASS, FAIL, BLOCKED = "PASS", "FAIL", "BLOCKED"
 FADE_START = 0.7  # last seconds that may be dark
@@ -52,6 +52,22 @@ def text_checks(cut: dict, storyboard: dict, srt: str) -> tuple[list[str], list[
             subtitles.append(f"cue at {a['from']} s is too long or too fast to read")
     subtitles += [f"cues overlap at {b['from']} s" for a, b in zip(parsed, parsed[1:]) if b["from"] < a["to"]]
     return narration, subtitles
+
+
+def translation(cut: dict, storyboard: dict, srt: str) -> list[str]:
+    """The Vietnamese subtitles hold the reference translation, whole and in the time of the spoken sentence."""
+    wanted = {s["sentence_id"]: s["vi"] for scene in storyboard["scenes"] for s in scene["narration"]}
+    parsed, speech, words, found = cutting.parse_srt(srt), {s["sentence_id"]: s for s in cut["speech"]}, {k: [] for k in wanted}, []
+    if [c["lines"] for c in parsed] != [c["lines"] for c in cut["subtitles_vi"]]:
+        return ["the Vietnamese SRT text is not that of the cut"]
+    for a, b in zip(parsed, cut["subtitles_vi"]):
+        words[b["sentence_id"]] += a["lines"]
+        line = speech[b["sentence_id"]]
+        if a["from"] < line["from"] - 0.001 or a["to"] > line["to"] + 0.001:
+            found.append(f"Vietnamese cue at {a['from']} s is outside its sentence")
+        if len(a["lines"]) > 2 or max(map(len, a["lines"])) > cutting.LINE or a["to"] - a["from"] < 0.8 or sum(map(len, a["lines"])) / (a["to"] - a["from"]) > 21:
+            found.append(f"Vietnamese cue at {a['from']} s is too long or too fast to read")
+    return found + [f"{k}: the Vietnamese subtitles differ from the translation" for k, v in wanted.items() if " ".join(words[k]) != v]
 
 
 def sound(name: str, level: dict, cut: dict) -> list[str]:
@@ -110,9 +126,11 @@ def run(*, truth, bundle: dict, cut: dict, storyboard: dict, frames: list[dict],
         residents = len(next(iter(bundle.values()))["npcs"])
     else:
         drawn, residents = verify.check_states(truth, bundle, states), len(bundle["npcs"])
-    shown = verify.check_frames(truth, cut, storyboard, frames)
+    shown = verify.check_frames(truth, cut, storyboard, frames) + study.check_charts(cut, storyboard, truth)
     scenes, mapping = verify.check_scenes(cut, storyboard, frames)
     narration, subtitles = text_checks(cut, storyboard, (out / "subtitles_en.srt").read_text(encoding="utf-8"))
+    if "subtitles_vi" in cut:
+        subtitles += translation(cut, storyboard, (out / "subtitles_vi.srt").read_text(encoding="utf-8"))
     pictures = picture(out, compose.SILENT, cut, frames, faults, infos[compose.SILENT])
     if measured["ssim_against_lossless_frames"] < 0.97:
         pictures.append("the encoded video differs too much from the rendered frames")

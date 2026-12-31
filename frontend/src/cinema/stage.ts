@@ -35,7 +35,7 @@ export class Stage {
   private view: View | null = null;
 
   /** One replay, or several by the name of their world with the text that says which one it is. */
-  constructor(private readonly source: Replay | Record<string, { replay: Replay; name: string }>, readonly width: number, readonly height: number, private readonly size?: "large" | "contextual") {}
+  constructor(private readonly source: Replay | Record<string, { replay: Replay; name: string; label: string }>, readonly width: number, readonly height: number, private readonly size?: "large" | "contextual") {}
 
   get replay() {
     return this.set.replay;
@@ -51,8 +51,9 @@ export class Stage {
   viewAt(cut: Cut, seconds: number): View {
     return viewAt(this.of(sceneAt(cut, seconds).world).replay, cut, seconds);
   }
-  thumbnail(cut: Cut): View {
-    return thumbnailView(this.of(cut.thumbnail.world).replay, cut);
+  thumbnail(cut: Cut, candidate?: number): View {
+    const shown = candidate === undefined ? cut.thumbnail : cut.thumbnail_candidates![candidate];
+    return thumbnailView(this.of(shown.world).replay, cut, shown);
   }
 
   private of(world?: string): Drawn {
@@ -66,8 +67,9 @@ export class Stage {
     await this.app.init({ width: this.width, height: this.height, background: SEA, antialias: true, autoStart: false, preference: "webgl", preserveDrawingBuffer: true });
     host.appendChild(this.app.canvas);
     textDetail(!!this.size);
-    const worlds = this.source instanceof Replay ? { "": { replay: this.source, name: undefined } } : this.source;
-    for (const [key, { replay, name }] of Object.entries(worlds)) this.sets.set(key, { replay, world: new World(replay), hud: new Hud(replay, this.width, this.height, this.size, name) });
+    const worlds = this.source instanceof Replay ? { "": { replay: this.source, name: undefined, label: "" } } : this.source;
+    const labels = Object.fromEntries(Object.entries(worlds).map(([key, w]) => [key, w.label]));
+    for (const [key, { replay, name }] of Object.entries(worlds)) this.sets.set(key, { replay, world: new World(replay), hud: new Hud(replay, this.width, this.height, this.size, name, labels, key) });
     this.set = this.of();
     const huds = new Container();
     for (const { world, hud } of this.sets.values()) {

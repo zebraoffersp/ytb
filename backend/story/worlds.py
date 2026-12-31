@@ -480,7 +480,7 @@ class Book:
                 need(all(self.worlds[k].stored.rules in rules for k in named), f"a world with other rules than those compared is named: {text}")
                 for s in telling.studies:
                     need(UNITS[self.studies[s["dataset"]].stated.unit][language] in text.lower(), f"the sentence does not say what is counted: {text}")
-                if any(s["path"].endswith("median_reduction") for s in telling.studies):
+                if any(s["path"].endswith("median_reduction") or "median" in s["measure"] for s in telling.studies):
                     need("median" in text.lower() or "trung vị" in text.lower(), f"a median has to be called one: {text}")
                 if re.search(r"\bother\b|\bkhác\b", text, re.I):
                     seeds = {s for study in telling.studies for s in study["seeds"]}

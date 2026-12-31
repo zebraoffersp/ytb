@@ -582,6 +582,7 @@ class ManifestV2(Manifest):
     hud: Literal["contextual"]
     scenes: list[SceneV2] = Field(min_length=3, max_length=12)
     datasets: dict[Key, Dataset] = Field(default_factory=dict)
+    thumbnail_candidates: list[Thumbnail] = Field(default_factory=list, max_length=4, description="Other pictures the user may choose; each is drawn and compared with the database like the first")
     words_not_to_use: list[Text] = Field(default_factory=list, description="In addition to those that are never allowed")
     gate: GateV2 = Field(default_factory=GateV2)
 
@@ -594,6 +595,8 @@ class ManifestV2(Manifest):
             raise ValueError(f"scenes without visualization, sound or purpose: {bare}")
         if self.gate.max_seconds > 120 and not self.gate.longer_approved:
             raise ValueError("more than 120 seconds need the approval of the user")
+        if unknown := {t.run for t in self.thumbnail_candidates} - self.runs.keys():
+            raise ValueError(f"thumbnail candidates show {sorted(unknown)}, which is not a run")
         worlds = list(self.runs.values())
         for name in ("run_id", "database", "label"):
             if len({getattr(w, name) for w in worlds}) != len(worlds):

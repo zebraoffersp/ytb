@@ -1,0 +1,54 @@
+{
+ "episode_id": "EP002",
+ "production": null,
+ "thumbnail": "production/episodes/EP002-one-rule/thumbnails/thumbnail_1.png",
+ "approvals": {
+  "episode_brief": {
+   "note": "Waits for the user"
+  },
+  "hook": {
+   "note": "Waits for the user"
+  },
+  "editorial_value": {
+   "note": "Waits for the user"
+  },
+  "script": {
+   "note": "Waits for the user"
+  },
+  "storyboard": {
+   "note": "Waits for the user"
+  },
+  "final_video": {
+   "note": "Waits for the user"
+  },
+  "title_and_thumbnail": {
+   "note": "Waits for the user"
+  },
+  "rights_and_policy": {
+   "note": "Waits for the user"
+  }
+ },
+ "scores": {
+  "originality": {
+   "basis": "Not judged yet"
+  },
+  "story": {
+   "basis": "Not judged yet"
+  },
+  "editorial_value": {
+   "basis": "Not judged yet"
+  },
+  "visual_storytelling": {
+   "basis": "Not judged yet"
+  },
+  "voice_and_sound": {
+   "basis": "Not judged yet"
+  },
+  "audience_retention": {
+   "basis": "Not judged yet"
+  },
+  "series_continuity": {
+   "basis": "Not judged yet"
+  }
+ }
+}

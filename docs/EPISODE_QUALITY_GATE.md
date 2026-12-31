@@ -19,6 +19,9 @@ Added on top of the nine technical checks of ADR 0010, which stay in force. Run:
 
 An approval stores the checksum of what was approved. If the file changes later, the approval no longer counts.
 
+An episode of several runs uses version 2 of brief, registry and series (ADR 0015). Each factual statement then names its worlds or its group of runs, and the evidence gate also asks:
+do its sentences prove something about exactly these worlds, is every resident proven in each world named, and was an aggregate worked out from exactly the runs, rules and files of its group.
+
 ## Points
 | Criterion | Max |
 |---|---|

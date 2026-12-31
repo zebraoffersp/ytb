@@ -1,0 +1,16 @@
+{
+ "decisions": [
+  "**Kịch bản:** duyệt, hay nêu câu cần sửa. Bản tiếng Anh là bản sẽ được đọc.",
+  "**Giọng đọc:** có duyệt ngân sách tối đa 5.000 ký tự và 0,50 USD cho EP002 không, và có giữ giọng Darian của EP001 không?",
+  "**Tiêu đề và thumbnail:** chọn một tiêu đề trong 5 và một hình trong 3. Tôi đề xuất tiêu đề 1 với thumbnail 1.",
+  "**Độ giống EP001:** đọc báo cáo và quyết định tập này có đủ khác không.",
+  "**Hình ảnh:** xem trên điện thoại và cho biết có đọc được biểu đồ ở cảnh 8, 9 và 11 không.",
+  "**Khai báo YouTube:** có bật mục nội dung tổng hợp không."
+ ],
+ "open_issues": [
+  "Chưa có giọng đọc, nên hai kiểm tra kỹ thuật về âm thanh và phụ đề khớp giọng là BLOCKED.",
+  "Chưa có người thật nghe hoặc xem. Tôi không chấm điểm giữ chân khán giả.",
+  "EP001 cũng chưa được duyệt để đăng. EP002 xem độc lập được, nhưng World A là thế giới của EP001.",
+  "Database của World B và C chỉ có trên máy này và bản sao lưu, không có trên GitHub. Người khác không render lại được từ GitHub."
+ ]
+}

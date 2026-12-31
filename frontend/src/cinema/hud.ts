@@ -2,6 +2,7 @@
 import { Container, Graphics, Text } from "pixi.js";
 import { clothOf, shade } from "./art";
 import type { Replay } from "./replay";
+import { StudyChartBox, worldColour, type Worlds } from "./study";
 import type { View } from "./view";
 import { FALLEN, HEAT, heatStep } from "./world";
 
@@ -21,6 +22,7 @@ const number = (n: number) => n.toLocaleString("en-US");
 
 /** Sizes of a HUD that can be read on a phone. The normal sizes stay as they were for the first pilot. */
 const LARGE = { block: 1.35, clock: 1.3, notice: 1.2, abilities: 1.15 };
+const BANNER = 690; // width to which the name of a new world grows; a longer one would reach the values above the resident
 let sharp = 1; // texture detail, so that enlarged text is not blurred
 
 function label(size: number, weight: "500" | "600" | "700" = "600", fill = INK): Text {
@@ -97,9 +99,10 @@ export class Hud extends Container {
   private readonly statusBack = new Graphics();
   private readonly outro = new Container();
   private readonly worldTag: Tag | null = null;
+  private readonly study: StudyChartBox | null = null;
 
   /** `worldName`: which of several worlds this is; it stays on screen all the time. */
-  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number, size?: "large" | "contextual", worldName?: string) {
+  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number, size?: "large" | "contextual", worldName?: string, worlds: Worlds = {}, world = "") {
     super();
     const large = (this.large = !!size);
     this.contextual = size === "contextual";
@@ -157,7 +160,9 @@ export class Hud extends Container {
     if (large) this.enlarge();
     if (worldName) {
       this.worldTag = new Tag(34, PANEL, INK, 20);
-      this.worldTag.set(worldName);
+      this.worldTag.set(worldName, worldColour(worlds, world));
+      this.study = new StudyChartBox(worlds);
+      this.addChild(this.study);
       this.fixed.addChild(this.worldTag);
       this.legend.y += 86;
     }
@@ -258,6 +263,7 @@ export class Hud extends Container {
     const found: [string, Container][] = [["notice", this.disclosure], ["clock", this.clock], ["status", this.status], ["timeline", this.timeline], ["chart", this.chart], ["panel", this.panel], ["legend", this.legend],
       ["chip", this.chip], ["abilities", this.abilities], ["subtitle", this.subtitle]]; // prettier-ignore
     if (this.worldTag) found.push(["world", this.worldTag]);
+    if (this.study) found.push(["study", this.study]);
     for (const [key, tag] of this.tags) found.push([`tag ${key}`, tag]);
     return Object.fromEntries(found.filter(([, c]) => c.visible).map(([n, c]) => {
       const b = c.getBounds();
@@ -316,7 +322,8 @@ export class Hud extends Container {
       this.layStatus(view.status ?? []);
     }
     if (this.worldTag) {
-      const scale = 1 + 0.4 * (view.banner ?? 0);
+      this.worldTag.scale.set(1);
+      const scale = 1 + Math.min(0.4, Math.max(0.08, BANNER / this.worldTag.width - 1)) * (view.banner ?? 0);
       this.worldTag.scale.set(scale);
       this.worldTag.position.set(40 + this.worldTag.width / 2, 108 + this.worldTag.height / 2);
     }
@@ -346,7 +353,7 @@ export class Hud extends Container {
     if (view.vitals) {
       const p = feet(view.hero);
       const s = project(p.x, p.y);
-      const tag = this.tag("vital", 60, 0xa93226);
+      const tag = needs[0] < 50 ? this.tag("vital", 60, 0xa93226) : this.tag("vital well", 60, 0x1f6b4c); // red only while health is low
       vital = `${hero.id.slice(4)} health: ${needs[0]}`;
       tag.set(vital);
       tag.alpha = view.vitals;
@@ -404,6 +411,7 @@ export class Hud extends Container {
     this.drawStats(view, seq);
     const panel = this.drawPanel(view, seq);
     const legend = this.drawLegend(view);
+    const study = this.study?.draw(view.study);
     this.drawSubtitle(view);
     this.drawHeadline(view);
     this.drawOutro(view);
@@ -413,7 +421,7 @@ export class Hud extends Container {
       stats: this.stats.visible ? this.statTexts.map((t) => t.text) : null,
       disclosure: this.fixed.visible && this.disclosure.text.text,
       ...(this.worldTag && this.fixed.visible ? { world: this.worldTag.text.text } : {}),
-      ...(this.contextual || this.status.visible ? {} : { resident_values: false }), ...(this.contextual && !view.headline ? { parts: this.parts(), needs: view.status ?? [], boxes: this.boxes(), ...(vital ? { vital } : {}), ...(view.outro ? { outro: view.outro.texts } : {}) } : {}), ...(panel ? { panel } : {}), ...(legend ? { legend } : {}), ...(Object.keys(gauges).length ? { gauges } : {}),
+      ...(this.contextual || this.status.visible ? {} : { resident_values: false }), ...(this.contextual && !view.headline ? { parts: this.parts(), needs: view.status ?? [], boxes: this.boxes(), ...(vital ? { vital } : {}), ...(view.outro ? { outro: view.outro.texts } : {}) } : {}), ...(panel ? { panel } : {}), ...(study ? { study } : {}), ...(legend ? { legend } : {}), ...(Object.keys(gauges).length ? { gauges } : {}),
     };
   }
 
@@ -537,7 +545,7 @@ export class Hud extends Container {
         const steps = replay.steps(...replay.tileAt(view.hero, spec.tick!), tile);
         const stock = replay.stock[tile].at(seq);
         const picked = second && i === 0;
-        rows.push({ value: `${stock} of ${bundle.cap[tile]} units`, note: `${steps} steps away${picked ? " · the rule picks this one" : ""}`, ink: INK, share: stock / bundle.cap[tile], picked });
+        rows.push({ value: `${stock} of ${bundle.cap[tile]} units`, note: `${steps} step${steps === 1 ? "" : "s"} away${picked ? " · the rule picks this one" : ""}`, ink: INK, share: stock / bundle.cap[tile], picked });
       });
     if (spec.kind === "collapses") {
       const fallen = replay.collapses.filter((c) => c.seq <= seq);
@@ -628,7 +636,9 @@ export class Hud extends Container {
 
   private drawHeadline(view: View) {
     this.headline.visible = !!view.headline;
-    if (!view.headline || this.headline.children.length) return;
+    if (!view.headline || this.headline.label === view.headline) return;
+    this.headline.removeChildren().forEach((c) => c.destroy());
+    this.headline.label = view.headline;
     const words = view.headline.split(" ");
     const lines = [words.slice(0, -1).join(" "), words.slice(-1).join(" ")];
     lines.forEach((text, i) => {

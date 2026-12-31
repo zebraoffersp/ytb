@@ -2707,6 +2707,15 @@
    "title": "Datasets",
    "type": "object"
   },
+  "thumbnail_candidates": {
+   "description": "Other pictures the user may choose; each is drawn and compared with the database like the first",
+   "items": {
+    "$ref": "#/$defs/Thumbnail"
+   },
+   "maxItems": 4,
+   "title": "Thumbnail Candidates",
+   "type": "array"
+  },
   "words_not_to_use": {
    "description": "In addition to those that are never allowed",
    "items": {

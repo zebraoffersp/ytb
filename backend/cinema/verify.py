@@ -7,6 +7,7 @@ from pathlib import Path
 from app.persistence.store import RunStore, event_core
 from genesis.reducer import Projection
 
+from . import study
 from .bundle import NEEDS_PHASE, TICKS_PER_DAY, action_phase
 from .cut import sim_time
 
@@ -202,7 +203,7 @@ def check_frame(truth: "Truth | dict[str, Truth]", cut: dict, storyboard: dict, 
         expect("water left", hud["stats"], None)
     if cut.get("hud") == "contextual":
         found += check_contextual(cut, scene, frame, seconds, health)
-    return found + check_layers(truth, scene, frame, seconds, time, hero, stock, cut.get("hud"))
+    return found + check_layers(truth, scene, frame, seconds, time, hero, stock, cut.get("hud")) + study.check(cut, scene, frame, seconds)
 
 
 def check_contextual(cut: dict, scene: dict, frame: dict, seconds: float, health: int) -> list[str]:
@@ -266,7 +267,7 @@ def check_layers(truth: Truth, scene: dict, frame: dict, seconds: float, time: f
             home, texts = truth.committed[panel["tick"]]["people"][hero][:2], []
             for i, (x, y) in enumerate(panel["tiles"]):
                 tile = y * truth.size + x
-                texts += [f"{stock[tile]} of {cap[tile]} units", f"{truth.steps(home, tile)} steps away" + (" · the rule picks this one" if second and not i else "")]
+                texts += [f"{stock[tile]} of {cap[tile]} units", f"{(steps := truth.steps(home, tile))} step{'' if steps == 1 else 's'} away" + (" · the rule picks this one" if second and not i else "")]
         elif panel["kind"] == "collapses":
             texts = [str(len(fallen)), "collapses so far", str(len({c[1] for c in fallen})), "different residents"]
             texts += [str(sum(c[3] for c in fallen)), "on a tile that held food or water"] if second else []

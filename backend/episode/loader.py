@@ -133,7 +133,7 @@ def _slots(values: list) -> Iterator[BaseModel]:
 def _wording(manifest: Manifest) -> None:
     """Every text a viewer sees outside the proven sentences keeps to the same forbidden words."""
     overlays = [o for s in manifest.scenes for o in s.overlays]
-    shown = [o.label for o in overlays if o.kind == "spring_label"] + [o.title for o in overlays if o.kind == "chart"] + [manifest.thumbnail.text, *(manifest.closing.texts if manifest.closing else [])]
+    shown = [o.label for o in overlays if o.kind == "spring_label"] + [o.title for o in overlays if o.kind == "chart"] + [manifest.thumbnail.text, *(t.text for t in getattr(manifest, "thumbnail_candidates", [])), *(manifest.closing.texts if manifest.closing else [])]
     if isinstance(manifest, ManifestV2):
         shown += [text for w in manifest.runs.values() for text in (w.label, w.policy_label)]
         for text in [*shown, *(x for t in manifest.titles for x in (t.en, t.vi))]:
@@ -359,13 +359,19 @@ def load(path: Path, root: Path = ROOT) -> Episode:
         TITLES=[(t.en, t.vi, t.note, cited(t.evidence)) for t in manifest.titles],
         THUMBNAILS=[(i.picture, i.text, i.classification, i.note) for i in manifest.thumbnail_ideas], FIGURES=figures, SECONDS=limits,
     )  # fmt: skip
-    shown = manifest.thumbnail
-    names.here = shown.run
+
+    def thumbnail(shown) -> dict:
+        names.here = shown.run
+        found = {"time": hour(shown.time), "camera": (target(shown.target), shown.zoom), "text": shown.text, "spring": names.tile(shown.tile)}
+        return found | ({"world": shown.run, "hero": shown.target.npc or manifest.hero, "claims": [(c.claim, c.value) for c in shown.claims]} if several else {})
+
+    first_picture = thumbnail(manifest.thumbnail)
     staging = SimpleNamespace(
         START=START, END=END, HERO=manifest.hero, SCENES=[stage(s) for s in manifest.scenes], SECONDS=limits,
-        THUMBNAIL={"time": hour(shown.time), "camera": (target(shown.target), shown.zoom), "text": shown.text, "spring": names.tile(shown.tile), **({"world": shown.run} if several else {})},
-        CLAIMS=[(c.claim, c.value) for c in shown.claims],
+        THUMBNAIL=first_picture, CLAIMS=[(c.claim, c.value) for c in manifest.thumbnail.claims],
     )  # fmt: skip
+    if several and manifest.thumbnail_candidates:
+        staging.CANDIDATES = [thumbnail(t) for t in manifest.thumbnail_candidates]
     if manifest.hud:
         staging.HUD = manifest.hud
     if manifest.closing:

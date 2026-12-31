@@ -10,8 +10,8 @@ import pytest
 from pydantic import ValidationError
 
 from editorial import originality
-from editorial.models import APPROVALS, CRITERIA, MODELS, SCHEMAS, Assets, AudienceData, Brief, Compliance, Registry, Review, Series, schema
-from editorial.review import check_audience, check_brief, check_registry, entry, evaluate, original, policy, read, rights, scores, subjects
+from editorial.models import APPROVALS, CRITERIA, BY_FORMAT, MODELS, SCHEMAS, Assets, AudienceData, Brief, Compliance, Registry, Review, schema
+from editorial.review import check_audience, check_brief, check_registry, entry, evaluate, original, policy, read, read_any, rights, scores, subjects
 from story.narrative import QUESTION, build_sentence
 from story.proof import ProofError
 
@@ -37,7 +37,7 @@ def board(brief):
 
 @pytest.fixture
 def series():
-    return read(ROOT / "production/series.json", Series)
+    return read_any(ROOT / "production/series.json")
 
 
 def problems(brief: dict, board: dict) -> list[str]:
@@ -50,8 +50,9 @@ def test_schemas_and_records_agree():
         assert (SCHEMAS / f"{name}.schema.json").read_text(encoding="utf-8") == schema(name)
         if name in files:
             jsonschema.validate(load(files[name]), json.loads(schema(name)))
-    for name, file in (("episode_registry", "episode_registry.json"), ("series", "series.json"), ("audience_data", "episode_templates/audience_data.json")):
+    for file in ("episode_registry.json", "series.json", "episode_templates/audience_data.json"):
         value = json.loads((ROOT / "production" / file).read_text(encoding="utf-8"))
+        name = next((n for n, m in MODELS.items() if m is BY_FORMAT.get(value.get("format"))), "audience_data")
         jsonschema.validate(value, json.loads(schema(name)))
         MODELS[name].model_validate(value)
 
@@ -97,9 +98,10 @@ def test_runs_are_not_mixed(brief, board):
 
 
 def test_two_versions_are_one_episode_with_one_release_candidate():
-    registry = read(ROOT / "production/episode_registry.json", Registry)
+    registry = read_any(ROOT / "production/episode_registry.json")
     e = registry.episodes[0]
-    assert len(registry.episodes) == 1 and [(r.revision, r.role) for r in e.revisions] == [("V1", "baseline"), ("V2", "release_candidate")]
+    assert e.episode_id == "EP001" and len({x.episode_id for x in registry.episodes}) == len(registry.episodes)
+    assert [(r.revision, r.role) for r in e.revisions] == [("V1", "baseline"), ("V2", "release_candidate")]
     assert check_registry(registry, ROOT, {}) == []
     first, second = e.revisions
 
@@ -158,7 +160,7 @@ def test_registry_finds_duplicates_and_changes(brief, board):
     assert any("same video or script" in p for p in check(good, good.model_copy(update={"episode_id": "EP002"})))
     assert check(good.model_copy(update={"title": "Another title"})) and check(good.model_copy(update={"script_fingerprint": "0" * 64}))
     assert check(good.model_copy(update={"folder": "production/episodes/none"}))
-    stored = read(ROOT / "production/episode_registry.json", Registry).episodes[0]
+    stored = read_any(ROOT / "production/episode_registry.json").episodes[0]
     assert stored == good.model_copy(update={"video_fingerprint": stored.video_fingerprint, "revisions": stored.revisions})
 
 
@@ -276,7 +278,7 @@ def test_every_hard_gate_blocks_in_spite_of_full_points(finished):
 
 
 def test_the_real_pilot_is_blocked(series):
-    quality, report = evaluate(EPISODE, read(ROOT / "production/episode_registry.json", Registry), series, TODAY)
+    quality, report = evaluate(EPISODE, read_any(ROOT / "production/episode_registry.json"), series, TODAY)
     assert quality["overall"] == "BLOCKED" and quality["status"] == "IN_REVIEW" and report["compared"] == []
     assert quality["hard_gates"]["evidence"]["result"] == "PASS" and quality["scores"]["human_total"] is None
 
@@ -340,7 +342,7 @@ def test_causes_come_only_from_checks_and_the_causal_chain(brief, board):
 
 
 def test_the_report_names_revisions_and_promises_nothing():
-    _, report = evaluate(EPISODE, read(ROOT / "production/episode_registry.json", Registry), read(ROOT / "production/series.json", Series), TODAY)
+    _, report = evaluate(EPISODE, read_any(ROOT / "production/episode_registry.json"), read_any(ROOT / "production/series.json"), TODAY)
     assert report["status"] == "REVIEW_REQUIRED" and report["thresholds"]["review"] == 0.35 and report["thresholds"]["reject"] == 0.8
     advisory = report["advisory"]
     assert [(r["episode_id"], r["revision"]) for r in advisory["revisions"]] == [("EP001", "V1")] and advisory["earlier_episodes"] == []

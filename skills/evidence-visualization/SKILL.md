@@ -20,7 +20,8 @@ Read skills/cinematic-replay and skills/visual-identity; their rules apply. Use 
 | Relationship graph | gifts, trades, trust over time | **not built** |
 | Before/after | two moments of one run, clearly named | **not built** |
 | Several worlds in one episode, one per scene | the same resident or hour under another policy | built (ADR 0015 step 1); the name of the world stays on screen |
-| Two worlds in one picture, comparison panels | the difference itself | proposed, **not built** (ADR 0015 steps 2 and 3) |
+| Charts of an experiment (`study_panel`: `seeds`, `trips`, `sides`) | all islands, shares of all trips, who changed sides | built (ADR 0015 step 2); values come from the storyboard and are worked out again by `backend/cinema/study.py` |
+| Two worlds in one picture | the difference itself | proposed, **not built** (ADR 0015 step 3) |
 | Kinetic typography, stressed words in subtitles | one number or word that matters | **not built** |
 
 ## Rules
