@@ -35,11 +35,8 @@
    "note": ""
   },
   "human_approval": {
-   "result": "BLOCKED",
-   "problems": [
-    "final_video: the approval does not refer to the present version",
-    "title_and_thumbnail: the approval does not refer to the present version"
-   ],
+   "result": "PASS",
+   "problems": [],
    "note": ""
   }
  },

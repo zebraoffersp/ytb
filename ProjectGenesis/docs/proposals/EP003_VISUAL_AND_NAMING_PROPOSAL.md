@@ -1,5 +1,5 @@
 # Đề xuất cho EP003 trở đi: tên cư dân và bản đồ
-Trạng thái: **ĐỀ XUẤT, chưa duyệt, chưa viết dòng code nào.** Viết ngày 2026-12-31. EP001 và EP002 giữ nguyên trong mọi phương án.
+Trạng thái: **người dùng đã chọn hướng ngày 2027-01-01, chưa viết dòng code nào.** Tên: phương án B. Lối mòn: duyệt, làm trước. Bản đồ: duyệt việc soạn ADR; ADR đó còn phải được duyệt trước khi có code hay run. Viết ngày 2026-12-31. EP001 và EP002 giữ nguyên trong mọi phương án.
 
 ## Tóm tắt lựa chọn
 | Quyết định | Đề xuất của tôi | Vì sao |

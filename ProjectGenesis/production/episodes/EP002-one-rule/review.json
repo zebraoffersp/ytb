@@ -35,21 +35,21 @@
   },
   "final_video": {
    "decision": "approved",
-   "on": "2026-12-31",
-   "sha256": "6282c0aa3d71dd510e94ff10c5deb598b8bb89a540455a9b057aadc0f71a97ed",
-   "note": "Recorded by Claude from the user's message of 2026-12-31 (FINAL APPROVAL: EP002 & MERGE). The user watched and listened to EP002_final_1080p.mp4."
+   "on": "2027-01-01",
+   "sha256": "50cf67d2731d7924be772171e60227203368bad768ebc740018da077bd7cbc36",
+   "note": "Recorded by Claude from the user's message of 2027-01-01 (FINAL APPROVAL: EP002 DIORAMA V2 & EP003 DIRECTION). The user watched and listened to EP002_final_1080p.mp4 with the look Visual Identity V2."
   },
   "title_and_thumbnail": {
    "decision": "approved",
-   "on": "2026-12-31",
-   "sha256": "bb0ccc1c5d0c671fd2ada5f762349e52addb404c02fcd461ed62c87be2aef5ae",
-   "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). Title 1 with NOT EVERYONE."
+   "on": "2027-01-01",
+   "sha256": "8b00e00c6317024356c14e99f35b266933a182db0d307b748eba972c61c0a173",
+   "note": "Recorded by Claude from the user's message of 2027-01-01 (FINAL APPROVAL: EP002 DIORAMA V2 & EP003 DIRECTION). Title 1 with the new picture of NOT EVERYONE."
   },
   "rights_and_policy": {
    "decision": "approved",
-   "on": "2026-12-31",
+   "on": "2027-01-01",
    "sha256": "6afccc441aaad802b5f93c72ee8f5668704d0025a1ac7aad5bb6903379a7a5af",
-   "note": "Recorded by Claude from the user's message of 2026-12-31 (FINAL APPROVAL: EP002 & MERGE). The three policy checks are accepted; the user sets the disclosure by hand when uploading."
+   "note": "Recorded by Claude from the user's message of 2027-01-01 (FINAL APPROVAL: EP002 DIORAMA V2 & EP003 DIRECTION). The three policy checks are approved again for the new look; the user sets the disclosure by hand when uploading."
   }
  },
  "scores": {

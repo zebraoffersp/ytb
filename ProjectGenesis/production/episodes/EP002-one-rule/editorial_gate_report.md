@@ -12,7 +12,7 @@ Status: **IN_REVIEW**. Overall: **BLOCKED**. A score never outweighs a hard gate
 | originality | PASS | ORIGINALITY_PASS |
 | policy | PASS | Says nothing about whether YouTube will accept the channel for monetization. |
 | series continuity | PASS |  |
-| human approval | BLOCKED | final_video: the approval does not refer to the present version<br>title_and_thumbnail: the approval does not refer to the present version |
+| human approval | PASS |  |
 
 ## Scores
 Human total: not given (needs 85 of 100): **BLOCKED**. AI review, advice only: 29 of 35 points that could be judged.

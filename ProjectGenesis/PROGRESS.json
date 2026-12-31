@@ -1,7 +1,7 @@
 {
  "batch": "EP002 Visual Identity V2",
  "branch": "vs4.5",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "done": [
   "RC1 (VS4.5 to VS4.7)",
   "RC2 (VS4.8)",
@@ -12,7 +12,7 @@
   "Proposal for EP003 (no code)"
  ],
  "doing": null,
- "next": "the user approves the new video and thumbnail, gives seven scores and permits the merge",
+ "next": "seven human scores of the user, then editorial.review and the approved merge",
  "checks": {
   "backend": "743/743",
   "playwright": "15/15",
@@ -20,8 +20,7 @@
   "editorial": "IN_REVIEW / BLOCKED"
  },
  "blocked": {
-  "final_video_and_thumbnail": "drawn again; only the user approves them",
   "human_scores": "only the user gives them",
-  "merge": "needs a new permission for the new look, after READY_FOR_THE_USER_TO_PUBLISH"
+  "merge": "approved by the user, after READY_FOR_THE_USER_TO_PUBLISH"
  }
 }
