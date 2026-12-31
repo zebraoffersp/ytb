@@ -1,0 +1,462 @@
+{
+ "files": {
+  "preview_silent.mp4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "profile": "High",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "30/1",
+     "duration": "164.800000",
+     "nb_read_frames": "4944"
+    }
+   ],
+   "format": {
+    "duration": "164.800000",
+    "size": "125528978",
+    "bit_rate": "6093639",
+    "tags": {
+     "major_brand": "isom",
+     "minor_version": "512",
+     "compatible_brands": "isomiso2avc1mp41"
+    }
+   }
+  },
+  "preview_ambience.mp4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "profile": "High",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "30/1",
+     "duration": "164.800000",
+     "nb_read_frames": "4944"
+    },
+    {
+     "codec_name": "aac",
+     "profile": "LC",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "164.793000",
+     "nb_read_frames": "7725"
+    }
+   ],
+   "format": {
+    "duration": "164.800000",
+    "size": "129606457",
+    "bit_rate": "6291575",
+    "tags": {
+     "major_brand": "isom",
+     "minor_version": "512",
+     "compatible_brands": "isomiso2avc1mp41"
+    }
+   }
+  },
+  "ep002_v2_final.mp4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "profile": "High",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "30/1",
+     "duration": "164.800000",
+     "nb_read_frames": "4944"
+    },
+    {
+     "codec_name": "aac",
+     "profile": "LC",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "164.793000",
+     "nb_read_frames": "7725"
+    }
+   ],
+   "format": {
+    "duration": "164.800000",
+    "size": "129546482",
+    "bit_rate": "6288664",
+    "tags": {
+     "major_brand": "isom",
+     "minor_version": "512",
+     "compatible_brands": "isomiso2avc1mp41"
+    }
+   }
+  }
+ },
+ "picture": {
+  "black": [],
+  "frozen_starts": []
+ },
+ "sound": {
+  "preview_ambience.mp4": {
+   "integrated_lufs": -32.4,
+   "true_peak_dbfs": -15.6,
+   "sample_peak_db": -15.602713,
+   "silent_starts": []
+  },
+  "ep002_v2_final.mp4": {
+   "integrated_lufs": -16.6,
+   "true_peak_dbfs": -2.2,
+   "sample_peak_db": -2.32832,
+   "silent_starts": []
+  }
+ },
+ "ssim_against_lossless_frames": 0.980774,
+ "frames_checked": 4944,
+ "states_checked": 2163,
+ "speech": {
+  "sentences": [
+   {
+    "sentence_id": "S01-1",
+    "from": 0.4,
+    "seconds": 3.29,
+    "words_per_minute": 146,
+    "level_db": -14.6,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S02-1",
+    "from": 4.69,
+    "seconds": 4.16,
+    "words_per_minute": 159,
+    "level_db": -16.7,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S02-2",
+    "from": 9.1,
+    "seconds": 4.25,
+    "words_per_minute": 169,
+    "level_db": -16.6,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S03-1",
+    "from": 14.35,
+    "seconds": 4.97,
+    "words_per_minute": 145,
+    "level_db": -15.8,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S03-2",
+    "from": 19.57,
+    "seconds": 1.98,
+    "words_per_minute": 152,
+    "level_db": -15.7,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S04-1",
+    "from": 22.55,
+    "seconds": 3.87,
+    "words_per_minute": 217,
+    "level_db": -16.3,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S05-1",
+    "from": 28.58,
+    "seconds": 3.74,
+    "words_per_minute": 176,
+    "level_db": -17.4,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S05-2",
+    "from": 32.57,
+    "seconds": 4.29,
+    "words_per_minute": 154,
+    "level_db": -16.4,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S06-1",
+    "from": 37.87,
+    "seconds": 3.46,
+    "words_per_minute": 173,
+    "level_db": -18.0,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S06-2",
+    "from": 41.58,
+    "seconds": 4.64,
+    "words_per_minute": 194,
+    "level_db": -15.5,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S07-1",
+    "from": 49.24,
+    "seconds": 5.75,
+    "words_per_minute": 177,
+    "level_db": -15.0,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S07-2",
+    "from": 55.24,
+    "seconds": 1.44,
+    "words_per_minute": 208,
+    "level_db": -16.0,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S08-1",
+    "from": 57.68,
+    "seconds": 13.92,
+    "words_per_minute": 134,
+    "level_db": -16.8,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S09-1",
+    "from": 75.2,
+    "seconds": 8.37,
+    "words_per_minute": 158,
+    "level_db": -16.1,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S10-1",
+    "from": 86.27,
+    "seconds": 7.78,
+    "words_per_minute": 154,
+    "level_db": -17.0,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S11-1",
+    "from": 97.05,
+    "seconds": 8.19,
+    "words_per_minute": 154,
+    "level_db": -17.0,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S12-1",
+    "from": 106.24,
+    "seconds": 3.52,
+    "words_per_minute": 136,
+    "level_db": -16.6,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S12-2",
+    "from": 110.01,
+    "seconds": 1.75,
+    "words_per_minute": 171,
+    "level_db": -16.3,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S13-1",
+    "from": 114.36,
+    "seconds": 6.15,
+    "words_per_minute": 137,
+    "level_db": -17.5,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S14-1",
+    "from": 123.31,
+    "seconds": 11.26,
+    "words_per_minute": 123,
+    "level_db": -17.1,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S14-2",
+    "from": 134.82,
+    "seconds": 3.51,
+    "words_per_minute": 239,
+    "level_db": -15.2,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S15-1",
+    "from": 141.44,
+    "seconds": 7.14,
+    "words_per_minute": 143,
+    "level_db": -16.2,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S16-1",
+    "from": 151.68,
+    "seconds": 6.94,
+    "words_per_minute": 138,
+    "level_db": -16.2,
+    "ends_abruptly": false,
+    "measured_letters": true
+   },
+   {
+    "sentence_id": "S16-2",
+    "from": 158.87,
+    "seconds": 3.32,
+    "words_per_minute": 217,
+    "level_db": -16.6,
+    "ends_abruptly": false,
+    "measured_letters": true
+   }
+  ],
+  "ambience_lowered_db": 11.3,
+  "speech_above_ambience_db": 29.1
+ },
+ "reading_time": {
+  "note": "Guidance of this project, not a rule of YouTube; changes no result",
+  "items": [
+   {
+    "scene": 4,
+    "panel": "panel",
+    "kind": "compare",
+    "from": 23.13,
+    "complete_at": 24.8,
+    "to": 28.18,
+    "visible": 5.05,
+    "fully_visible": 3.38,
+    "for_reading": 2.58,
+    "least": 3.0
+   },
+   {
+    "scene": 5,
+    "panel": "study",
+    "kind": "score",
+    "from": 29.1,
+    "complete_at": 33.02,
+    "to": 37.47,
+    "visible": 8.37,
+    "fully_visible": 4.45,
+    "for_reading": 3.65,
+    "least": 4.0
+   },
+   {
+    "scene": 6,
+    "panel": "study",
+    "kind": "score",
+    "from": 38.04,
+    "complete_at": 44.76,
+    "to": 48.84,
+    "visible": 10.8,
+    "fully_visible": 4.08,
+    "for_reading": 3.28,
+    "least": 4.0
+   },
+   {
+    "scene": 8,
+    "panel": "study",
+    "kind": "medians",
+    "from": 57.28,
+    "complete_at": 68.78,
+    "to": 74.8,
+    "visible": 17.52,
+    "fully_visible": 6.02,
+    "for_reading": 5.22,
+    "least": 5.0
+   },
+   {
+    "scene": 9,
+    "panel": "study",
+    "kind": "share",
+    "from": 74.8,
+    "complete_at": 82.11,
+    "to": 85.87,
+    "visible": 11.07,
+    "fully_visible": 3.76,
+    "for_reading": 2.96,
+    "least": 3.0
+   },
+   {
+    "scene": 10,
+    "panel": "study",
+    "kind": "share",
+    "from": 85.87,
+    "complete_at": 92.7,
+    "to": 96.65,
+    "visible": 10.78,
+    "fully_visible": 3.96,
+    "for_reading": 3.16,
+    "least": 3.0
+   },
+   {
+    "scene": 13,
+    "panel": "study",
+    "kind": "totals",
+    "from": 113.96,
+    "complete_at": 119.29,
+    "to": 122.91,
+    "visible": 8.95,
+    "fully_visible": 3.63,
+    "for_reading": 2.83,
+    "least": 3.0
+   },
+   {
+    "scene": 14,
+    "panel": "study",
+    "kind": "table",
+    "from": 122.91,
+    "complete_at": 133.73,
+    "to": 141.04,
+    "visible": 18.13,
+    "fully_visible": 7.31,
+    "for_reading": 6.51,
+    "least": 6.0
+   },
+   {
+    "scene": 15,
+    "panel": "study",
+    "kind": "newly",
+    "from": 141.04,
+    "complete_at": 147.83,
+    "to": 151.28,
+    "visible": 10.24,
+    "fully_visible": 3.45,
+    "for_reading": 2.65,
+    "least": 3.0
+   }
+  ],
+  "warnings": []
+ }
+}

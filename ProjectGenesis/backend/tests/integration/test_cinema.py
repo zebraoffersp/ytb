@@ -464,6 +464,18 @@ def test_every_request_counts_and_stored_audio_is_used_again(tmp_path):
         voice.fetch(texts, again, budget(90), tmp_path)
 
 
+def test_one_sentence_can_be_recorded_again_with_its_own_seed(tmp_path):
+    texts, provider = {"A": "x" * 20, "B": "y" * 30}, Tone()
+    provider.settings = first = budget(100)
+    before = voice.fetch(texts, provider, first, tmp_path)
+    after = voice.fetch(texts, provider, first | {"seeds": {"B": 7}}, tmp_path)
+    assert [c[0] for c in provider.calls] == [texts["A"], texts["B"], texts["B"]] and provider.settings is first
+    assert after["A"] == before["A"] and after["B"]["file"] != before["B"]["file"] and after["B"]["text"] == texts["B"]
+    assert voice.Ledger(tmp_path / "ledger.jsonl", first["budget"]).characters() == 80
+    with pytest.raises(voice.VoiceBlocked):  # new recordings count against the same budget
+        voice.fetch(texts, provider, first | {"seeds": {"B": 8}}, tmp_path)
+
+
 def test_recorded_sentences_are_measured_placed_and_heard_above_the_ambience(tmp_path):
     texts = {"A": "x" * 40, "B": "y" * 60}
     sentences = voice.prepare(voice.fetch(texts, Tone(), budget(100), tmp_path / "s"), tmp_path / "s", tmp_path / "v")

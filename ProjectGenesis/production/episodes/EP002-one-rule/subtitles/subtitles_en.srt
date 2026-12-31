@@ -1,160 +1,160 @@
 1
-00:00:00,400 --> 00:00:03,644
+00:00:00,400 --> 00:00:03,690
 In one world, Resident 083 collapses.
 
 2
-00:00:04,710 --> 00:00:09,195
+00:00:04,690 --> 00:00:08,783
 In another world, same moment, the
 same resident is perfectly healthy.
 
 3
-00:00:09,262 --> 00:00:14,161
+00:00:09,100 --> 00:00:13,350
 Only one thing differs between these
 worlds: how residents look for water.
 
 4
-00:00:15,228 --> 00:00:20,126
+00:00:14,350 --> 00:00:19,253
 This is a computer simulation: one hundred
 residents, one island, thirty days.
 
 5
-00:00:20,193 --> 00:00:22,195
+00:00:19,570 --> 00:00:21,550
 Three worlds start exactly alike.
 
 6
-00:00:23,262 --> 00:00:28,989
+00:00:22,550 --> 00:00:26,420
 Rule A: go to the nearest spring
 with water left, no matter how much.
 
 7
-00:00:30,055 --> 00:00:34,540
+00:00:28,578 --> 00:00:32,251
 Rule B counts the water that
 is left, minus every step.
 
 8
-00:00:34,607 --> 00:00:39,092
+00:00:32,568 --> 00:00:36,858
 So 083 passes up ten
 units nearby, for twelve.
 
 9
-00:00:40,159 --> 00:00:44,230
+00:00:37,868 --> 00:00:41,261
 Rule C does the same, and
 also counts the crowd.
 
 10
-00:00:44,297 --> 00:00:50,437
+00:00:41,578 --> 00:00:46,218
 One resident is already heading for
 the near spring, so 083 goes further.
 
 11
-00:00:53,303 --> 00:01:00,271
+00:00:49,243 --> 00:00:54,926
 083 collapses three times in World A,
 and never in World B or World C.
 
 12
-00:01:00,338 --> 00:01:02,340
+00:00:55,243 --> 00:00:56,683
 But what about everyone else?
 
 13
-00:01:03,407 --> 00:01:06,237
+00:00:57,683 --> 00:01:00,349
 Now twelve other islands.
 The middle result,
 
 14
-00:01:06,303 --> 00:01:09,547
+00:01:00,416 --> 00:01:03,983
 the median: fifty residents
 collapse under Rule A,
 
 15
-00:01:09,614 --> 00:01:12,857
+00:01:04,050 --> 00:01:08,011
 thirteen under Rule B,
 seventeen under Rule C.
 
 16
-00:01:12,924 --> 00:01:16,168
+00:01:08,078 --> 00:01:11,603
 Both new rules: fewer
 on all twelve islands.
 
 17
-00:01:19,834 --> 00:01:23,906
+00:01:15,203 --> 00:01:18,898
 On these islands, forty-seven
 percent of trips under Rule A
 
 18
-00:01:23,972 --> 00:01:28,871
+00:01:18,965 --> 00:01:23,573
 head for a nearly empty spring.
 Under Rule B, less than one.
 
 19
-00:01:31,638 --> 00:01:35,295
+00:01:26,273 --> 00:01:29,003
 But residents on these islands
 switch springs midway on
 
 20
-00:01:35,362 --> 00:01:39,847
+00:01:29,070 --> 00:01:34,053
 thirty-nine percent of trips
 under Rule B. Under Rule A, five.
 
 21
-00:01:42,914 --> 00:01:46,985
+00:01:37,053 --> 00:01:41,075
 In World A, 083 collapses at this spring.
 
 22
-00:01:47,052 --> 00:01:51,537
+00:01:41,142 --> 00:01:45,243
 That same hour, Resident 060
 takes the last water.
 
 23
-00:01:52,603 --> 00:01:55,847
+00:01:46,243 --> 00:01:49,696
 In World B, 083 never collapses.
 
 24
-00:01:55,914 --> 00:01:57,916
+00:01:50,013 --> 00:01:51,763
 But 060 does.
 
 25
-00:02:00,583 --> 00:02:02,171
+00:01:54,363 --> 00:01:55,639
 On our original island,
 
 26
-00:02:02,238 --> 00:02:06,309
+00:01:55,706 --> 00:02:00,513
 fifty-one residents collapse in
 World A, thirty-one in World B.
 
 27
-00:02:09,176 --> 00:02:14,075
+00:02:03,313 --> 00:02:08,462
 But not all the same residents.
 Thirty-three collapse only in World A.
 
 28
-00:02:14,141 --> 00:02:18,626
+00:02:08,529 --> 00:02:14,506
 Thirteen, only in World B. Eighteen
 in both, thirty-six in neither.
 
 29
-00:02:18,693 --> 00:02:24,420
+00:02:14,823 --> 00:02:18,333
 So World B is better overall than
 World A, but not for every resident.
 
 30
-00:02:25,586 --> 00:02:28,002
+00:02:21,443 --> 00:02:23,245
 On eleven of twelve other islands,
 
 31
-00:02:28,069 --> 00:02:32,554
+00:02:23,312 --> 00:02:28,583
 some residents also collapse only
 under Rule B. The median: four.
 
 32
-00:02:35,721 --> 00:02:39,792
+00:02:31,683 --> 00:02:36,136
 One limit: on these islands,
 all residents share one rule.
 
 33
-00:02:39,859 --> 00:02:42,275
+00:02:36,203 --> 00:02:38,556
 No single choice was tested alone.
 
 34
-00:02:42,341 --> 00:02:47,240
+00:02:38,873 --> 00:02:42,193
 What would residents choose if
 nobody knew how much water was left?

@@ -25,10 +25,11 @@
    ]
   },
   "commercial_usage_rights": {
-   "result": "REVIEW_REQUIRED",
-   "basis": "No narration is recorded yet. The plan must be active on the day of the recording.",
+   "result": "PASS",
+   "basis": "The narration was recorded on 2026-12-31 under an active paid plan, whose terms allow commercial use. Everything else was made in this project.",
    "sources": [
-    "https://elevenlabs.io/terms-of-use"
+    "https://elevenlabs.io/terms-of-use",
+    "artifacts/evidence/EP002-FINAL/voice_license.md"
    ]
   },
   "synthetic_content_disclosure": {

@@ -10,19 +10,13 @@
    "note": "Every factual statement of the brief points to a proven sentence or a stored figure"
   },
   "technical": {
-   "result": "BLOCKED",
-   "problems": [
-    "4_audio_clean: BLOCKED",
-    "5_subtitles_match_audio: BLOCKED",
-    "there is no final video"
-   ],
+   "result": "PASS",
+   "problems": [],
    "note": ""
   },
   "copyright": {
-   "result": "BLOCKED",
-   "problems": [
-    "Narration voice: commercial use is not confirmed"
-   ],
+   "result": "PASS",
+   "problems": [],
    "note": ""
   },
   "originality": {
@@ -34,7 +28,6 @@
    "result": "BLOCKED",
    "problems": [
     "inauthentic_content: REVIEW_REQUIRED",
-    "commercial_usage_rights: REVIEW_REQUIRED",
     "synthetic_content_disclosure: REVIEW_REQUIRED",
     "advertiser_friendly: REVIEW_REQUIRED"
    ],
@@ -99,7 +92,7 @@
     "max": 15,
     "ai_review": null,
     "human": null,
-    "basis": "No voice was recorded. Not scored"
+    "basis": "A synthetic voice is recorded and measured, but no person has listened to it. Not scored"
    },
    "audience_retention": {
     "max": 10,
@@ -111,7 +104,7 @@
     "max": 5,
     "ai_review": 4.0,
     "human": null,
-    "basis": "World A is the run of EP001; same map, colour of 083, figures and disclosure. Worlds B and C are marked as experiment branches. The voice is not recorded, so its continuity is open."
+    "basis": "World A is the run of EP001; same map, colour of 083, figures and disclosure. Worlds B and C are marked as experiment branches. Same narrator and voice settings as EP001; no person has compared them by ear."
    }
   }
  },
@@ -121,8 +114,8 @@
   "editorial_value": "9f611c1555951d7c2b29abe5c8e81d503c482f0f6bee2c2b9b8255b4a8014a58",
   "script": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
   "storyboard": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
-  "final_video": null,
+  "final_video": "6282c0aa3d71dd510e94ff10c5deb598b8bb89a540455a9b057aadc0f71a97ed",
   "title_and_thumbnail": "bb0ccc1c5d0c671fd2ada5f762349e52addb404c02fcd461ed62c87be2aef5ae",
-  "rights_and_policy": "e69bad8a64acc1ccf89440d668726944ee4fa29ad865dcf4f378ff737d9f06e8"
+  "rights_and_policy": "e48ba141768d2c364c8a9b555158aea65f8f1915fe52ff8d1e3e81bdd77ae2a6"
  }
 }

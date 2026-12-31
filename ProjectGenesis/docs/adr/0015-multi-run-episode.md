@@ -99,6 +99,13 @@ The review found four faults of the first release candidate: a table that was co
 
 **Compatibility impact.** Cuts and manifests of version 1 and the pictures of EP001 are unchanged. Of the version 2 manifests one is no longer accepted: the first release candidate of the episode, whose ninth scene has the fault described above. Its documents are kept in `rc1/` of the episode, and commit 7a32103 still makes it. No engine, stored run, result, golden hash, similarity limit or dependency changed.
 
+## Addition with the recorded voice of the second episode (2026-12-31)
+- **A fast voice takes no reading time away.** The voice was 11 s faster than planned, and the table of the 100 residents would have stood for 5.3 s instead of 7.3 s. A cut of several runs with a recording now keeps every chart complete for at least as long as in the silent cut that was approved. The storyboard does not change.
+- **The last cue of a scene ends with its sentence.** The short gap only keeps two cues apart. The limits for cues did not change.
+- **A sentence may be recorded again with its own seed** (`seeds` in the voice settings). Words, voice and speed stay the same; the characters count against the same budget.
+
+Silent cuts, and cuts of a single run, are the same as before.
+
 ## Limits
 Two views at most. Population 100, map 64x64. No comparison of runs with different populations. No new kind of cause: a path between two events that was not tested stays an observation.
 

@@ -4,6 +4,7 @@ import re
 from story.narrative import WORDS_PER_MINUTE, spoken_words
 from story.proof import ProofError, need
 
+from . import reading
 from .bundle import Clock
 from .voice import spoken
 
@@ -97,7 +98,7 @@ def word_at(sentence: dict, words: str, start: float, length: float, letters: li
 
 def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | None = None, letters: dict[str, list[float] | None] | None = None) -> dict:
     """`seconds` holds measured speech lengths and `letters` the start of every character in them; without it the approved estimate is used and the cut is marked as silent.
-    An episode of several runs (ADR 0015) gives its bundles by the name of the world."""
+    An episode of several runs (ADR 0015) gives its bundles by the name of the world. There a voice that is faster than planned leaves every chart complete for as long as in the silent cut."""
     several = "worlds" in storyboard
     bundles = bundle if several else {None: bundle}
     if several:
@@ -111,6 +112,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
     keep = pauses(storyboard["scenes"], seconds, most - fixed if several else MAX_SECONDS) if seconds else 1.0
     lead, tail = LEAD * keep, TAIL * keep
     gap, seconds = (GAP * keep if seconds else 0.0), seconds or estimated(storyboard["scenes"])
+    planned = {(i["scene"], i["panel"]): i["fully_visible"] for i in reading.items(build(storyboard, bundle, staging))} if several and letters is not None else {}
     clocks, now, scenes, subtitles, speech, translated = {k: Clock(b) for k, b in bundles.items()}, 0.0, [], [], [], []
     shots = staging.SCENES
     for n, (scene, shot) in enumerate(zip(storyboard["scenes"], shots)):
@@ -125,7 +127,22 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             subtitles += cues(sentence, now, length, (letters or {}).get(sentence["sentence_id"]), several)
             translated += translated_cues(sentence, now, length) if several else []
             now += length
+        if several and letters is not None:  # the gap keeps two cues apart; the last cue of a scene has none after it
+            subtitles[-1]["to"] = translated[-1]["to"] = now
         now += tail + shot.get("hold", 0.0)
+
+        def said(value) -> float:
+            a, b = spans[value[0]]
+            if isinstance(value[1], str):
+                sentence = scene["narration"][value[0]]
+                return word_at(sentence, value[1], a, b - a, (letters or {}).get(sentence["sentence_id"]))
+            return a + (b - a) * value[1]
+
+        for name in ("study", "panel"):
+            spec = shot.get(name)
+            if (scene["scene"], name) in planned and spec["to"] == staging.END:
+                values = [v for v in (spec["from"], spec.get("second_from"), *spec.get("rows", [])) if isinstance(v, tuple) and isinstance(v[0], int)]
+                now = max([now, *(said(v) + reading.SETTLE + planned[scene["scene"], name] for v in values)])
         outro = now
         if scene is storyboard["scenes"][-1]:
             now += getattr(staging, "OUTRO", 0.0)
@@ -143,11 +160,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
                 return _when(times, sim(value))
             if value == ("outro",):
                 return outro
-            a, b = spans[value[0]]
-            if isinstance(value[1], str):
-                sentence = scene["narration"][value[0]]
-                return word_at(sentence, value[1], a, b - a, (letters or {}).get(sentence["sentence_id"]))
-            return a + (b - a) * value[1]
+            return said(value)
 
         times = [[moment(m), sim(v)] for m, v in shot["time"]]
         need(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(times, times[1:])), f"scene {scene['scene']}: time does not run forward")

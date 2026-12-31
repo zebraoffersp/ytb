@@ -36,7 +36,7 @@
   {
    "name": "Narration text",
    "kind": "text",
-   "origin": "Candidate script of EP002, proven from the stored runs; not approved by a person yet",
+   "origin": "Script RC2 of EP002, proven from the stored runs, approved by the user on 2026-12-31 and locked in script_lock.json",
    "license": "Project's own work",
    "license_source": "production/episodes/EP002-one-rule/episode_manifest.json",
    "commercial_use": "yes"
@@ -44,11 +44,11 @@
   {
    "name": "Narration voice",
    "kind": "voice",
-   "origin": "Not recorded. Planned: ElevenLabs, eleven_multilingual_v2, voice Darian",
-   "license": "Commercial use needs a paid plan that is active on the day of the recording",
-   "license_source": "https://elevenlabs.io/terms-of-use",
-   "commercial_use": "unconfirmed",
-   "note": "Waits for a budget"
+   "origin": "ElevenLabs, eleven_multilingual_v2, voice Darian (gOupLcAkjEnguROwi4oS), recorded 2026-12-31",
+   "license": "Commercial use under a paid plan (Starter, active when recorded)",
+   "license_source": "artifacts/evidence/EP002-FINAL/voice_license.md",
+   "commercial_use": "yes",
+   "note": "Original audio and ledger in artifacts/ep002/voice, not in Git"
   }
  ]
 }

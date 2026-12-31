@@ -21,7 +21,7 @@ def items(cut: dict) -> list[dict]:
             kind = spec["chart"]["kind"] if name == "study" else "totals_panel" if spec["kind"] == "totals" else spec["kind"]
             last = max([spec["from"], *spec.get("rows", []), spec.get("second_from", spec["from"])])
             complete, end = last + SETTLE, spec["to"]
-            row = {"scene": scene["scene"], "kind": kind, "from": spec["from"], "complete_at": complete, "to": end, "visible": end - spec["from"], "fully_visible": max(0.0, end - complete), "for_reading": max(0.0, end - complete - FIND - FADE)}
+            row = {"scene": scene["scene"], "panel": name, "kind": kind, "from": spec["from"], "complete_at": complete, "to": end, "visible": end - spec["from"], "fully_visible": max(0.0, end - complete), "for_reading": max(0.0, end - complete - FIND - FADE)}
             found.append({k: round(v, 2) if isinstance(v, float) else v for k, v in row.items()} | {"least": LEAST[kind]})
     return found
 
