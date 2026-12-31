@@ -7,7 +7,7 @@ Working code, not only a specification. This list says what exists; an ADR or a 
 |---|---|
 | Implemented | Simulation, persistence, replay and verification (M0 to M2); story discovery, proven scripts, cinematic replay and video (VS1 to VS3); editorial gate (ADR 0011); one manifest per episode (ADR 0012), with up to four stored runs, one world per scene, charts of an experiment, and brief, registry and series records that keep the canonical timeline apart from comparison worlds (ADR 0015 steps 1 and 2); water policy experiment, 38 runs (ADR 0013); originality by claim and cause, advisory only (ADR 0014) |
 | Approved, not implemented | Cloud AI adapter for residents (ADR 0003, M3) |
-| In review | EP002: candidate script and preview without speech (VS4.5 to VS4.7). No person has approved them |
+| In review | EP002: RC2, candidate script and preview without speech (VS4.5 to VS4.8). No person has approved them |
 | Proposed, not approved | ADR 0015 step 3: split screen |
 | Not started | M3, M4 dashboard, M5 export bundle, voice of EP002, publishing |
 
@@ -23,6 +23,10 @@ States by ADR and by skill are in skills/manifest.json. Change them only togethe
 - Editorial rules (ADR 0011, docs/EDITORIAL_RULES.md) bind every episode: brief first, one proven contribution of its own, classes OBSERVED / INFERRED / DRAMATIZED / QUESTION, originality check, and human approval of brief, hook, value, script, storyboard, video, title and rights. No final render or paid voice for an unapproved script. Never write an approval or human score the user did not give. Residents follow fixed rules: do not call them AI in titles or narration.
 - An approval covers what it names: not the next step, other runs, other money or publishing.
 - Read relevant skill below on every matching task; use exact documented paths. Skills are repo-local instructions, not assumed auto-discovered. Do not overwrite user files or reset Git; inspect status before edits.
+
+## Operating model (Channel Owner vs Agents)
+- **Channel Owner / Executive Producer** owns creative greenlights (brief, hook, script), paid budgets (TTS, Cloud AI), experiment protocol locks and amendments (ADR 0016), ADR/contract approvals, merges into `main`, final watch/listen sign-off, title/thumbnail selection, and YouTube disclosure or manual upload.
+- **Agents** self-manage technical work inside an approved batch (`skills/production-orchestrator`): implementation, tests, `tools/check_package.py`, preview renders (0 USD), checksums, packaging drafts and `HUMAN_REVIEW.html` (`skills/executive-review-package`). Stop only at genuine owner decision gates with one consolidated decision list.
 
 ## Skill routing
 - world-simulation: ticks/map/actions/determinism
@@ -51,6 +55,20 @@ States by ADR and by skill are in skills/manifest.json. Change them only togethe
 - experiment-design: hypothesis, protocol lock, registered seeds, verdict
 - youtube-packaging: title, thumbnail, description, chapters, pinned comment
 - windows-dev: native setup/config/dependencies
+- production-orchestrator: autonomous batch execution, owner escalation boundary, handoff state
+- independent-review: read-only technical, remediation and pre-TTS documentary audit
+- executive-review-package: consolidated HUMAN_REVIEW.html, decisions.json and owner checklist
+
+## Task-based skill loading
+Load only the skills needed for the active task (two to four at a time) plus `skills/production-orchestrator` when running a multi-step batch:
+| Task | Skills to load |
+|---|---|
+| Run or design an experiment | `experiment-design`, `world-simulation`, `quality-gate` |
+| Plan and write an episode script | `editorial-direction`, `storytelling`, `episode-originality`, `audience-retention` |
+| Build visuals, charts and preview video | `cinematic-replay`, `evidence-visualization`, `visual-identity`, `video-composer` |
+| Record narration and mix sound | `voice-direction`, `sound-design`, `episode-quality-gate` |
+| Prepare owner review and YouTube package | `youtube-packaging`, `youtube-compliance`, `executive-review-package` |
+| Independent audit or re-review | `independent-review`, `quality-gate`, `episode-quality-gate` |
 
 ## Workflow
 1. Inventory repo and tools; report actual versions. Establish M0 baseline. Use ADR and small commits if Git available; never claim commit if not made.
