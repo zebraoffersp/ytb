@@ -34,8 +34,8 @@
   },
   {
    "id": "phone_and_disclosure",
-   "question": "**Duyệt video cuối trên điện thoại:** hình, giọng đọc và biểu đồ có ổn trên máy thật không? Mục nội dung tổng hợp của YouTube do bạn chọn khi đăng.",
-   "recommendation": "nghe một lần bằng loa điện thoại, một lần bằng tai nghe.",
+   "question": "**Bản cuối có giọng đọc:** duyệt hay nêu chỗ cần sửa? Xem trên điện thoại thật: hình, biểu đồ, nhịp đọc, cách đọc số 083 và 060. Khi duyệt, cho biết luôn bạn chấp nhận ba mục chính sách: nội dung không rập khuôn, nội dung tổng hợp, phù hợp quảng cáo. Cổng biên tập cũng cần bạn chấm điểm bảy tiêu chí, từ 85 trên 100 mới báo sẵn sàng đăng.",
+   "recommendation": "nghe một lần bằng loa điện thoại, một lần bằng tai nghe; chú ý câu ở 0:55 (\"But what about everyone else?\") vì nó đọc nhanh nhất.",
    "cost": "0 USD",
    "status": "pending"
   },
@@ -48,9 +48,9 @@
   }
  ],
  "open_issues": [
-  "Chưa có giọng đọc, nên hai kiểm tra kỹ thuật về âm thanh và phụ đề khớp giọng là BLOCKED.",
-  "Chưa có người thật nghe hoặc xem. Tôi không chấm điểm giữ chân khán giả.",
-  "Bản render sẽ phải làm lại khi có giọng thật; mốc chương và phụ đề sẽ đổi.",
+  "Chưa có người nào nghe giọng đọc. Máy chỉ đo được âm lượng, cắt tiếng và độ khớp phụ đề; phát âm và cảm xúc cần tai của bạn.",
+  "Chưa có người xem thử. Tôi không chấm điểm giữ chân khán giả.",
+  "Lời kể có bảy con số trong khoảng 40 giây (cảnh 8 đến 10), và năm biểu đồ cùng một kiểu nền.",
   "EP001 cũng chưa được duyệt để đăng. EP002 xem độc lập được, nhưng World A là thế giới của EP001.",
   "Video chỉ nằm trên máy này: repo GitHub đang công khai nên tôi không đưa tập chưa duyệt lên đó.",
   "Database của World B và C chỉ có trên máy này và bản sao lưu. Người khác không render lại được từ GitHub."

@@ -10,7 +10,7 @@ import json
 import re
 from pathlib import Path
 
-STATUS = {"pending": "CHỜ BẠN", "answered": "ĐÃ TRẢ LỜI"}  # only the user answers; review.json holds the approvals
+STATUS = {"pending": "CHỜ BẠN"}  # only the user answers; review.json holds the approvals
 COLOUR = {"PASS": "ok", "FAIL": "bad", "BLOCKED": "wait", "REVIEW_REQUIRED": "wait"}
 STYLE = """
 :root{color-scheme:light dark;--bg:#f6f7f8;--card:#fff;--ink:#17212b;--soft:#5a6873;--line:#d8dee3;--ok:#1d7a4f;--bad:#b3261e;--wait:#8a5a00;--accent:#1f5f9e}
@@ -92,23 +92,31 @@ def page(folder: Path, video: str, cut: dict, costs: str) -> str:
     alike = "".join(f"<tr><td>{esc(k.replace('_', ' '))}</td><td>{esc(v)}</td></tr>" for k, v in compared["similarity"].items()) if compared else ""
     thumbs = "".join(f'<figure><img src="thumbnails/thumbnail_{n}.png" alt="Thumbnail {n}: {esc(t["text"])}"><figcaption>{n}. {esc(t["text"])}</figcaption></figure>' for n, t in enumerate([manifest["thumbnail"], *manifest.get("thumbnail_candidates", [])], start=1))
     titles = "".join(f"<tr><td>{n}</td><td><strong>{esc(t['en'])}</strong><br>{esc(t['vi'])}</td><td>{esc(t['note'])}</td></tr>" for n, t in enumerate(manifest["titles"], start=1))
-    ask = "".join(f'<li>{inline(d["question"])}<br><span class="soft">Đề xuất: {inline(d["recommendation"])} Chi phí: {esc(d["cost"])}.</span> {mark(STATUS[d["status"]])} {inline(d.get("answer", ""))}</li>' for d in read("decisions.json")["decisions"])
+    decisions = read("decisions.json")["decisions"]
+    ask = "".join(f'<li>{inline(d["question"])}<br><span class="soft">Đề xuất: {inline(d["recommendation"])} Chi phí: {esc(d["cost"])}.</span> {mark(STATUS[d["status"]])}</li>' for d in decisions if d["status"] == "pending")
+    told = "".join(f'<li>{inline(d["question"].split(":**")[0] + ":**")} {inline(d["answer"])}</li>' for d in decisions if d["status"] == "answered")
+    told = f"<h3>Bạn đã trả lời</h3><ul>{told}</ul>" if told else ""
     issues = "".join(f"<li>{inline(x)}</li>" for x in read("decisions.json")["open_issues"])
     package = "".join(markdown((folder / "publishing" / n).read_text(encoding="utf-8")) for n in ("disclosure.md", "checklist.md"))
     description, pinned = ((folder / "publishing" / n).read_text(encoding="utf-8") for n in ("description.md", "pinned_comment.md"))
     cues = json.dumps([[round(c["from"], 2), round(c["to"], 2), " ".join(c["lines"])] for c in cut["subtitles_vi"]], ensure_ascii=False).replace("<", "\\u003c")
     head = manifest["titles"][0]
+    spoken = cut["narration"] == "recorded"
+    given = {k: a.get("decision") for k, a in read("review.json")["approvals"].items()}
+    yes = lambda k: given.get(k) == "approved"  # noqa: E731
+    state = "Bản cuối, có giọng đọc tổng hợp." if spoken else "Bản xem trước chưa có giọng đọc."
+    heard = "Trong video có giọng đọc, tiếng sóng, gió và tiếng cỏ." if spoken else "Trong video hiện chỉ có tiếng sóng, gió và tiếng cỏ."
     return f"""<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(brief["episode_id"])}: xem và duyệt</title><style>{STYLE}</style></head><body><main>
 <h1>{esc(head["en"])}</h1>
-<p class="soft">{esc(brief["episode_id"])}, bản {esc(manifest["revision"])}. {stamp(cut["seconds"])} phút. Bản xem trước chưa có giọng đọc. Trạng thái: {esc(quality["status"])}, {mark(quality["overall"])}</p>
+<p class="soft">{esc(brief["episode_id"])}, bản {esc(manifest["revision"])}. {stamp(cut["seconds"])} phút. {state} Trạng thái: {esc(quality["status"])}, {mark(quality["overall"])}</p>
 <nav><a href="#video">Video</a><a href="#decide">Việc cần bạn quyết định</a><a href="#script">Kịch bản</a><a href="#pick">Tiêu đề và thumbnail</a><a href="#proof">Bằng chứng</a><a href="#gates">Kết quả kiểm tra</a><a href="#publish">Gói đăng</a></nav>
 <section id="video"><video id="v" controls preload="metadata" src="{esc(video)}"></video><div id="vi" aria-live="off"></div>
-<p class="soft">Phụ đề tiếng Anh nằm trong hình. Phụ đề tiếng Việt chạy ngay dưới video. Trong video hiện chỉ có tiếng sóng, gió và tiếng cỏ.</p></section>
-<h2 id="decide">Việc cần bạn quyết định</h2><ol class="ask">{ask}</ol>
+<p class="soft">Phụ đề tiếng Anh nằm trong hình. Phụ đề tiếng Việt chạy ngay dưới video. {heard}</p></section>
+<h2 id="decide">Việc cần bạn quyết định</h2><ol class="ask">{ask}</ol>{told}
 <h3>Vấn đề còn lại</h3><ul>{issues}</ul><h3>Chi phí</h3><p>{esc(costs)}</p>
-<h2 id="script">Kịch bản ứng viên</h2><p>Lời đọc là tiếng Anh. Bấm vào thời điểm để xem đúng cảnh. Kịch bản chưa được ai duyệt.</p><div class="scroll"><table><tr><th>Lúc</th><th>Tiếng Anh</th><th>Tiếng Việt</th></tr>{script}</table></div>
-<h2 id="pick">Tiêu đề và thumbnail ứng viên</h2><div class="thumbs">{thumbs}</div><h3>Tiêu đề</h3><div class="scroll"><table><tr><th>#</th><th>Tiêu đề</th><th>Nhận xét</th></tr>{titles}</table></div>
+<h2 id="script">{"Kịch bản đã khóa" if yes("script") else "Kịch bản ứng viên"}</h2><p>Lời đọc là tiếng Anh. Bấm vào thời điểm để xem đúng cảnh. {"Bạn đã duyệt kịch bản này." if yes("script") else "Kịch bản chưa được ai duyệt."}</p><div class="scroll"><table><tr><th>Lúc</th><th>Tiếng Anh</th><th>Tiếng Việt</th></tr>{script}</table></div>
+<h2 id="pick">{"Tiêu đề và thumbnail: bạn đã chọn số 1" if yes("title_and_thumbnail") else "Tiêu đề và thumbnail ứng viên"}</h2><div class="thumbs">{thumbs}</div><h3>Tiêu đề</h3><div class="scroll"><table><tr><th>#</th><th>Tiêu đề</th><th>Nhận xét</th></tr>{titles}</table></div>
 <h2 id="proof">Bằng chứng của từng câu</h2><p>OBSERVED: thấy trực tiếp trong run đã lưu hoặc đếm từ đó. INFERRED: suy ra từ luật đã ghi. QUESTION: câu hỏi, không khẳng định gì.</p><div class="scroll"><table><tr><th>Câu</th><th>Lời đọc</th><th>Loại</th><th>Nguồn</th></tr>{proof}</table></div>
 <h2 id="gates">Kết quả kiểm tra</h2><p>BLOCKED là chưa đủ điều kiện, không phải đạt. Điểm số không thay được cổng nào.</p>
 <h3>Cổng biên tập</h3><div class="scroll"><table><tr><th>Cổng</th><th>Kết quả</th><th>Còn lại</th></tr>{gates}</table></div>

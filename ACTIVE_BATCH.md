@@ -1,11 +1,11 @@
-# Active batch: EP002 RC2 (VS4.8)
-Directed by the user on 2026-12-31 ("EP002 RC2 FINAL REVISION DIRECTIVE"), after the review in `FINAL_EP002_REVIEW.md`. Branch `vs4.5`. Read this file, `PROGRESS.json` and `NEXT_TASKS.md` to continue after a break.
+# Active batch: EP002 final
+Approved by the user on 2026-12-31 ("APPROVAL: EP002 RC2 & TTS PRODUCTION"). Branch `vs4.5`. Read this file, `PROGRESS.json` and `NEXT_TASKS.md` to continue after a break.
 
 ## Scope
-Answer every finding of the review: script, storyboard, charts, reading time, title and thumbnail, voice preparation, tests, exact render, documents.
+Lock the script, record the voice within 5,000 characters and 0.50 USD, exact render with a second identical render, renew the review package, then stop for the user.
 
 ## Limits
-RC1 is kept (`production/episodes/EP002-one-rule/rc1/`, `artifacts/evidence/VS4.6/`). No engine change, no new simulation run, no change to locked evidence, thresholds, EP001 or experiment results. No human approval filled in. No paid API and no TTS without a budget for EP002. No upload, no M3, no force push, **no merge into main**.
+The words, `storyboard.json`, title 1 and thumbnail 1 are locked: a change makes the approvals invalid. RC1, RC2 and EP001 are kept. No engine change, no new simulation run, no change to thresholds. No human approval filled in. No more voice requests unless the user asks for a sentence again. No upload, no M3, no force push, **no merge into main**.
 
 ## Delivery
-`production/episodes/EP002-one-rule/`: script, storyboard, `RC2_*.md`, `HUMAN_REVIEW.html`. Records of the render: `artifacts/evidence/VS4.8/`. Videos stay outside Git.
+`production/episodes/EP002-one-rule/`: `HUMAN_REVIEW.html`, `FINAL_BATCH_REPORT.md`, `FINAL_QUALITY_REPORT.md`. Records: `artifacts/evidence/EP002-FINAL/`. Videos and the recording stay outside Git.

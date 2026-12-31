@@ -1,26 +1,19 @@
-# EP002 RC2: tóm tắt cho Chủ kênh
-Ngày 2026-12-31, nhánh `vs4.5`. **Sẵn sàng để duyệt, chưa sẵn sàng để đăng.** Mở `HUMAN_REVIEW.html` để xem video, kịch bản và mọi quyết định ở một chỗ.
+# EP002 bản cuối: tóm tắt cho Chủ kênh
+Ngày 2026-12-31, nhánh `vs4.5`. **Sẵn sàng để bạn xem và nghe, chưa sẵn sàng để đăng.** Mở `HUMAN_REVIEW.html` để xem video và mọi quyết định ở một chỗ.
 
 | Phần | Kết quả |
 |---|---|
-| Video xem trước | 169,9 giây, có tiếng nền, chưa có giọng đọc |
-| Bốn lỗi P1 của review | Đã sửa, mỗi lỗi có test: `RC2_REVIEW_RESPONSE.md` |
-| Chín kiểm tra kỹ thuật | 7 PASS, 2 BLOCKED vì chưa có giọng |
-| Cổng biên tập | 3 PASS, 4 BLOCKED, 0 FAIL: chờ giọng, quyền sử dụng giọng, chính sách và phê duyệt của bạn |
-| Hồi quy | Backend 739/739, Playwright 14/14, package, 29 skill và archive PASS |
-| Chi phí đã dùng cho EP002 | 0 USD |
-| Chi phí giọng đọc | khoảng 0,19 USD một lượt; xin tối đa 0,50 USD |
+| Video | 164,8 giây, có giọng Darian và tiếng nền |
+| Chín kiểm tra kỹ thuật | 9 PASS, hai lượt render exact giống hệt |
+| Cổng biên tập | 5 PASS, 2 BLOCKED, 0 FAIL: chờ bạn xem chính sách và duyệt video |
+| Hồi quy | Backend 742/742, Playwright 14/14, package, 29 skill và archive PASS |
+| Chi phí giọng đọc | 0,2245 trên 0,50 USD; 2.245 trên 5.000 ký tự |
 
-## Quyết định cần bạn
-1. Duyệt kịch bản RC2, hay nêu câu cần sửa. **Đề xuất:** xem hết video một lần rồi duyệt.
-2. Duyệt ngân sách giọng EP002: tối đa 5.000 ký tự và 0,50 USD, giọng Darian. **Đề xuất:** duyệt.
-3. Tiêu đề và thumbnail. **Đề xuất:** "We Changed One Rule. Not Every Islander Was Better Off" với NOT EVERYONE.
-4. Độ giống EP001. Phần sự kiện là 0,32, ngưỡng xem lại là 0,35. **Đề xuất:** chấp nhận nếu cảnh 11 với bạn là một lời nhắc ngắn.
-5. Xem trên điện thoại thật, và quyết định mục nội dung tổng hợp của YouTube khi đăng.
-6. Gộp `vs4.5` vào `main`. **Đề xuất:** sau khi bạn đã xem và nghe bản cuối.
+## Bạn đã duyệt
+Brief, hook, giá trị biên tập, kịch bản, storyboard, tiêu đề và thumbnail 1, độ giống EP001.
 
-## Chỉ người mới làm được
-Xem trên điện thoại, nghe bằng loa và tai nghe, đánh giá nhịp kể, chọn khai báo trên YouTube Studio.
+## Còn chờ bạn
+1. Xem và nghe bản cuối trên điện thoại, rồi duyệt hoặc nêu chỗ cần sửa. Khi duyệt, xác nhận ba mục chính sách: nội dung không rập khuôn, nội dung tổng hợp, phù hợp quảng cáo.
+2. Gộp `vs4.5` vào `main` sau khi duyệt bản cuối.
 
-## Điểm yếu đã biết
-Kịch bản dày số ở 1:03 đến 1:42. Năm biểu đồ cùng một kiểu. Chưa ai xem thử. Chi tiết: `RC2_QUALITY_REPORT.md`. Báo cáo RC1: `rc1/FINAL_BATCH_REPORT.md`.
+Chi tiết: `FINAL_QUALITY_REPORT.md`. Báo cáo của RC2: các file `RC2_*.md`.

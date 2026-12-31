@@ -1,6 +1,5 @@
 # Next tasks (EP002 final)
-Approved by the user on 2026-12-31: script RC2 (locked, `script_lock.json`), voice budget of EP002 (5,000 characters, 0.50 USD, Darian), title 1 with thumbnail 1, similarity with EP001. Merge into main: not yet.
-1. **Waits for the user:** a new ElevenLabs key in the environment variable `GENESIS_TTS_API_KEY`. The key that was pasted into the chat is not used.
-2. `python -m cinema.voice --settings ../spec/voice.ep002.json --storyboard <storyboard> --store ../artifacts/ep002/voice`: `--account`, `--sample`, then `--out ../artifacts/ep002/voice/final`. This store has its own ledger, apart from EP001.
-3. Write the checksum of `voice.json` into the manifest, render in exact mode with `--voice` and `--check-again`.
-4. Renew chapters, subtitles, assets, compliance, `HUMAN_REVIEW.html`, `editorial.review`. Then stop: the user watches and listens.
+1. **Waits for the user:** watch and listen to `review/EP002_final_1080p.mp4` on a phone; approve it or name what to change; judge the three policy checks that need a person (`compliance.json`).
+2. If a sentence has to be read again: only that sentence, `python -m cinema.voice` with `spec/voice.ep002.json`; 2,755 characters of the budget are left. Then a new exact render.
+3. After the approval: record it in `review.json`, run `editorial.review --register`.
+4. Merge into main only when the user says so. The user uploads; the project does not.

@@ -1,23 +1,25 @@
 {
- "batch": "EP002 RC2 (VS4.8)",
+ "batch": "EP002 final",
  "branch": "vs4.5",
  "updated": "2026-12-31",
  "done": [
   "RC1 (VS4.5 to VS4.7)",
-  "RC2 without speech",
-  "Skill Suite V1.2"
+  "RC2 (VS4.8)",
+  "Skill Suite V1.2",
+  "Script locked, voice recorded: 0.2245 of 0.50 USD",
+  "Exact render with speech, twice"
  ],
  "doing": null,
- "next": "decisions of the user in production/episodes/EP002-one-rule/HUMAN_REVIEW.html",
+ "next": "the user watches and listens: production/episodes/EP002-one-rule/HUMAN_REVIEW.html",
  "checks": {
-  "backend": "739/739",
+  "backend": "742/742",
   "playwright": "14/14",
-  "technical": "7 PASS, 2 BLOCKED",
+  "technical": "9 PASS",
   "editorial": "IN_REVIEW / BLOCKED"
  },
  "blocked": {
-  "voice": "no approved TTS budget for EP002",
-  "human_review": "the user decides",
+  "final_video": "the user decides",
+  "policy": "three checks need a person",
   "merge": "no merge into main without the user"
  }
 }

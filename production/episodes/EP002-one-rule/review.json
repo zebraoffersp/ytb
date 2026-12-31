@@ -1,6 +1,6 @@
 {
  "episode_id": "EP002",
- "production": "artifacts/evidence/VS4.8/production",
+ "production": "artifacts/evidence/EP002-FINAL/production",
  "thumbnail": "production/episodes/EP002-one-rule/thumbnails/thumbnail_1.png",
  "approvals": {
   "episode_brief": {
@@ -62,14 +62,14 @@
    "basis": "Checked in the frames at four sizes down to 640x360: matched framing in the opening, sums that build up line by line, one message per chart on a neutral ground, the collapse map uncovered. Points off: five charts of the same look, and no test on a phone with a person."
   },
   "voice_and_sound": {
-   "basis": "No voice was recorded. Not scored"
+   "basis": "A synthetic voice is recorded and measured, but no person has listened to it. Not scored"
   },
   "audience_retention": {
    "basis": "No viewers yet; not guessed"
   },
   "series_continuity": {
    "ai_review": 4,
-   "basis": "World A is the run of EP001; same map, colour of 083, figures and disclosure. Worlds B and C are marked as experiment branches. The voice is not recorded, so its continuity is open."
+   "basis": "World A is the run of EP001; same map, colour of 083, figures and disclosure. Worlds B and C are marked as experiment branches. Same narrator and voice settings as EP001; no person has compared them by ear."
   }
  },
  "originality_accepted": {
