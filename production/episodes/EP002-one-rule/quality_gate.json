@@ -4,7 +4,7 @@
  "checks": {
   "1_picture_matches_data": {
    "result": "PASS",
-   "note": "2163 ticks x 100 residents and all resource tiles; 5099 frames of HUD, labels and camera subject, compared with the database",
+   "note": "2163 ticks x 100 residents and all resource tiles; 5097 frames of HUD, labels and camera subject, compared with the database",
    "problems": [],
    "problem_count": 0
   },
@@ -66,14 +66,6 @@
   "health": 0
  },
  "thumbnail_candidates": [
-  {
-   "result": "PASS",
-   "text": "ONE RULE",
-   "event_seq": 78920,
-   "tick": 480,
-   "units_on_tile": 1,
-   "health": 0
-  },
   {
    "result": "PASS",
    "text": "WHICH SPRING?",

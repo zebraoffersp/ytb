@@ -19,5 +19,13 @@ What we did not test
 
 Chapters
 0:00 Same moment, two worlds
+0:14 Three worlds, three rules
+0:52 What happens to 083
+1:03 Twelve other islands
+1:19 What changes on the way
+1:42 Resident 060
+2:00 Who collapses in each world
+2:25 Is it only this island?
+2:35 What was not tested
 
 The narration is a synthetic voice. Pictures, sounds and simulation were made for this series.

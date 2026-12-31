@@ -1,17 +1,54 @@
 {
  "decisions": [
-  "**Kịch bản:** duyệt, hay nêu câu cần sửa. Bản tiếng Anh là bản sẽ được đọc.",
-  "**Giọng đọc:** có duyệt ngân sách tối đa 5.000 ký tự và 0,50 USD cho EP002 không, và có giữ giọng Darian của EP001 không?",
-  "**Tiêu đề và thumbnail:** chọn một tiêu đề trong 5 và một hình trong 3. Tôi đề xuất tiêu đề 1 với thumbnail 1.",
-  "**Độ giống EP001:** đọc báo cáo và quyết định tập này có đủ khác không.",
-  "**Hình ảnh:** xem trên điện thoại và cho biết có đọc được biểu đồ ở cảnh 8, 9 và 11 không.",
-  "**Khai báo YouTube:** có bật mục nội dung tổng hợp không."
+  {
+   "id": "script",
+   "question": "**Kịch bản và mạch kể RC2:** duyệt để khóa, hay nêu câu cần sửa? Gồm hook, brief, giá trị biên tập và storyboard. Bản tiếng Anh là bản được đọc.",
+   "recommendation": "đọc phần Kịch bản bên dưới, xem hết video một lần rồi duyệt.",
+   "cost": "0 USD",
+   "status": "pending"
+  },
+  {
+   "id": "voice_budget",
+   "question": "**Giọng đọc:** duyệt ngân sách riêng cho EP002, tối đa 5.000 ký tự và 0,50 USD, giọng Darian?",
+   "recommendation": "duyệt; một lượt cần 1.897 ký tự, phần còn lại để thu lại.",
+   "cost": "khoảng 0,19 USD một lượt, tối đa 0,50 USD",
+   "status": "pending"
+  },
+  {
+   "id": "title_thumbnail",
+   "question": "**Tiêu đề và thumbnail:** cặp 1 (We Changed One Rule… với NOT EVERYONE) hay cặp 2 (100 People… với WHICH SPRING?)?",
+   "recommendation": "cặp 1.",
+   "cost": "0 USD",
+   "status": "pending"
+  },
+  {
+   "id": "similarity",
+   "question": "**Độ giống EP001:** tập này có đủ khác không? Cảnh 11 cố ý quay lại suối của 083.",
+   "recommendation": "chấp nhận nếu bạn thấy cảnh 11 là lời nhắc ngắn, không phải kể lại EP001.",
+   "cost": "0 USD",
+   "status": "pending"
+  },
+  {
+   "id": "phone_and_disclosure",
+   "question": "**Điện thoại và khai báo:** bạn đọc được biểu đồ ở 1:03 đến 1:42 và 2:08 đến 2:35 trên máy thật không? Khi đăng, có bật mục nội dung tổng hợp của YouTube không?",
+   "recommendation": "xem trên điện thoại trước khi thu giọng; quyết định khai báo khi đăng.",
+   "cost": "0 USD",
+   "status": "pending"
+  },
+  {
+   "id": "merge",
+   "question": "**Gộp nhánh vs4.5 vào main:** gộp bây giờ, hay sau khi có bản cuối với giọng đọc?",
+   "recommendation": "sau khi bạn đã xem và nghe bản cuối.",
+   "cost": "0 USD",
+   "status": "pending"
+  }
  ],
  "open_issues": [
   "Chưa có giọng đọc, nên hai kiểm tra kỹ thuật về âm thanh và phụ đề khớp giọng là BLOCKED.",
   "Chưa có người thật nghe hoặc xem. Tôi không chấm điểm giữ chân khán giả.",
+  "Bản render sẽ phải làm lại khi có giọng thật; mốc chương và phụ đề sẽ đổi.",
   "EP001 cũng chưa được duyệt để đăng. EP002 xem độc lập được, nhưng World A là thế giới của EP001.",
-  "Video chỉ nằm trên máy này: repo GitHub đang công khai nên tôi không đưa tập chưa duyệt lên đó. Người review trên GitHub cần được gửi file riêng.",
-  "Database của World B và C chỉ có trên máy này và bản sao lưu, không có trên GitHub. Người khác không render lại được từ GitHub."
+  "Video chỉ nằm trên máy này: repo GitHub đang công khai nên tôi không đưa tập chưa duyệt lên đó.",
+  "Database của World B và C chỉ có trên máy này và bản sao lưu. Người khác không render lại được từ GitHub."
  ]
 }

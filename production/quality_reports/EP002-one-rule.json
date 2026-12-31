@@ -93,13 +93,13 @@
     "max": 15,
     "ai_review": 13.0,
     "human": null,
-    "basis": "Checked against the script: three rules shown as real decisions, results from 36 runs on 12 islands kept apart from this island, the cost of the new rule (39 percent of trips change goal) and the 13 residents who collapse only in World B are stated, limits are spoken. Points off: 'median' is not explained, and five figures come close together in scenes 8 and 9."
+    "basis": "Checked against the script: three rules shown as real decisions with the whole sum, results from 36 runs on 12 islands kept apart from the original island, the cost of the new rule and the 13 residents who collapse only in World B are stated, the limit is spoken. Points off: seven figures within about 40 seconds in scenes 8 to 10, and no viewer has tried it."
    },
    "visual_storytelling": {
     "max": 15,
     "ai_review": 12.0,
     "human": null,
-    "basis": "Checked in the frames: same framing for 083 and 060, compared springs, walked route, one dot chart, two share bars, squares for the residents; all values are compared with the runs. Points off: the residents' chart covers most of the collapse map, and no phone test with a person was made."
+    "basis": "Checked in the frames at four sizes down to 640x360: matched framing in the opening, sums that build up line by line, one message per chart on a neutral ground, the collapse map uncovered. Points off: five charts of the same look, and no test on a phone with a person."
    },
    "voice_and_sound": {
     "max": 15,
@@ -122,13 +122,13 @@
   }
  },
  "approval_checksums": {
-  "episode_brief": "bec85f0581276988eb23d61241ce0eaa1fe018e1998cbebd15cd380cc946a7d5",
-  "hook": "a9a68e58323fff9752cdacd96f0538ade21fad12cedda3b8217abdec0b953e0a",
-  "editorial_value": "bec85f0581276988eb23d61241ce0eaa1fe018e1998cbebd15cd380cc946a7d5",
-  "script": "a9a68e58323fff9752cdacd96f0538ade21fad12cedda3b8217abdec0b953e0a",
-  "storyboard": "a9a68e58323fff9752cdacd96f0538ade21fad12cedda3b8217abdec0b953e0a",
+  "episode_brief": "9f611c1555951d7c2b29abe5c8e81d503c482f0f6bee2c2b9b8255b4a8014a58",
+  "hook": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
+  "editorial_value": "9f611c1555951d7c2b29abe5c8e81d503c482f0f6bee2c2b9b8255b4a8014a58",
+  "script": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
+  "storyboard": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
   "final_video": null,
-  "title_and_thumbnail": "31a51eecc1569de994f86af35bd94f6e5ddde4fe1c60baf208d7129c80779594",
-  "rights_and_policy": "475374bd716d924745320e0c4499bae3902bef32a3935589f796f25e303e46a9"
+  "title_and_thumbnail": "bb0ccc1c5d0c671fd2ada5f762349e52addb404c02fcd461ed62c87be2aef5ae",
+  "rights_and_policy": "e69bad8a64acc1ccf89440d668726944ee4fa29ad865dcf4f378ff737d9f06e8"
  }
 }

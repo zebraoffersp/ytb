@@ -161,7 +161,7 @@
    },
    "title": "We Changed One Rule. Not Every Islander Was Better Off",
    "status": "IN_REVIEW",
-   "central_question": "Điều gì xảy ra khi ta đổi một luật chọn tài nguyên?",
+   "central_question": "Điều gì xảy ra khi ta đổi cách cư dân chọn nơi tìm nước?",
    "focal_characters": [
     {
      "npc": "npc-083",
@@ -175,8 +175,7 @@
      "npc": "npc-060",
      "worlds": [
       "a",
-      "b",
-      "c"
+      "b"
      ]
     }
    ],
@@ -189,36 +188,36 @@
    "story_beats": [
     "collapse",
     "worlds_compared",
+    "one_rule_changed",
     "introduction",
     "shared_start",
-    "one_rule_changed",
     "rule_nearest",
     "rule_information",
     "rule_choice",
     "rule_information",
-    "worlds_part",
     "rule_choice",
-    "rule_information",
+    "competition",
     "worlds_compared",
     "experiment",
     "experiment_mechanism",
     "collapse",
+    "resource_emptied",
     "worlds_compared",
-    "who_changed",
-    "who_changed_everywhere",
-    "limits",
     "collapse",
-    "worlds_compared"
+    "who_changed",
+    "collapse",
+    "worlds_compared",
+    "who_changed_everywhere",
+    "limits"
    ],
    "editorial_contribution": [
     {
      "kind": "compares_runs",
      "statement": {
-      "text": "Đổi mỗi luật chọn suối: trên 12 hòn đảo khác, trung vị số cư dân gục ít nhất một lần là 50 với luật của World A, 13 với World B, 17 với World C, và thấp hơn trên cả 12 hòn đảo.",
+      "text": "Đổi mỗi luật chọn suối: trên 12 hòn đảo khác, trung vị số cư dân gục ít nhất một lần là 50 với Luật A, 13 với Luật B, 17 với Luật C, và thấp hơn trên cả 12 hòn đảo.",
       "classification": "OBSERVED",
       "sentences": [
-       "S08-1",
-       "S08-2"
+       "S08-1"
       ],
       "figures": [],
       "worlds": [],
@@ -247,10 +246,10 @@
     {
      "kind": "community_analysis",
      "statement": {
-      "text": "Hệ quả không đều: trên hòn đảo này 33 cư dân chỉ gục ở World A, 13 chỉ gục ở World B.",
+      "text": "Hệ quả không đều: trên hòn đảo này 33 cư dân chỉ gục ở World A, 13 chỉ gục ở World B, 18 gục ở cả hai và 36 không gục ở thế giới nào.",
       "classification": "OBSERVED",
       "sentences": [
-       "S11-1"
+       "S14-1"
       ],
       "figures": [],
       "worlds": [
@@ -263,10 +262,10 @@
     {
      "kind": "tests_hypothesis",
      "statement": {
-      "text": "Chuyện đó không riêng một đảo: trên 11 trong 12 hòn đảo khác cũng có cư dân chỉ gục với luật của World B, trung vị là 4.",
+      "text": "Chuyện đó không riêng một đảo: trên 11 trong 12 hòn đảo khác cũng có cư dân chỉ gục với Luật B, trung vị là 4.",
       "classification": "OBSERVED",
       "sentences": [
-       "S11-2"
+       "S15-1"
       ],
       "figures": [],
       "worlds": [],
@@ -275,8 +274,8 @@
     }
    ],
    "storyboard": "production/episodes/EP002-one-rule/storyboard.json",
-   "script_fingerprint": "73a53eb04f3bff154cc267c2d8d5b128176c1b1201439a63df027049b0394e2d",
-   "story_signature": "aa5213b843b0ea59915d068696e2aee3368e712fff6246ffbd431d8152d8b0e6",
+   "script_fingerprint": "041491a33c63726b93b051db9b6fd8b8b94094befbd58e49ba82161bf16fcd63",
+   "story_signature": "94c99e932feed79261e91727e273453bfac20488b1ba5ed439c687131721a8de",
    "video_fingerprint": null,
    "assets": "production/episodes/EP002-one-rule/assets.json",
    "revisions": []

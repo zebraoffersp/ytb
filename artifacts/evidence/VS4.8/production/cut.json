@@ -1,0 +1,2211 @@
+{
+ "format": "genesis-cut-v2",
+ "worlds": {
+  "a": {
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "label": "World A",
+   "policy_label": "NEAREST",
+   "replay": "replay_a.json"
+  },
+  "b": {
+   "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+   "label": "World B",
+   "policy_label": "STOCK-AWARE",
+   "replay": "replay_b.json"
+  },
+  "c": {
+   "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+   "label": "World C",
+   "policy_label": "CROWD-AWARE",
+   "replay": "replay_c.json"
+  }
+ },
+ "limits": [
+  150,
+  180
+ ],
+ "hero": "npc-083",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "seconds": 169.90689655172415,
+ "frames": 5097,
+ "narration": "silent (estimated timing)",
+ "scenes": [
+  {
+   "scene": 1,
+   "start": 0.0,
+   "end": 4.310344827586206,
+   "time": [
+    [
+     0.0,
+     502.0
+    ],
+    [
+     0.4,
+     502.020001
+    ],
+    [
+     2.882758620689655,
+     502.2
+    ],
+    [
+     4.310344827586206,
+     502.22
+    ]
+   ],
+   "world": "a",
+   "hero": "npc-083",
+   "banner_to": 1.6,
+   "dip_in": 0.0,
+   "dip_out": 0.3,
+   "camera": [
+    [
+     0.0,
+     {
+      "npc": "npc-083"
+     },
+     4.2
+    ],
+    [
+     4.310344827586206,
+     {
+      "npc": "npc-083"
+     },
+     4.6
+    ]
+   ],
+   "names": [],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 15,
+   "fade_out": 0.0,
+   "focus": {
+    "from": 1.3931034482758622,
+    "to": 4.310344827586206
+   },
+   "vitals": {
+    "from": 0.0,
+    "to": 4.310344827586206
+   },
+   "show": [
+    "clock"
+   ],
+   "sounds": [
+    {
+     "kind": "fall",
+     "seq": 82140,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "start": 4.310344827586206,
+   "end": 14.82758620689655,
+   "time": [
+    [
+     4.310344827586206,
+     502.0
+    ],
+    [
+     4.710344827586207,
+     502.020001
+    ],
+    [
+     14.82758620689655,
+     503.0
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-083",
+   "banner_to": 5.910344827586206,
+   "dip_in": 0.3,
+   "dip_out": 0.3,
+   "camera": [
+    [
+     4.310344827586206,
+     {
+      "npc": "npc-083"
+     },
+     4.6
+    ],
+    [
+     9.26206896551724,
+     {
+      "npc": "npc-083"
+     },
+     4.6
+    ],
+    [
+     14.82758620689655,
+     {
+      "npc": "npc-083"
+     },
+     3.6
+    ]
+   ],
+   "names": [],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 15,
+   "fade_out": 0.0,
+   "vitals": {
+    "from": 4.310344827586206,
+    "to": 10.999999999999998
+   },
+   "show": [
+    "clock"
+   ]
+  },
+  {
+   "scene": 3,
+   "start": 14.82758620689655,
+   "end": 22.862068965517242,
+   "time": [
+    [
+     14.82758620689655,
+     0.0
+    ],
+    [
+     17.710344827586205,
+     12.0
+    ],
+    [
+     22.862068965517242,
+     48.6
+    ]
+   ],
+   "world": "a",
+   "hero": "npc-083",
+   "banner_to": 16.42758620689655,
+   "dip_in": 0.3,
+   "dip_out": 0.0,
+   "camera": [
+    [
+     14.82758620689655,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.46
+    ],
+    [
+     17.710344827586205,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.5
+    ],
+    [
+     22.862068965517242,
+     {
+      "npc": "npc-083"
+     },
+     2.0
+    ]
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "100 residents · 30 days",
+    "from": 16.96551724137931,
+    "to": 22.862068965517242
+   },
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "show": [
+    "clock"
+   ],
+   "names_from": {
+    "npc-083": 19.448275862068964
+   }
+  },
+  {
+   "scene": 4,
+   "start": 22.862068965517242,
+   "end": 29.655172413793103,
+   "time": [
+    [
+     22.862068965517242,
+     49.0
+    ],
+    [
+     26.158620689655173,
+     49.02
+    ],
+    [
+     28.59172413793103,
+     49.78585958585858
+    ],
+    [
+     29.655172413793103,
+     50.0
+    ]
+   ],
+   "world": "a",
+   "hero": "npc-083",
+   "banner_to": null,
+   "dip_in": 0.0,
+   "dip_out": 0.3,
+   "camera": [
+    [
+     22.862068965517242,
+     {
+      "tile": [
+       22.6,
+       29.9
+      ]
+     },
+     2.6
+    ],
+    [
+     29.655172413793103,
+     {
+      "tile": [
+       22.6,
+       29.9
+      ]
+     },
+     2.8
+    ]
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "springs": [
+    {
+     "tile": [
+      20,
+      31
+     ],
+     "label": "Near",
+     "from": 22.862068965517242,
+     "to": 29.655172413793103,
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "tile": [
+      22,
+      32
+     ],
+     "label": "Far",
+     "from": 22.862068965517242,
+     "to": 29.655172413793103,
+     "gauge": true,
+     "beside": false
+    }
+   ],
+   "goal": true,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "panel": {
+    "kind": "compare",
+    "tiles": [
+     [
+      20,
+      31
+     ],
+     [
+      22,
+      32
+     ]
+    ],
+    "tick": 49,
+    "from": 24.13103448275862,
+    "second_from": 25.579310344827586,
+    "to": 29.655172413793103
+   },
+   "show": [
+    "clock"
+   ]
+  },
+  {
+   "scene": 5,
+   "start": 29.655172413793103,
+   "end": 39.75862068965517,
+   "time": [
+    [
+     29.655172413793103,
+     49.0
+    ],
+    [
+     32.55862068965517,
+     49.02
+    ],
+    [
+     34.4703448275862,
+     49.78585958585858
+    ],
+    [
+     39.75862068965517,
+     50.0
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-083",
+   "banner_to": 31.255172413793105,
+   "dip_in": 0.3,
+   "dip_out": 0.3,
+   "camera": [
+    [
+     29.655172413793103,
+     {
+      "tile": [
+       22.6,
+       29.9
+      ]
+     },
+     2.6
+    ],
+    [
+     39.75862068965517,
+     {
+      "tile": [
+       22.6,
+       29.9
+      ]
+     },
+     2.8
+    ]
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "springs": [
+    {
+     "tile": [
+      20,
+      31
+     ],
+     "label": "Near",
+     "from": 29.655172413793103,
+     "to": 39.75862068965517,
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "tile": [
+      22,
+      32
+     ],
+     "label": "Far",
+     "from": 29.655172413793103,
+     "to": 39.75862068965517,
+     "gauge": true,
+     "beside": false
+    }
+   ],
+   "goal": true,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "study": {
+    "from": 30.63448275862069,
+    "rows": [
+     31.213793103448275,
+     33.696551724137926,
+     34.606896551724134
+    ],
+    "to": 39.75862068965517,
+    "chart": {
+     "kind": "score",
+     "world": "b",
+     "npc": "npc-083",
+     "tick": 50,
+     "tiles": [
+      2070,
+      2004
+     ],
+     "water": [
+      12,
+      10
+     ],
+     "steps": [
+      2,
+      1
+     ],
+     "step_cost": 1,
+     "crowd_cost": 0,
+     "scores": [
+      10,
+      9
+     ]
+    }
+   },
+   "show": [
+    "clock"
+   ]
+  },
+  {
+   "scene": 6,
+   "start": 39.75862068965517,
+   "end": 52.90344827586206,
+   "time": [
+    [
+     39.75862068965517,
+     74.0
+    ],
+    [
+     42.43448275862068,
+     74.02
+    ],
+    [
+     44.08965517241379,
+     74.72272827272727
+    ],
+    [
+     52.90344827586206,
+     75.0
+    ]
+   ],
+   "world": "c",
+   "hero": "npc-083",
+   "banner_to": 41.35862068965517,
+   "dip_in": 0.3,
+   "dip_out": 0.3,
+   "camera": [
+    [
+     39.75862068965517,
+     {
+      "tile": [
+       24.6,
+       32.0
+      ]
+     },
+     2.4
+    ],
+    [
+     52.90344827586206,
+     {
+      "tile": [
+       24.6,
+       32.0
+      ]
+     },
+     2.5
+    ]
+   ],
+   "names": [
+    "npc-083",
+    "npc-042"
+   ],
+   "springs": [
+    {
+     "tile": [
+      22,
+      33
+     ],
+     "label": "Near",
+     "from": 39.75862068965517,
+     "to": 52.90344827586206,
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "tile": [
+      24,
+      36
+     ],
+     "label": "Far",
+     "from": 39.75862068965517,
+     "to": 52.90344827586206,
+     "gauge": true,
+     "beside": false
+    }
+   ],
+   "goal": true,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "study": {
+    "from": 40.3655172413793,
+    "rows": [
+     40.98620689655172,
+     42.641379310344824,
+     46.02870890136327,
+     48.12173215717722
+    ],
+    "to": 52.90344827586206,
+    "chart": {
+     "kind": "score",
+     "world": "c",
+     "npc": "npc-083",
+     "tick": 75,
+     "tiles": [
+      2328,
+      2134
+     ],
+     "water": [
+      13,
+      11
+     ],
+     "steps": [
+      4,
+      1
+     ],
+     "others": [
+      0,
+      1
+     ],
+     "step_cost": 1,
+     "crowd_cost": 2,
+     "scores": [
+      9,
+      8
+     ]
+    }
+   },
+   "show": [
+    "clock"
+   ],
+   "names_from": {
+    "npc-042": 42.641379310344824
+   }
+  },
+  {
+   "scene": 7,
+   "start": 52.90344827586206,
+   "end": 63.00689655172413,
+   "time": [
+    [
+     52.90344827586206,
+     600.0
+    ],
+    [
+     59.986206896551714,
+     720.0
+    ],
+    [
+     63.00689655172413,
+     720.0
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-083",
+   "banner_to": 54.50344827586206,
+   "dip_in": 0.3,
+   "dip_out": 0.0,
+   "camera": [
+    [
+     52.90344827586206,
+     {
+      "npc": "npc-083"
+     },
+     1.5
+    ],
+    [
+     60.33793103448275,
+     {
+      "npc": "npc-083"
+     },
+     1.1
+    ],
+    [
+     63.00689655172413,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.5
+    ]
+   ],
+   "names": [
+    "npc-083"
+   ],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "World A: 3 collapses · World B: 0 · World C: 0",
+    "from": 56.46896551724137,
+    "to": 61.579310344827576
+   },
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "trail": 600,
+   "show": [
+    "clock"
+   ],
+   "names_to": {
+    "npc-083": 61.37241379310344
+   },
+   "quiet": {
+    "from": 62.40689655172413,
+    "to": 63.00689655172413
+   }
+  },
+  {
+   "scene": 8,
+   "start": 63.00689655172413,
+   "end": 79.43448275862069,
+   "time": [
+    [
+     63.00689655172413,
+     299.5
+    ],
+    [
+     79.43448275862069,
+     300.5
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-083",
+   "banner_to": null,
+   "dip_in": 0.0,
+   "dip_out": 0.0,
+   "camera": [
+    [
+     63.00689655172413,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.0
+    ],
+    [
+     79.43448275862069,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.2
+    ]
+   ],
+   "names": [],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "study": {
+    "from": 63.00689655172413,
+    "rows": [
+     67.31690945970864,
+     69.99218144938226,
+     71.56990595611285,
+     73.21622718052738
+    ],
+    "to": 79.43448275862069,
+    "chart": {
+     "kind": "medians",
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "policies": {
+      "A": "a",
+      "B": "b",
+      "C": "c"
+     },
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "medians": [
+      50.0,
+      13.0,
+      17.0
+     ],
+     "lower_on": [
+      12,
+      12
+     ],
+     "population": 100
+    }
+   },
+   "show": []
+  },
+  {
+   "scene": 9,
+   "start": 79.43448275862069,
+   "end": 91.23793103448276,
+   "time": [
+    [
+     79.43448275862069,
+     299.5
+    ],
+    [
+     91.23793103448276,
+     300.5
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-083",
+   "banner_to": null,
+   "dip_in": 0.0,
+   "dip_out": 0.0,
+   "camera": [
+    [
+     79.43448275862069,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.0
+    ],
+    [
+     91.23793103448276,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.2
+    ]
+   ],
+   "names": [],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "study": {
+    "from": 79.43448275862069,
+    "rows": [
+     81.2,
+     86.81379310344828
+    ],
+    "to": 91.23793103448276,
+    "chart": {
+     "kind": "share",
+     "dataset": "trips",
+     "file": "artifacts/evidence/VS4.5/trips.json",
+     "sha256": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c",
+     "policies": {
+      "A": "a",
+      "B": "b"
+     },
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "measure": "started_to_little",
+     "shares": {
+      "A": 47.48,
+      "B": 0.13
+     },
+     "little": 2
+    }
+   },
+   "show": []
+  },
+  {
+   "scene": 10,
+   "start": 91.23793103448276,
+   "end": 102.51379310344828,
+   "time": [
+    [
+     91.23793103448276,
+     299.5
+    ],
+    [
+     102.51379310344828,
+     300.5
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-083",
+   "banner_to": null,
+   "dip_in": 0.0,
+   "dip_out": 0.3,
+   "camera": [
+    [
+     91.23793103448276,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.0
+    ],
+    [
+     102.51379310344828,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.2
+    ]
+   ],
+   "names": [],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "study": {
+    "from": 91.23793103448276,
+    "rows": [
+     95.56545879602572,
+     98.5812390414962
+    ],
+    "to": 102.51379310344828,
+    "chart": {
+     "kind": "share",
+     "dataset": "trips",
+     "file": "artifacts/evidence/VS4.5/trips.json",
+     "sha256": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c",
+     "policies": {
+      "B": "b",
+      "A": "a"
+     },
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "measure": "changed_before_empty",
+     "shares": {
+      "B": 38.89,
+      "A": 4.56
+     },
+     "little": 2
+    }
+   },
+   "show": []
+  },
+  {
+   "scene": 11,
+   "start": 102.51379310344828,
+   "end": 112.20344827586207,
+   "time": [
+    [
+     102.51379310344828,
+     502.0
+    ],
+    [
+     104.21724137931035,
+     502.020001
+    ],
+    [
+     107.69310344827588,
+     502.2
+    ],
+    [
+     110.77226386806598,
+     502.84646564646465
+    ],
+    [
+     112.20344827586207,
+     503.0
+    ]
+   ],
+   "world": "a",
+   "hero": "npc-083",
+   "banner_to": 104.11379310344827,
+   "dip_in": 0.3,
+   "dip_out": 0.3,
+   "camera": [
+    [
+     102.51379310344828,
+     {
+      "tile": [
+       53,
+       16
+      ]
+     },
+     4.0
+    ],
+    [
+     112.20344827586207,
+     {
+      "tile": [
+       53,
+       16
+      ]
+     },
+     4.3
+    ]
+   ],
+   "names": [
+    "npc-083",
+    "npc-060"
+   ],
+   "springs": [
+    {
+     "tile": [
+      53,
+      16
+     ],
+     "label": "Water left",
+     "from": 102.51379310344828,
+     "to": 112.20344827586207,
+     "big": true
+    }
+   ],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 15,
+   "fade_out": 0.0,
+   "show": [
+    "clock"
+   ],
+   "name_below": {
+    "npc-083": 102.51379310344828
+   },
+   "sounds": [
+    {
+     "kind": "fall",
+     "seq": 82140,
+     "at": 104.21724137931035
+    },
+    {
+     "kind": "drain",
+     "seq": 82199,
+     "at": 110.77226386806598
+    }
+   ]
+  },
+  {
+   "scene": 12,
+   "start": 112.20344827586207,
+   "end": 120.18275862068967,
+   "time": [
+    [
+     112.20344827586207,
+     468.4
+    ],
+    [
+     115.41724137931035,
+     470.0
+    ],
+    [
+     115.91379310344828,
+     470.020001
+    ],
+    [
+     117.98275862068967,
+     470.3
+    ],
+    [
+     120.18275862068967,
+     470.6
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-060",
+   "banner_to": 113.80344827586207,
+   "dip_in": 0.3,
+   "dip_out": 0.0,
+   "camera": [
+    [
+     112.20344827586207,
+     {
+      "npc": "npc-060"
+     },
+     3.6
+    ],
+    [
+     120.18275862068967,
+     {
+      "npc": "npc-060"
+     },
+     4.6
+    ]
+   ],
+   "names": [],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "060 collapses: World A: 0 · World B: 2",
+    "from": 117.98275862068967,
+    "to": 120.18275862068967
+   },
+   "light_hour": 15,
+   "fade_out": 0.0,
+   "focus": {
+    "from": 115.91379310344828,
+    "to": 120.18275862068967
+   },
+   "vitals": {
+    "from": 112.20344827586207,
+    "to": 120.18275862068967
+   },
+   "show": [
+    "clock"
+   ],
+   "sounds": [
+    {
+     "kind": "fall",
+     "seq": 78498,
+     "at": 115.91379310344828
+    }
+   ]
+  },
+  {
+   "scene": 13,
+   "start": 120.18275862068967,
+   "end": 128.77586206896552,
+   "time": [
+    [
+     120.18275862068967,
+     640.0
+    ],
+    [
+     125.21724137931037,
+     720.0
+    ],
+    [
+     128.77586206896552,
+     720.0
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-060",
+   "banner_to": null,
+   "dip_in": 0.0,
+   "dip_out": 0.0,
+   "camera": [
+    [
+     120.18275862068967,
+     {
+      "tile": [
+       31.5,
+       32.5
+      ]
+     },
+     0.305
+    ],
+    [
+     128.77586206896552,
+     {
+      "tile": [
+       31.5,
+       32.5
+      ]
+     },
+     0.315
+    ]
+   ],
+   "names": [],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "collapses": {
+    "from": 120.18275862068967,
+    "stocked_from": 128.77586206896552,
+    "to": 128.77586206896552
+   },
+   "study": {
+    "from": 120.18275862068967,
+    "rows": [
+     122.18085612366232,
+     124.91093935790727
+    ],
+    "to": 128.77586206896552,
+    "chart": {
+     "kind": "totals",
+     "worlds": [
+      "a",
+      "b"
+     ],
+     "counts": [
+      51,
+      31
+     ],
+     "population": 100
+    }
+   },
+   "show": []
+  },
+  {
+   "scene": 14,
+   "start": 128.77586206896552,
+   "end": 145.18620689655174,
+   "time": [
+    [
+     128.77586206896552,
+     699.5
+    ],
+    [
+     145.18620689655174,
+     700.5
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-083",
+   "banner_to": null,
+   "dip_in": 0.0,
+   "dip_out": 0.0,
+   "camera": [
+    [
+     128.77586206896552,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.0
+    ],
+    [
+     145.18620689655174,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.2
+    ]
+   ],
+   "names": [],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "study": {
+    "from": 128.77586206896552,
+    "rows": [
+     131.38275862068966,
+     134.07241379310346,
+     135.9344827586207,
+     137.17586206896553
+    ],
+    "to": 145.18620689655174,
+    "chart": {
+     "kind": "table",
+     "worlds": [
+      "a",
+      "b"
+     ],
+     "only_first": 33,
+     "only_second": 13,
+     "both": 18,
+     "population": 100
+    }
+   },
+   "show": []
+  },
+  {
+   "scene": 15,
+   "start": 145.18620689655174,
+   "end": 155.32068965517243,
+   "time": [
+    [
+     145.18620689655174,
+     299.5
+    ],
+    [
+     155.32068965517243,
+     300.5
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-083",
+   "banner_to": null,
+   "dip_in": 0.0,
+   "dip_out": 0.0,
+   "camera": [
+    [
+     145.18620689655174,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.0
+    ],
+    [
+     155.32068965517243,
+     {
+      "tile": [
+       20,
+       31
+      ]
+     },
+     5.2
+    ]
+   ],
+   "names": [],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": null,
+   "light_hour": 10,
+   "fade_out": 0.0,
+   "study": {
+    "from": 145.18620689655174,
+    "rows": [
+     145.79724137931038,
+     151.42482758620693
+    ],
+    "to": 155.32068965517243,
+    "chart": {
+     "kind": "newly",
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "policies": {
+      "B": "b",
+      "A": "a"
+     },
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "newly": [
+      11,
+      5,
+      4,
+      6,
+      3,
+      2,
+      4,
+      7,
+      3,
+      7,
+      1,
+      0
+     ],
+     "median": 4.0
+    }
+   },
+   "show": []
+  },
+  {
+   "scene": 16,
+   "start": 155.32068965517243,
+   "end": 169.90689655172415,
+   "time": [
+    [
+     155.32068965517243,
+     716.0
+    ],
+    [
+     161.01724137931038,
+     718.0
+    ],
+    [
+     169.90689655172415,
+     720.0
+    ]
+   ],
+   "world": "b",
+   "hero": "npc-060",
+   "banner_to": null,
+   "dip_in": 0.0,
+   "dip_out": 0.0,
+   "camera": [
+    [
+     155.32068965517243,
+     {
+      "npc": "npc-060"
+     },
+     3.2
+    ],
+    [
+     160.35517241379313,
+     {
+      "npc": "npc-060"
+     },
+     2.4
+    ],
+    [
+     169.90689655172415,
+     {
+      "tile": [
+       31.5,
+       31.5
+      ]
+     },
+     0.46
+    ]
+   ],
+   "names": [
+    "npc-060"
+   ],
+   "springs": [],
+   "goal": false,
+   "gift": null,
+   "chart": null,
+   "abilities": null,
+   "water_left": null,
+   "chip": {
+    "text": "Not tested yet",
+    "from": 162.34137931034485,
+    "to": 167.90689655172415
+   },
+   "light_hour": 10,
+   "fade_out": 0.7,
+   "show": [
+    "clock"
+   ],
+   "names_to": {
+    "npc-060": 162.34137931034485
+   },
+   "quiet": {
+    "from": 167.30689655172415,
+    "to": 167.90689655172415
+   }
+  }
+ ],
+ "subtitles": [
+  {
+   "sentence_id": "S01-1",
+   "from": 0.4,
+   "to": 3.64367816091954,
+   "lines": [
+    "In one world, Resident 083 collapses."
+   ]
+  },
+  {
+   "sentence_id": "S02-1",
+   "from": 4.710344827586207,
+   "to": 9.195402298850574,
+   "lines": [
+    "In another world, same moment, the",
+    "same resident is perfectly healthy."
+   ]
+  },
+  {
+   "sentence_id": "S02-2",
+   "from": 9.26206896551724,
+   "to": 14.160919540229884,
+   "lines": [
+    "Only one thing differs between these",
+    "worlds: how residents look for water."
+   ]
+  },
+  {
+   "sentence_id": "S03-1",
+   "from": 15.22758620689655,
+   "to": 20.126436781609193,
+   "lines": [
+    "This is a computer simulation: one hundred",
+    "residents, one island, thirty days."
+   ]
+  },
+  {
+   "sentence_id": "S03-2",
+   "from": 20.19310344827586,
+   "to": 22.195402298850574,
+   "lines": [
+    "Three worlds start exactly alike."
+   ]
+  },
+  {
+   "sentence_id": "S04-1",
+   "from": 23.26206896551724,
+   "to": 28.988505747126435,
+   "lines": [
+    "Rule A: go to the nearest spring",
+    "with water left, no matter how much."
+   ]
+  },
+  {
+   "sentence_id": "S05-1",
+   "from": 30.055172413793102,
+   "to": 34.540229885057464,
+   "lines": [
+    "Rule B counts the water that",
+    "is left, minus every step."
+   ]
+  },
+  {
+   "sentence_id": "S05-2",
+   "from": 34.606896551724134,
+   "to": 39.091954022988496,
+   "lines": [
+    "So 083 passes up ten",
+    "units nearby, for twelve."
+   ]
+  },
+  {
+   "sentence_id": "S06-1",
+   "from": 40.158620689655166,
+   "to": 44.22988505747126,
+   "lines": [
+    "Rule C does the same, and",
+    "also counts the crowd."
+   ]
+  },
+  {
+   "sentence_id": "S06-2",
+   "from": 44.29655172413793,
+   "to": 50.43678160919539,
+   "lines": [
+    "One resident is already heading for",
+    "the near spring, so 083 goes further."
+   ]
+  },
+  {
+   "sentence_id": "S07-1",
+   "from": 53.30344827586206,
+   "to": 60.27126436781608,
+   "lines": [
+    "083 collapses three times in World A,",
+    "and never in World B or World C."
+   ]
+  },
+  {
+   "sentence_id": "S07-2",
+   "from": 60.33793103448275,
+   "to": 62.34022988505746,
+   "lines": [
+    "But what about everyone else?"
+   ]
+  },
+  {
+   "sentence_id": "S08-1",
+   "from": 63.40689655172413,
+   "to": 66.2367816091954,
+   "lines": [
+    "Now twelve other islands.",
+    "The middle result,"
+   ]
+  },
+  {
+   "sentence_id": "S08-1",
+   "from": 66.30344827586207,
+   "to": 69.54712643678161,
+   "lines": [
+    "the median: fifty residents",
+    "collapse under Rule A,"
+   ]
+  },
+  {
+   "sentence_id": "S08-1",
+   "from": 69.61379310344827,
+   "to": 72.85747126436782,
+   "lines": [
+    "thirteen under Rule B,",
+    "seventeen under Rule C."
+   ]
+  },
+  {
+   "sentence_id": "S08-1",
+   "from": 72.92413793103448,
+   "to": 76.16781609195402,
+   "lines": [
+    "Both new rules: fewer",
+    "on all twelve islands."
+   ]
+  },
+  {
+   "sentence_id": "S09-1",
+   "from": 79.8344827586207,
+   "to": 83.9057471264368,
+   "lines": [
+    "On these islands, forty-seven",
+    "percent of trips under Rule A"
+   ]
+  },
+  {
+   "sentence_id": "S09-1",
+   "from": 83.97241379310346,
+   "to": 88.8712643678161,
+   "lines": [
+    "head for a nearly empty spring.",
+    "Under Rule B, less than one."
+   ]
+  },
+  {
+   "sentence_id": "S10-1",
+   "from": 91.63793103448276,
+   "to": 95.29540229885058,
+   "lines": [
+    "But residents on these islands",
+    "switch springs midway on"
+   ]
+  },
+  {
+   "sentence_id": "S10-1",
+   "from": 95.36206896551724,
+   "to": 99.84712643678162,
+   "lines": [
+    "thirty-nine percent of trips",
+    "under Rule B. Under Rule A, five."
+   ]
+  },
+  {
+   "sentence_id": "S11-1",
+   "from": 102.91379310344828,
+   "to": 106.98505747126438,
+   "lines": [
+    "In World A, 083 collapses at this spring."
+   ]
+  },
+  {
+   "sentence_id": "S11-1",
+   "from": 107.05172413793105,
+   "to": 111.53678160919542,
+   "lines": [
+    "That same hour, Resident 060",
+    "takes the last water."
+   ]
+  },
+  {
+   "sentence_id": "S12-1",
+   "from": 112.60344827586208,
+   "to": 115.84712643678162,
+   "lines": [
+    "In World B, 083 never collapses."
+   ]
+  },
+  {
+   "sentence_id": "S12-2",
+   "from": 115.91379310344828,
+   "to": 117.916091954023,
+   "lines": [
+    "But 060 does."
+   ]
+  },
+  {
+   "sentence_id": "S13-1",
+   "from": 120.58275862068967,
+   "to": 122.17126436781612,
+   "lines": [
+    "On our original island,"
+   ]
+  },
+  {
+   "sentence_id": "S13-1",
+   "from": 122.23793103448278,
+   "to": 126.30919540229887,
+   "lines": [
+    "fifty-one residents collapse in",
+    "World A, thirty-one in World B."
+   ]
+  },
+  {
+   "sentence_id": "S14-1",
+   "from": 129.17586206896553,
+   "to": 134.07471264367817,
+   "lines": [
+    "But not all the same residents.",
+    "Thirty-three collapse only in World A."
+   ]
+  },
+  {
+   "sentence_id": "S14-1",
+   "from": 134.14137931034483,
+   "to": 138.62643678160921,
+   "lines": [
+    "Thirteen, only in World B. Eighteen",
+    "in both, thirty-six in neither."
+   ]
+  },
+  {
+   "sentence_id": "S14-2",
+   "from": 138.69310344827588,
+   "to": 144.4195402298851,
+   "lines": [
+    "So World B is better overall than",
+    "World A, but not for every resident."
+   ]
+  },
+  {
+   "sentence_id": "S15-1",
+   "from": 145.58620689655174,
+   "to": 148.00229885057473,
+   "lines": [
+    "On eleven of twelve other islands,"
+   ]
+  },
+  {
+   "sentence_id": "S15-1",
+   "from": 148.0689655172414,
+   "to": 152.55402298850578,
+   "lines": [
+    "some residents also collapse only",
+    "under Rule B. The median: four."
+   ]
+  },
+  {
+   "sentence_id": "S16-1",
+   "from": 155.72068965517244,
+   "to": 159.79195402298853,
+   "lines": [
+    "One limit: on these islands,",
+    "all residents share one rule."
+   ]
+  },
+  {
+   "sentence_id": "S16-1",
+   "from": 159.8586206896552,
+   "to": 162.27471264367819,
+   "lines": [
+    "No single choice was tested alone."
+   ]
+  },
+  {
+   "sentence_id": "S16-2",
+   "from": 162.34137931034485,
+   "to": 167.2402298850575,
+   "lines": [
+    "What would residents choose if",
+    "nobody knew how much water was left?"
+   ]
+  }
+ ],
+ "speech": [
+  {
+   "sentence_id": "S01-1",
+   "from": 0.4,
+   "to": 3.7103448275862068
+  },
+  {
+   "sentence_id": "S02-1",
+   "from": 4.710344827586207,
+   "to": 9.26206896551724
+  },
+  {
+   "sentence_id": "S02-2",
+   "from": 9.26206896551724,
+   "to": 14.22758620689655
+  },
+  {
+   "sentence_id": "S03-1",
+   "from": 15.22758620689655,
+   "to": 20.19310344827586
+  },
+  {
+   "sentence_id": "S03-2",
+   "from": 20.19310344827586,
+   "to": 22.26206896551724
+  },
+  {
+   "sentence_id": "S04-1",
+   "from": 23.26206896551724,
+   "to": 29.055172413793102
+  },
+  {
+   "sentence_id": "S05-1",
+   "from": 30.055172413793102,
+   "to": 34.606896551724134
+  },
+  {
+   "sentence_id": "S05-2",
+   "from": 34.606896551724134,
+   "to": 39.158620689655166
+  },
+  {
+   "sentence_id": "S06-1",
+   "from": 40.158620689655166,
+   "to": 44.29655172413793
+  },
+  {
+   "sentence_id": "S06-2",
+   "from": 44.29655172413793,
+   "to": 50.50344827586206
+  },
+  {
+   "sentence_id": "S07-1",
+   "from": 53.30344827586206,
+   "to": 60.33793103448275
+  },
+  {
+   "sentence_id": "S07-2",
+   "from": 60.33793103448275,
+   "to": 62.40689655172413
+  },
+  {
+   "sentence_id": "S08-1",
+   "from": 63.40689655172413,
+   "to": 76.23448275862069
+  },
+  {
+   "sentence_id": "S09-1",
+   "from": 79.8344827586207,
+   "to": 88.93793103448276
+  },
+  {
+   "sentence_id": "S10-1",
+   "from": 91.63793103448276,
+   "to": 99.91379310344828
+  },
+  {
+   "sentence_id": "S11-1",
+   "from": 102.91379310344828,
+   "to": 111.60344827586208
+  },
+  {
+   "sentence_id": "S12-1",
+   "from": 112.60344827586208,
+   "to": 115.91379310344828
+  },
+  {
+   "sentence_id": "S12-2",
+   "from": 115.91379310344828,
+   "to": 117.98275862068967
+  },
+  {
+   "sentence_id": "S13-1",
+   "from": 120.58275862068967,
+   "to": 126.37586206896553
+  },
+  {
+   "sentence_id": "S14-1",
+   "from": 129.17586206896553,
+   "to": 138.69310344827588
+  },
+  {
+   "sentence_id": "S14-2",
+   "from": 138.69310344827588,
+   "to": 144.48620689655175
+  },
+  {
+   "sentence_id": "S15-1",
+   "from": 145.58620689655174,
+   "to": 152.62068965517244
+  },
+  {
+   "sentence_id": "S16-1",
+   "from": 155.72068965517244,
+   "to": 162.34137931034485
+  },
+  {
+   "sentence_id": "S16-2",
+   "from": 162.34137931034485,
+   "to": 167.30689655172415
+  }
+ ],
+ "thumbnail": {
+  "time": 471,
+  "camera": [
+   {
+    "npc": "npc-060",
+    "tile": [
+     35.0,
+     16.0
+    ]
+   },
+   8.4
+  ],
+  "text": "NOT EVERYONE",
+  "tile": 996,
+  "world": "b",
+  "hero": "npc-060"
+ },
+ "thumbnail_candidates": [
+  {
+   "time": 49,
+   "camera": [
+    {
+     "npc": "npc-083",
+     "tile": [
+      20.2,
+      32.2
+     ]
+    },
+    5.6
+   ],
+   "text": "WHICH SPRING?",
+   "tile": 2004,
+   "world": "a",
+   "hero": "npc-083"
+  }
+ ],
+ "subtitles_vi": [
+  {
+   "sentence_id": "S01-1",
+   "from": 0.4,
+   "to": 3.64367816091954,
+   "lines": [
+    "Ở thế giới này, cư dân 083 gục."
+   ]
+  },
+  {
+   "sentence_id": "S02-1",
+   "from": 4.710344827586207,
+   "to": 9.195402298850574,
+   "lines": [
+    "Ở một thế giới khác, cùng thời điểm,",
+    "chính cư dân ấy hoàn toàn khỏe mạnh."
+   ]
+  },
+  {
+   "sentence_id": "S02-2",
+   "from": 9.26206896551724,
+   "to": 14.160919540229884,
+   "lines": [
+    "Giữa các thế giới này chỉ có một",
+    "điều khác: cách cư dân tìm nước."
+   ]
+  },
+  {
+   "sentence_id": "S03-1",
+   "from": 15.22758620689655,
+   "to": 20.126436781609193,
+   "lines": [
+    "Đây là mô phỏng máy tính: 100",
+    "cư dân, một hòn đảo, 30 ngày."
+   ]
+  },
+  {
+   "sentence_id": "S03-2",
+   "from": 20.19310344827586,
+   "to": 22.195402298850574,
+   "lines": [
+    "3 thế giới bắt đầu giống hệt nhau."
+   ]
+  },
+  {
+   "sentence_id": "S04-1",
+   "from": 23.26206896551724,
+   "to": 28.988505747126435,
+   "lines": [
+    "Luật A: đi tới suối gần nhất",
+    "còn nước, bất kể còn bao nhiêu."
+   ]
+  },
+  {
+   "sentence_id": "S05-1",
+   "from": 30.055172413793102,
+   "to": 34.540229885057464,
+   "lines": [
+    "Luật B tính lượng nước",
+    "còn lại, trừ đi từng bước."
+   ]
+  },
+  {
+   "sentence_id": "S05-2",
+   "from": 34.606896551724134,
+   "to": 39.091954022988496,
+   "lines": [
+    "Vậy là 083 bỏ qua 10 đơn",
+    "vị ở gần, để tới 12 đơn vị."
+   ]
+  },
+  {
+   "sentence_id": "S06-1",
+   "from": 40.158620689655166,
+   "to": 44.22988505747126,
+   "lines": [
+    "Luật C cũng làm vậy, và",
+    "còn tính cả đám đông."
+   ]
+  },
+  {
+   "sentence_id": "S06-2",
+   "from": 44.29655172413793,
+   "to": 50.43678160919539,
+   "lines": [
+    "Đã có 1 cư dân đang tới suối",
+    "gần, vậy là 083 đi xa hơn."
+   ]
+  },
+  {
+   "sentence_id": "S07-1",
+   "from": 53.30344827586206,
+   "to": 60.27126436781608,
+   "lines": [
+    "Ở World A, 083 gục 3 lần. Ở",
+    "World B và World C, chưa lần nào."
+   ]
+  },
+  {
+   "sentence_id": "S07-2",
+   "from": 60.33793103448275,
+   "to": 62.34022988505746,
+   "lines": [
+    "Nhưng còn mọi cư dân khác?"
+   ]
+  },
+  {
+   "sentence_id": "S08-1",
+   "from": 63.40689655172413,
+   "to": 70.00719903206291,
+   "lines": [
+    "Giờ là 12 hòn đảo khác. Kết quả ở giữa,",
+    "tức trung vị: 50 cư dân gục với Luật A,"
+   ]
+  },
+  {
+   "sentence_id": "S08-1",
+   "from": 70.07386569872958,
+   "to": 76.16781609195402,
+   "lines": [
+    "13 với Luật B, 17 với Luật C. Cả hai",
+    "luật mới: ít hơn trên cả 12 hòn đảo."
+   ]
+  },
+  {
+   "sentence_id": "S09-1",
+   "from": 79.8344827586207,
+   "to": 81.38792129359051,
+   "lines": [
+    "Trên các hòn đảo này,"
+   ]
+  },
+  {
+   "sentence_id": "S09-1",
+   "from": 81.45458796025717,
+   "to": 86.17108903175533,
+   "lines": [
+    "47 phần trăm số chuyến theo Luật",
+    "A hướng tới một suối gần cạn."
+   ]
+  },
+  {
+   "sentence_id": "S09-1",
+   "from": 86.23775569842199,
+   "to": 88.87126436781611,
+   "lines": [
+    "Với Luật B, chưa tới một phần trăm."
+   ]
+  },
+  {
+   "sentence_id": "S10-1",
+   "from": 91.63793103448276,
+   "to": 95.78582375478928,
+   "lines": [
+    "Nhưng cư dân trên các hòn",
+    "đảo này đổi suối giữa đường ở"
+   ]
+  },
+  {
+   "sentence_id": "S10-1",
+   "from": 95.85249042145594,
+   "to": 99.84712643678162,
+   "lines": [
+    "39 phần trăm số chuyến theo",
+    "Luật B. Theo Luật A là 5."
+   ]
+  },
+  {
+   "sentence_id": "S11-1",
+   "from": 102.91379310344828,
+   "to": 108.00029403902701,
+   "lines": [
+    "Ở World A, 083 gục tại suối",
+    "này. Cũng trong giờ đó,"
+   ]
+  },
+  {
+   "sentence_id": "S11-1",
+   "from": 108.06696070569367,
+   "to": 111.53678160919542,
+   "lines": [
+    "cư dân 060 lấy phần nước cuối cùng."
+   ]
+  },
+  {
+   "sentence_id": "S12-1",
+   "from": 112.60344827586208,
+   "to": 115.84712643678162,
+   "lines": [
+    "Ở World B, 083 chưa lần nào gục."
+   ]
+  },
+  {
+   "sentence_id": "S12-2",
+   "from": 115.91379310344828,
+   "to": 117.916091954023,
+   "lines": [
+    "Nhưng 060 thì có."
+   ]
+  },
+  {
+   "sentence_id": "S13-1",
+   "from": 120.58275862068967,
+   "to": 126.30919540229887,
+   "lines": [
+    "Trên hòn đảo gốc của chúng ta, 51 cư",
+    "dân gục ở World A, và 31 ở World B."
+   ]
+  },
+  {
+   "sentence_id": "S14-1",
+   "from": 129.17586206896553,
+   "to": 134.01888341543514,
+   "lines": [
+    "Nhưng không hoàn toàn là cùng",
+    "những cư dân. 33 chỉ gục ở World A."
+   ]
+  },
+  {
+   "sentence_id": "S14-1",
+   "from": 134.0855500821018,
+   "to": 138.6264367816092,
+   "lines": [
+    "13 chỉ gục ở World B. 18 gục ở",
+    "cả hai, 36 không gục ở đâu cả."
+   ]
+  },
+  {
+   "sentence_id": "S14-2",
+   "from": 138.69310344827588,
+   "to": 144.4195402298851,
+   "lines": [
+    "Vậy World B nhìn chung tốt hơn World A,",
+    "nhưng không phải với mọi cư dân."
+   ]
+  },
+  {
+   "sentence_id": "S15-1",
+   "from": 145.58620689655174,
+   "to": 152.55402298850578,
+   "lines": [
+    "Trên 11 trong 12 hòn đảo khác, cũng có",
+    "cư dân chỉ gục với Luật B. Trung vị: 4."
+   ]
+  },
+  {
+   "sentence_id": "S16-1",
+   "from": 155.72068965517244,
+   "to": 159.51129435282363,
+   "lines": [
+    "Một giới hạn: trên các hòn đảo này,",
+    "mọi cư dân dùng chung một luật,"
+   ]
+  },
+  {
+   "sentence_id": "S16-1",
+   "from": 159.5779610194903,
+   "to": 162.27471264367819,
+   "lines": [
+    "nên chưa lựa chọn riêng",
+    "lẻ nào được thử tách ra."
+   ]
+  },
+  {
+   "sentence_id": "S16-2",
+   "from": 162.34137931034485,
+   "to": 167.2402298850575,
+   "lines": [
+    "Cư dân sẽ chọn gì nếu không",
+    "ai biết còn bao nhiêu nước?"
+   ]
+  }
+ ],
+ "outro": {
+  "from": 167.90689655172415,
+  "to": 169.90689655172415,
+  "texts": [
+   "CIVILIZATION ZERO",
+   "True stories from a simulated island"
+  ]
+ },
+ "hud": "contextual",
+ "cast_colours": {
+  "npc-083": "#ff7a45",
+  "npc-060": "#e0c23c"
+ }
+}

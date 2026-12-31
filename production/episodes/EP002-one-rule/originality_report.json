@@ -14,9 +14,9 @@
    "episode_id": "EP001",
    "status": "ORIGINALITY_PASS",
    "similarity": {
-    "script": 0.027,
-    "story_beats": 0.189,
-    "same_events": 0.25,
+    "script": 0.04,
+    "story_beats": 0.222,
+    "same_events": 0.32,
     "editorial_contribution": 0.014
    },
    "same_labels": [
@@ -36,21 +36,23 @@
   "earlier_episodes": [
    {
     "episode_id": "EP001",
-    "semantic_similarity": 0.06,
+    "semantic_similarity": 0.085,
     "shared_claims": [
+     "at(hero, place)",
      "collapse(hero)",
-     "day()",
      "population()",
+     "same_hour()",
+     "takes_last(other, place)",
      "units(place)"
     ],
     "claims": [
-     33,
+     39,
      38
     ],
     "causal_graph_similarity": 0.0,
     "shared_causes": [],
     "causes": [
-     30,
+     36,
      23
     ],
     "causes_from": "checks and causal chain",
@@ -74,16 +76,18 @@
    {
     "episode_id": "EP001",
     "revision": "V1",
-    "semantic_similarity": 0.079,
+    "semantic_similarity": 0.104,
     "shared_claims": [
+     "at(hero, place)",
      "collapse(hero)",
-     "day()",
      "nearest()",
      "population()",
+     "same_hour()",
+     "takes_last(other, place)",
      "units(place)"
     ],
     "claims": [
-     33,
+     39,
      35
     ],
     "causal_graph_similarity": 0.0,
