@@ -10,7 +10,7 @@
   "Exact render with speech, twice"
  ],
  "doing": null,
- "next": "the user watches and listens: production/episodes/EP002-one-rule/HUMAN_REVIEW.html",
+ "next": "seven human scores of the user, then editorial.review and the approved merge",
  "checks": {
   "backend": "742/742",
   "playwright": "14/14",
@@ -18,8 +18,7 @@
   "editorial": "IN_REVIEW / BLOCKED"
  },
  "blocked": {
-  "final_video": "the user decides",
-  "policy": "three checks need a person",
-  "merge": "no merge into main without the user"
+  "human_scores": "only the user gives them",
+  "merge": "approved by the user, after READY_FOR_THE_USER_TO_PUBLISH"
  }
 }

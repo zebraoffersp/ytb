@@ -157,16 +157,21 @@ def test_two_episodes_are_compared_across_kinds_of_brief(brief, board):
     assert meaning.claims(board, "npc-083") and branches.spoken_of(next(s for b in board["scenes"] for s in b["narration"] if s["en"] == "But 060 does.")) == {("npc-060", "b")}
 
 
-def test_the_new_episode_waits_for_people(series):
+def test_the_new_episode_is_ready_only_with_every_decision_of_people(series):
     quality, _ = evaluate(EPISODE, read_any(ROOT / "production/episode_registry.json"), SeriesV2.model_validate(series), date(2026, 12, 31))
     gates = quality["hard_gates"]
-    assert quality["overall"] != "PASS" and gates["evidence"]["result"] == "PASS" and gates["human_approval"]["result"] == "BLOCKED"
-    assert quality["scores"]["human_total"] is None
+    assert gates["evidence"]["result"] == "PASS"
     # What the user has not decided is named; what is approved holds only for the very files that were approved
     given = read(EPISODE / "review.json", Review)
     wanted = quality["approval_checksums"]
     open_points = [n for n in APPROVALS if given.approvals[n].decision is None]
-    assert open_points and [p.split(":")[0] for p in gates["human_approval"]["problems"]] == open_points
+    assert [p.split(":")[0] for p in gates["human_approval"]["problems"]] == open_points
+    assert gates["human_approval"]["result"] == ("BLOCKED" if open_points else "PASS")
+    # An approved video is not enough: without all seven scores of a person the episode is not ready
+    scored = all(s.human is not None for s in given.scores.values())
+    assert (quality["scores"]["human_total"] is not None) == scored
+    enough = scored and quality["scores"]["human_total"] >= 85
+    assert (quality["overall"] == "PASS") == (enough and all(g["result"] == "PASS" for g in gates.values())) == (quality["status"] == "READY_FOR_THE_USER_TO_PUBLISH")
     assert len(approvals(Review.model_validate(given.model_dump() | {"approvals": {}}), wanted)["problems"]) == len(APPROVALS) == 8
     changed = approvals(given, {n: "0" * 64 for n in APPROVALS})["problems"]
     assert len(changed) == 8 and sum("does not refer to the present version" in p for p in changed) == 8 - len(open_points)

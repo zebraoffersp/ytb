@@ -34,7 +34,10 @@
    "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). Approved with RC2."
   },
   "final_video": {
-   "note": "The user will watch and listen to the video with speech on a phone."
+   "decision": "approved",
+   "on": "2026-12-31",
+   "sha256": "6282c0aa3d71dd510e94ff10c5deb598b8bb89a540455a9b057aadc0f71a97ed",
+   "note": "Recorded by Claude from the user's message of 2026-12-31 (FINAL APPROVAL: EP002 & MERGE). The user watched and listened to EP002_final_1080p.mp4."
   },
   "title_and_thumbnail": {
    "decision": "approved",
@@ -43,7 +46,10 @@
    "note": "Recorded by Claude from the user's message of 2026-12-31 (APPROVAL: EP002 RC2 & TTS PRODUCTION). Title 1 with NOT EVERYONE."
   },
   "rights_and_policy": {
-   "note": "The user keeps the notice in the picture and the synthetic voice in the description, and decides about the YouTube setting when uploading. Not decided yet."
+   "decision": "approved",
+   "on": "2026-12-31",
+   "sha256": "6afccc441aaad802b5f93c72ee8f5668704d0025a1ac7aad5bb6903379a7a5af",
+   "note": "Recorded by Claude from the user's message of 2026-12-31 (FINAL APPROVAL: EP002 & MERGE). The three policy checks are accepted; the user sets the disclosure by hand when uploading."
   }
  },
  "scores": {
@@ -62,7 +68,7 @@
    "basis": "Checked in the frames at four sizes down to 640x360: matched framing in the opening, sums that build up line by line, one message per chart on a neutral ground, the collapse map uncovered. Points off: five charts of the same look, and no test on a phone with a person."
   },
   "voice_and_sound": {
-   "basis": "A synthetic voice is recorded and measured, but no person has listened to it. Not scored"
+   "basis": "A synthetic voice is recorded and measured; the user listened to it and approved the video. No points given yet"
   },
   "audience_retention": {
    "basis": "No viewers yet; not guessed"

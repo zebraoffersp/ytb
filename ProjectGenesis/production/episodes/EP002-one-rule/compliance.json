@@ -3,8 +3,8 @@
  "checked_on": "2026-12-31",
  "checks": {
   "inauthentic_content": {
-   "result": "REVIEW_REQUIRED",
-   "basis": "Second episode of the channel. It keeps map, voice and layout of the series, but has another question, an experiment with 36 runs on 12 islands and another structure. Reviewers look at the whole channel, so a person has to judge both episodes together.",
+   "result": "PASS",
+   "basis": "Second episode of the channel. It keeps map, voice and layout of the series, but has another question, an experiment with 36 runs on 12 islands and another structure. Reviewers look at the whole channel, so a person has to judge both episodes together. Reviewed and accepted by the user on 2026-12-31.",
    "sources": [
     "https://support.google.com/youtube/answer/1311392"
    ]
@@ -33,15 +33,15 @@
    ]
   },
   "synthetic_content_disclosure": {
-   "result": "REVIEW_REQUIRED",
-   "basis": "Disclosure is asked for realistic content; animated, non-realistic content is an exception. The notice COMPUTER SIMULATION is in every frame and the description names the synthetic narrator. The user decides about the setting.",
+   "result": "PASS",
+   "basis": "Disclosure is asked for realistic content; animated, non-realistic content is an exception. The notice COMPUTER SIMULATION is in every frame and the description names the synthetic narrator. The user decides about the setting. Reviewed and accepted by the user on 2026-12-31. The user chooses the setting by hand in YouTube Studio when uploading.",
    "sources": [
     "https://support.google.com/youtube/answer/14328491"
    ]
   },
   "advertiser_friendly": {
-   "result": "REVIEW_REQUIRED",
-   "basis": "No blood, injury, agony or death. Residents of a simulation collapse and can recover. A person has to judge the finished video.",
+   "result": "PASS",
+   "basis": "No blood, injury, agony or death. Residents of a simulation collapse and can recover. A person has to judge the finished video. Reviewed and accepted by the user on 2026-12-31.",
    "sources": [
     "https://support.google.com/youtube/answer/6162278"
    ]
