@@ -26,7 +26,7 @@
    "commercial_use": "yes"
   },
   {
-   "name": "Event sound: fall",
+   "name": "Event sounds: fall and drain",
    "kind": "sound",
    "origin": "Computed from tones and noise by backend/cinema/sound.py; no recording is used",
    "license": "Project's own work",

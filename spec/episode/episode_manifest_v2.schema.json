@@ -271,15 +271,20 @@
       "uses_stock",
       "uses_others",
       "days_in_run",
+      "residents_affected",
+      "outweighed_by_others",
       "same_start",
       "first_difference",
       "changed_sides",
+      "both_and_neither",
       "seeds_fewer",
       "median_fewer",
       "same_moment",
       "first_apart",
       "only_water_goal",
       "islands",
+      "rules_tested",
+      "fewer_affected",
       "both_fewer_everywhere",
       "median_affected",
       "seeds_newly",
@@ -1615,6 +1620,28 @@
      "default": null,
      "description": "Resident followed in this scene; without it the hero of the episode",
      "title": "Follow"
+    },
+    "hold": {
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "ge": 0,
+       "le": 6
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Seconds the picture stays after the speech, so that a chart can be read",
+     "title": "Hold"
     }
    },
    "required": [
@@ -2025,10 +2052,17 @@
      "type": "string"
     },
     "panel": {
+     "description": "medians, share, newly and table fill the picture and hide the island",
      "enum": [
       "seeds",
       "trips",
-      "sides"
+      "sides",
+      "medians",
+      "share",
+      "newly",
+      "totals",
+      "table",
+      "score"
      ],
      "title": "Panel",
      "type": "string"
@@ -2044,7 +2078,7 @@
       }
      ],
      "default": null,
-     "description": "For seeds and trips",
+     "description": "For seeds, trips, medians, share and newly",
      "title": "Dataset"
     },
     "policies": {
@@ -2063,7 +2097,7 @@
       }
      ],
      "default": null,
-     "description": "For seeds and trips; each must be the rule of a world of the episode",
+     "description": "With a dataset; each must be the rule of a world of the episode. newly: collapsed under the first, never under the second",
      "title": "Policies"
     },
     "worlds": {
@@ -2082,8 +2116,53 @@
       }
      ],
      "default": null,
-     "description": "For sides",
+     "description": "For sides, totals and table",
      "title": "Worlds"
+    },
+    "measure": {
+     "anyOf": [
+      {
+       "enum": [
+        "started_to_little",
+        "changed_before_empty"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For share",
+     "title": "Measure"
+    },
+    "event": {
+     "anyOf": [
+      {
+       "pattern": "^@[a-z][a-z0-9_]*$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For score: the MOVE whose choice is worked out",
+     "title": "Event"
+    },
+    "other": {
+     "anyOf": [
+      {
+       "pattern": "^@[a-z][a-z0-9_]*$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For score: the spring that was not chosen",
+     "title": "Other"
     },
     "rows": {
      "items": {
@@ -2102,7 +2181,7 @@
        }
       ]
      },
-     "maxItems": 3,
+     "maxItems": 4,
      "minItems": 2,
      "title": "Rows",
      "type": "array"
@@ -2650,7 +2729,7 @@
    "items": {
     "$ref": "#/$defs/SceneV2"
    },
-   "maxItems": 12,
+   "maxItems": 16,
    "minItems": 3,
    "title": "Scenes",
    "type": "array"

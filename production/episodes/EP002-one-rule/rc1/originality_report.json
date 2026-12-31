@@ -1,0 +1,99 @@
+{
+ "human_review": "PENDING",
+ "source": "production/originality_reports/EP002-one-rule.json",
+ "episode_id": "EP002",
+ "status": "ORIGINALITY_PASS",
+ "note": "Compared with episodes of this series only. Videos, books and channels of others are not searched. A low similarity is not proof of originality.",
+ "thresholds": {
+  "review": 0.35,
+  "reject": 0.8,
+  "basis": "judgement, not measured"
+ },
+ "compared": [
+  {
+   "episode_id": "EP001",
+   "status": "ORIGINALITY_PASS",
+   "similarity": {
+    "script": 0.027,
+    "story_beats": 0.189,
+    "same_events": 0.25,
+    "editorial_contribution": 0.014
+   },
+   "same_labels": [
+    "turning_point"
+   ],
+   "reasons": []
+  }
+ ],
+ "advisory": {
+  "note": "Changes no verdict. Built from proven claims and stated causes only. No number here shows that YouTube will accept the channel for monetization.",
+  "contribution_of_this_episode": [
+   "community_analysis",
+   "compares_runs",
+   "explains_mechanism",
+   "tests_hypothesis"
+  ],
+  "earlier_episodes": [
+   {
+    "episode_id": "EP001",
+    "semantic_similarity": 0.06,
+    "shared_claims": [
+     "collapse(hero)",
+     "day()",
+     "population()",
+     "units(place)"
+    ],
+    "claims": [
+     33,
+     38
+    ],
+    "causal_graph_similarity": 0.0,
+    "shared_causes": [],
+    "causes": [
+     30,
+     23
+    ],
+    "causes_from": "checks and causal chain",
+    "editorial_contribution": {
+     "wording_similarity": 0.014,
+     "kinds": [
+      "community_analysis",
+      "compares_runs",
+      "explains_mechanism",
+      "tests_hypothesis"
+     ],
+     "kinds_not_in_the_earlier_episode": [
+      "compares_runs",
+      "tests_hypothesis"
+     ]
+    },
+    "label": null
+   }
+  ],
+  "revisions": [
+   {
+    "episode_id": "EP001",
+    "revision": "V1",
+    "semantic_similarity": 0.079,
+    "shared_claims": [
+     "collapse(hero)",
+     "day()",
+     "nearest()",
+     "population()",
+     "units(place)"
+    ],
+    "claims": [
+     33,
+     35
+    ],
+    "causal_graph_similarity": 0.0,
+    "shared_causes": [],
+    "causes": [
+     0,
+     3
+    ],
+    "causes_from": "checks only"
+   }
+  ]
+ }
+}

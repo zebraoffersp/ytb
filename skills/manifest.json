@@ -45,7 +45,7 @@
    "not_built": []
   },
   "cinematic-replay": {
-   "version": "1.2",
+   "version": "1.3",
    "state": "partly_implemented",
    "adrs": [
     "0005",
@@ -96,7 +96,7 @@
    "not_built": []
   },
   "episode-quality-gate": {
-   "version": "1.0",
+   "version": "1.1",
    "state": "implemented",
    "adrs": [
     "0010",
@@ -104,7 +104,8 @@
    ],
    "code": [
     "backend/cinema/gate.py",
-    "backend/editorial/review.py"
+    "backend/editorial/review.py",
+    "backend/cinema/reading.py"
    ],
    "not_built": []
   },
@@ -119,7 +120,7 @@
    "not_built": []
   },
   "evidence-visualization": {
-   "version": "1.2",
+   "version": "1.3",
    "state": "partly_implemented",
    "adrs": [
     "0015"
@@ -128,7 +129,8 @@
     "frontend/src/cinema/world.ts",
     "frontend/src/cinema/hud.ts",
     "frontend/src/cinema/study.ts",
-    "backend/cinema/study.py"
+    "backend/cinema/study.py",
+    "backend/cinema/reading.py"
    ],
    "not_built": [
     "relationship graph, before/after, kinetic typography",
@@ -253,7 +255,7 @@
    "not_built": []
   },
   "visual-identity": {
-   "version": "1.1",
+   "version": "1.2",
    "state": "implemented",
    "adrs": [
     "0010"

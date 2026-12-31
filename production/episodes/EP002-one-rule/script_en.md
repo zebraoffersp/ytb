@@ -5,74 +5,89 @@ Candidate script. It is proven from the stored runs and waits for approval by a 
 COMPUTER SIMULATION.
 
 ## 1. World A
-Day twenty, hour twenty-three. In World A, Resident 083 collapses: no health left.
+In one world, Resident 083 collapses.
 
-*On screen: Day 20 · Hour 23*
+*On screen: Day 21 · Hour 22*
 
 ## 2. World B
-In World B, same hour as World A, 083 has full health.
-What happens when we change one resource-selection rule?
+In another world, same moment, the same resident is perfectly healthy.
+Only one thing differs between these worlds: how residents look for water.
 
-*On screen: Day 20 · Hour 23*
+*On screen: Day 21 · Hour 22*
 
 ## 3. World A
-This is a computer simulation: one island, one hundred residents, thirty days.
-Three worlds start alike and differ in one rule: which spring a resident walks to.
+This is a computer simulation: one hundred residents, one island, thirty days.
+Three worlds start exactly alike.
 
 *On screen: 100 residents · 30 days*
 
 ## 4. World A
-World A's rule: walk to the nearest spring with any water left.
-How much is left plays no part.
+Rule A: go to the nearest spring with water left, no matter how much.
 
 *On screen: 10 units · 1 step*
 
 ## 5. World B
-World B's rule: the most water, minus the steps to get there.
-On day three, at hour one, World A and World B part: here 083 walks to twelve units, not ten.
+Rule B counts the water that is left, minus every step.
+So 083 passes up ten units nearby, for twelve.
 
 *On screen: 12 units · 2 steps*
 
 ## 6. World C
-World C's rule also subtracts for residents already on their way to a spring.
-Both World B and World C use stock information that World A's rule ignores.
+Rule C does the same, and also counts the crowd.
+One resident is already heading for the near spring, so 083 goes further.
 
 *On screen: 13 units · 4 steps*
 
 ## 7. World B
-In thirty days, 083 collapses three times in World A, and never in World B or World C.
-But one resident is not a result. What about everyone else?
+083 collapses three times in World A, and never in World B or World C.
+But what about everyone else?
 
 *On screen: World A: 3 collapses · World B: 0 · World C: 0*
 
 ## 8. World B
-On twelve other islands, the median number of residents who collapse at least once is fifty with World A's rule, thirteen with World B's, seventeen with World C's.
-With either new rule, fewer residents collapse on all twelve islands.
+Now twelve other islands. The middle result, the median: fifty residents collapse under Rule A, thirteen under Rule B, seventeen under Rule C. Both new rules: fewer on all twelve islands.
 
 *On screen: 12 other islands: residents counted*
 
-## 9. World A
-On those islands, forty-seven percent of trips start toward a nearly empty spring with World A's rule, and less than one percent with World B's.
-But residents on these islands change destination midway on thirty-nine percent of trips with World B's rule.
+## 9. World B
+On these islands, forty-seven percent of trips under Rule A head for a nearly empty spring. Under Rule B, less than one.
 
 *On screen: 12 other islands: all trips to springs*
 
 ## 10. World B
-So does a better overall outcome benefit everyone?
-World B, day twenty, hour fourteen. Resident 060 collapses.
-In World A and World C, 060 never does.
+But residents on these islands switch springs midway on thirty-nine percent of trips under Rule B. Under Rule A, five.
 
-*On screen: Day 20 · Hour 14*
+*On screen: 12 other islands: all trips to springs*
 
-## 11. World B
-On this island, thirty-three residents collapse only in World A, and thirteen only in World B.
-On eleven of twelve other islands, some residents also collapse only under World B's rule: a median of four.
+## 11. World A
+In World A, 083 collapses at this spring. That same hour, Resident 060 takes the last water.
+
+*On screen: Day 21 · Hour 22*
+
+## 12. World B
+In World B, 083 never collapses.
+But 060 does.
+
+*On screen: 060 collapses: World A: 0 · World B: 2*
+
+## 13. World B
+On our original island, fifty-one residents collapse in World A, thirty-one in World B.
+
+*On screen: World A: 51 residents · World B: 31*
+
+## 14. World B
+But not all the same residents. Thirty-three collapse only in World A. Thirteen, only in World B. Eighteen in both, thirty-six in neither.
+So World B is better overall than World A, but not for every resident.
+
+*On screen: 33 only in World A · 13 only in World B*
+
+## 15. World B
+On eleven of twelve other islands, some residents also collapse only under Rule B. The median: four.
 
 *On screen: 12 other islands: median of 4 residents*
 
-## 12. World B
-In each run on these islands, all residents share one rule, so no single choice is tested alone.
-In this simulation, a better total is not better for everyone: 060 collapses in World B, and never in World A.
+## 16. World B
+One limit: on these islands, all residents share one rule. No single choice was tested alone.
 What would residents choose if nobody knew how much water was left?
 
-*On screen: What if nobody knew how much water was left?*
+*On screen: Not tested yet*

@@ -107,7 +107,8 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
         need(storyboard["run_id"] == bundle["run_id"], "the storyboard belongs to another run")
     least, most = getattr(staging, "SECONDS", (MIN_SECONDS, MAX_SECONDS))
     need(len(storyboard["scenes"]) == len(staging.SCENES), "every storyboard scene needs staging, and nothing else may be shown")
-    keep = pauses(storyboard["scenes"], seconds, most if several else MAX_SECONDS) if seconds else 1.0
+    fixed = sum(s.get("hold", 0.0) for s in staging.SCENES) + getattr(staging, "OUTRO", 0.0)  # time for reading and the closing card, never shortened
+    keep = pauses(storyboard["scenes"], seconds, most - fixed if several else MAX_SECONDS) if seconds else 1.0
     lead, tail = LEAD * keep, TAIL * keep
     gap, seconds = (GAP * keep if seconds else 0.0), seconds or estimated(storyboard["scenes"])
     clocks, now, scenes, subtitles, speech, translated = {k: Clock(b) for k, b in bundles.items()}, 0.0, [], [], [], []
@@ -124,7 +125,7 @@ def build(storyboard: dict, bundle: dict, staging, seconds: dict[str, float] | N
             subtitles += cues(sentence, now, length, (letters or {}).get(sentence["sentence_id"]), several)
             translated += translated_cues(sentence, now, length) if several else []
             now += length
-        now += tail
+        now += tail + shot.get("hold", 0.0)
         outro = now
         if scene is storyboard["scenes"][-1]:
             now += getattr(staging, "OUTRO", 0.0)

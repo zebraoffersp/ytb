@@ -162,7 +162,8 @@ export class World extends Container {
   private reveal(view: View) {
     for (const g of this.faded) g.alpha = 1;
     this.faded.length = 0;
-    if (view.camera.zoom < 1.5) return;
+    const several = view.world !== undefined;
+    if (view.camera.zoom < (several ? 0.6 : 1.5)) return;
     const { size } = this.replay.bundle;
     for (const id of new Set([bundleId(this.replay, view.hero), ...view.names])) {
       const npc = Number(id.slice(4));
@@ -176,7 +177,7 @@ export class World extends Container {
             if (!g || terrain === 5 && g === this.objects.get(y * size + x)) continue;
             const inFront = x + y > cx + cy || (x + y === cx + cy && g.zIndex > feet.y);
             if (inFront && Math.abs(g.x - feet.x) < 58 && g.y - feet.y < 62) {
-              g.alpha = 0.28;
+              g.alpha = several ? 0.16 : 0.28;
               this.faded.push(g);
             }
           }
@@ -280,7 +281,7 @@ export class World extends Container {
     this.fallen = null;
     if (!view.collapses) return;
     g.alpha = view.collapses.alpha;
-    g.rect(-6000, -4000, 12000, 12000).fill({ color: 0x0b1117, alpha: 0.5 });
+    g.rect(-6000, -4000, 12000, 12000).fill({ color: 0x0b1117, alpha: view.world === undefined ? 0.5 : 0.38 });
     this.fallen = [];
     const { size } = this.replay.bundle;
     const count = new Map<number, number>();

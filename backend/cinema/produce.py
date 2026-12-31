@@ -19,7 +19,7 @@ from pathlib import Path
 from story import narrative, worlds
 from story.proof import need
 
-from . import bundle as bundling, compose, cut as cutting, gate, sound as sounds, verify
+from . import bundle as bundling, compose, cut as cutting, gate, reading, sound as sounds, verify
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend"
@@ -192,6 +192,7 @@ def main() -> int:
     truth = {k: verify.Truth(databases[k], r, seen[k]) for k, r in runs.items()}
     truth = truth if several else truth[None]
     result, measured, mapping = gate.run(truth=truth, bundle=bundle, cut=cut, storyboard=storyboard, frames=frames, states=shown, out=out, segments=segments, voice=args.voice, again=again, final=final, draft=args.draft)
+    measured["reading_time"] = {"note": "Guidance of this project, not a rule of YouTube; changes no result", "items": reading.items(cut), "warnings": reading.warnings(cut)}
     result["thumbnail"] = check_thumbnail(truth, cut, thumbnail, getattr(staging, "CLAIMS", FROZEN_CLAIMS))
     checked = [result["thumbnail"]]
     if candidates:
@@ -222,6 +223,8 @@ def main() -> int:
         **({"episode_manifest_sha256": bundling.sha256(args.manifest)} if args.manifest else {}), "cast_colours": cut.get("cast_colours") or json.loads((ROOT / "production" / "series.json").read_text(encoding="utf-8"))["cast_colours"],
         "rendering": "draft" if args.draft else "exact", "sources_version": 2, "sources": made_from, "files": _manifest(out, files)}), encoding="utf-8", newline="\n")  # fmt: skip
     print(gate.markdown(result))
+    for warning in measured["reading_time"]["warnings"]:
+        print(f"  reading time: {warning}")
     for c in checked:
         if c["result"] == gate.FAIL:
             print(f"  thumbnail: {c}")

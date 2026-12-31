@@ -80,6 +80,25 @@ Trips are counted from the stored events by `story.trips`, which reads only. Hou
 
 **Compatibility impact.** Schemas of version 1, the registry entry of EP001 and its reports are unchanged, and a test compares the entry with the one before. A program that reads `series.json` or the registry must accept version 2; `backend/experiments/ep002.py` reads the first world with its seed, which is still the timeline. No engine, golden hash, stored run or result changed. No new dependency.
 
+## Addition of VS4.8 (revision after the independent review, directive of the user of 2026-12-31)
+The review found four faults of the first release candidate: a table that was complete for 0.96 s, stiff wording, a sum with one term missing, and shares of twelve islands over the heatmap of one world. Schema `genesis-episode-manifest-v2` changes as follows.
+
+| Change | Reason |
+|---|---|
+| Up to 16 scenes instead of 12 | Every change of world needs a scene, and one message per chart needs more of them. Manifests of version 1 keep 12 |
+| `hold` in a scene, 0 to 6 s | Time to read after the speech. It is kept when a slow voice shortens the pauses |
+| `study_panel`: `medians`, `share`, `newly`, `table` | Fill the picture on a neutral ground; world tag, legend and clock are hidden, and `verify.check_world` refuses them there |
+| `study_panel`: `totals`, `score` | A small box beside the map; the sum behind one choice, term by term |
+| A chart of a dataset together with `heatmap`, `collapse_map`, `trail` or `goal_line` is refused | Two scopes in one picture |
+
+`seeds`, `trips` and `sides` still work. For the new forms `backend/cinema/study.py` holds every text a second time, so a wrong title or scope is found, not only a wrong number. The sum of a `score` is worked out again for every spring from the stored state in which the resident chose.
+
+**Proofs.** `residents_affected`, `both_and_neither`, `fewer_affected`, `rules_tested`, `outweighed_by_others`. A sentence may name a rule by its letter when it proves something about that rule; it may say "another world" for exactly one other world; the number of a resident needs a check about that resident in the same sentence.
+
+**Reading time.** `backend/cinema/reading.py` measures how long a chart is visible, complete and left for reading, and warns. Its least values are guidance of this project. No threshold of the quality gate changed.
+
+**Compatibility impact.** Cuts and manifests of version 1 and the pictures of EP001 are unchanged. Of the version 2 manifests one is no longer accepted: the first release candidate of the episode, whose ninth scene has the fault described above. Its documents are kept in `rc1/` of the episode, and commit 7a32103 still makes it. No engine, stored run, result, golden hash, similarity limit or dependency changed.
+
 ## Limits
 Two views at most. Population 100, map 64x64. No comparison of runs with different populations. No new kind of cause: a path between two events that was not tested stays an observation.
 

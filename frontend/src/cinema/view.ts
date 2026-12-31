@@ -1,6 +1,6 @@
 /** One moment to draw. The cut and the interactive viewer both produce this, so both use the same drawing code. */
 import { iso } from "./art";
-import { clamp01, sceneAt, shown, simTime, smooth, speed, type ChartSpec, type Cut, type PanelSpec, type Scene, type StudySpec, type Target } from "./cut";
+import { clamp01, FILLS, sceneAt, shown, simTime, smooth, speed, type ChartSpec, type Cut, type PanelSpec, type Scene, type StudySpec, type Target } from "./cut";
 import type { Replay } from "./replay";
 
 export type View = {
@@ -26,7 +26,7 @@ export type View = {
   focus?: number;
   collapses?: { alpha: number; stocked: number };
   panel?: { spec: PanelSpec; alpha: number; second: boolean; rows: number };
-  study?: { spec: StudySpec; alpha: number; rows: number[] }; // rows: seconds since each group of values appeared, below 0 before
+  study?: { spec: StudySpec; alpha: number; rows: number[]; seconds: number }; // rows: seconds since each group of values appeared, below 0 before
   show?: string[];
   below?: string[];
   status?: string[];
@@ -109,7 +109,7 @@ export function viewAt(replay: Replay, cut: Cut, seconds: number): View {
     focus: scene.focus && inside(scene.focus, seconds) ? shown(cut.hud === "contextual" ? atOnce(scene, scene.focus) : scene.focus, seconds, 0.6) : undefined,
     collapses: scene.collapses && inside(scene.collapses, seconds) ? { alpha: shown(scene.collapses, seconds), stocked: clamp01((seconds - scene.collapses.stocked_from) / 0.4) } : undefined,
     panel: scene.panel && inside(scene.panel, seconds) ? { spec: scene.panel, alpha: shown(scene.panel, seconds, 0.3), second: seconds >= (scene.panel.second_from ?? Infinity), rows: scene.panel.rows?.filter((r) => seconds >= r).length ?? Infinity } : undefined,
-    study: scene.study && inside(scene.study, seconds) ? { spec: scene.study, alpha: shown(scene.study, seconds, 0.3), rows: scene.study.rows.map((r) => seconds - r) } : undefined,
+    study: scene.study && inside(scene.study, seconds) ? { spec: scene.study, alpha: FILLS.includes(scene.study.chart.kind) ? 1 : shown(scene.study, seconds, 0.3), seconds, rows: scene.study.rows.map((r) => seconds - r) } : undefined,
     show: scene.show,
     below: Object.keys(scene.name_below ?? {}).filter((n) => seconds >= scene.name_below![n]),
     status: scene.status,

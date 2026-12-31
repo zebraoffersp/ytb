@@ -60,18 +60,23 @@ WORLD_PROOFS: dict[str, tuple[str, ...]] = {
     "uses_stock": ("event",),
     "uses_others": ("event",),
     "days_in_run": ("slot",),
+    "residents_affected": ("slot",),
+    "outweighed_by_others": ("event", "tile"),
 }
 # These name the worlds or the experiment they speak of themselves.
 COMPARISONS: dict[str, tuple[str, ...]] = {
     "same_start": ("slot", "worlds"),
     "first_difference": ("slot", "npc", "world", "world"),
     "changed_sides": ("slot", "slot", "world", "world"),
+    "both_and_neither": ("slot", "slot", "world", "world"),
     "seeds_fewer": ("slot", "slot", "dataset", "policy", "policy"),
     "median_fewer": ("slot", "dataset", "policy", "policy"),
     "same_moment": ("anyevent", "anyevent"),
     "first_apart": ("npc", "anyevent", "anyevent"),
     "only_water_goal": ("anyevent", "worlds"),
     "islands": ("slot", "dataset"),
+    "rules_tested": ("slot", "dataset"),
+    "fewer_affected": ("world", "world"),
     "both_fewer_everywhere": ("slot", "dataset", "policy", "policy", "policy"),
     "median_affected": ("slot", "dataset", "policy"),
     "seeds_newly": ("slot", "slot", "dataset", "policy", "policy"),

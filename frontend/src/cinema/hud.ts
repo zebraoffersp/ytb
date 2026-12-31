@@ -1,6 +1,7 @@
 /** Text, bars, chart and timeline on top of the picture. All numbers are read from the replay at the shown event. */
 import { Container, Graphics, Text } from "pixi.js";
 import { clothOf, shade } from "./art";
+import { FILLS } from "./cut";
 import type { Replay } from "./replay";
 import { StudyChartBox, worldColour, type Worlds } from "./study";
 import type { View } from "./view";
@@ -102,7 +103,7 @@ export class Hud extends Container {
   private readonly study: StudyChartBox | null = null;
 
   /** `worldName`: which of several worlds this is; it stays on screen all the time. */
-  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number, size?: "large" | "contextual", worldName?: string, worlds: Worlds = {}, world = "") {
+  constructor(private readonly replay: Replay, private readonly w: number, private readonly h: number, size?: "large" | "contextual", worldName?: string, worlds: Worlds = {}, world = "", policies: Worlds = {}) {
     super();
     const large = (this.large = !!size);
     this.contextual = size === "contextual";
@@ -161,7 +162,7 @@ export class Hud extends Container {
     if (worldName) {
       this.worldTag = new Tag(34, PANEL, INK, 20);
       this.worldTag.set(worldName, worldColour(worlds, world));
-      this.study = new StudyChartBox(worlds);
+      this.study = new StudyChartBox(worlds, policies);
       this.addChild(this.study);
       this.fixed.addChild(this.worldTag);
       this.legend.y += 86;
@@ -263,7 +264,7 @@ export class Hud extends Container {
     const found: [string, Container][] = [["notice", this.disclosure], ["clock", this.clock], ["status", this.status], ["timeline", this.timeline], ["chart", this.chart], ["panel", this.panel], ["legend", this.legend],
       ["chip", this.chip], ["abilities", this.abilities], ["subtitle", this.subtitle]]; // prettier-ignore
     if (this.worldTag) found.push(["world", this.worldTag]);
-    if (this.study) found.push(["study", this.study]);
+    if (this.study?.visible) found.push(["study", this.study.content]);
     for (const [key, tag] of this.tags) found.push([`tag ${key}`, tag]);
     return Object.fromEntries(found.filter(([, c]) => c.visible).map(([n, c]) => {
       const b = c.getBounds();
@@ -322,6 +323,8 @@ export class Hud extends Container {
       this.layStatus(view.status ?? []);
     }
     if (this.worldTag) {
+      // A chart that fills the picture speaks of other islands or of two worlds, so no single world is named beside it
+      this.worldTag.visible = !view.outro && !(view.study && FILLS.includes(view.study.spec.chart.kind));
       this.worldTag.scale.set(1);
       const scale = 1 + Math.min(0.4, Math.max(0.08, BANNER / this.worldTag.width - 1)) * (view.banner ?? 0);
       this.worldTag.scale.set(scale);
@@ -420,7 +423,7 @@ export class Hud extends Container {
       chip: view.chip && this.chip.text.text, subtitle: this.subtitle.visible ? this.subtitleTexts.filter((t) => t.visible).map((t) => t.text) : null,
       stats: this.stats.visible ? this.statTexts.map((t) => t.text) : null,
       disclosure: this.fixed.visible && this.disclosure.text.text,
-      ...(this.worldTag && this.fixed.visible ? { world: this.worldTag.text.text } : {}),
+      ...(this.worldTag?.visible && this.fixed.visible ? { world: this.worldTag.text.text } : {}),
       ...(this.contextual || this.status.visible ? {} : { resident_values: false }), ...(this.contextual && !view.headline ? { parts: this.parts(), needs: view.status ?? [], boxes: this.boxes(), ...(vital ? { vital } : {}), ...(view.outro ? { outro: view.outro.texts } : {}) } : {}), ...(panel ? { panel } : {}), ...(study ? { study } : {}), ...(legend ? { legend } : {}), ...(Object.keys(gauges).length ? { gauges } : {}),
     };
   }

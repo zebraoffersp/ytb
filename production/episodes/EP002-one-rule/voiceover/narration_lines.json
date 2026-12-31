@@ -1,179 +1,172 @@
 {
  "format": "genesis-narration-package-v1",
  "status": "CANDIDATE: not approved, not recorded",
- "characters": 2087,
+ "characters": 1897,
  "sentences": [
   {
    "sentence_id": "S01-1",
    "scene": 1,
-   "text": "Day twenty, hour twenty-three. In World A, Resident zero eight three collapses: no health left.",
-   "characters": 95,
-   "planned_seconds": 6.21
+   "text": "In one world, Resident zero eight three collapses.",
+   "characters": 50,
+   "planned_seconds": 3.31
   },
   {
    "sentence_id": "S02-1",
    "scene": 2,
-   "text": "In World B, same hour as World A, zero eight three has full health.",
-   "characters": 67,
-   "planned_seconds": 5.79
+   "text": "In another world, same moment, the same resident is perfectly healthy.",
+   "characters": 70,
+   "planned_seconds": 4.55
   },
   {
    "sentence_id": "S02-2",
    "scene": 2,
-   "text": "What happens when we change one resource-selection rule?",
-   "characters": 56,
-   "planned_seconds": 3.31
+   "text": "Only one thing differs between these worlds: how residents look for water.",
+   "characters": 74,
+   "planned_seconds": 4.97
   },
   {
    "sentence_id": "S03-1",
    "scene": 3,
-   "text": "This is a computer simulation: one island, one hundred residents, thirty days.",
+   "text": "This is a computer simulation: one hundred residents, one island, thirty days.",
    "characters": 78,
    "planned_seconds": 4.97
   },
   {
    "sentence_id": "S03-2",
    "scene": 3,
-   "text": "Three worlds start alike and differ in one rule: which spring a resident walks to.",
-   "characters": 82,
-   "planned_seconds": 6.21
+   "text": "Three worlds start exactly alike.",
+   "characters": 33,
+   "planned_seconds": 2.07
   },
   {
    "sentence_id": "S04-1",
    "scene": 4,
-   "text": "World A's rule: walk to the nearest spring with any water left.",
-   "characters": 63,
-   "planned_seconds": 4.97
-  },
-  {
-   "sentence_id": "S04-2",
-   "scene": 4,
-   "text": "How much is left plays no part.",
-   "characters": 31,
-   "planned_seconds": 2.9
+   "text": "Rule A: go to the nearest spring with water left, no matter how much.",
+   "characters": 69,
+   "planned_seconds": 5.79
   },
   {
    "sentence_id": "S05-1",
    "scene": 5,
-   "text": "World B's rule: the most water, minus the steps to get there.",
-   "characters": 61,
-   "planned_seconds": 4.97
+   "text": "Rule B counts the water that is left, minus every step.",
+   "characters": 55,
+   "planned_seconds": 4.55
   },
   {
    "sentence_id": "S05-2",
    "scene": 5,
-   "text": "On day three, at hour one, World A and World B part: here zero eight three walks to twelve units, not ten.",
-   "characters": 106,
-   "planned_seconds": 9.1
-  },
-  {
-   "sentence_id": "S06-1",
-   "scene": 6,
-   "text": "World C's rule also subtracts for residents already on their way to a spring.",
-   "characters": 77,
-   "planned_seconds": 5.79
-  },
-  {
-   "sentence_id": "S06-2",
-   "scene": 6,
-   "text": "Both World B and World C use stock information that World A's rule ignores.",
-   "characters": 75,
-   "planned_seconds": 5.79
-  },
-  {
-   "sentence_id": "S07-1",
-   "scene": 7,
-   "text": "In thirty days, zero eight three collapses three times in World A, and never in World B or World C.",
-   "characters": 99,
-   "planned_seconds": 8.28
-  },
-  {
-   "sentence_id": "S07-2",
-   "scene": 7,
-   "text": "But one resident is not a result. What about everyone else?",
+   "text": "So zero eight three passes up ten units nearby, for twelve.",
    "characters": 59,
    "planned_seconds": 4.55
   },
   {
-   "sentence_id": "S08-1",
-   "scene": 8,
-   "text": "On twelve other islands, the median number of residents who collapse at least once is fifty with World A's rule, thirteen with World B's, seventeen with World C's.",
-   "characters": 163,
-   "planned_seconds": 11.59
+   "sentence_id": "S06-1",
+   "scene": 6,
+   "text": "Rule C does the same, and also counts the crowd.",
+   "characters": 48,
+   "planned_seconds": 4.14
   },
   {
-   "sentence_id": "S08-2",
+   "sentence_id": "S06-2",
+   "scene": 6,
+   "text": "One resident is already heading for the near spring, so zero eight three goes further.",
+   "characters": 86,
+   "planned_seconds": 6.21
+  },
+  {
+   "sentence_id": "S07-1",
+   "scene": 7,
+   "text": "zero eight three collapses three times in World A, and never in World B or World C.",
+   "characters": 83,
+   "planned_seconds": 7.03
+  },
+  {
+   "sentence_id": "S07-2",
+   "scene": 7,
+   "text": "But what about everyone else?",
+   "characters": 29,
+   "planned_seconds": 2.07
+  },
+  {
+   "sentence_id": "S08-1",
    "scene": 8,
-   "text": "With either new rule, fewer residents collapse on all twelve islands.",
-   "characters": 69,
-   "planned_seconds": 4.55
+   "text": "Now twelve other islands. The middle result, the median: fifty residents collapse under Rule A, thirteen under Rule B, seventeen under Rule C. Both new rules: fewer on all twelve islands.",
+   "characters": 187,
+   "planned_seconds": 12.83
   },
   {
    "sentence_id": "S09-1",
    "scene": 9,
-   "text": "On those islands, forty-seven percent of trips start toward a nearly empty spring with World A's rule, and less than one percent with World B's.",
-   "characters": 144,
-   "planned_seconds": 10.34
-  },
-  {
-   "sentence_id": "S09-2",
-   "scene": 9,
-   "text": "But residents on these islands change destination midway on thirty-nine percent of trips with World B's rule.",
-   "characters": 109,
-   "planned_seconds": 7.03
+   "text": "On these islands, forty-seven percent of trips under Rule A head for a nearly empty spring. Under Rule B, less than one.",
+   "characters": 120,
+   "planned_seconds": 9.1
   },
   {
    "sentence_id": "S10-1",
    "scene": 10,
-   "text": "So does a better overall outcome benefit everyone?",
-   "characters": 50,
-   "planned_seconds": 3.31
-  },
-  {
-   "sentence_id": "S10-2",
-   "scene": 10,
-   "text": "World B, day twenty, hour fourteen. Resident zero six zero collapses.",
-   "characters": 69,
-   "planned_seconds": 4.55
-  },
-  {
-   "sentence_id": "S10-3",
-   "scene": 10,
-   "text": "In World A and World C, zero six zero never does.",
-   "characters": 49,
-   "planned_seconds": 4.55
+   "text": "But residents on these islands switch springs midway on thirty-nine percent of trips under Rule B. Under Rule A, five.",
+   "characters": 118,
+   "planned_seconds": 8.28
   },
   {
    "sentence_id": "S11-1",
    "scene": 11,
-   "text": "On this island, thirty-three residents collapse only in World A, and thirteen only in World B.",
-   "characters": 94,
-   "planned_seconds": 6.62
-  },
-  {
-   "sentence_id": "S11-2",
-   "scene": 11,
-   "text": "On eleven of twelve other islands, some residents also collapse only under World B's rule: a median of four.",
-   "characters": 108,
-   "planned_seconds": 7.86
+   "text": "In World A, zero eight three collapses at this spring. That same hour, Resident zero six zero takes the last water.",
+   "characters": 115,
+   "planned_seconds": 8.69
   },
   {
    "sentence_id": "S12-1",
    "scene": 12,
-   "text": "In each run on these islands, all residents share one rule, so no single choice is tested alone.",
-   "characters": 96,
-   "planned_seconds": 7.45
+   "text": "In World B, zero eight three never collapses.",
+   "characters": 45,
+   "planned_seconds": 3.31
   },
   {
    "sentence_id": "S12-2",
    "scene": 12,
-   "text": "In this simulation, a better total is not better for everyone: zero six zero collapses in World B, and never in World A.",
-   "characters": 120,
+   "text": "But zero six zero does.",
+   "characters": 23,
+   "planned_seconds": 2.07
+  },
+  {
+   "sentence_id": "S13-1",
+   "scene": 13,
+   "text": "On our original island, fifty-one residents collapse in World A, thirty-one in World B.",
+   "characters": 87,
+   "planned_seconds": 5.79
+  },
+  {
+   "sentence_id": "S14-1",
+   "scene": 14,
+   "text": "But not all the same residents. Thirty-three collapse only in World A. Thirteen, only in World B. Eighteen in both, thirty-six in neither.",
+   "characters": 138,
    "planned_seconds": 9.52
   },
   {
-   "sentence_id": "S12-3",
-   "scene": 12,
+   "sentence_id": "S14-2",
+   "scene": 14,
+   "text": "So World B is better overall than World A, but not for every resident.",
+   "characters": 70,
+   "planned_seconds": 5.79
+  },
+  {
+   "sentence_id": "S15-1",
+   "scene": 15,
+   "text": "On eleven of twelve other islands, some residents also collapse only under Rule B. The median: four.",
+   "characters": 100,
+   "planned_seconds": 7.03
+  },
+  {
+   "sentence_id": "S16-1",
+   "scene": 16,
+   "text": "One limit: on these islands, all residents share one rule. No single choice was tested alone.",
+   "characters": 93,
+   "planned_seconds": 6.62
+  },
+  {
+   "sentence_id": "S16-2",
+   "scene": 16,
    "text": "What would residents choose if nobody knew how much water was left?",
    "characters": 67,
    "planned_seconds": 4.97

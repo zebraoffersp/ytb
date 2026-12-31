@@ -236,6 +236,37 @@ test("a chart of the experiment shows no value before it is spoken, and draws ev
   expect(errors).toEqual([]);
 });
 
+test("figures of many islands stand on a neutral ground, without world, legend or clock", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const { bundle, cut } = synthetic();
+  const base = { ...cut.scenes[0], hero: "npc-001", world: "a", dip_in: 0, dip_out: 0, banner_to: null };
+  const scene = (scene: number, rows: number[], chart: object) => ({ ...base, scene, start: 4 * scene - 4, end: 4 * scene, time: [[4 * scene - 4, 1], [4 * scene, 2]], camera: [[4 * scene - 4, { npc: "npc-001" }, 1], [4 * scene, { npc: "npc-001" }, 1]], show: scene === 2 ? ["clock"] : [], study: { from: 4 * scene - 4, to: 4 * scene, rows: rows.map((r) => 4 * scene - 4 + r), chart } });
+  const share = { kind: "share", policies: { A: "a", B: "b" }, seeds: [1, 2], measure: "started_to_little", shares: { A: 50, B: 0.4 }, little: 2 };
+  const score = { kind: "score", world: "a", npc: "npc-001", tick: 1, tiles: [27, 28], water: [13, 11], steps: [4, 1], others: [0, 1], step_cost: 1, crowd_cost: 2, scores: [9, 8] };
+  const world = (label: string) => ({ run_id: label, label, policy_label: "rule", replay: "replay_a.json" });
+  Object.assign(cut, { hud: "contextual", seconds: 8, frames: 240, subtitles: [], scenes: [scene(1, [0.5, 2], share), scene(2, [0.3, 0.6, 1, 2.5], score)], worlds: { a: world("World A"), b: world("World B") } });
+  Object.assign(cut.thumbnail, { world: "a" });
+  await page.route("**/replay-data/replay_a.json", (r) => r.fulfill({ json: bundle }));
+  await page.route("**/replay-data/cut.json", (r) => r.fulfill({ json: cut }));
+  await page.goto("/replay.html?render");
+  await page.waitForFunction(() => (window as any).cinema);
+  const hud = async (second: number) => (await page.evaluate((n) => (window as any).cinema.frame(n), Math.round(second * 30))).probe.hud;
+  const chart = await hud(3.5);
+  expect(chart.study.box).toEqual([0, 0, 1920, 1080]);
+  expect(chart.study.texts).toEqual(expect.arrayContaining(["Across 2 other islands", "50%", "<1%"]));
+  expect(chart.world ?? null).toBeNull();
+  expect(Object.keys(chart.boxes)).toContain("notice");
+  expect(Object.keys(chart.boxes)).not.toEqual(expect.arrayContaining(["world"]));
+  // The choice against a crowd: no result before all its terms, and every term is written down
+  const early = await hud(5.6);
+  expect(early.world).toBe("World A · rule");
+  expect(early.study.texts).toEqual(expect.arrayContaining(["13", "11", "\u22124", "\u22121", "\u22122"]));
+  expect(early.study.texts).not.toContain("9");
+  expect((await hud(7.8)).study.texts).toEqual(expect.arrayContaining(["9", "8"]));
+  expect(errors).toEqual([]);
+});
+
 test("missing replay data is reported", async ({ page }) => {
   await page.route("**/replay-data/**", (r) => r.fulfill({ status: 404 }));
   await page.goto("/replay.html");

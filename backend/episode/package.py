@@ -36,11 +36,11 @@ def timing(board: dict, closing: float, limits: tuple) -> str:
     seconds, now, rows = estimated(board["scenes"]), 0.0, []
     for s in board["scenes"]:
         words = sum(spoken_words(x["en"]) for x in s["narration"])
-        length = LEAD + TAIL + sum(seconds[x["sentence_id"]] for x in s["narration"])
+        length = LEAD + TAIL + s.get("hold", 0.0) + sum(seconds[x["sentence_id"]] for x in s["narration"])
         rows.append(f"| {s['scene']} | {board['worlds'][s['world']]['label']} | {now:.1f} | {length:.1f} | {words} | {' to '.join('day {day} hour {hour}'.format(**c) for c in s['clock_range'])} |")
         now += length
     words = sum(spoken_words(x["en"]) for s in board["scenes"] for x in s["narration"])
-    return (f"# Timing\n\nPlanned at {WORDS_PER_MINUTE} words per minute with {LEAD + TAIL:.0f} second of pause per scene. No voice is recorded, so real lengths will differ.\n\n"
+    return (f"# Timing\n\nPlanned at {WORDS_PER_MINUTE} words per minute with {LEAD + TAIL:.0f} second of pause per scene" + (", and more where a chart has to be read" if any("hold" in s for s in board["scenes"]) else "") + f". No voice is recorded, so real lengths will differ.\n\n"
             f"- Total: **{now + closing:.1f} s**, closing card of {closing} s included. Allowed: {limits[0]:g} to {limits[1]:g} s.\n- Spoken words: {words}\n\n"
             "| Scene | World | Starts (s) | Lasts (s) | Words | Simulated time |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")  # fmt: skip
 
