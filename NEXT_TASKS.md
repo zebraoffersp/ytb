@@ -1,6 +1,6 @@
 # Next tasks (EP002 batch)
-1. Study panel, world colours, "1 step" wording, Vietnamese subtitles: cut, verify, produce, frontend, tests.
-2. Editorial tests for several runs; series.json v2; EP002 brief, assets, compliance, review; registry.
-3. Draft render, look at frames (also phone size), improve. Then exact render twice, small copy, thumbnails.
-4. Gates, originality, reports, publishing and voiceover package, HUMAN_REVIEW.html, FINAL_BATCH_REPORT.md.
-5. Full regression, checksums, docs, push branch vs4.5. No merge into main.
+The batch is finished as far as it can go without speech and without a person's decision.
+1. Independent review of branch `vs4.5`.
+2. The user decides: script, voice and budget, title and thumbnail, similarity, disclosure.
+3. After the script and the budget are approved: record speech, render again in exact mode with `--check-again`, renew chapters, subtitles, `HUMAN_REVIEW.html` and the gate reports.
+4. Merge into main only after the review and with the user's approval.

@@ -1,0 +1,170 @@
+1
+00:00:00,400 --> 00:00:06,540
+Day twenty, hour twenty-three. In World A,
+Resident 083 collapses: no health left.
+
+2
+00:00:07,607 --> 00:00:13,333
+In World B, same hour as
+World A, 083 has full health.
+
+3
+00:00:13,400 --> 00:00:16,644
+What happens when we change
+one resource-selection rule?
+
+4
+00:00:17,710 --> 00:00:22,609
+This is a computer simulation: one island,
+one hundred residents, thirty days.
+
+5
+00:00:22,676 --> 00:00:28,816
+Three worlds start alike and differ in one
+rule: which spring a resident walks to.
+
+6
+00:00:29,883 --> 00:00:34,782
+World A's rule: walk to the
+nearest spring with any water left.
+
+7
+00:00:34,848 --> 00:00:37,678
+How much is left plays no part.
+
+8
+00:00:38,745 --> 00:00:43,644
+World B's rule: the most water,
+minus the steps to get there.
+
+9
+00:00:43,710 --> 00:00:46,126
+On day three, at hour one,
+
+10
+00:00:46,193 --> 00:00:52,747
+World A and World B part: here 083
+walks to twelve units, not ten.
+
+11
+00:00:53,814 --> 00:00:56,644
+World C's rule also
+subtracts for residents
+
+12
+00:00:56,710 --> 00:00:59,540
+already on their way to a spring.
+
+13
+00:00:59,607 --> 00:01:05,333
+Both World B and World C use stock
+information that World A's rule ignores.
+
+14
+00:01:06,400 --> 00:01:11,299
+In thirty days, 083 collapses
+three times in World A,
+
+15
+00:01:11,366 --> 00:01:14,609
+and never in World B or World C.
+
+16
+00:01:14,676 --> 00:01:19,161
+But one resident is not a
+result. What about everyone else?
+
+17
+00:01:20,228 --> 00:01:25,954
+On twelve other islands, the median number
+of residents who collapse at least once
+
+18
+00:01:26,021 --> 00:01:31,747
+is fifty with World A's rule, thirteen
+with World B's, seventeen with World C's.
+
+19
+00:01:31,814 --> 00:01:36,299
+With either new rule, fewer residents
+collapse on all twelve islands.
+
+20
+00:01:37,366 --> 00:01:40,609
+On those islands, forty-seven
+percent of trips start
+
+21
+00:01:40,676 --> 00:01:44,333
+toward a nearly empty
+spring with World A's rule,
+
+22
+00:01:44,400 --> 00:01:47,644
+and less than one percent with World B's.
+
+23
+00:01:47,710 --> 00:01:50,954
+But residents on these islands
+change destination midway
+
+24
+00:01:51,021 --> 00:01:54,678
+on thirty-nine percent of
+trips with World B's rule.
+
+25
+00:01:55,745 --> 00:01:58,989
+So does a better overall
+outcome benefit everyone?
+
+26
+00:01:59,055 --> 00:02:03,540
+World B, day twenty, hour
+fourteen. Resident 060 collapses.
+
+27
+00:02:03,607 --> 00:02:08,092
+In World A and World C, 060 never does.
+
+28
+00:02:09,159 --> 00:02:13,230
+On this island, thirty-three
+residents collapse only in World A,
+
+29
+00:02:13,297 --> 00:02:15,713
+and thirteen only in World B.
+
+30
+00:02:15,779 --> 00:02:18,195
+On eleven of twelve other islands,
+
+31
+00:02:18,262 --> 00:02:23,575
+some residents also collapse only
+under World B's rule: a median of four.
+
+32
+00:02:24,641 --> 00:02:29,126
+In each run on these islands,
+all residents share one rule,
+
+33
+00:02:29,193 --> 00:02:32,023
+so no single choice is tested alone.
+
+34
+00:02:32,090 --> 00:02:36,161
+In this simulation, a better
+total is not better for
+
+35
+00:02:36,228 --> 00:02:41,540
+everyone: 060 collapses in
+World B, and never in World A.
+
+36
+00:02:41,607 --> 00:02:46,506
+What would residents choose if
+nobody knew how much water was left?

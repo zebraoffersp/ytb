@@ -3,17 +3,21 @@
  "branch": "vs4.5",
  "updated": "2026-12-31",
  "done": [
-  "ambience_ducked.wav length fixed + test",
-  "editorial gate v2 for several runs + tests",
-  "12-scene script proven, 170.0 s",
-  "study panel, Vietnamese subtitles, 3 thumbnails in the pipeline",
-  "draft 2 reviewed: no FAIL; empty chart boxes shortened",
-  "backend 715/718 (3 wait for HUMAN_REVIEW.html and thumbnails), Playwright 13/13"
+  "VS4.5",
+  "VS4.6 without speech",
+  "VS4.7 package without speech"
  ],
- "doing": "exact render with --check-again into artifacts/ep002/rc1",
- "next": "copy records and thumbnails, small review video, chapters, register EP002, HUMAN_REVIEW.html, FINAL_BATCH_REPORT.md, regression, push vs4.5",
+ "doing": null,
+ "next": "independent review, then the decisions of the user in production/episodes/EP002-one-rule/FINAL_BATCH_REPORT.md",
+ "checks": {
+  "backend": "719/719",
+  "playwright": "13/13",
+  "technical": "7 PASS, 2 BLOCKED",
+  "editorial": "IN_REVIEW / BLOCKED"
+ },
  "blocked": {
   "voice": "no approved TTS budget for EP002",
-  "human_review": "the user decides"
+  "human_review": "the user decides",
+  "merge": "no merge into main before the independent review"
  }
 }

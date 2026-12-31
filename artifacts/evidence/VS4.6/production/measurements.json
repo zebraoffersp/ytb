@@ -1,0 +1,83 @@
+{
+ "files": {
+  "preview_silent.mp4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "profile": "High",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "30/1",
+     "duration": "169.966667",
+     "nb_read_frames": "5099"
+    }
+   ],
+   "format": {
+    "duration": "169.966667",
+    "size": "192715866",
+    "bit_rate": "9070760",
+    "tags": {
+     "major_brand": "isom",
+     "minor_version": "512",
+     "compatible_brands": "isomiso2avc1mp41"
+    }
+   }
+  },
+  "preview_ambience.mp4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "profile": "High",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "30/1",
+     "duration": "169.966667",
+     "nb_read_frames": "5099"
+    },
+    {
+     "codec_name": "aac",
+     "profile": "LC",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "169.972000",
+     "nb_read_frames": "7968"
+    }
+   ],
+   "format": {
+    "duration": "169.972000",
+    "size": "196919314",
+    "bit_rate": "9268317",
+    "tags": {
+     "major_brand": "isom",
+     "minor_version": "512",
+     "compatible_brands": "isomiso2avc1mp41"
+    }
+   }
+  }
+ },
+ "picture": {
+  "black": [],
+  "frozen_starts": []
+ },
+ "sound": {
+  "preview_ambience.mp4": {
+   "integrated_lufs": -32.2,
+   "true_peak_dbfs": -15.6,
+   "sample_peak_db": -15.602607,
+   "silent_starts": []
+  }
+ },
+ "ssim_against_lossless_frames": 0.991284,
+ "frames_checked": 5099,
+ "states_checked": 2163
+}

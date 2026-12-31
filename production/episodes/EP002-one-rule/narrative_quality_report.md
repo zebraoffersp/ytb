@@ -22,6 +22,7 @@ Người đánh giá là Claude, cũng là người viết. Đây là lời khuy
 - Rút từ khoảng 200 giây xuống 170 giây bằng cách bỏ câu lặp, không đọc nhanh hơn.
 - Ba câu từng kết thúc trước khi sự kiện của nó hiện trên hình. Đã dời hình lên trước.
 - Biểu đồ 12 đảo từng để trống khoảng sáu giây. Nay tên và màu của ba luật có sẵn, con số hiện khi được đọc.
+- Hộp biểu đồ ở cảnh 9 và 11 từng hiện ra trống trước khi có số. Nay hộp chỉ hiện ngay trước con số đầu tiên.
 - Máu 100 từng nằm trong khung đỏ như báo động. Nay khung đỏ chỉ dùng khi máu dưới 50.
 - Bảng so sánh từng che nhãn của suối xa. Đã đổi góc máy.
 - Phụ đề từng ngắt giữa "World" và "A". Nay tên thế giới luôn nằm trên một dòng.
@@ -29,7 +30,7 @@ Người đánh giá là Claude, cũng là người viết. Đây là lời khuy
 
 ## Điều kịch bản cố ý không nói
 - Không nói 083 được cứu, hay 060 trả giá cho 083. Hai kết quả được kể song song.
-- Không nối giờ 50 với giờ 480 bằng quan hệ nhân quả.
+- Không nối lựa chọn ở ngày 3 với lần gục ở ngày 20 bằng quan hệ nhân quả.
 - Không nói đi xa hơn là tốt hơn, B tốt hơn C, hay con người thật sẽ như vậy.
 - Số của hòn đảo này (33 và 13) không trộn với trung vị của 12 đảo (4).
 
