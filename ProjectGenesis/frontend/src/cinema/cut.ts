@@ -6,6 +6,13 @@ export type ChartSpec = Span & { fields: string[]; from_tick: number; to_tick: n
 /** Large values in the corner. `tiles`: two springs to compare, seen from where the followed resident stood after `tick`. */
 export type PanelSpec = Span & { kind: "compare" | "collapses" | "springs" | "totals"; rows?: number[]; // rows: second at which each value is spoken
   tiles?: [number, number][]; tick?: number; second_from?: number };
+/** A chart of figures that backend/story/worlds.py worked out; the keys of `policies` and `worlds` are names of rules and of worlds of the cut. */
+export type StudyChart =
+  | { kind: "seeds"; policies: Record<string, string>; seeds: number[]; rows: number[][]; medians: number[]; population: number }
+  | { kind: "trips"; policies: Record<string, string>; shares: Record<"started_to_little" | "changed_before_empty", Record<string, number>>; little: number }
+  | { kind: "sides"; worlds: string[]; only_first: number; only_second: number; both: number; population: number };
+export type StudySpec = Span & { rows: number[]; chart: StudyChart };
+type Picture = { time: number; camera: [Target, number]; text: string; tile: number; world?: string; hero?: string };
 export type Scene = {
   scene: number;
   start: number;
@@ -41,6 +48,7 @@ export type Scene = {
   banner_to?: number | null; // until then the name of a world that was just entered is large
   dip_in?: number;
   dip_out?: number;
+  study?: StudySpec;
 };
 /** A stored run and what the picture calls it. */
 export type WorldSpec = { run_id: string; label: string; policy_label: string; replay: string };
@@ -56,7 +64,8 @@ export type Cut = {
   frames: number;
   scenes: Scene[];
   subtitles: { from: number; to: number; lines: string[] }[];
-  thumbnail: { time: number; camera: [Target, number]; text: string; tile: number; world?: string };
+  thumbnail: Picture;
+  thumbnail_candidates?: Picture[];
   worlds?: Record<string, WorldSpec>;
 };
 

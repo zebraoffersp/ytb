@@ -1,0 +1,710 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "Character": {
+   "additionalProperties": false,
+   "properties": {
+    "npc": {
+     "pattern": "^npc-\\d{3}$",
+     "title": "Npc",
+     "type": "string"
+    },
+    "worlds": {
+     "description": "Worlds in which the episode says something of this resident",
+     "items": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Worlds",
+     "type": "array"
+    }
+   },
+   "required": [
+    "npc",
+    "worlds"
+   ],
+   "title": "Character",
+   "type": "object"
+  },
+  "Contributed": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "explains_mechanism",
+      "analyses_decision",
+      "compares_runs",
+      "community_analysis",
+      "tests_hypothesis",
+      "new_perspective"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "statement": {
+     "$ref": "#/$defs/Statement"
+    }
+   },
+   "required": [
+    "kind",
+    "statement"
+   ],
+   "title": "Contributed",
+   "type": "object"
+  },
+  "ContributedV2": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "explains_mechanism",
+      "analyses_decision",
+      "compares_runs",
+      "community_analysis",
+      "tests_hypothesis",
+      "new_perspective"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "statement": {
+     "$ref": "#/$defs/StatementV2"
+    }
+   },
+   "required": [
+    "kind",
+    "statement"
+   ],
+   "title": "ContributedV2",
+   "type": "object"
+  },
+  "Figure": {
+   "additionalProperties": false,
+   "description": "A number read from a stored result file; it is compared when the brief is checked.",
+   "properties": {
+    "file": {
+     "minLength": 1,
+     "title": "File",
+     "type": "string"
+    },
+    "path": {
+     "description": "Keys joined by dots; [key=value] finds an item of a list",
+     "minLength": 1,
+     "title": "Path",
+     "type": "string"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "title": "Value"
+    }
+   },
+   "required": [
+    "file",
+    "path",
+    "value"
+   ],
+   "title": "Figure",
+   "type": "object"
+  },
+  "RegistryEntry": {
+   "additionalProperties": false,
+   "properties": {
+    "episode_id": {
+     "pattern": "^EP\\d{3}$",
+     "title": "Episode Id",
+     "type": "string"
+    },
+    "folder": {
+     "minLength": 1,
+     "title": "Folder",
+     "type": "string"
+    },
+    "run_id": {
+     "minLength": 1,
+     "title": "Run Id",
+     "type": "string"
+    },
+    "title": {
+     "minLength": 1,
+     "title": "Title",
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "IN_REVIEW",
+      "APPROVED",
+      "PUBLISHED",
+      "REJECTED"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "central_question": {
+     "minLength": 1,
+     "title": "Central Question",
+     "type": "string"
+    },
+    "focal_characters": {
+     "items": {
+      "pattern": "^npc-\\d{3}$",
+      "type": "string"
+     },
+     "title": "Focal Characters",
+     "type": "array"
+    },
+    "signature": {
+     "$ref": "#/$defs/Signature"
+    },
+    "story_beats": {
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Story Beats",
+     "type": "array"
+    },
+    "editorial_contribution": {
+     "items": {
+      "$ref": "#/$defs/Contributed"
+     },
+     "title": "Editorial Contribution",
+     "type": "array"
+    },
+    "storyboard": {
+     "minLength": 1,
+     "title": "Storyboard",
+     "type": "string"
+    },
+    "script_fingerprint": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Script Fingerprint",
+     "type": "string"
+    },
+    "story_signature": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Story Signature",
+     "type": "string"
+    },
+    "video_fingerprint": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "SHA-256 of the final video; it recognises the same file only, not a similar video",
+     "title": "Video Fingerprint"
+    },
+    "assets": {
+     "minLength": 1,
+     "title": "Assets",
+     "type": "string"
+    },
+    "revisions": {
+     "items": {
+      "$ref": "#/$defs/Revision"
+     },
+     "title": "Revisions",
+     "type": "array"
+    }
+   },
+   "required": [
+    "episode_id",
+    "folder",
+    "run_id",
+    "title",
+    "status",
+    "central_question",
+    "focal_characters",
+    "signature",
+    "story_beats",
+    "editorial_contribution",
+    "storyboard",
+    "script_fingerprint",
+    "story_signature",
+    "video_fingerprint",
+    "assets"
+   ],
+   "title": "RegistryEntry",
+   "type": "object"
+  },
+  "RegistryEntryV2": {
+   "additionalProperties": false,
+   "description": "An episode of several runs. Its fields are those of version 1, except that worlds and groups of runs take the place of the one run.",
+   "properties": {
+    "episode_id": {
+     "pattern": "^EP\\d{3}$",
+     "title": "Episode Id",
+     "type": "string"
+    },
+    "folder": {
+     "minLength": 1,
+     "title": "Folder",
+     "type": "string"
+    },
+    "worlds": {
+     "patternProperties": {
+      "^[a-z][a-z0-9_]*$": {
+       "$ref": "#/$defs/WorldRef"
+      }
+     },
+     "title": "Worlds",
+     "type": "object"
+    },
+    "run_groups": {
+     "patternProperties": {
+      "^[a-z][a-z0-9_]*$": {
+       "$ref": "#/$defs/RunGroup"
+      }
+     },
+     "title": "Run Groups",
+     "type": "object"
+    },
+    "title": {
+     "minLength": 1,
+     "title": "Title",
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "IN_REVIEW",
+      "APPROVED",
+      "PUBLISHED",
+      "REJECTED"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "central_question": {
+     "minLength": 1,
+     "title": "Central Question",
+     "type": "string"
+    },
+    "focal_characters": {
+     "items": {
+      "$ref": "#/$defs/Character"
+     },
+     "title": "Focal Characters",
+     "type": "array"
+    },
+    "signature": {
+     "$ref": "#/$defs/Signature"
+    },
+    "story_beats": {
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Story Beats",
+     "type": "array"
+    },
+    "editorial_contribution": {
+     "items": {
+      "$ref": "#/$defs/ContributedV2"
+     },
+     "title": "Editorial Contribution",
+     "type": "array"
+    },
+    "storyboard": {
+     "minLength": 1,
+     "title": "Storyboard",
+     "type": "string"
+    },
+    "script_fingerprint": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Script Fingerprint",
+     "type": "string"
+    },
+    "story_signature": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Story Signature",
+     "type": "string"
+    },
+    "video_fingerprint": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Video Fingerprint"
+    },
+    "assets": {
+     "minLength": 1,
+     "title": "Assets",
+     "type": "string"
+    },
+    "revisions": {
+     "items": {
+      "$ref": "#/$defs/Revision"
+     },
+     "title": "Revisions",
+     "type": "array"
+    }
+   },
+   "required": [
+    "episode_id",
+    "folder",
+    "worlds",
+    "run_groups",
+    "title",
+    "status",
+    "central_question",
+    "focal_characters",
+    "signature",
+    "story_beats",
+    "editorial_contribution",
+    "storyboard",
+    "script_fingerprint",
+    "story_signature",
+    "video_fingerprint",
+    "assets"
+   ],
+   "title": "RegistryEntryV2",
+   "type": "object"
+  },
+  "Revision": {
+   "additionalProperties": false,
+   "description": "One version of the same episode. Revisions are not separate episodes; only the release candidate may be published.",
+   "properties": {
+    "revision": {
+     "pattern": "^V\\d+$",
+     "title": "Revision",
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "baseline",
+      "release_candidate"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "storyboard": {
+     "minLength": 1,
+     "title": "Storyboard",
+     "type": "string"
+    },
+    "script_fingerprint": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Script Fingerprint",
+     "type": "string"
+    }
+   },
+   "required": [
+    "revision",
+    "role",
+    "storyboard",
+    "script_fingerprint"
+   ],
+   "title": "Revision",
+   "type": "object"
+  },
+  "RunGroup": {
+   "additionalProperties": false,
+   "description": "The runs that an aggregate speaks of. They are read from the storyboard, so a brief cannot widen or narrow them.",
+   "properties": {
+    "label": {
+     "minLength": 1,
+     "title": "Label",
+     "type": "string"
+    },
+    "datasets": {
+     "description": "Name in the episode manifest, and checksum of the file",
+     "minProperties": 1,
+     "patternProperties": {
+      "^[a-z][a-z0-9_]*$": {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      }
+     },
+     "title": "Datasets",
+     "type": "object"
+    },
+    "seeds": {
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 2,
+     "title": "Seeds",
+     "type": "array"
+    },
+    "policies": {
+     "description": "Recorded rules, as in the runs",
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Policies",
+     "type": "array"
+    }
+   },
+   "required": [
+    "label",
+    "datasets",
+    "seeds",
+    "policies"
+   ],
+   "title": "RunGroup",
+   "type": "object"
+  },
+  "Signature": {
+   "additionalProperties": false,
+   "properties": {
+    "conflict": {
+     "enum": [
+      "resource_scarcity",
+      "competition_for_resource",
+      "failed_exchange",
+      "isolation",
+      "rule_side_effect",
+      "community_change",
+      "experiment",
+      "other"
+     ],
+     "title": "Conflict",
+     "type": "string"
+    },
+    "cause": {
+     "enum": [
+      "goal_emptied_by_others",
+      "resource_far_away",
+      "rule_blocks_action",
+      "gift_or_trade",
+      "missing_gift_or_trade",
+      "position_at_start",
+      "changed_rule",
+      "unknown",
+      "other"
+     ],
+     "title": "Cause",
+     "type": "string"
+    },
+    "turning_point": {
+     "enum": [
+      "collapse",
+      "recovery",
+      "gift_received",
+      "trade",
+      "resource_lost",
+      "resource_found",
+      "relationship_change",
+      "population_shift",
+      "none",
+      "other"
+     ],
+     "title": "Turning Point",
+     "type": "string"
+    },
+    "outcome": {
+     "enum": [
+      "stays_collapsed",
+      "recovers",
+      "stable",
+      "community_declines",
+      "community_recovers",
+      "hypothesis_supported",
+      "hypothesis_not_supported",
+      "open",
+      "other"
+     ],
+     "title": "Outcome",
+     "type": "string"
+    }
+   },
+   "required": [
+    "conflict",
+    "cause",
+    "turning_point",
+    "outcome"
+   ],
+   "title": "Signature",
+   "type": "object"
+  },
+  "Statement": {
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "classification": {
+     "enum": [
+      "OBSERVED",
+      "INFERRED",
+      "DRAMATIZED",
+      "QUESTION"
+     ],
+     "title": "Classification",
+     "type": "string"
+    },
+    "sentences": {
+     "description": "Sentence IDs of the storyboard that carry the proof",
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Sentences",
+     "type": "array"
+    },
+    "figures": {
+     "items": {
+      "$ref": "#/$defs/Figure"
+     },
+     "title": "Figures",
+     "type": "array"
+    }
+   },
+   "required": [
+    "text",
+    "classification"
+   ],
+   "title": "Statement",
+   "type": "object"
+  },
+  "StatementV2": {
+   "additionalProperties": false,
+   "description": "A factual statement says of which worlds it speaks, or of which group of runs; never of both.",
+   "properties": {
+    "text": {
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "classification": {
+     "enum": [
+      "OBSERVED",
+      "INFERRED",
+      "DRAMATIZED",
+      "QUESTION"
+     ],
+     "title": "Classification",
+     "type": "string"
+    },
+    "sentences": {
+     "description": "Sentence IDs of the storyboard that carry the proof",
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Sentences",
+     "type": "array"
+    },
+    "figures": {
+     "items": {
+      "$ref": "#/$defs/Figure"
+     },
+     "title": "Figures",
+     "type": "array"
+    },
+    "worlds": {
+     "items": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "type": "string"
+     },
+     "title": "Worlds",
+     "type": "array"
+    },
+    "run_group": {
+     "anyOf": [
+      {
+       "pattern": "^[a-z][a-z0-9_]*$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Run Group"
+    }
+   },
+   "required": [
+    "text",
+    "classification"
+   ],
+   "title": "StatementV2",
+   "type": "object"
+  },
+  "WorldRef": {
+   "additionalProperties": false,
+   "description": "A world the episode shows. `canonical` is the timeline the series goes on with; an `experimental` one is a stored comparison and never becomes its history.",
+   "properties": {
+    "run_id": {
+     "minLength": 1,
+     "title": "Run Id",
+     "type": "string"
+    },
+    "label": {
+     "description": "Name in the narration and the picture",
+     "minLength": 1,
+     "title": "Label",
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "canonical",
+      "experimental"
+     ],
+     "title": "Role",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "label",
+    "role"
+   ],
+   "title": "WorldRef",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "Entries of version 1 are kept unchanged beside those of episodes with several runs.",
+ "properties": {
+  "format": {
+   "const": "genesis-episode-registry-v2",
+   "title": "Format",
+   "type": "string"
+  },
+  "episodes": {
+   "items": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/RegistryEntry"
+     },
+     {
+      "$ref": "#/$defs/RegistryEntryV2"
+     }
+    ]
+   },
+   "title": "Episodes",
+   "type": "array"
+  }
+ },
+ "required": [
+  "format",
+  "episodes"
+ ],
+ "title": "RegistryV2",
+ "type": "object"
+}

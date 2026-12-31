@@ -1,0 +1,285 @@
+{
+ "format": "genesis-episode-brief-v2",
+ "episode_id": "EP002",
+ "title": "We Changed One Rule. Not Every Islander Was Better Off",
+ "worlds": {
+  "a": {
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "label": "World A",
+   "role": "canonical"
+  },
+  "b": {
+   "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+   "label": "World B",
+   "role": "experimental"
+  },
+  "c": {
+   "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+   "label": "World C",
+   "role": "experimental"
+  }
+ },
+ "run_groups": {
+  "twelve_islands": {
+   "label": "12 hòn đảo khác, seed 201 đến 212",
+   "datasets": {
+    "study": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+    "trips": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c"
+   },
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212
+   ],
+   "policies": [
+    "0.3.0-vs1",
+    "0.3.0-vs1+water-crowd-v1",
+    "0.3.0-vs1+water-reserve-v1"
+   ]
+  }
+ },
+ "storyboard": "production/episodes/EP002-one-rule/storyboard.json",
+ "central_question": {
+  "text": "Điều gì xảy ra khi ta đổi một luật chọn tài nguyên?",
+  "classification": "QUESTION",
+  "sentences": []
+ },
+ "analytical_question": {
+  "text": "Kết quả chung tốt hơn có tốt cho mọi cư dân?",
+  "classification": "QUESTION",
+  "sentences": []
+ },
+ "focal_characters": [
+  {
+   "npc": "npc-083",
+   "worlds": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "npc": "npc-060",
+   "worlds": [
+    "a",
+    "b",
+    "c"
+   ]
+  }
+ ],
+ "key_events": [
+  {
+   "text": "Ngày 20, giờ 23: 083 gục ở World A; cùng giờ đó ở World B, 083 còn đầy máu.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S01-1",
+    "S02-1"
+   ],
+   "worlds": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "text": "Ở ngày 3, giờ 1, World A và World B tách ra: 083 đi tới suối 12 đơn vị ở World B, không phải 10.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S05-2"
+   ],
+   "worlds": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "text": "Trong 30 ngày, 083 gục 3 lần ở World A, chưa lần nào ở World B và World C.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S07-1"
+   ],
+   "worlds": [
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "text": "Đổi mỗi luật chọn suối: trên 12 hòn đảo khác, trung vị số cư dân gục ít nhất một lần là 50 với luật của World A, 13 với World B, 17 với World C, và thấp hơn trên cả 12 hòn đảo.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S08-1",
+    "S08-2"
+   ],
+   "run_group": "twelve_islands"
+  },
+  {
+   "text": "Ngày 20, giờ 14 ở World B, 060 gục; ở World A và World C, 060 chưa lần nào gục.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S10-2",
+    "S10-3"
+   ],
+   "worlds": [
+    "a",
+    "b",
+    "c"
+   ]
+  }
+ ],
+ "causal_chain": [
+  {
+   "text": "Luật của World A chọn suối gần nhất còn nước, không xét còn bao nhiêu.",
+   "classification": "INFERRED",
+   "sentences": [
+    "S04-1",
+    "S04-2"
+   ],
+   "worlds": [
+    "a"
+   ]
+  },
+  {
+   "text": "Luật của World B lấy lượng nước trừ số bước.",
+   "classification": "INFERRED",
+   "sentences": [
+    "S05-1"
+   ],
+   "worlds": [
+    "b"
+   ]
+  },
+  {
+   "text": "Lý do nhìn thấy trong số liệu của các hòn đảo đó: 47 phần trăm số chuyến đi bắt đầu về phía một suối gần cạn với luật của World A, chưa tới một phần trăm với luật của World B; đổi lại 39 phần trăm số chuyến ở luật B đổi đích giữa đường.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S09-1",
+    "S09-2"
+   ],
+   "run_group": "twelve_islands"
+  },
+  {
+   "text": "Đổi mỗi luật chọn suối: trên 12 hòn đảo khác, trung vị số cư dân gục ít nhất một lần là 50 với luật của World A, 13 với World B, 17 với World C, và thấp hơn trên cả 12 hòn đảo.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S08-1",
+    "S08-2"
+   ],
+   "run_group": "twelve_islands"
+  },
+  {
+   "text": "Chuyện đó không riêng một đảo: trên 11 trong 12 hòn đảo khác cũng có cư dân chỉ gục với luật của World B, trung vị là 4.",
+   "classification": "OBSERVED",
+   "sentences": [
+    "S11-2"
+   ],
+   "run_group": "twelve_islands"
+  }
+ ],
+ "turning_point": {
+  "text": "Ở World B, ngày 20, giờ 14, cư dân 060 gục.",
+  "classification": "OBSERVED",
+  "sentences": [
+   "S10-2"
+  ],
+  "worlds": [
+   "b"
+  ]
+ },
+ "outcome": {
+  "text": "Hệ quả không đều: trên hòn đảo này 33 cư dân chỉ gục ở World A, 13 chỉ gục ở World B.",
+  "classification": "OBSERVED",
+  "sentences": [
+   "S11-1"
+  ],
+  "worlds": [
+   "a",
+   "b"
+  ]
+ },
+ "entertainment_value": "Cùng một cư dân, cùng một giờ, hai kết quả. Người xem tưởng đây là chuyện một luật tốt hơn, rồi thấy một cư dân khác gục trong chính thế giới có luật đó. Ba quyết định được cho xem bằng hai con suối trên bản đồ, không bằng công thức.",
+ "analytical_value": [
+  {
+   "kind": "compares_runs",
+   "statement": {
+    "text": "Đổi mỗi luật chọn suối: trên 12 hòn đảo khác, trung vị số cư dân gục ít nhất một lần là 50 với luật của World A, 13 với World B, 17 với World C, và thấp hơn trên cả 12 hòn đảo.",
+    "classification": "OBSERVED",
+    "sentences": [
+     "S08-1",
+     "S08-2"
+    ],
+    "run_group": "twelve_islands"
+   }
+  },
+  {
+   "kind": "explains_mechanism",
+   "statement": {
+    "text": "Mỗi luật được giải thích bằng một quyết định thật trên bản đồ: World A chỉ hỏi suối nào gần và còn nước; World B lấy lượng nước trừ số bước; World C còn trừ thêm cho người đang tới đó.",
+    "classification": "INFERRED",
+    "sentences": [
+     "S04-1",
+     "S05-1",
+     "S06-1"
+    ],
+    "worlds": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "kind": "community_analysis",
+   "statement": {
+    "text": "Hệ quả không đều: trên hòn đảo này 33 cư dân chỉ gục ở World A, 13 chỉ gục ở World B.",
+    "classification": "OBSERVED",
+    "sentences": [
+     "S11-1"
+    ],
+    "worlds": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "kind": "tests_hypothesis",
+   "statement": {
+    "text": "Chuyện đó không riêng một đảo: trên 11 trong 12 hòn đảo khác cũng có cư dân chỉ gục với luật của World B, trung vị là 4.",
+    "classification": "OBSERVED",
+    "sentences": [
+     "S11-2"
+    ],
+    "run_group": "twelve_islands"
+   }
+  }
+ ],
+ "difference_from_previous": "EP001 đi theo 083 trong một thế giới và hỏi vì sao cư dân này gục trên ô còn nước. EP002 đổi một luật, so ba thế giới cùng điểm xuất phát, dùng số liệu của 12 hòn đảo khác và hỏi ai không được lợi. Chuỗi năm con suối của EP001 không được kể lại.",
+ "why_watch": "Để biết đổi một luật nhỏ thì cả đảo ra sao, và vì sao vẫn có cư dân gục.",
+ "audience_takeaway": {
+  "text": "Trong mô phỏng này, tổng tốt hơn không có nghĩa là tốt hơn cho mọi cư dân: 060 gục ở World B, chưa lần nào ở World A.",
+  "classification": "OBSERVED",
+  "sentences": [
+   "S12-2"
+  ],
+  "worlds": [
+   "a",
+   "b"
+  ]
+ },
+ "signature": {
+  "conflict": "experiment",
+  "cause": "changed_rule",
+  "turning_point": "collapse",
+  "outcome": "hypothesis_supported"
+ },
+ "other_world_notice": "World B và World C là hai thế giới so sánh. Dòng thời gian của series vẫn là World A, thế giới của EP001. Trong tập, tên thế giới luôn hiện ở góc trái."
+}

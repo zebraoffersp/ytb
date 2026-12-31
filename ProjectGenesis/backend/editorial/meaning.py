@@ -5,14 +5,17 @@ A claim is a check with roles instead of names: `takes_last(other, place)`. It s
 import math
 from itertools import pairwise, product
 
-from episode.components import PROOFS
+from episode.components import COMPARISONS, PROOFS, WORLD_PROOFS
 
-from .models import Brief
+from .models import Brief, BriefV2
+
+EVERY = PROOFS | WORLD_PROOFS | COMPARISONS
 
 NUMBERS = ((0, "none"), (2, "one or two"), (9, "a few"), (99, "tens"))
 WEIGHTED_FROM = 3  # episodes; below that every claim weighs the same
 # Checks that say what happened or which rule acted. The others only place or count something and never stand in a cause.
-HAPPENINGS = {"act", "collapse", "takes_last", "nearest", "nearest_not_fullest", "redirected", "cannot_walk_or_gather", "rest_blocked_by", "heals", "thirst_drains", "drinks_own_water", "heading_there"}
+HAPPENINGS = {"act", "collapse", "takes_last", "nearest", "nearest_not_fullest", "redirected", "cannot_walk_or_gather", "rest_blocked_by", "heals", "thirst_drains", "drinks_own_water", "heading_there",
+              "chose_by_rule", "ignores_stock", "uses_stock", "uses_others", "first_apart", "first_difference", "changed_sides", "only_water_goal", "share_of_trips", "share_under_one", "median_newly", "seeds_newly", "median_affected", "both_fewer_everywhere", "never_at_zero"}
 
 
 def _role(npc: str, hero: str) -> str:
@@ -25,7 +28,7 @@ def _amount(value: int) -> str:
 
 def claim(check: dict, hero: str) -> str:
     """`check` as stored in a storyboard. Events, hours and slots are left out: they say when and where in the text, not what."""
-    kinds, args, parts = PROOFS[check["check"]], check["arguments"], []
+    kinds, args, parts = EVERY[check["check"]], check["arguments"], []
     if kinds and kinds[-1].endswith("*"):
         return f"{check['check']}({len(args)})"
     for kind, value in zip(kinds, args):
@@ -43,7 +46,9 @@ def claim(check: dict, hero: str) -> str:
             parts.append("place" if place else _amount(value) if type(value) is int else _role(value, hero) if str(value).startswith("npc-") else str(value))
         elif kind == "int":
             parts.append(_amount(value))
-        elif kind in ("need", "resource", "action") and value:
+        elif kind == "worlds":
+            parts.append(f"{len(value)} worlds")
+        elif kind in ("need", "resource", "action", "trips", "policy") and value:
             parts.append(value)
     return f"{check['check']}({', '.join(parts)})"
 
@@ -83,7 +88,7 @@ def _stated(check: dict, hero: str) -> list[tuple[str, str, str]]:
     return []
 
 
-def causes(storyboard: dict, hero: str, brief: Brief | None = None) -> set[tuple[str, str, str]]:
+def causes(storyboard: dict, hero: str, brief: Brief | BriefV2 | None = None) -> set[tuple[str, str, str]]:
     """Labelled edges. With a brief also from each step of its causal chain to the next; the order of events alone never makes one."""
     sentences = _sentences(storyboard)
     edges = {e for checks in sentences.values() for c in checks for e in _stated(c, hero)}
@@ -97,7 +102,7 @@ def _paths(edges: set[tuple[str, str, str]]) -> set[tuple]:
     return {(*a, *b[1:]) for a in edges for b in edges if a[2] == b[0]}
 
 
-def compare(mine: tuple[dict, str, Brief | None], theirs: tuple[dict, str, Brief | None], weight: dict[str, float]) -> dict:
+def compare(mine: tuple[dict, str, Brief | BriefV2 | None], theirs: tuple[dict, str, Brief | BriefV2 | None], weight: dict[str, float]) -> dict:
     """Each side: storyboard, main resident, brief. Without both briefs only the causes that checks prove are compared."""
     a, b = (claims(board, hero) for board, hero, _ in (mine, theirs))
     chained = mine[2] is not None and theirs[2] is not None

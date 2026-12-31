@@ -14,8 +14,9 @@ from pydantic import ValidationError
 from cinema.bundle import sha256
 from story.proof import ProofError, need
 
-from . import originality
-from .models import APPROVALS, CRITERIA, POLICY_ITEMS, ROOT, THRESHOLD, Approval, Assets, AudienceData, Brief, Compliance, Registry, RegistryEntry, Review, Revision, Series, Statement
+from . import branches, originality
+from .models import APPROVALS, BY_FORMAT, CRITERIA, POLICY_ITEMS, ROOT, THRESHOLD, Approval, Assets, AudienceData, Brief, BriefV2, Compliance, Registry, RegistryEntry, RegistryEntryV2, RegistryV2, Review, Revision, Series, SeriesV2, Statement
+from .originality import AnyBrief, AnyEntry
 
 PASS, FAIL, BLOCKED = "PASS", "FAIL", "BLOCKED"
 POLICY_DAYS = 30
@@ -26,6 +27,12 @@ CONTRACT = {"approved": PASS, "rejected": FAIL, None: BLOCKED}
 def read(path: Path, model=None):
     data = json.loads(path.read_text(encoding="utf-8"))
     return model.model_validate(data) if model else data
+
+
+def read_any(path: Path):
+    """A brief, registry or series of whichever version. A brief of version 1 has no format of its own."""
+    data = read(path)
+    return BY_FORMAT.get(data.get("format"), Brief).model_validate(data)
 
 
 def _numbers(text: str) -> set[str]:
@@ -42,18 +49,18 @@ def figure_value(data, path: str):
     return data
 
 
-def check_statement(name: str, s: Statement, sentences: dict, root: Path, hero: str) -> list[str]:
-    """`hero` is the main resident, whom sentences may call "it". Everyone else must be named in a cited sentence."""
+def check_statement(name: str, s: Statement, sentences: dict, root: Path, known_by_number: set[str]) -> list[str]:
+    """`known_by_number`: residents whom sentences may call "it". Everyone else must be named in a cited sentence."""
     if s.classification not in FACT:
         found = [f"{name}: {s.classification} may not carry proof"] if s.sentences or s.figures else []
         return found + ([f"{name}: a QUESTION must be asked as one"] if s.classification == "QUESTION" and not s.text.endswith("?") else [])
     found = [] if s.sentences or s.figures else [f"{name}: a factual statement without evidence"]
     known = [sentences[i] for i in s.sentences if i in sentences]
     found += [f"{name}: sentence {i} is not in the storyboard" for i in s.sentences if i not in sentences]
-    found += [f"{name}: sentence {k['sentence_id']} is {k['classification']} and proves nothing" for k in known if not k["evidence"]]
+    found += [f"{name}: sentence {k['sentence_id']} is {k['classification']} and proves nothing" for k in known if not (k["evidence"] or k.get("datasets"))]
     if known and ("INFERRED" in {k["classification"] for k in known}) != (s.classification == "INFERRED"):
         found.append(f"{name}: is {s.classification}, but its sentences are {sorted({k['classification'] for k in known})}")
-    allowed = {hero.removeprefix("npc-")}
+    allowed = {n.removeprefix("npc-") for n in known_by_number}
     for k in known:
         allowed |= _numbers(k["en"]) | _numbers(k["vi"])
     for f in s.figures:
@@ -69,21 +76,34 @@ def check_statement(name: str, s: Statement, sentences: dict, root: Path, hero: 
     return found
 
 
-def check_brief(brief: Brief, storyboard: dict, root: Path) -> list[str]:
-    sentences = {s["sentence_id"]: s for scene in storyboard["scenes"] for s in scene["narration"]}
-    found = [] if storyboard.get("run_id") == brief.run_id else ["the storyboard belongs to another run"]
-    if any(run != brief.run_id for run, _ in originality.events(storyboard)):
-        found.append("the storyboard mixes events of several runs")
+def check_brief(brief: AnyBrief, storyboard: dict, root: Path) -> list[str]:
+    sentences, several = branches.sentences_of(storyboard), isinstance(brief, BriefV2)
+    if several:
+        found = branches.check_board(brief, storyboard)
+        if found and "worlds" not in storyboard:
+            return found
+    else:
+        found = [] if storyboard.get("run_id") == brief.run_id else ["the storyboard belongs to another run"]
+        if any(run != brief.run_id for run, _ in originality.events(storyboard)):
+            found.append("the storyboard mixes events of several runs")
     actors = {a for scene in storyboard["scenes"] for a in scene["actor_ids"]}
-    found += [f"{n} is not in the storyboard" for n in brief.focal_characters if n not in actors]
+    found += [f"{n} is not in the storyboard" for n in brief.people if n not in actors]
     if brief.central_question.classification != "QUESTION":
         found.append("central_question: must be a QUESTION")
     facts = {"turning_point": brief.turning_point, "outcome": brief.outcome, "audience_takeaway": brief.audience_takeaway}
     facts |= {f"{n}[{i}]": s for n in ("key_events", "causal_chain") for i, s in enumerate(getattr(brief, n))}
     facts |= {f"analytical_value[{i}]": c.statement for i, c in enumerate(brief.analytical_value)}
     found += [f"{n}: must be OBSERVED or INFERRED" for n, s in facts.items() if s.classification not in FACT]
-    for name, s in (facts | {"central_question": brief.central_question}).items():
-        found += check_statement(name, s, sentences, root, brief.focal_characters[0])
+    asked = {"central_question": brief.central_question}
+    if several and brief.analytical_question:
+        asked["analytical_question"] = brief.analytical_question
+        found += [] if brief.analytical_question.classification == "QUESTION" else ["analytical_question: must be a QUESTION"]
+    for name, s in (facts | asked).items():
+        if several:  # a resident may be called by number when a cited sentence proves something about them, in whatever words
+            proven = {n for i in s.sentences if i in sentences for n, _ in branches.spoken_of(sentences[i])}
+            found += check_statement(name, s, sentences, root, proven) + branches.check_scope(name, s, brief, sentences)
+        else:
+            found += check_statement(name, s, sentences, root, {brief.people[0]})
     return found
 
 
@@ -125,23 +145,44 @@ def policy(compliance: Compliance, today: date) -> dict:
     return _gate(problems, waiting, "Says nothing about whether YouTube will accept the channel for monetization.")
 
 
-def continuity(series: Series, brief: Brief, production: Path | None, folder: Path) -> dict:
-    world = next((w for w in series.worlds if w.run_id == brief.run_id), None)
+def _registered(series: Series | SeriesV2, brief: BriefV2) -> list[str]:
+    """Every world of the brief is one of the series, in the same role; a branch belongs to the timeline that the brief compares it with."""
+    known, found = {w.run_id: w for w in series.worlds}, []
+    canonical = next((known.get(w.run_id) for w in brief.worlds.values() if w.role == "canonical"), None)
+    for ref in brief.worlds.values():
+        world = known.get(ref.run_id)
+        if world is None:
+            found.append(f"{ref.label}: the run is not a registered world of the series")
+        elif (world.role == "main") != (ref.role == "canonical"):
+            found.append(f"{ref.label}: is {ref.role} in the brief and {world.role} in the series")
+        elif canonical and getattr(world, "branch_of", None) not in (None, canonical.world_id):
+            found.append(f"{ref.label}: is a branch of another timeline")
+    return found
+
+
+def continuity(series: Series | SeriesV2, brief: AnyBrief, production: Path | None, folder: Path) -> dict:
+    several = isinstance(brief, BriefV2)
+    runs = {k: w.run_id for k, w in brief.worlds.items()} if several else {None: brief.run_id}
+    worlds = {k: next((w for w in series.worlds if w.run_id == r), None) for k, r in runs.items()}
     problems, waiting = [], []
-    if world is None:
+    if several:
+        problems += _registered(series, brief)
+    elif worlds[None] is None:
         problems.append("the run is not a registered world of the series")
-    elif world.role != "main" and not brief.other_world_notice:
+    elif worlds[None].role != "main" and not brief.other_world_notice:
         problems.append("another world is used and viewers are not told")
     if sum(w.role == "main" for w in series.worlds) != 1:
         problems.append("the series needs exactly one main world")
     # Newer productions record the colours that were drawn; for older ones the episode manifest says them (ADR 0012)
-    drawn = (read(production / "replay_manifest.json").get("cast_colours") if production else None) or ({c["npc"]: c["colour"] for c in read(folder / "manifest.json")["cast"]} if (folder / "manifest.json").exists() else {})
-    if world and world.role == "main":
+    drawn = (read(production / "replay_manifest.json").get("cast_colours") if production else None) or (next(({c["npc"]: c["colour"] for c in read(folder / n)["cast"]} for n in ("manifest.json", "episode_manifest.json") if (folder / n).exists()), {}))
+    if several or worlds[None] and worlds[None].role == "main":  # a branch has the same residents as its timeline
         problems += [f"{n}: drawn in {c}, the series says {series.cast_colours[n]}" for n, c in drawn.items() if series.cast_colours.get(n, c) != c]
     if not drawn:
         waiting.append("the colours of the residents are recorded nowhere")
-    if production and world and read(production / "replay_manifest.json")["database_sha256"] != world.database_sha256:
-        problems.append("the video was made from another database")
+    if production:
+        made = read(production / "replay_manifest.json")
+        used = {k: (made.get("worlds", {}).get(k, {}) if several else made).get("database_sha256") for k in worlds}
+        problems += [f"{brief.worlds[k].label}: the video was made from another database" if several else "the video was made from another database" for k, w in worlds.items() if w and used[k] != w.database_sha256]
     if series.narrator_voice is None:
         waiting.append("the series has no narrator voice yet")
     elif production and (production / "voice_config.json").exists():
@@ -150,7 +191,7 @@ def continuity(series: Series, brief: Brief, production: Path | None, folder: Pa
     return _gate(problems, waiting)
 
 
-def subjects(folder: Path, brief: Brief, thumbnail: Path, video: str | None, root: Path) -> dict[str, str | None]:
+def subjects(folder: Path, brief: AnyBrief, thumbnail: Path, video: str | None, root: Path) -> dict[str, str | None]:
     """Checksum of what each approval refers to."""
     text, board = sha256(folder / "episode_brief.json"), sha256(root / brief.storyboard)
     return {"episode_brief": text, "hook": board, "editorial_value": text, "script": board, "storyboard": board, "final_video": video,
@@ -193,13 +234,13 @@ def scores(review: Review) -> dict:
                    "criteria": {n: {"max": CRITERIA[n]} | s.model_dump() for n, s in given.items()}}  # fmt: skip
 
 
-def check_registry(registry: Registry, root: Path, ready: dict[str, bool]) -> list[str]:
+def check_registry(registry: Registry | RegistryV2, root: Path, ready: dict[str, bool]) -> list[str]:
     """`ready` tells for which episodes the quality gate passes; no other may be approved or published."""
     ids = [e.episode_id for e in registry.episodes]
     found = [f"{i} is registered twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
     for e in registry.episodes:
         try:
-            brief, board = read(root / e.folder / "episode_brief.json", Brief), read(root / e.storyboard)
+            brief, board = read_any(root / e.folder / "episode_brief.json"), read(root / e.storyboard)
         except (OSError, ValidationError) as exc:
             found.append(f"{e.episode_id}: {type(exc).__name__} in its files")
             continue
@@ -217,7 +258,7 @@ def check_registry(registry: Registry, root: Path, ready: dict[str, bool]) -> li
     return found
 
 
-def check_revisions(e: RegistryEntry, root: Path) -> list[str]:
+def check_revisions(e: AnyEntry, root: Path) -> list[str]:
     """Versions of one episode: one release candidate, which is the registered script; the others keep their text."""
     if not e.revisions:
         return []
@@ -232,9 +273,11 @@ def check_revisions(e: RegistryEntry, root: Path) -> list[str]:
     return found
 
 
-def entry(brief: Brief, storyboard: dict, folder: str, status: str = "IN_REVIEW", video: str | None = None, revisions: list[Revision] = ()) -> RegistryEntry:
-    return RegistryEntry(
-        episode_id=brief.episode_id, folder=folder, run_id=brief.run_id, title=brief.title, status=status, central_question=brief.central_question.text, focal_characters=brief.focal_characters,
+def entry(brief: AnyBrief, storyboard: dict, folder: str, status: str = "IN_REVIEW", video: str | None = None, revisions: list[Revision] = ()) -> AnyEntry:
+    several = isinstance(brief, BriefV2)
+    made_from = {"worlds": brief.worlds, "run_groups": brief.run_groups} if several else {"run_id": brief.run_id}
+    return (RegistryEntryV2 if several else RegistryEntry)(
+        episode_id=brief.episode_id, folder=folder, **made_from, title=brief.title, status=status, central_question=brief.central_question.text, focal_characters=brief.focal_characters,
         signature=brief.signature, story_beats=originality.beats(storyboard), editorial_contribution=brief.analytical_value, storyboard=brief.storyboard,
         script_fingerprint=originality.digest(originality.script(storyboard)), story_signature=originality.story_signature(brief, storyboard), video_fingerprint=video, assets=f"{folder}/assets.json", revisions=list(revisions),
     )  # fmt: skip
@@ -247,17 +290,17 @@ def check_audience(data: AudienceData, root: Path) -> list[str]:
     return []
 
 
-def evaluate(folder: Path, registry: Registry, series: Series, today: date, root: Path = ROOT) -> tuple[dict, dict | None]:
+def evaluate(folder: Path, registry: Registry | RegistryV2, series: Series | SeriesV2, today: date, root: Path = ROOT) -> tuple[dict, dict | None]:
     """(quality report, originality report)"""
     try:
-        brief = read(folder / "episode_brief.json", Brief)
+        brief = read_any(folder / "episode_brief.json")
         storyboard = read(root / brief.storyboard)
         not_ready = check_brief(brief, storyboard, root)
     except (OSError, ValidationError, ValueError) as exc:
         return {"status": "EPISODE_NOT_READY", "overall": FAIL, "problems": [str(exc)[:1500]]}, None
     others = [(e, read(root / e.storyboard)) for e in registry.episodes if e.episode_id < brief.episode_id]
-    briefs = {e.episode_id: read(root / e.folder / "episode_brief.json", Brief) for e, _ in others}
-    old = [(e.episode_id, r.revision, read(root / r.storyboard), e.focal_characters[0]) for e in registry.episodes if e.episode_id <= brief.episode_id for r in e.revisions if r.role != "release_candidate"]
+    briefs = {e.episode_id: read_any(root / e.folder / "episode_brief.json") for e, _ in others}
+    old = [(e.episode_id, r.revision, read(root / r.storyboard), e.people[0]) for e in registry.episodes if e.episode_id <= brief.episode_id for r in e.revisions if r.role != "release_candidate"]
     report = originality.judge(brief, storyboard, others, briefs, old)
     assets, compliance, review = read(folder / "assets.json", Assets), read(folder / "compliance.json", Compliance), read(folder / "review.json", Review)
     need({assets.episode_id, compliance.episode_id, review.episode_id} == {brief.episode_id}, "files of different episodes are mixed")
@@ -311,15 +354,17 @@ def main() -> int:
     parser.add_argument("--register", action="store_true", help="write the episode into the registry as IN_REVIEW")
     args = parser.parse_args()
     base, folder = args.production_root, args.episode.resolve()
-    registry, series = read(base / "episode_registry.json", Registry), read(base / "series.json", Series)
+    registry, series = read_any(base / "episode_registry.json"), read_any(base / "series.json")
     if args.register:
-        brief = read(folder / "episode_brief.json", Brief)
+        brief = read_any(folder / "episode_brief.json")
         need(all(e.episode_id != brief.episode_id or e.status == "IN_REVIEW" for e in registry.episodes), "a decided episode is not changed")
         old = next((e for e in registry.episodes if e.episode_id == brief.episode_id), None)
         new = entry(brief, read(ROOT / brief.storyboard), folder.relative_to(ROOT).as_posix(), video=old and old.video_fingerprint)
         # A changed script is the new text of the release candidate; the baseline is never touched
         new.revisions = [r.model_copy(update={"storyboard": new.storyboard, "script_fingerprint": new.script_fingerprint}) if r.role == "release_candidate" else r for r in (old.revisions if old else [])]
-        registry = Registry(format=registry.format, episodes=sorted([e for e in registry.episodes if e is not old] + [new], key=lambda e: e.episode_id))
+        episodes = sorted([e for e in registry.episodes if e is not old] + [new], key=lambda e: e.episode_id)
+        # Version 2 only when an episode of several runs is there; entries of version 1 are written as they were
+        registry = RegistryV2(format="genesis-episode-registry-v2", episodes=episodes) if any(isinstance(e, RegistryEntryV2) for e in episodes) else Registry(format="genesis-episode-registry-v1", episodes=episodes)
         (base / "episode_registry.json").write_text(registry.model_dump_json(indent=1) + "\n", encoding="utf-8", newline="\n")
     quality, report = evaluate(folder, registry, series, args.today)
     name = folder.name

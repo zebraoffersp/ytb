@@ -17,7 +17,7 @@ Read ADR 0005, ADR 0010, ADR 0012 and ADR 0015 before editing; AGENTS.md is bind
 8. Free viewing: `npm.cmd --prefix frontend run dev`, then http://127.0.0.1:5173/replay.html (needs replay.json and cut.json in data/vs3).
 
 ## State
-Built: one run per episode (manifest v1), and up to four runs with one world per scene (manifest v2, spec/episode/episode_manifest_v2.schema.json, ADR 0015 step 1). Split screen and comparison panels (steps 2 and 3) are proposed and **not built**.
+Built: one run per episode (manifest v1), and up to four runs with one world per scene (manifest v2, spec/episode/episode_manifest_v2.schema.json, ADR 0015 step 1). Charts of an experiment are built (step 2). Split screen (step 3) is proposed and **not built**.
 With several runs, every scene has its own replay, `Truth` and drawing objects. Never keep a value of one world where another can read it, and never let a frame hold two worlds. Never fake a comparison by joining videos or typing numbers of another run into a label.
 
 ## Exit gate

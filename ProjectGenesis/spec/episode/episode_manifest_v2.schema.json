@@ -267,11 +267,26 @@
       "chose_by_rule",
       "never_at_zero",
       "collapses_of",
+      "ignores_stock",
+      "uses_stock",
+      "uses_others",
+      "days_in_run",
       "same_start",
       "first_difference",
       "changed_sides",
       "seeds_fewer",
-      "median_fewer"
+      "median_fewer",
+      "same_moment",
+      "first_apart",
+      "only_water_goal",
+      "islands",
+      "both_fewer_everywhere",
+      "median_affected",
+      "seeds_newly",
+      "median_newly",
+      "share_of_trips",
+      "share_under_one",
+      "one_rule_per_run"
      ],
      "title": "Check",
      "type": "string"
@@ -522,8 +537,11 @@
      "type": "object"
     },
     "unit": {
-     "const": "residents",
      "description": "What one unit of the figures is; the sentence must say it",
+     "enum": [
+      "residents",
+      "trips"
+     ],
      "title": "Unit",
      "type": "string"
     }
@@ -538,9 +556,9 @@
    "title": "Dataset",
    "type": "object"
   },
-  "Direction": {
+  "DirectionV2": {
    "additionalProperties": false,
-   "description": "Free text for people who read the storyboard. It is never shown or checked as a fact.",
+   "description": "For people who read the storyboard: what the picture explains, and why the scene is there.",
    "properties": {
     "visual": {
      "maxLength": 600,
@@ -581,13 +599,41 @@
      ],
      "default": null,
      "title": "Sound"
+    },
+    "visualization": {
+     "anyOf": [
+      {
+       "maxLength": 600,
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Visualization"
+    },
+    "purpose": {
+     "anyOf": [
+      {
+       "maxLength": 600,
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Purpose"
     }
    },
    "required": [
     "visual",
     "camera"
    ],
-   "title": "Direction",
+   "title": "DirectionV2",
    "type": "object"
   },
   "EventMoment": {
@@ -1339,7 +1385,7 @@
      "$ref": "#/$defs/TemplateV2"
     },
     "direction": {
-     "$ref": "#/$defs/Direction"
+     "$ref": "#/$defs/DirectionV2"
     },
     "time": {
      "description": "[moment of the video, hour of the simulation or @event]",
@@ -1438,6 +1484,7 @@
         "spotlight": "#/$defs/Spotlight",
         "spring_label": "#/$defs/SpringLabel",
         "status_card": "#/$defs/StatusCard",
+        "study_panel": "#/$defs/StudyPanel",
         "trail": "#/$defs/Trail",
         "vitals": "#/$defs/Vitals",
         "water_left": "#/$defs/WaterLeft"
@@ -1486,6 +1533,9 @@
        },
        {
         "$ref": "#/$defs/Panel"
+       },
+       {
+        "$ref": "#/$defs/StudyPanel"
        }
       ]
      },
@@ -1929,6 +1979,143 @@
     "policy_label"
    ],
    "title": "StoredWorld",
+   "type": "object"
+  },
+  "StudyPanel": {
+   "additionalProperties": false,
+   "description": "A chart of figures that were worked out from the experiment, or from two worlds of the episode. `rows`: when each group of values appears.",
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "From"
+    },
+    "to": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/At"
+      },
+      {
+       "$ref": "#/$defs/Part"
+      },
+      {
+       "$ref": "#/$defs/Word"
+      },
+      {
+       "$ref": "#/$defs/EventMoment"
+      }
+     ],
+     "title": "To"
+    },
+    "kind": {
+     "const": "study_panel",
+     "title": "Kind",
+     "type": "string"
+    },
+    "panel": {
+     "enum": [
+      "seeds",
+      "trips",
+      "sides"
+     ],
+     "title": "Panel",
+     "type": "string"
+    },
+    "dataset": {
+     "anyOf": [
+      {
+       "pattern": "^[a-z][a-z0-9_]*$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For seeds and trips",
+     "title": "Dataset"
+    },
+    "policies": {
+     "anyOf": [
+      {
+       "items": {
+        "pattern": "^[A-Z]$",
+        "type": "string"
+       },
+       "maxItems": 3,
+       "minItems": 2,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For seeds and trips; each must be the rule of a world of the episode",
+     "title": "Policies"
+    },
+    "worlds": {
+     "anyOf": [
+      {
+       "items": {
+        "pattern": "^[a-z][a-z0-9_]*$",
+        "type": "string"
+       },
+       "maxItems": 2,
+       "minItems": 2,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For sides",
+     "title": "Worlds"
+    },
+    "rows": {
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/At"
+       },
+       {
+        "$ref": "#/$defs/Part"
+       },
+       {
+        "$ref": "#/$defs/Word"
+       },
+       {
+        "$ref": "#/$defs/EventMoment"
+       }
+      ]
+     },
+     "maxItems": 3,
+     "minItems": 2,
+     "title": "Rows",
+     "type": "array"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "kind",
+    "panel",
+    "rows"
+   ],
+   "title": "StudyPanel",
    "type": "object"
   },
   "Target": {
@@ -2519,6 +2706,15 @@
    },
    "title": "Datasets",
    "type": "object"
+  },
+  "thumbnail_candidates": {
+   "description": "Other pictures the user may choose; each is drawn and compared with the database like the first",
+   "items": {
+    "$ref": "#/$defs/Thumbnail"
+   },
+   "maxItems": 4,
+   "title": "Thumbnail Candidates",
+   "type": "array"
   },
   "words_not_to_use": {
    "description": "In addition to those that are never allowed",

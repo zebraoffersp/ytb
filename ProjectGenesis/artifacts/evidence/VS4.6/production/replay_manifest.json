@@ -1,0 +1,423 @@
+{
+ "format": "genesis-episode-v2",
+ "worlds": {
+  "a": {
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "label": "World A",
+   "policy_id": "base",
+   "policy_label": "nearest spring",
+   "engine_version": "0.3.0-vs1",
+   "seed": 2026,
+   "scenario": "island-balanced-v1",
+   "population": 100,
+   "island": "island_one",
+   "ticks": [
+    0,
+    720
+   ],
+   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "state_hash": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+   "event_head_hash": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "replay_bundle_sha256": "f574065b2d3b0499b341f1f651f39ffe67a0abce911bcce1e38b6d568ea31904"
+  },
+  "b": {
+   "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+   "label": "World B",
+   "policy_id": "water-reserve-v1",
+   "policy_label": "most water minus steps",
+   "engine_version": "0.3.0-vs1+water-reserve-v1",
+   "seed": 2026,
+   "scenario": "island-balanced-v1",
+   "population": 100,
+   "island": "island_one",
+   "ticks": [
+    0,
+    720
+   ],
+   "database_sha256": "7bb6c092c5c332e2f7572c8d068fb661e2fb151ce3c2fa58124555ad928b2c50",
+   "state_hash": "c7efde5ff70459915e5fbecaf5203fe1bfdd1accd5f807c96fdad35acd858809",
+   "event_head_hash": "7aef25f92f988aff4edc5baafb38b1532d9392fca8dad27a20b1fb9907a092e7",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "replay_bundle_sha256": "9ff89c1796e5da730658d9cda34e0e272bd0fd700527a2ba07e30a601a9ce85a"
+  },
+  "c": {
+   "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+   "label": "World C",
+   "policy_id": "water-crowd-v1",
+   "policy_label": "as B, minus others heading there",
+   "engine_version": "0.3.0-vs1+water-crowd-v1",
+   "seed": 2026,
+   "scenario": "island-balanced-v1",
+   "population": 100,
+   "island": "island_one",
+   "ticks": [
+    0,
+    720
+   ],
+   "database_sha256": "7265799c9326bafc3c4e9ba04e42ebdd22faa85365cae37d63034bffdb65d9db",
+   "state_hash": "e96d3f0f506d118733ace24994eedb844b505f99bb9df3f2c0588b3bbcb11b16",
+   "event_head_hash": "36d12a589d3c1c8dc185dc63726b0a69dde2bd3a26f00cbd8139f95b2c75e5d5",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "replay_bundle_sha256": "2082db93f160e7c73c51f472373c902e18338977b6a4ba2a9aa6dfe64b1cd18e"
+  }
+ },
+ "storyboard_sha256": "a9a68e58323fff9752cdacd96f0538ade21fad12cedda3b8217abdec0b953e0a",
+ "cut_sha256": "dc1d5e948a76e9070280244fe1cc2c1184397d0a32e614aff91d9a25a82fa784",
+ "frames": 5099,
+ "fps": 30,
+ "seconds": 169.972,
+ "narration": "BLOCKED: not recorded",
+ "command": "python -m cinema.produce --manifest ../production/episodes/EP002-one-rule/episode_manifest.json --storyboard ../production/episodes/EP002-one-rule/storyboard.json --out <new folder> --name ep002_v1_final.mp4",
+ "episode_manifest_sha256": "1d0c442ccc0590c576578cf1c2cde09c9e7b11ae8beaf2b2a021a32b6ca93545",
+ "cast_colours": {
+  "npc-083": "#ff7a45",
+  "npc-060": "#e0c23c"
+ },
+ "rendering": "exact",
+ "sources_version": 2,
+ "sources": [
+  {
+   "path": "backend/app/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "backend/app/persistence/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "backend/app/persistence/migrations.py",
+   "sha256": "4987dd117b275c593577a68662e0fda7fb2c08ddaa48f62e6df8dd1233d14571"
+  },
+  {
+   "path": "backend/app/persistence/store.py",
+   "sha256": "2e45c92d73ffae3c1e63ff82a28440ac120b9c9e56731fe5df30a2694f4071ec"
+  },
+  {
+   "path": "backend/app/services/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "backend/app/services/rules.py",
+   "sha256": "f23f09883a3bbb6c097b1c7f380f579aabfa4d769d77c07622895c178a9e25b2"
+  },
+  {
+   "path": "backend/app/services/simulation.py",
+   "sha256": "66c0ccb67cd8ae322016b5ebbf47dd61db86b513c3b170271e977337d5cc870d"
+  },
+  {
+   "path": "backend/cinema/__init__.py",
+   "sha256": "0b493ad961f05cb8aa3b76847a00dec3e23aec64f5eeac3b8e89055f090f6c07"
+  },
+  {
+   "path": "backend/cinema/bundle.py",
+   "sha256": "0da4017dc354b2f6e1668ea0c9f41e7a3cb833febc365aedc85a938782dd7f81"
+  },
+  {
+   "path": "backend/cinema/compose.py",
+   "sha256": "133dfa235531c4cb5a4d8eb30a2c1837a60e0c99c6dc4c4f4b87067e1cfc5d1b"
+  },
+  {
+   "path": "backend/cinema/cut.py",
+   "sha256": "931ee166038ed16e76f95fbf0629737e348d16fca0674d8890acb59c447ca1a1"
+  },
+  {
+   "path": "backend/cinema/gate.py",
+   "sha256": "c8731d2975d8763af1995021dffe743eab2106b90945eb407765e05824ebdb47"
+  },
+  {
+   "path": "backend/cinema/produce.py",
+   "sha256": "1432ab27672b90862d8cd762b52a913208205a302a3a46f9f16780cd16bd037c"
+  },
+  {
+   "path": "backend/cinema/sound.py",
+   "sha256": "f71e3930f96ca422818b6d51d3188206e72c181e66514a2fbfadefa9de28282f"
+  },
+  {
+   "path": "backend/cinema/study.py",
+   "sha256": "ae0f63b1424337304af6c5d708d525f5e93c1d052739792a4d7f3152888f09d7"
+  },
+  {
+   "path": "backend/cinema/verify.py",
+   "sha256": "8c8e98116f73a18262fc858c6d597513de3b738679cf3368b5cc6e4d3324fba2"
+  },
+  {
+   "path": "backend/cinema/voice.py",
+   "sha256": "1a4aed0d31dd62b1b65d7df137b00ea27bd379d4c1aa7b671f0273e4052dfa2a"
+  },
+  {
+   "path": "backend/episode/__init__.py",
+   "sha256": "666047a56baa56651e2e9a1e9df4af7ba9c938363f1f97ee09571157e78979b6"
+  },
+  {
+   "path": "backend/episode/components.py",
+   "sha256": "f1ca9b4c818cc947f47a9159d420cc42c10a4418cfff6c0ebc6acb4ffeb082b9"
+  },
+  {
+   "path": "backend/episode/loader.py",
+   "sha256": "e2eb9eb669ed75a1bb87e2bf333068a2afaf57db048568670e270915cac8c4b9"
+  },
+  {
+   "path": "backend/episode/manifest.py",
+   "sha256": "79e6ee6cc9e8ccae7a12b3b7f83da2c9d44d5519c707e627a841d0cb96d90e96"
+  },
+  {
+   "path": "backend/episode/registry.py",
+   "sha256": "033308f14f09656afe7da5c14476539faa9c6737f19c3495d9e7581a34743d13"
+  },
+  {
+   "path": "backend/experiments/__init__.py",
+   "sha256": "2ee364a607ed1a6b131409834b8695a829ee472eab2b9173b9f4d601e2152648"
+  },
+  {
+   "path": "backend/experiments/water.py",
+   "sha256": "78bde59b216b72f5564991e530f749aaab34db3f87ccc5a3026ad029867e6f10"
+  },
+  {
+   "path": "backend/genesis/__init__.py",
+   "sha256": "8442c72abae15ea9ad9034868f93548b4f928128e05502e74c95c0188879cc8c"
+  },
+  {
+   "path": "backend/genesis/actions.py",
+   "sha256": "ca91aebc9349c7f33a9021f78b43ac8cb5002f054ef6b86713cd8d13452c06cd"
+  },
+  {
+   "path": "backend/genesis/canonical.py",
+   "sha256": "c2c83aa0634a57bdc3254902e68a150d80dafdae08e3a033709f41e38b42decc"
+  },
+  {
+   "path": "backend/genesis/config.py",
+   "sha256": "bbbad55c9d7d42b601b459700533002ed69152b7c39664d03868ac060d167e96"
+  },
+  {
+   "path": "backend/genesis/economy.py",
+   "sha256": "67ca4d45ca53b994be43b78f7ad095a5ed3d80041c21476efd573f43fadd70b2"
+  },
+  {
+   "path": "backend/genesis/engine.py",
+   "sha256": "09695fc5518d1bde86740c9ef49859ca5adad7700814783c1c056a79c34af8de"
+  },
+  {
+   "path": "backend/genesis/event_view.py",
+   "sha256": "3df834d469fe42b0e9475f3e65036feccd16896fd50e00ae314d47950b9ddf62"
+  },
+  {
+   "path": "backend/genesis/events.py",
+   "sha256": "17c435a4195b5c900ac9def974916317ddda6cdb88218f741b6cddcd8266237e"
+  },
+  {
+   "path": "backend/genesis/invariants.py",
+   "sha256": "53dcb1b9330a9b5afd9ebaf2f81afefef2061e53f962c8da8a60102637989f49"
+  },
+  {
+   "path": "backend/genesis/metrics.py",
+   "sha256": "633cd05449efbe5779ec84e677fb4a156dc8bbc4e93c6cf8c9a0e339be1038ae"
+  },
+  {
+   "path": "backend/genesis/models.py",
+   "sha256": "3bde016dba783134e008cbdc315621109acf8601d7742a19a584a83533f2c2ca"
+  },
+  {
+   "path": "backend/genesis/policy.py",
+   "sha256": "6ae79eb11f377f02e0981bd23d3688a2c235dea87eb75381360c9d55d3c3eeb2"
+  },
+  {
+   "path": "backend/genesis/reducer.py",
+   "sha256": "664d7ae5999441cfab272b8b5418130deedb9ba356c788fcf9a658b3d3664d8a"
+  },
+  {
+   "path": "backend/genesis/scenarios.py",
+   "sha256": "aad0b4456051334060d87ef91b8bd8c928ab1dab78cc944d6349277d92111b48"
+  },
+  {
+   "path": "backend/genesis/social.py",
+   "sha256": "aa1e20e4c8d6d14626ca2201e350d304073722cfd11cf9589bcae6452d58b5b3"
+  },
+  {
+   "path": "backend/genesis/world.py",
+   "sha256": "7ab6d2f51d3448617b322b53099e807bd13b976515b0577246c35efc29f489ce"
+  },
+  {
+   "path": "backend/requirements.lock",
+   "sha256": "94de9afb7af3982c42320574247bd17dc194a2d3fa08efa3435e4a5ddcc5ed43"
+  },
+  {
+   "path": "backend/story/__init__.py",
+   "sha256": "1bfe44be721878b8c85f9885abbf4feb3dea1d594ec4da5c394d16281252449d"
+  },
+  {
+   "path": "backend/story/beats.py",
+   "sha256": "558a1ca653c136d5a4b0f6926d33cb0fad4ab42b4e21d9147fff952dc6de4845"
+  },
+  {
+   "path": "backend/story/narrative.py",
+   "sha256": "a1b73d24e9524cbbd4b54091c052a06cc3a5892f8a88aa1fedc3e2f11f60984d"
+  },
+  {
+   "path": "backend/story/proof.py",
+   "sha256": "ed34c5d736a9bd0e6133e9b7c8f0945f0db57ab185dec88236888d3bdbfb5fc2"
+  },
+  {
+   "path": "backend/story/trips.py",
+   "sha256": "1003ab6124328cb056a26b09f77ffc8410eb499d8505ecefc140ec4cc8be01e5"
+  },
+  {
+   "path": "backend/story/worlds.py",
+   "sha256": "075452315d64045d5f3b82d17d85ec7481f2ccccd88f7737afac9be45a0d58d8"
+  },
+  {
+   "path": "frontend/package-lock.json",
+   "sha256": "740fade7b27d0d36a32444d1c81695383b565a8d2d971d18be05da0243422f08"
+  },
+  {
+   "path": "frontend/package.json",
+   "sha256": "459db2ce1ae17332ff2ab4a367e8c1c6df2fc997e24635f26ef60ad62340a5a8"
+  },
+  {
+   "path": "frontend/replay.html",
+   "sha256": "8b7b1b0390a17c3214f907a85a5841d632ba9c690e357208c3cf8f6b022098c2"
+  },
+  {
+   "path": "frontend/scripts/render.mjs",
+   "sha256": "5f0fc0de233e7d4ce28f84335f69a05d257f2826be87920f6840160cb27dc766"
+  },
+  {
+   "path": "frontend/src/cinema/art.ts",
+   "sha256": "86798ce307a8e3c4e97cb952bbaffed3f4c69c63905a69f0d8b9643b85f4a7d5"
+  },
+  {
+   "path": "frontend/src/cinema/cut.ts",
+   "sha256": "89bc8cf98310b38dc7fcad93ac4b928c9bfd7898a4ce1730c85cf162bbe9ad85"
+  },
+  {
+   "path": "frontend/src/cinema/hud.ts",
+   "sha256": "1fe848448e5534bffa9dbce2abc85e39cc40d796d23d3f69358b0b6c30e7e193"
+  },
+  {
+   "path": "frontend/src/cinema/main.ts",
+   "sha256": "e941794dd03d1ec8b2d4ec232b8cff8aca1e516cdda7a5ab6c0b0f25db0c5098"
+  },
+  {
+   "path": "frontend/src/cinema/replay.ts",
+   "sha256": "cbfdf70f6e0b389af90796f90b0fad081f3417ad6bc656db899d24905336ec5c"
+  },
+  {
+   "path": "frontend/src/cinema/stage.ts",
+   "sha256": "eaefdee349f5d28a4508b32e0d9ef27c32a15696242fb36efaf50ba21dcc5784"
+  },
+  {
+   "path": "frontend/src/cinema/study.ts",
+   "sha256": "7d3a581d46228d28f0e0ec4e8ee806a8a227096c24b58aae9ca0266f134057a3"
+  },
+  {
+   "path": "frontend/src/cinema/view.ts",
+   "sha256": "132f50a8ab10961ee9c870976cd2766850184b1ce436c9692bbc2a33cba07d0f"
+  },
+  {
+   "path": "frontend/src/cinema/viewer.css",
+   "sha256": "57007c66d78f6dd6c6f5d9cc854c8caa12e126c547a89f6df8acf838f51cddbb"
+  },
+  {
+   "path": "frontend/src/cinema/viewer.ts",
+   "sha256": "582b8a35bfcda9a670996b794116d0e1042b93394198436f42952c4f03a5c0a3"
+  },
+  {
+   "path": "frontend/src/cinema/world.ts",
+   "sha256": "8d3d7bf49991fe8e50ad4e2faf4f275111d1b390c3305e71baaacffa6f52dc7f"
+  },
+  {
+   "path": "frontend/tsconfig.json",
+   "sha256": "1617d21419f1e3bd5b856d594cc6098c651333f1ad1d1917d94c9f8ca1e6e3e4"
+  },
+  {
+   "path": "frontend/vite.config.ts",
+   "sha256": "e1a87a9bd1f87985acdfaa7f1453a458b96727420fd32ae5533673a46c8239a1"
+  },
+  {
+   "path": "production/series.json",
+   "sha256": "226ad3d113560456b437e57e4a18d2de5c57c7b05ba18ce0ec733bd4769d82ab"
+  }
+ ],
+ "files": [
+  {
+   "path": "ambience.wav",
+   "bytes": 32634748,
+   "sha256": "ecc16680b8d0a36814fa766f5dde0eb0706527c1fb761076128edcd22b0835d8"
+  },
+  {
+   "path": "bed.wav",
+   "bytes": 32634748,
+   "sha256": "9259eb2d8f0396883e7fafa83086bb612123f8f83e805ce856b9078233d55398"
+  },
+  {
+   "path": "effects.wav",
+   "bytes": 16317396,
+   "sha256": "52474c7808eb3db1ad71bc78a69dba3f49b36bd9b5ce99671e605f8d1edd9004"
+  },
+  {
+   "path": "evidence_mapping.json",
+   "bytes": 34759,
+   "sha256": "332371ff9c3d898da1a7ae1b57ac92b90bdf06150083284f9f8dda6ab82eea2a"
+  },
+  {
+   "path": "measurements.json",
+   "bytes": 1694,
+   "sha256": "bcf63ee89344efb33c80f6dc2e7a56e6074bd5ea95e3a575d7d58f9350238faf"
+  },
+  {
+   "path": "preview_ambience.mp4",
+   "bytes": 196919314,
+   "sha256": "31e15efff2d36eafbcfd882f71ad109c6aa4f1e3811ffcfb254af1745a838aaf"
+  },
+  {
+   "path": "preview_silent.mp4",
+   "bytes": 192715866,
+   "sha256": "c7954af874d3d07caf6dfa03d125f180512c8acda6fc0fa8f1fec076f8a77637"
+  },
+  {
+   "path": "quality_gate.json",
+   "bytes": 2350,
+   "sha256": "81c5f6201fec832eeb451ba4c47310fdd41eaa633fb35bf49dd506d035612113"
+  },
+  {
+   "path": "quality_gate.md",
+   "bytes": 1290,
+   "sha256": "34f72d718aeac96a48709082b2731c088cf9246986113d03ac1c8306e823b884"
+  },
+  {
+   "path": "render_log.json",
+   "bytes": 841,
+   "sha256": "f5234cafd8ada03a2239200c83a927858e9b2fcc22c0c4b9cf7108d7af482d0a"
+  },
+  {
+   "path": "storyboard.json",
+   "bytes": 87858,
+   "sha256": "a9a68e58323fff9752cdacd96f0538ade21fad12cedda3b8217abdec0b953e0a"
+  },
+  {
+   "path": "subtitles_en.srt",
+   "bytes": 3244,
+   "sha256": "d7fa44e1713997b8c27f001f3938af143d6bc152458384685e27e0da5823a70a"
+  },
+  {
+   "path": "subtitles_vi.srt",
+   "bytes": 3550,
+   "sha256": "5e0d28a163cbafa4e2658ce366a413da50111812a4d392a0604f9e97eeed8694"
+  },
+  {
+   "path": "thumbnail.png",
+   "bytes": 393949,
+   "sha256": "c9cc5455d4d7a5f145b5d4a53699884ee3db5b12482f4c02750ec493c1560f3e"
+  },
+  {
+   "path": "thumbnail_2.png",
+   "bytes": 469417,
+   "sha256": "96eca4f79848044f6ee31d5372ff04c331135795d090369ce28e65b6e20d69c0"
+  },
+  {
+   "path": "thumbnail_3.png",
+   "bytes": 559342,
+   "sha256": "d3196d169c6032c15655c655a2a6b142048ffe4624c9d408d63e7ee714130955"
+  }
+ ]
+}

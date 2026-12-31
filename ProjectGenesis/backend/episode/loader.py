@@ -99,7 +99,12 @@ def _brief(root: Path, manifest: Manifest) -> None:
         return
     brief = json.loads(_checked(root, manifest.brief.path, manifest.brief.sha256).read_text(encoding="utf-8"))
     need(brief["episode_id"] == manifest.episode_id, "the brief belongs to another episode")
-    need(brief["run_id"] in {r.run_id for r in manifest.runs.values()}, "the brief speaks of another run")
+    if brief.get("format") == "genesis-episode-brief-v2":
+        named = {k: (w["run_id"], w["label"]) for k, w in brief["worlds"].items()}
+        need(isinstance(manifest, ManifestV2) and named == {k: (r.run_id, r.label) for k, r in manifest.runs.items()}, "the brief and the manifest speak of other worlds")
+        brief = brief | {"focal_characters": [c["npc"] for c in brief["focal_characters"]]}
+    else:
+        need(brief["run_id"] in {r.run_id for r in manifest.runs.values()}, "the brief speaks of another run")
     need(brief["title"] == manifest.titles[0].en, "the first title is not the title of the brief")
     need(set(brief["focal_characters"]) == {c.npc for c in manifest.cast}, "the brief and the manifest have another cast")
 
@@ -128,7 +133,7 @@ def _slots(values: list) -> Iterator[BaseModel]:
 def _wording(manifest: Manifest) -> None:
     """Every text a viewer sees outside the proven sentences keeps to the same forbidden words."""
     overlays = [o for s in manifest.scenes for o in s.overlays]
-    shown = [o.label for o in overlays if o.kind == "spring_label"] + [o.title for o in overlays if o.kind == "chart"] + [manifest.thumbnail.text, *(manifest.closing.texts if manifest.closing else [])]
+    shown = [o.label for o in overlays if o.kind == "spring_label"] + [o.title for o in overlays if o.kind == "chart"] + [manifest.thumbnail.text, *(t.text for t in getattr(manifest, "thumbnail_candidates", [])), *(manifest.closing.texts if manifest.closing else [])]
     if isinstance(manifest, ManifestV2):
         shown += [text for w in manifest.runs.values() for text in (w.label, w.policy_label)]
         for text in [*shown, *(x for t in manifest.titles for x in (t.en, t.vi))]:
@@ -199,6 +204,8 @@ def load(path: Path, root: Path = ROOT) -> Episode:
                 found.append(None)
             elif kind == "event":
                 found.append(names.event(value))
+            elif kind == "anyevent":
+                found.append(names.anywhere(value))
             elif kind == "tile":
                 found.append(names.index(value))
             else:
@@ -274,6 +281,8 @@ def load(path: Path, root: Path = ROOT) -> Episode:
             shot["collapses"] = {"from": moment(item.start), "stocked_from": moment(item.stocked_from), "to": moment(item.end)}
         elif kind == "water_left":
             shot["water_left"] = {"from": moment(item.start), "near_from": moment(item.near_from), "to": moment(item.end), "steps": item.steps}
+        elif kind == "study_panel":
+            shot["study"] = {"from": moment(item.start), "rows": [moment(m) for m in item.rows], "to": moment(item.end)}
         elif kind == "panel":
             shot["panel"] = {
                 "kind": item.panel, **({"tiles": [names.tile(t) for t in item.tiles], "tick": item.tick} if item.tiles else {}), "from": moment(item.start),
@@ -316,7 +325,17 @@ def load(path: Path, root: Path = ROOT) -> Episode:
         return seen(scene) | {
             "title": scene.title, "sentences": [text(s) for s in scene.sentences], "focus": names.event(scene.focus), "visual": d.visual, "camera": d.camera,
             "screen": (screen[0], screen[1], screen[3], *([] if screen[2] == "OBSERVED" else [screen[2]])), **{k: getattr(d, k) for k in ("view", "sound") if getattr(d, k)},
-        }  # fmt: skip
+        } | (told(scene) if getattr(d, "purpose", None) else {})  # fmt: skip
+
+    def told(scene) -> dict:
+        """What the storyboard of an episode of several runs says beyond the proven sentences."""
+        d, chart = scene.direction, next((o for o in scene.overlays if o.kind == "study_panel"), None)
+        if chart and chart.dataset:
+            need(chart.dataset in manifest.datasets, f"{chart.dataset} is not a dataset of the manifest")
+            quoted.add(chart.dataset)
+        need(chart is None or not chart.worlds or set(chart.worlds) <= worlds.keys(), f"{scene.title}: the chart speaks of another world")
+        return {"about": {"visualization": d.visualization, "editorial_purpose": d.purpose, "camera_presets": [c.preset for c in scene.camera], "overlays": sorted({o.kind for o in scene.overlays}), "from": hour(scene.time[0][1]), "to": hour(scene.time[-1][1])},
+                **({"chart": {"kind": chart.panel, "dataset": chart.dataset, "policies": chart.policies, "worlds": chart.worlds}} if chart else {})}  # fmt: skip
 
     for scene in manifest.scenes:
         _moments(scene)
@@ -329,7 +348,7 @@ def load(path: Path, root: Path = ROOT) -> Episode:
         """Events by number, or by run and number when there may be several runs."""
         return [names.anywhere(r) if several else names.anywhere(r)[1] for r in refs]
 
-    source = {"WORLDS": worlds, "WORDS": manifest.words_not_to_use, "EVENTS": {(e.run, e.seq): e.tick for e in manifest.events.values()},
+    source = {"WORLDS": worlds, "DAY_AND_HOUR": not manifest.episode_id.startswith("TEST"), "WORDS": manifest.words_not_to_use, "EVENTS": {(e.run, e.seq): e.tick for e in manifest.events.values()},
               "DATASETS": {k: (_checked(root, d.file, d.sha256), d) for k, d in manifest.datasets.items()}} if several else {
               "DATABASE": first.stored.database, "RUN_ID": first.stored.run_id, "SCENARIO": first.scenario, "SEED": first.seed}  # fmt: skip
     script = SimpleNamespace(
@@ -340,13 +359,19 @@ def load(path: Path, root: Path = ROOT) -> Episode:
         TITLES=[(t.en, t.vi, t.note, cited(t.evidence)) for t in manifest.titles],
         THUMBNAILS=[(i.picture, i.text, i.classification, i.note) for i in manifest.thumbnail_ideas], FIGURES=figures, SECONDS=limits,
     )  # fmt: skip
-    shown = manifest.thumbnail
-    names.here = shown.run
+
+    def thumbnail(shown) -> dict:
+        names.here = shown.run
+        found = {"time": hour(shown.time), "camera": (target(shown.target), shown.zoom), "text": shown.text, "spring": names.tile(shown.tile)}
+        return found | ({"world": shown.run, "hero": shown.target.npc or manifest.hero, "claims": [(c.claim, c.value) for c in shown.claims]} if several else {})
+
+    first_picture = thumbnail(manifest.thumbnail)
     staging = SimpleNamespace(
         START=START, END=END, HERO=manifest.hero, SCENES=[stage(s) for s in manifest.scenes], SECONDS=limits,
-        THUMBNAIL={"time": hour(shown.time), "camera": (target(shown.target), shown.zoom), "text": shown.text, "spring": names.tile(shown.tile), **({"world": shown.run} if several else {})},
-        CLAIMS=[(c.claim, c.value) for c in shown.claims],
+        THUMBNAIL=first_picture, CLAIMS=[(c.claim, c.value) for c in manifest.thumbnail.claims],
     )  # fmt: skip
+    if several and manifest.thumbnail_candidates:
+        staging.CANDIDATES = [thumbnail(t) for t in manifest.thumbnail_candidates]
     if manifest.hud:
         staging.HUD = manifest.hud
     if manifest.closing:

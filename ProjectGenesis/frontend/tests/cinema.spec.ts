@@ -200,6 +200,42 @@ test("a scene shows its own world, and nothing of the one before stays", async (
   expect(errors).toEqual([]);
 });
 
+test("a chart of the experiment shows no value before it is spoken, and draws every value in its place", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const { bundle, cut } = synthetic();
+  const base = { ...cut.scenes[0], show: [], status: [], hero: "npc-001", world: "a", dip_in: 0, dip_out: 0, banner_to: null };
+  const scene = (scene: number, chart: object) => ({ ...base, scene, start: 4 * scene - 4, end: 4 * scene, time: [[4 * scene - 4, 1], [4 * scene, 2]], camera: [[4 * scene - 4, { npc: "npc-001" }, 1], [4 * scene, { npc: "npc-001" }, 1]], study: { from: 4 * scene - 4, to: 4 * scene, rows: [4 * scene - 3.5, 4 * scene - 2], chart } });
+  const policies = { A: "a", B: "b" };
+  const charts = [
+    { kind: "seeds", policies, seeds: [1, 2], rows: [[40, 10], [20, 0]], medians: [30, 5], population: 2 },
+    { kind: "trips", policies, shares: { started_to_little: { A: 50, B: 0.4 }, changed_before_empty: { A: 5, B: 25 } }, little: 2 },
+    { kind: "sides", worlds: ["a", "b"], only_first: 5, only_second: 3, both: 1, population: 12 },
+  ];
+  const world = (label: string) => ({ run_id: label, label, policy_label: "rule", replay: "replay_a.json" });
+  Object.assign(cut, { hud: "contextual", seconds: 12, frames: 360, subtitles: [], scenes: charts.map((c, i) => scene(i + 1, c)), worlds: { a: world("World A"), b: world("World B") }, thumbnail_candidates: [{ time: 1, camera: [{ tile: [3, 3] }, 3], text: "C D", tile: 27, world: "b", hero: "npc-000" }] });
+  Object.assign(cut.thumbnail, { world: "a" });
+  await page.route("**/replay-data/replay_a.json", (r) => r.fulfill({ json: bundle }));
+  await page.route("**/replay-data/cut.json", (r) => r.fulfill({ json: cut }));
+  await page.goto("/replay.html?render");
+  await page.waitForFunction(() => (window as any).cinema);
+  const study = async (second: number) => (await page.evaluate((n) => (window as any).cinema.frame(n), Math.round(second * 30))).probe.hud.study;
+  expect((await study(0.2)).marks).toEqual([]);
+  const one = await study(1.5);
+  expect(one.marks).toEqual([["a", 0, 600], ["a", 1, 300]]); // the axis ends at 40
+  expect(one.texts).toContain("30");
+  expect(one.texts).not.toContain("5");
+  expect((await study(3)).marks.slice(2)).toEqual([["b", 0, 150], ["b", 1, 0]]);
+  expect(one.colours).toEqual({ a: "#c98500", b: "#3987e5" });
+  const two = await study(7.5);
+  expect(two.marks.map((m: any[]) => [m[0], m[1], Math.round(m[2])])).toEqual([["a", 0, 380], ["b", 0, 3], ["a", 1, 38], ["b", 1, 190]]);
+  expect(two.texts).toEqual(expect.arrayContaining(["50%", "<1%", "5%", "25%"]));
+  expect((await study(11.8)).marks).toEqual([["a", 0, 5], ["b", 1, 3], ["both", 2, 1], ["neither", 3, 3]]);
+  expect(await page.evaluate(() => (window as any).cinema.candidates)).toBe(1);
+  expect((await page.evaluate(() => (window as any).cinema.thumbnail(0))).probe).toMatchObject({ run_id: "synthetic", world: "b", hero: [2, 4, 0] }); // resident 000 has left [3, 4] in tick 1
+  expect(errors).toEqual([]);
+});
+
 test("missing replay data is reported", async ({ page }) => {
   await page.route("**/replay-data/**", (r) => r.fulfill({ status: 404 }));
   await page.goto("/replay.html");

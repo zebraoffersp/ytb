@@ -304,8 +304,8 @@ def test_the_gate_wants_every_world_drawn_from_its_own_run(truth, seen):
     assert [p for p in verify.check_states(truth["b"], caps["b"], [state]) if "drawn" in p]
 
 
-def test_the_editorial_gate_does_not_take_several_runs_for_one(seen):
-    """Its brief names one run; until the brief can name more, an episode of several runs can not pass."""
+def test_a_brief_of_one_run_does_not_fit_an_episode_of_several(seen):
+    """Version 1 names one run; version 2 is tested in test_multi_run_editorial.py."""
     brief = review.read(ROOT / "production/episodes/EP001-resident-083/episode_brief.json", review.Brief)
     found = review.check_brief(brief, seen["storyboard"], ROOT)
     assert "the storyboard belongs to another run" in found and "the storyboard mixes events of several runs" in found

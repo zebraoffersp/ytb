@@ -1,5 +1,5 @@
 {
- "format": "genesis-episode-registry-v1",
+ "format": "genesis-episode-registry-v2",
  "episodes": [
   {
    "episode_id": "EP001",
@@ -110,6 +110,176 @@
      "script_fingerprint": "ea987b83bf499451d24708456ea49cbd27cc2744be5c177e598122dc29081f6c"
     }
    ]
+  },
+  {
+   "episode_id": "EP002",
+   "folder": "production/episodes/EP002-one-rule",
+   "worlds": {
+    "a": {
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "label": "World A",
+     "role": "canonical"
+    },
+    "b": {
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "label": "World B",
+     "role": "experimental"
+    },
+    "c": {
+     "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+     "label": "World C",
+     "role": "experimental"
+    }
+   },
+   "run_groups": {
+    "twelve_islands": {
+     "label": "12 hòn đảo khác, seed 201 đến 212",
+     "datasets": {
+      "study": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+      "trips": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c"
+     },
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "policies": [
+      "0.3.0-vs1",
+      "0.3.0-vs1+water-crowd-v1",
+      "0.3.0-vs1+water-reserve-v1"
+     ]
+    }
+   },
+   "title": "We Changed One Rule. Not Every Islander Was Better Off",
+   "status": "IN_REVIEW",
+   "central_question": "Điều gì xảy ra khi ta đổi một luật chọn tài nguyên?",
+   "focal_characters": [
+    {
+     "npc": "npc-083",
+     "worlds": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    {
+     "npc": "npc-060",
+     "worlds": [
+      "a",
+      "b",
+      "c"
+     ]
+    }
+   ],
+   "signature": {
+    "conflict": "experiment",
+    "cause": "changed_rule",
+    "turning_point": "collapse",
+    "outcome": "hypothesis_supported"
+   },
+   "story_beats": [
+    "collapse",
+    "worlds_compared",
+    "introduction",
+    "shared_start",
+    "one_rule_changed",
+    "rule_nearest",
+    "rule_information",
+    "rule_choice",
+    "rule_information",
+    "worlds_part",
+    "rule_choice",
+    "rule_information",
+    "worlds_compared",
+    "experiment",
+    "experiment_mechanism",
+    "collapse",
+    "worlds_compared",
+    "who_changed",
+    "who_changed_everywhere",
+    "limits",
+    "collapse",
+    "worlds_compared"
+   ],
+   "editorial_contribution": [
+    {
+     "kind": "compares_runs",
+     "statement": {
+      "text": "Đổi mỗi luật chọn suối: trên 12 hòn đảo khác, trung vị số cư dân gục ít nhất một lần là 50 với luật của World A, 13 với World B, 17 với World C, và thấp hơn trên cả 12 hòn đảo.",
+      "classification": "OBSERVED",
+      "sentences": [
+       "S08-1",
+       "S08-2"
+      ],
+      "figures": [],
+      "worlds": [],
+      "run_group": "twelve_islands"
+     }
+    },
+    {
+     "kind": "explains_mechanism",
+     "statement": {
+      "text": "Mỗi luật được giải thích bằng một quyết định thật trên bản đồ: World A chỉ hỏi suối nào gần và còn nước; World B lấy lượng nước trừ số bước; World C còn trừ thêm cho người đang tới đó.",
+      "classification": "INFERRED",
+      "sentences": [
+       "S04-1",
+       "S05-1",
+       "S06-1"
+      ],
+      "figures": [],
+      "worlds": [
+       "a",
+       "b",
+       "c"
+      ],
+      "run_group": null
+     }
+    },
+    {
+     "kind": "community_analysis",
+     "statement": {
+      "text": "Hệ quả không đều: trên hòn đảo này 33 cư dân chỉ gục ở World A, 13 chỉ gục ở World B.",
+      "classification": "OBSERVED",
+      "sentences": [
+       "S11-1"
+      ],
+      "figures": [],
+      "worlds": [
+       "a",
+       "b"
+      ],
+      "run_group": null
+     }
+    },
+    {
+     "kind": "tests_hypothesis",
+     "statement": {
+      "text": "Chuyện đó không riêng một đảo: trên 11 trong 12 hòn đảo khác cũng có cư dân chỉ gục với luật của World B, trung vị là 4.",
+      "classification": "OBSERVED",
+      "sentences": [
+       "S11-2"
+      ],
+      "figures": [],
+      "worlds": [],
+      "run_group": "twelve_islands"
+     }
+    }
+   ],
+   "storyboard": "production/episodes/EP002-one-rule/storyboard.json",
+   "script_fingerprint": "73a53eb04f3bff154cc267c2d8d5b128176c1b1201439a63df027049b0394e2d",
+   "story_signature": "aa5213b843b0ea59915d068696e2aee3368e712fff6246ffbd431d8152d8b0e6",
+   "video_fingerprint": null,
+   "assets": "production/episodes/EP002-one-rule/assets.json",
+   "revisions": []
   }
  ]
 }

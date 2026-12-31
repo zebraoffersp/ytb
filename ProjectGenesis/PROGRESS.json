@@ -1,0 +1,23 @@
+{
+ "batch": "EP002 VS4.5-VS4.7",
+ "branch": "vs4.5",
+ "updated": "2026-12-31",
+ "done": [
+  "VS4.5",
+  "VS4.6 without speech",
+  "VS4.7 package without speech"
+ ],
+ "doing": null,
+ "next": "independent review, then the decisions of the user in production/episodes/EP002-one-rule/FINAL_BATCH_REPORT.md",
+ "checks": {
+  "backend": "719/719",
+  "playwright": "13/13",
+  "technical": "7 PASS, 2 BLOCKED",
+  "editorial": "IN_REVIEW / BLOCKED"
+ },
+ "blocked": {
+  "voice": "no approved TTS budget for EP002",
+  "human_review": "the user decides",
+  "merge": "no merge into main before the independent review"
+ }
+}

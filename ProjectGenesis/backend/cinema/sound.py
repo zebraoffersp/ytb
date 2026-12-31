@@ -72,7 +72,18 @@ def effects(cut: dict, out: Path) -> Path:
 
 
 def quiet_spans(cut: dict) -> list[dict]:
-    return [scene["quiet"] for scene in cut["scenes"] if "quiet" in scene]
+    """Planned quiet, and a short breath while the picture darkens between two worlds. Spans that touch become one, so nothing is lowered twice."""
+    spans = [scene["quiet"] for scene in cut["scenes"] if "quiet" in scene]
+    changes = [{"from": s["end"] - s["dip_out"], "to": s["end"] + s["dip_out"]} for s in cut["scenes"] if s.get("dip_out")]
+    if not changes:
+        return spans
+    joined = []
+    for span in sorted(spans + changes, key=lambda q: q["from"]):
+        if joined and span["from"] <= joined[-1]["to"] + 2 * EDGE:
+            joined[-1] = {"from": joined[-1]["from"], "to": max(joined[-1]["to"], span["to"])}
+        else:
+            joined.append({"from": span["from"], "to": span["to"]})
+    return joined
 
 
 def bed(cut: dict, ambience: Path, out: Path) -> Path:

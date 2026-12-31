@@ -1,0 +1,57 @@
+{
+ "episode_id": "EP002",
+ "production": "artifacts/evidence/VS4.6/production",
+ "thumbnail": "production/episodes/EP002-one-rule/thumbnails/thumbnail_1.png",
+ "approvals": {
+  "episode_brief": {
+   "note": "Waits for the user"
+  },
+  "hook": {
+   "note": "Waits for the user"
+  },
+  "editorial_value": {
+   "note": "Waits for the user"
+  },
+  "script": {
+   "note": "Waits for the user"
+  },
+  "storyboard": {
+   "note": "Waits for the user"
+  },
+  "final_video": {
+   "note": "Waits for the user"
+  },
+  "title_and_thumbnail": {
+   "note": "Waits for the user"
+  },
+  "rights_and_policy": {
+   "note": "Waits for the user"
+  }
+ },
+ "scores": {
+  "originality": {
+   "basis": "The comparison with EP001 is in the originality report; a person decides"
+  },
+  "story": {
+   "basis": "Whether the story works needs people who watch it. Not scored"
+  },
+  "editorial_value": {
+   "ai_review": 13,
+   "basis": "Checked against the script: three rules shown as real decisions, results from 36 runs on 12 islands kept apart from this island, the cost of the new rule (39 percent of trips change goal) and the 13 residents who collapse only in World B are stated, limits are spoken. Points off: 'median' is not explained, and five figures come close together in scenes 8 and 9."
+  },
+  "visual_storytelling": {
+   "ai_review": 12,
+   "basis": "Checked in the frames: same framing for 083 and 060, compared springs, walked route, one dot chart, two share bars, squares for the residents; all values are compared with the runs. Points off: the residents' chart covers most of the collapse map, and no phone test with a person was made."
+  },
+  "voice_and_sound": {
+   "basis": "No voice was recorded. Not scored"
+  },
+  "audience_retention": {
+   "basis": "No viewers yet; not guessed"
+  },
+  "series_continuity": {
+   "ai_review": 4,
+   "basis": "World A is the run of EP001; same map, colour of 083, figures and disclosure. Worlds B and C are marked as experiment branches. The voice is not recorded, so its continuity is open."
+  }
+ }
+}

@@ -61,7 +61,7 @@
     "frontend/src/cinema/stage.ts"
    ],
    "not_built": [
-    "split screen and comparison panels (ADR 0015 steps 2 and 3, proposed)"
+    "split screen (ADR 0015 step 3, proposed)"
    ]
   },
   "economy": {
@@ -126,11 +126,13 @@
    ],
    "code": [
     "frontend/src/cinema/world.ts",
-    "frontend/src/cinema/hud.ts"
+    "frontend/src/cinema/hud.ts",
+    "frontend/src/cinema/study.ts",
+    "backend/cinema/study.py"
    ],
    "not_built": [
     "relationship graph, before/after, kinetic typography",
-    "two worlds in one picture, comparison panels (proposed)"
+    "two worlds in one picture (proposed)"
    ]
   },
   "experiment-design": {
@@ -380,7 +382,7 @@
   },
   "0015": {
    "state": "partly_implemented",
-   "note": "step 1 is built, without the brief and series entries of a real episode; steps 2 to 4 are proposed"
+   "note": "steps 1 and 2 and the editorial records for several runs are built; step 3 (split screen) is proposed; the draft of step 4 waits for a person"
   },
   "0016": {
    "state": "partly_implemented",

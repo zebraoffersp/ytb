@@ -81,6 +81,11 @@ try {
     const { probe, png } = await page.evaluate(() => window.cinema.thumbnail());
     save("thumbnail_1080.png", Buffer.from(png, "base64"));
     save("thumbnail_probe.json", `${JSON.stringify(probe)}\n`);
+    for (let n = 2; n < 2 + (await page.evaluate(() => window.cinema.candidates)); n++) {
+      const other = await page.evaluate((i) => window.cinema.thumbnail(i), n - 2);
+      save(`thumbnail_${n}_1080.png`, Buffer.from(other.png, "base64"));
+      save(`thumbnail_${n}_probe.json`, `${JSON.stringify(other.probe)}\n`);
+    }
   }
   if (options.states) {
     const lines = [];
