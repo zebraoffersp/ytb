@@ -17,5 +17,7 @@ Read ADR 0010 items 5 to 8 before editing. Sources of truth: production/series.j
 8. Font: Inter (OFL). Keep text clear of the followed resident, the subtitles and the timeline.
 9. New episodes use the contextual HUD (`"hud": "contextual"`): a scene shows only the blocks its sentences need, and a value appears with the word that states it.
 
+10. Charts about many islands stand on the neutral ground of `study.ts`, with the scope as their title. Text in them is at least 36 px of 1080, so that it survives a phone.
+
 ## Exit gate
 Look at stills from every scene at full size: nothing hides a named resident, no text overlaps, zoomed-out figures stay visible.

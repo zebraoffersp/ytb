@@ -1,44 +1,36 @@
-# EP002: tự đánh giá kịch bản
-Người đánh giá là Claude, cũng là người viết. Đây là lời khuyên, không phải phê duyệt. Bạn là người duyệt.
-
-## Ba hook đã cân nhắc
-| | Lời mở đầu | Được | Mất | Kết luận |
-|---|---|---|---|---|
-| **H1. Cùng giờ, hai thế giới** | "Day twenty, hour twenty-three. In World A, Resident 083 collapses: no health left. In World B, same hour as World A, 083 has full health." | Một việc cụ thể ngay câu đầu; thấy được sự khác nhau trước khi phải hiểu thí nghiệm | Có thể bị hiểu là 083 được cứu; cảnh 7 chặn lại bằng "one resident is not a result" | **Chọn** |
-| H2. Nghịch lý kết quả | "With a new rule, fewer residents collapse. But thirteen collapse only in the new world." | Mâu thuẫn mạnh | Phải nói con số trước khi người xem biết luật nào; dễ trượt sang quan hệ nhân quả chưa chứng minh | Loại |
-| H3. Câu hỏi trước | "What happens when we change one rule for a hundred islanders?" | Ngắn, đúng trọng tâm | Không có hình cụ thể trong ba giây đầu | Loại, giữ câu hỏi ở cảnh 2 |
+# EP002 RC2: tự đánh giá kịch bản
+Người đánh giá là Claude, cũng là người viết. Đây là lời khuyên, không phải phê duyệt. Bản RC1 nằm trong `rc1/`.
 
 ## Mạch kể
 | Phần | Cảnh | Việc của phần này |
 |---|---|---|
-| Mở | 1, 2 | Cùng người, cùng giờ, hai kết quả. Câu hỏi trung tâm |
-| Bối cảnh | 3 | Đủ để xem mà không cần EP001: mô phỏng, 100 cư dân, 30 ngày, ba thế giới |
-| Ba luật | 4, 5, 6 | Mỗi luật là một quyết định thật giữa hai con suối |
-| Kết quả | 7, 8, 9 | Từ một cư dân sang 12 hòn đảo, rồi cơ chế kèm mặt trái: 39% số chuyến đổi đích |
-| Bước ngoặt | 10, 11 | 060 gục ở World B. Ai không còn gục, ai mới gục |
-| Kết | 12 | Giới hạn, câu trả lời, câu hỏi mở |
+| Mở | 1, 2 | Cùng người, cùng lúc, hai kết quả |
+| Bối cảnh | 3 | Đủ để xem mà không cần EP001 |
+| Ba luật | 4, 5, 6 | Mỗi luật là một lựa chọn thật giữa hai suối, tính từng bước |
+| Từ một người ra cả đảo | 7, 8 | 083, rồi 12 hòn đảo khác |
+| Cơ chế và cái giá | 9, 10 | Ít tới suối gần cạn hơn, nhưng đổi suối giữa đường nhiều hơn |
+| Bước ngoặt | 11, 12 | 060 lấy phần nước cuối ở chỗ 083 gục, rồi chính 060 gục ở World B |
+| Ai được, ai không | 13, 14, 15 | Tổng 51 và 31, bốn nhóm cư dân, rồi 12 đảo khác |
+| Kết | 16 | Một giới hạn, một câu hỏi |
 
-## Những gì tôi đã sửa sau khi xem bản nháp
-- Rút từ khoảng 200 giây xuống 170 giây bằng cách bỏ câu lặp, không đọc nhanh hơn.
-- Ba câu từng kết thúc trước khi sự kiện của nó hiện trên hình. Đã dời hình lên trước.
-- Biểu đồ 12 đảo từng để trống khoảng sáu giây. Nay tên và màu của ba luật có sẵn, con số hiện khi được đọc.
-- Hộp biểu đồ ở cảnh 9 và 11 từng hiện ra trống trước khi có số. Nay hộp chỉ hiện ngay trước con số đầu tiên.
-- Máu 100 từng nằm trong khung đỏ như báo động. Nay khung đỏ chỉ dùng khi máu dưới 50.
-- Bảng so sánh từng che nhãn của suối xa. Đã đổi góc máy.
-- Phụ đề từng ngắt giữa "World" và "A". Nay tên thế giới luôn nằm trên một dòng.
-- Nhãn của biểu đồ thứ hai được viết lại: 39% là số chuyến đổi suối **khi suối đầu còn nước**, không phải mọi lần đổi hướng.
+## Thay đổi lời so với RC1
+- Câu mở còn 7 từ. Ngày và giờ chuyển từ lời sang hình.
+- "Resource-selection rule" thành "how residents look for water". Ba luật được gọi là Rule A, B, C.
+- "Median" được giải thích ngay khi dùng: "The middle result, the median".
+- Hai số 13 đứng xa nhau và khác cảnh: trung vị 13 người ở 12 đảo (cảnh 8), 13 người chỉ gục ở World B của đảo gốc (cảnh 14, "our original island").
+- 060 xuất hiện trước khi gục, qua một sự kiện có thật ở đúng suối của 083. Lời chỉ nói cùng giờ, không nói vì sao.
+- Câu hỏi kết được nói một lần; nhãn trên hình là "Not tested yet".
 
 ## Điều kịch bản cố ý không nói
-- Không nói 083 được cứu, hay 060 trả giá cho 083. Hai kết quả được kể song song.
-- Không nối lựa chọn ở ngày 3 với lần gục ở ngày 20 bằng quan hệ nhân quả.
+- Không nói 083 được cứu, hay 060 trả giá cho 083.
+- Không nối lựa chọn ngày 3 với lần gục ngày 21 bằng quan hệ nhân quả.
 - Không nói đi xa hơn là tốt hơn, B tốt hơn C, hay con người thật sẽ như vậy.
-- Số của hòn đảo này (33 và 13) không trộn với trung vị của 12 đảo (4).
+- Không nói đã có thí nghiệm cho câu hỏi cuối.
 
 ## Điểm yếu còn lại
 | Điểm yếu | Mức | Hướng xử lý |
 |---|---|---|
-| Cảnh 8 và 9 có năm con số lớn trong 35 giây | Trung bình | Nếu người xem thử bị rối, bỏ World C khỏi câu của cảnh 8 và chỉ để trên biểu đồ |
-| "Median" là từ kỹ thuật | Trung bình | Biểu đồ cho thấy vị trí giữa; có thể đổi lời khi bạn duyệt |
-| "Resource-selection rule" hơi khô cho một câu mở | Thấp | Giữ đúng câu hỏi trung tâm bạn đã duyệt |
-| Cảnh 7 đọc "zero eight three collapses three times" dễ nghe thành dãy số | Thấp | Nghe thử khi thu giọng |
-| Chưa có ai xem thử | Cao | Không đoán tỉ lệ giữ chân. Cần người thật xem |
+| Cảnh 8 đến 10 vẫn có bảy con số trong khoảng 40 giây | Trung bình | Đã tách ba cảnh, mỗi cảnh một thông điệp. Cần người thật xem thử |
+| "World A" và "Rule A" cùng được dùng | Thấp | World là nơi xảy ra, Rule là luật; mỗi cảnh nói rõ một loại |
+| Kịch bản giống sự kiện của EP001 hơn RC1, do cảnh 11 quay lại suối của 083 | Trung bình | Con số ở `RC2_QUALITY_REPORT.md`; người dùng quyết định |
+| Chưa có ai xem thử | Cao | Không đoán tỉ lệ giữ chân |

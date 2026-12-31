@@ -19,8 +19,8 @@ Human total: not given (needs 85 of 100): **BLOCKED**. AI review, advice only: 2
 |---|---|---|---|---|
 | originality | 20 | - | - | The comparison with EP001 is in the originality report; a person decides |
 | story | 20 | - | - | Whether the story works needs people who watch it. Not scored |
-| editorial value | 15 | 13.0 | - | Checked against the script: three rules shown as real decisions, results from 36 runs on 12 islands kept apart from this island, the cost of the new rule (39 percent of trips change goal) and the 13 residents who collapse only in World B are stated, limits are spoken. Points off: 'median' is not explained, and five figures come close together in scenes 8 and 9. |
-| visual storytelling | 15 | 12.0 | - | Checked in the frames: same framing for 083 and 060, compared springs, walked route, one dot chart, two share bars, squares for the residents; all values are compared with the runs. Points off: the residents' chart covers most of the collapse map, and no phone test with a person was made. |
+| editorial value | 15 | 13.0 | - | Checked against the script: three rules shown as real decisions with the whole sum, results from 36 runs on 12 islands kept apart from the original island, the cost of the new rule and the 13 residents who collapse only in World B are stated, the limit is spoken. Points off: seven figures within about 40 seconds in scenes 8 to 10, and no viewer has tried it. |
+| visual storytelling | 15 | 12.0 | - | Checked in the frames at four sizes down to 640x360: matched framing in the opening, sums that build up line by line, one message per chart on a neutral ground, the collapse map uncovered. Points off: five charts of the same look, and no test on a phone with a person. |
 | voice and sound | 15 | - | - | No voice was recorded. Not scored |
 | audience retention | 10 | - | - | No viewers yet; not guessed |
 | series continuity | 5 | 4.0 | - | World A is the run of EP001; same map, colour of 083, figures and disclosure. Worlds B and C are marked as experiment branches. The voice is not recorded, so its continuity is open. |

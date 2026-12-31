@@ -1,0 +1,54 @@
+{
+ "episode_id": "EP002",
+ "assets": [
+  {
+   "name": "Island, residents, icons, HUD and charts of the experiment",
+   "kind": "picture",
+   "origin": "Drawn by code of this project (frontend/src/cinema)",
+   "license": "Project's own work",
+   "license_source": "artifacts/evidence/VS3/asset_licenses.json",
+   "commercial_use": "yes"
+  },
+  {
+   "name": "Inter typeface",
+   "kind": "font",
+   "origin": "@fontsource/inter 6.0.1",
+   "license": "SIL Open Font License 1.1",
+   "license_source": "artifacts/evidence/VS3/asset_licenses.json",
+   "commercial_use": "yes"
+  },
+  {
+   "name": "ambience.wav, surf and wind",
+   "kind": "sound",
+   "origin": "Generated from noise by backend/cinema/compose.py",
+   "license": "Project's own work",
+   "license_source": "artifacts/evidence/VS3/asset_licenses.json",
+   "commercial_use": "yes"
+  },
+  {
+   "name": "Event sound: fall",
+   "kind": "sound",
+   "origin": "Computed from tones and noise by backend/cinema/sound.py; no recording is used",
+   "license": "Project's own work",
+   "license_source": "backend/cinema/sound.py",
+   "commercial_use": "yes"
+  },
+  {
+   "name": "Narration text",
+   "kind": "text",
+   "origin": "Candidate script of EP002, proven from the stored runs; not approved by a person yet",
+   "license": "Project's own work",
+   "license_source": "production/episodes/EP002-one-rule/episode_manifest.json",
+   "commercial_use": "yes"
+  },
+  {
+   "name": "Narration voice",
+   "kind": "voice",
+   "origin": "Not recorded. Planned: ElevenLabs, eleven_multilingual_v2, voice Darian",
+   "license": "Commercial use needs a paid plan that is active on the day of the recording",
+   "license_source": "https://elevenlabs.io/terms-of-use",
+   "commercial_use": "unconfirmed",
+   "note": "Waits for a budget"
+  }
+ ]
+}

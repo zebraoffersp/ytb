@@ -1,24 +1,26 @@
-# Gói thu giọng EP002
-Chưa thu và chưa gọi dịch vụ nào. Kịch bản phải được bạn duyệt trước.
+# Gói thu giọng EP002 RC2
+Chưa thu và chưa gọi dịch vụ nào. Cần kịch bản được duyệt và một ngân sách riêng cho EP002. Ngân sách của EP001 không dùng được cho tập này.
 
-| Mục | Giá trị |
-|---|---|
-| Văn bản sẽ gửi | `narration_lines.json`: 25 câu, 2.087 ký tự. Không gửi database hay dữ liệu khác |
-| Giọng đề xuất | Giọng của EP001: ElevenLabs, `eleven_multilingual_v2`, Darian, tốc độ 0,9 |
-| Chi phí ước tính | 0,21 USD cho một lượt, theo giá 0,10 USD cho 1.000 ký tự ghi trong `spec/voice.pilot.json` |
-| Ngân sách nên duyệt | Tối đa 5.000 ký tự và 0,50 USD, gồm cả lần thu lại. Bằng mức của EP001 |
-| Thời lượng | Dự kiến 170 giây, giới hạn 180 giây. Giọng chậm hơn thì pipeline rút khoảng lặng trước, không tăng tốc giọng |
+Số ký tự, chi phí và thời lượng ở `RC2_TTS_ESTIMATE.md`. Văn bản sẽ gửi là `narration_lines.json`, không kèm database hay dữ liệu khác.
+
+## Giọng
+Darian như EP001: ElevenLabs, `eleven_multilingual_v2`, tốc độ 0,9. Đọc như phim tài liệu: tự nhiên, rõ chữ, nhịp vừa. Không giật gân, không thương cảm, không giọng quảng cáo.
 
 ## Cách đọc
-- Bình tĩnh, tò mò, như kể một phát hiện. Không thương cảm, không giật gân.
-- 083 đọc là "zero eight three", 060 đọc là "zero six zero". Văn bản đã viết sẵn như vậy.
-- Tách rõ "World A", "World B", "World C". Đây là thông tin quan trọng nhất của mỗi câu.
-- Nghỉ một nhịp sau các câu hỏi ở cảnh 2, 7, 10 và 12.
-- Cảnh 8: nghỉ ngắn trước mỗi con số, vì con số trên hình hiện đúng lúc được đọc.
-- Cảnh 1 và cảnh 10 đọc cùng nhịp, để hai lần gục có trọng lượng như nhau.
+| Chỗ | Cách đọc |
+|---|---|
+| Số cư dân | 083 là "zero eight three", 060 là "zero six zero". Văn bản gửi đi đã viết như vậy. Đọc liền, không nhấn từng số |
+| Tên thế giới và luật | Nhấn nhẹ chữ A, B, C; đó là thông tin chính của câu |
+| Cảnh 1 sang 2 | Không vội. Nghỉ ngắn sau "collapses" để cú cắt hình có chỗ |
+| Cảnh 4 đến 6 | Chậm hơn một chút. Người xem đang theo một phép tính |
+| Cảnh 8 | Nghỉ sau "the median", rồi nghỉ ngắn trước mỗi con số |
+| Cảnh 9, 10 | Hạ giọng ở số thứ hai ("less than one", "five") |
+| Cảnh 12 | Nghỉ một nhịp trước "But zero six zero does." |
+| Cảnh 14 | Bốn con số cùng nhịp, cùng độ nhấn. Không nhóm nào quan trọng hơn |
+| Cảnh 16 | Câu hỏi cuối đọc như hỏi thật, không gợi ý đã có câu trả lời |
 
-## Các bước sau khi duyệt
-1. Tạo file khóa kịch bản cho `storyboard.json` như EP001 (`script_lock.json`).
+## Sau khi duyệt
+1. Khóa kịch bản của `storyboard.json` (`script_lock.json`, như EP001).
 2. Tạo file cài đặt giọng của EP002 với ngân sách đã duyệt.
-3. Thu, nghe, ghi checksum của bản thu vào manifest.
-4. Render lại ở chế độ chính xác. Hình tự khớp theo thời điểm từng chữ được đọc.
+3. Thu, nghe hết, ghi checksum vào manifest.
+4. Render lại ở chế độ exact. Hình tự khớp với từng chữ được đọc; đọc lại cảnh báo thời gian đọc biểu đồ.

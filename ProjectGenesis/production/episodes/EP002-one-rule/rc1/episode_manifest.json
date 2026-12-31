@@ -1,0 +1,2393 @@
+{
+ "format": "genesis-episode-manifest-v2",
+ "episode_id": "EP002",
+ "revision": "V1",
+ "brief": {
+  "path": "production/episodes/EP002-one-rule/episode_brief.json",
+  "sha256": "bec85f0581276988eb23d61241ce0eaa1fe018e1998cbebd15cd380cc946a7d5"
+ },
+ "runs": {
+  "a": {
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "policy_id": "base",
+   "engine_version": "0.3.0-vs1",
+   "seed": 2026,
+   "island": "island_one",
+   "database": "data/vs1/balanced-p100-s2026.db",
+   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "state_hash": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+   "event_head_hash": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "ticks": [
+    0,
+    720
+   ],
+   "label": "World A",
+   "policy_label": "nearest spring"
+  },
+  "b": {
+   "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+   "policy_id": "water-reserve-v1",
+   "engine_version": "0.3.0-vs1",
+   "seed": 2026,
+   "island": "island_one",
+   "database": "data/ep002/B-s2026.db",
+   "database_sha256": "7bb6c092c5c332e2f7572c8d068fb661e2fb151ce3c2fa58124555ad928b2c50",
+   "state_hash": "c7efde5ff70459915e5fbecaf5203fe1bfdd1accd5f807c96fdad35acd858809",
+   "event_head_hash": "7aef25f92f988aff4edc5baafb38b1532d9392fca8dad27a20b1fb9907a092e7",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "ticks": [
+    0,
+    720
+   ],
+   "label": "World B",
+   "policy_label": "most water minus steps"
+  },
+  "c": {
+   "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+   "policy_id": "water-crowd-v1",
+   "engine_version": "0.3.0-vs1",
+   "seed": 2026,
+   "island": "island_one",
+   "database": "data/ep002/C-s2026.db",
+   "database_sha256": "7265799c9326bafc3c4e9ba04e42ebdd22faa85365cae37d63034bffdb65d9db",
+   "state_hash": "e96d3f0f506d118733ace24994eedb844b505f99bb9df3f2c0588b3bbcb11b16",
+   "event_head_hash": "36d12a589d3c1c8dc185dc63726b0a69dde2bd3a26f00cbd8139f95b2c75e5d5",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "ticks": [
+    0,
+    720
+   ],
+   "label": "World C",
+   "policy_label": "as B, minus others heading there"
+  }
+ },
+ "hero": "npc-083",
+ "cast": [
+  {
+   "npc": "npc-083",
+   "role": "Cư dân mở đầu, được so sánh giữa ba thế giới",
+   "note": "Cảnh 1 đến 9.",
+   "evidence": [
+    "@a_collapse",
+    "@b_same"
+   ],
+   "colour": "#ff7a45"
+  },
+  {
+   "npc": "npc-060",
+   "role": "Cư dân ở bước ngoặt",
+   "note": "Cảnh 10 đến 12. Không kể như đổi chỗ với 083.",
+   "evidence": [
+    "@b_060"
+   ],
+   "colour": "#e0c23c"
+  }
+ ],
+ "minor": [
+  {
+   "npc": "npc-042",
+   "role": "Đang đi tới suối mà 083 bỏ qua trong World C",
+   "evidence": [
+    "@c_crowd"
+   ]
+  }
+ ],
+ "events": {
+  "a_collapse": {
+   "run": "a",
+   "seq": 78810,
+   "tick": 480
+  },
+  "b_same": {
+   "run": "b",
+   "seq": 79474,
+   "tick": 480
+  },
+  "a_first": {
+   "run": "a",
+   "seq": 8655,
+   "tick": 50
+  },
+  "b_first": {
+   "run": "b",
+   "seq": 8638,
+   "tick": 50
+  },
+  "c_crowd": {
+   "run": "c",
+   "seq": 13000,
+   "tick": 75
+  },
+  "b_060": {
+   "run": "b",
+   "seq": 78498,
+   "tick": 471
+  },
+  "a_day": {
+   "run": "a",
+   "seq": 2528,
+   "tick": 24
+  },
+  "b_last": {
+   "run": "b",
+   "seq": 110412,
+   "tick": 700
+  },
+  "b_day": {
+   "run": "b",
+   "seq": 52491,
+   "tick": 300
+  },
+  "a_mid": {
+   "run": "a",
+   "seq": 52797,
+   "tick": 300
+  },
+  "b_last060": {
+   "run": "b",
+   "seq": 110389,
+   "tick": 700
+  },
+  "b_060_end": {
+   "run": "b",
+   "seq": 112340,
+   "tick": 719
+  }
+ },
+ "tiles": {
+  "near": [
+   20,
+   31
+  ],
+  "far": [
+   22,
+   32
+  ],
+  "c_goal": [
+   24,
+   36
+  ],
+  "c_skipped": [
+   22,
+   33
+  ],
+  "b_060_tile": [
+   36,
+   15
+  ],
+  "a_083_tile": [
+   54,
+   23
+  ]
+ },
+ "datasets": {
+  "study": {
+   "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+   "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212
+   ],
+   "policies": {
+    "A": "0.3.0-vs1",
+    "B": "0.3.0-vs1+water-reserve-v1",
+    "C": "0.3.0-vs1+water-crowd-v1"
+   },
+   "unit": "residents"
+  },
+  "trips": {
+   "file": "artifacts/evidence/VS4.5/trips.json",
+   "sha256": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c",
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212
+   ],
+   "policies": {
+    "A": "0.3.0-vs1",
+    "B": "0.3.0-vs1+water-reserve-v1",
+    "C": "0.3.0-vs1+water-crowd-v1"
+   },
+   "unit": "trips"
+  }
+ },
+ "words_not_to_use": [
+  "survive",
+  "survives",
+  "survived",
+  "cured",
+  "solution",
+  "saved",
+  "rescued",
+  "better than C",
+  "farther is better",
+  "proves that people",
+  "instead of 083",
+  "swap",
+  "swapped",
+  "fair",
+  "unfair"
+ ],
+ "hud": "contextual",
+ "scenes": [
+  {
+   "run": "a",
+   "follow": "npc-083",
+   "title": "World A: 083 gục",
+   "focus": "@a_collapse",
+   "sentences": [
+    {
+     "en": "Day {d}, hour {h}. In World A, Resident 083 collapses: no health left.",
+     "vi": "Ngày {d}, giờ {h}. Ở World A, cư dân 083 gục: máu đã cạn.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "collapse",
+       "args": [
+        "@a_collapse",
+        "npc-083"
+       ]
+      },
+      {
+       "check": "day",
+       "args": [
+        "d",
+        "@a_collapse"
+       ]
+      },
+      {
+       "check": "hour_of_day",
+       "args": [
+        "h",
+        "@a_collapse"
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Day {d} · Hour {h}",
+    "vi": "Ngày {d} · Giờ {h}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "day",
+      "args": [
+       "d",
+       "@a_collapse"
+      ]
+     },
+     {
+      "check": "hour_of_day",
+      "args": [
+       "h",
+       "@a_collapse"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "083 bước nốt một bước rồi gục trên cỏ. Máu hiện chữ lớn, về không đúng lúc lời đọc tới.",
+    "camera": "Đẩy vào sát 083 ngay từ khung hình đầu.",
+    "sound": "Sóng và gió nhỏ; tiếng cỏ sột soạt đúng lúc 083 gục, rồi một nhịp lặng.",
+    "visualization": "Chỉ số máu thật, chữ lớn. Không biểu đồ.",
+    "purpose": "Hook: một việc cụ thể trong ba giây đầu, không cần biết EP001."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     478.7
+    ],
+    [
+     {
+      "sentence": 0,
+      "word": "collapses"
+     },
+     "@a_collapse"
+    ],
+    [
+     {
+      "at": "end"
+     },
+     480.3
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "npc": "npc-083"
+     },
+     "zoom": 3.6,
+     "zoom_to": 5.0
+    }
+   ],
+   "names": [],
+   "show": [
+    "clock"
+   ],
+   "overlays": [
+    {
+     "kind": "vitals",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     }
+    },
+    {
+     "kind": "spotlight",
+     "from": {
+      "sentence": 0,
+      "part": 0.55
+     },
+     "to": {
+      "at": "end"
+     }
+    }
+   ],
+   "sounds": [
+    {
+     "kind": "fall",
+     "event": "@a_collapse"
+    }
+   ],
+   "quiet": {
+    "from": {
+     "sentence": 0,
+     "part": 1.0
+    },
+    "to": {
+     "at": "end"
+    }
+   },
+   "light_hour": 17.5
+  },
+  {
+   "run": "b",
+   "follow": "npc-083",
+   "title": "World B: cùng giờ, 083 vẫn đi",
+   "focus": "@b_same",
+   "sentences": [
+    {
+     "en": "In World B, same hour as World A, 083 has full health.",
+     "vi": "Ở World B, cùng giờ với World A, 083 còn đầy máu.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "same_moment",
+       "args": [
+        "@a_collapse",
+        "@b_same"
+       ]
+      },
+      {
+       "check": "fact",
+       "args": [
+        "@b_same",
+        "after.npc-083.needs.health",
+        100
+       ]
+      }
+     ]
+    },
+    {
+     "en": "What happens when we change one resource-selection rule?",
+     "vi": "Điều gì xảy ra khi ta đổi một luật chọn tài nguyên?",
+     "class": "QUESTION",
+     "checks": []
+    }
+   ],
+   "screen": {
+    "en": "Day {d} · Hour {h}",
+    "vi": "Ngày {d} · Giờ {h}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "day",
+      "args": [
+       "d",
+       "@b_same"
+      ]
+     },
+     {
+      "check": "hour_of_day",
+      "args": [
+       "h",
+       "@b_same"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Cùng cỡ hình với cảnh trước: 083 đang đi, đầy máu.",
+    "camera": "Cùng độ gần như cảnh trước, giữ ngang rồi nới nhẹ ở câu hỏi.",
+    "sound": "Nền sóng trở lại; lặng ngắn sau câu hỏi.",
+    "visualization": "Cùng một chỉ số máu để so trực tiếp với cảnh trước.",
+    "purpose": "Hoàn tất hook: cùng người, cùng giờ, kết quả khác. Nêu câu hỏi trung tâm."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     478.4
+    ],
+    [
+     {
+      "sentence": 0,
+      "part": 0.6
+     },
+     "@b_same"
+    ],
+    [
+     {
+      "at": "end"
+     },
+     482.4
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "pull_back",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "npc": "npc-083"
+     },
+     "zoom": 4.4,
+     "zoom_to": 3.4
+    }
+   ],
+   "names": [],
+   "show": [
+    "clock"
+   ],
+   "overlays": [
+    {
+     "kind": "vitals",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "sentence": 0,
+      "part": 1.0
+     }
+    }
+   ],
+   "quiet": {
+    "from": {
+     "sentence": 1,
+     "part": 1.0
+    },
+    "to": {
+     "at": "end"
+    }
+   },
+   "light_hour": 17.5
+  },
+  {
+   "run": "a",
+   "follow": "npc-083",
+   "title": "Một hòn đảo, ba thế giới",
+   "focus": "@a_day",
+   "sentences": [
+    {
+     "en": "This is a computer simulation: one island, {n} residents, {days} days.",
+     "vi": "Đây là mô phỏng máy tính: một hòn đảo, {n} cư dân, {days} ngày.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "population",
+       "args": [
+        "n"
+       ]
+      },
+      {
+       "check": "days_in_run",
+       "args": [
+        "days"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "{k} worlds start alike and differ in one rule: which spring a resident walks to.",
+     "vi": "{k} thế giới bắt đầu như nhau và chỉ khác một luật: cư dân đi tới suối nào.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "same_start",
+       "args": [
+        "k",
+        [
+         "a",
+         "b",
+         "c"
+        ]
+       ]
+      },
+      {
+       "check": "only_water_goal",
+       "args": [
+        "@a_first",
+        [
+         "a",
+         "b",
+         "c"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "{n} residents · {days} days",
+    "vi": "{n} cư dân · {days} ngày",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "population",
+      "args": [
+       "n"
+      ]
+     },
+     {
+      "check": "days_in_run",
+      "args": [
+       "days"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Toàn đảo nhìn từ xa, 100 cư dân bắt đầu đi; hình chậm lại gần 083 ở câu cuối.",
+    "camera": "Toàn đảo, rồi trôi dần xuống vùng của 083.",
+    "sound": "Sóng và gió của toàn đảo.",
+    "visualization": "Bản đồ là hình minh họa; không biểu đồ.",
+    "purpose": "Cho người mới đủ thông tin để xem độc lập: mô phỏng, quy mô, cách so sánh."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     0
+    ],
+    [
+     {
+      "sentence": 1,
+      "part": 0.0
+     },
+     24
+    ],
+    [
+     {
+      "at": "end"
+     },
+     48.6
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {
+      "at": "start"
+     },
+     "target": {
+      "island": true
+     },
+     "zoom": 0.44
+    },
+    {
+     "preset": "key",
+     "at": {
+      "sentence": 1,
+      "part": 0.1
+     },
+     "target": {
+      "island": true
+     },
+     "zoom": 0.5
+    },
+    {
+     "preset": "key",
+     "at": {
+      "at": "end"
+     },
+     "target": {
+      "npc": "npc-083"
+     },
+     "zoom": 2.0
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083",
+     "from": {
+      "sentence": 1,
+      "part": 0.6
+     }
+    }
+   ],
+   "show": [
+    "clock"
+   ],
+   "overlays": [
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 0,
+      "word": "one island,"
+     },
+     "to": {
+      "sentence": 1,
+      "part": 0.2
+     }
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "a",
+   "follow": "npc-083",
+   "title": "Luật của World A",
+   "focus": "@a_first",
+   "sentences": [
+    {
+     "en": "World A's rule: walk to the nearest spring with any water left.",
+     "vi": "Luật của World A: đi tới suối gần nhất còn nước.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "nearest",
+       "args": [
+        "@a_first"
+       ]
+      },
+      {
+       "check": "ignores_stock",
+       "args": [
+        "@a_first"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "How much is left plays no part.",
+     "vi": "Còn bao nhiêu nước không được xét tới.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "ignores_stock",
+       "args": [
+        "@a_first"
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "{u} units · {t} step",
+    "vi": "{u} đơn vị · {t} bước",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "units",
+      "args": [
+       "u",
+       "@near",
+       "@a_first"
+      ]
+     },
+     {
+      "check": "steps",
+      "args": [
+       "t",
+       "npc-083",
+       49,
+       "@near",
+       "@a_first"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "083 đứng giữa hai suối. Suối gần sáng lên khi luật chọn nó.",
+    "camera": "Gần, đủ thấy cả hai suối.",
+    "sound": "Nền nhỏ.",
+    "visualization": "Bảng hai suối: lượng nước và số bước; khung vàng đánh dấu suối được chọn.",
+    "purpose": "Giải thích luật A bằng một quyết định thật, không bằng công thức."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     49.0
+    ],
+    [
+     {
+      "sentence": 0,
+      "part": 0.5
+     },
+     49.02
+    ],
+    [
+     {
+      "sentence": 0,
+      "part": 0.92
+     },
+     "@a_first"
+    ],
+    [
+     {
+      "at": "end"
+     },
+     50.0
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "point": [
+       21.7,
+       30.8
+      ]
+     },
+     "zoom": 2.7,
+     "zoom_to": 3.0
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083"
+    }
+   ],
+   "show": [
+    "clock"
+   ],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@near",
+     "label": "Near",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "kind": "spring_label",
+     "tile": "@far",
+     "label": "Far",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "kind": "goal_line"
+    },
+    {
+     "kind": "panel",
+     "panel": "compare",
+     "tiles": [
+      "@near",
+      "@far"
+     ],
+     "tick": 49,
+     "from": {
+      "sentence": 0,
+      "part": 0.3
+     },
+     "to": {
+      "at": "end"
+     },
+     "second_from": {
+      "sentence": 0,
+      "part": 0.6
+     }
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "b",
+   "follow": "npc-083",
+   "title": "Luật của World B",
+   "focus": "@b_first",
+   "sentences": [
+    {
+     "en": "World B's rule: the most water, minus the steps to get there.",
+     "vi": "Luật của World B: nhiều nước nhất, trừ đi số bước để tới.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "chose_by_rule",
+       "args": [
+        "@b_first"
+       ]
+      },
+      {
+       "check": "uses_stock",
+       "args": [
+        "@b_first"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "On day {d}, at hour {h}, World A and World B part: here 083 walks to {u} units, not {v}.",
+     "vi": "Ở ngày {d}, giờ {h}, World A và World B tách ra: ở đây 083 đi tới suối {u} đơn vị, không phải {v}.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "first_apart",
+       "args": [
+        "npc-083",
+        "@a_first",
+        "@b_first"
+       ]
+      },
+      {
+       "check": "day",
+       "args": [
+        "d",
+        "@b_first"
+       ]
+      },
+      {
+       "check": "hour_of_day",
+       "args": [
+        "h",
+        "@b_first"
+       ]
+      },
+      {
+       "check": "units",
+       "args": [
+        "u",
+        "@far",
+        "@b_first"
+       ]
+      },
+      {
+       "check": "units",
+       "args": [
+        "v",
+        "@near",
+        "@b_first"
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "{u} units · {t} steps",
+    "vi": "{u} đơn vị · {t} bước",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "units",
+      "args": [
+       "u",
+       "@far",
+       "@b_first"
+      ]
+     },
+     {
+      "check": "steps",
+      "args": [
+       "t",
+       "npc-083",
+       49,
+       "@far",
+       "@b_first"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Cùng ô, cùng giờ, cùng khung hình với cảnh trước; lần này suối xa hơn sáng lên.",
+    "camera": "Đúng góc máy của cảnh trước.",
+    "sound": "Nền nhỏ, không thêm tiếng.",
+    "visualization": "Cùng bảng hai suối, đổi suối được chọn.",
+    "purpose": "Cho thấy thay đổi nhỏ tới mức nào: hai đơn vị và một bước chân."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     49.0
+    ],
+    [
+     {
+      "sentence": 0,
+      "part": 0.55
+     },
+     49.02
+    ],
+    [
+     {
+      "sentence": 0,
+      "part": 0.95
+     },
+     "@b_first"
+    ],
+    [
+     {
+      "at": "end"
+     },
+     50.0
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "point": [
+       21.7,
+       30.8
+      ]
+     },
+     "zoom": 2.7,
+     "zoom_to": 3.0
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083"
+    }
+   ],
+   "show": [
+    "clock"
+   ],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@near",
+     "label": "Near",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "kind": "spring_label",
+     "tile": "@far",
+     "label": "Far",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "kind": "goal_line"
+    },
+    {
+     "kind": "panel",
+     "panel": "compare",
+     "tiles": [
+      "@far",
+      "@near"
+     ],
+     "tick": 49,
+     "from": {
+      "sentence": 0,
+      "part": 0.15
+     },
+     "to": {
+      "at": "end"
+     },
+     "second_from": {
+      "sentence": 0,
+      "part": 0.6
+     }
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "c",
+   "follow": "npc-083",
+   "title": "Luật của World C",
+   "focus": "@c_crowd",
+   "sentences": [
+    {
+     "en": "World C's rule also subtracts for residents already on their way to a spring.",
+     "vi": "Luật của World C còn trừ thêm khi đã có cư dân khác đang tới suối đó.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "chose_by_rule",
+       "args": [
+        "@c_crowd"
+       ]
+      },
+      {
+       "check": "uses_others",
+       "args": [
+        "@c_crowd"
+       ]
+      },
+      {
+       "check": "fact",
+       "args": [
+        "@c_crowd",
+        "actor_id",
+        "npc-083"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "Both World B and World C use stock information that World A's rule ignores.",
+     "vi": "Cả World B và World C đều dùng thông tin trữ lượng mà luật của World A bỏ qua.",
+     "class": "INFERRED",
+     "checks": [
+      {
+       "check": "uses_stock",
+       "args": [
+        "@b_first"
+       ],
+       "run": "b"
+      },
+      {
+       "check": "uses_stock",
+       "args": [
+        "@c_crowd"
+       ],
+       "run": "c"
+      },
+      {
+       "check": "ignores_stock",
+       "args": [
+        "@a_first"
+       ],
+       "run": "a"
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "{u} units · {t} steps",
+    "vi": "{u} đơn vị · {t} bước",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "units",
+      "args": [
+       "u",
+       "@c_goal",
+       "@c_crowd"
+      ]
+     },
+     {
+      "check": "steps",
+      "args": [
+       "t",
+       "npc-083",
+       74,
+       "@c_goal",
+       "@c_crowd"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "083 và một cư dân khác cạnh suối gần; 083 quay đi về suối xa hơn.",
+    "camera": "Khung có cả 083 và suối bị bỏ qua, nới nhẹ.",
+    "sound": "Nền nhỏ.",
+    "visualization": "Bảng hai suối như hai cảnh trước.",
+    "purpose": "Hoàn tất ba luật và nói rõ B, C dùng nhiều thông tin hơn A: điều kiện để so sánh công bằng."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     74.0
+    ],
+    [
+     {
+      "sentence": 0,
+      "part": 0.35
+     },
+     74.02
+    ],
+    [
+     {
+      "sentence": 0,
+      "word": "already"
+     },
+     "@c_crowd"
+    ],
+    [
+     {
+      "at": "end"
+     },
+     75.4
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "pull_back",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "point": [
+       23.6,
+       33.0
+      ]
+     },
+     "zoom": 2.7,
+     "zoom_to": 2.45
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083"
+    }
+   ],
+   "show": [
+    "clock"
+   ],
+   "overlays": [
+    {
+     "kind": "spring_label",
+     "tile": "@c_skipped",
+     "label": "Near",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "kind": "spring_label",
+     "tile": "@c_goal",
+     "label": "Far",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "gauge": true,
+     "beside": false
+    },
+    {
+     "kind": "goal_line"
+    },
+    {
+     "kind": "panel",
+     "panel": "compare",
+     "tiles": [
+      "@c_goal",
+      "@c_skipped"
+     ],
+     "tick": 74,
+     "from": {
+      "sentence": 0,
+      "part": 0.1
+     },
+     "to": {
+      "at": "end"
+     },
+     "second_from": {
+      "sentence": 0,
+      "word": "already"
+     }
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "b",
+   "follow": "npc-083",
+   "title": "Ba phiên bản của 083",
+   "focus": "@b_last",
+   "sentences": [
+    {
+     "en": "In {days} days, 083 collapses {a} times in World A, and never in World B or World C.",
+     "vi": "Trong {days} ngày, 083 gục {a} lần ở World A, và chưa lần nào ở World B hay World C.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "days_in_run",
+       "args": [
+        "days"
+       ],
+       "run": "a"
+      },
+      {
+       "check": "collapses_of",
+       "args": [
+        "a",
+        "npc-083"
+       ],
+       "run": "a"
+      },
+      {
+       "check": "never_at_zero",
+       "args": [
+        "npc-083"
+       ],
+       "run": "b"
+      },
+      {
+       "check": "never_at_zero",
+       "args": [
+        "npc-083"
+       ],
+       "run": "c"
+      }
+     ]
+    },
+    {
+     "en": "But one resident is not a result. What about everyone else?",
+     "vi": "Nhưng một cư dân chưa phải là kết quả. Còn mọi cư dân khác?",
+     "class": "QUESTION",
+     "checks": []
+    }
+   ],
+   "screen": {
+    "en": "World A: {a} collapses · World B: {b} · World C: {k}",
+    "vi": "World A: {a} lần gục · World B: {b} · World C: {k}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "collapses_of",
+      "args": [
+       "a",
+       "npc-083"
+      ],
+      "run": "a"
+     },
+     {
+      "check": "collapses_of",
+      "args": [
+       "b",
+       "npc-083"
+      ],
+      "run": "b"
+     },
+     {
+      "check": "collapses_of",
+      "args": [
+       "k",
+       "npc-083"
+      ],
+      "run": "c"
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Tua nhanh đường đi của 083 trong World B từ ngày 20 tới ngày 30.",
+    "camera": "Theo 083, rồi lùi ra để lộ cả đảo.",
+    "sound": "Nền sóng; lặng ngắn sau câu hỏi.",
+    "visualization": "Một dòng chữ so ba thế giới, vệt đường đi của 083.",
+    "purpose": "Trả lời cho 083, rồi chặn ngay kết luận vội từ một cá nhân."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     600.0
+    ],
+    [
+     {
+      "sentence": 0,
+      "part": 0.95
+     },
+     720
+    ],
+    [
+     {
+      "at": "end"
+     },
+     720
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {
+      "at": "start"
+     },
+     "target": {
+      "npc": "npc-083"
+     },
+     "zoom": 1.5
+    },
+    {
+     "preset": "key",
+     "at": {
+      "sentence": 1,
+      "part": 0.0
+     },
+     "target": {
+      "npc": "npc-083"
+     },
+     "zoom": 1.1
+    },
+    {
+     "preset": "key",
+     "at": {
+      "at": "end"
+     },
+     "target": {
+      "island": true
+     },
+     "zoom": 0.5
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-083",
+     "to": {
+      "sentence": 1,
+      "part": 0.5
+     }
+    }
+   ],
+   "show": [
+    "clock",
+    "timeline"
+   ],
+   "overlays": [
+    {
+     "kind": "trail",
+     "from_tick": 600
+    },
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 0,
+      "part": 0.45
+     },
+     "to": {
+      "sentence": 1,
+      "part": 0.4
+     }
+    }
+   ],
+   "quiet": {
+    "from": {
+     "sentence": 1,
+     "part": 1.0
+    },
+    "to": {
+     "at": "end"
+    }
+   },
+   "light_hour": 10
+  },
+  {
+   "run": "b",
+   "follow": "npc-083",
+   "title": "Mười hai hòn đảo khác",
+   "focus": "@b_day",
+   "sentences": [
+    {
+     "en": "On {n} other islands, the median number of residents who collapse at least once is {a} with World A's rule, {b} with World B's, {k} with World C's.",
+     "vi": "Trên {n} hòn đảo khác, trung vị số cư dân gục ít nhất một lần là {a} với luật của World A, {b} với luật của World B, {k} với luật của World C.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "islands",
+       "args": [
+        "n",
+        "study"
+       ]
+      },
+      {
+       "check": "median_affected",
+       "args": [
+        "a",
+        "study",
+        "A"
+       ]
+      },
+      {
+       "check": "median_affected",
+       "args": [
+        "b",
+        "study",
+        "B"
+       ]
+      },
+      {
+       "check": "median_affected",
+       "args": [
+        "k",
+        "study",
+        "C"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "With either new rule, fewer residents collapse on all {m} islands.",
+     "vi": "Với cả hai luật mới, ít cư dân gục hơn trên cả {m} hòn đảo.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "both_fewer_everywhere",
+       "args": [
+        "m",
+        "study",
+        "B",
+        "C",
+        "A"
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "{n} other islands: residents counted",
+    "vi": "{n} hòn đảo khác: số cư dân được đếm",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "islands",
+      "args": [
+       "n",
+       "study"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Toàn đảo tua nhanh ở phía sau, biểu đồ ở phía trước.",
+    "camera": "Toàn đảo, trôi rất chậm.",
+    "sound": "Nền toàn đảo, nhỏ hơn dưới lời đọc.",
+    "visualization": "Mỗi hàng một hòn đảo, ba chấm cho ba luật, trục bắt đầu từ 0; ba số trung vị lớn hiện khi được đọc.",
+    "purpose": "Kết quả chính, đủ 12 seed, tách khỏi thế giới của EP001."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     24.0
+    ],
+    [
+     {
+      "at": "end"
+     },
+     600.0
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "island": true
+     },
+     "zoom": 0.46,
+     "zoom_to": 0.52
+    }
+   ],
+   "names": [],
+   "show": [],
+   "overlays": [
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 0,
+      "part": 0.02
+     },
+     "to": {
+      "at": "end"
+     }
+    },
+    {
+     "kind": "study_panel",
+     "panel": "seeds",
+     "dataset": "study",
+     "policies": [
+      "A",
+      "B",
+      "C"
+     ],
+     "from": {
+      "sentence": 0,
+      "part": 0.24
+     },
+     "to": {
+      "at": "end"
+     },
+     "rows": [
+      {
+       "sentence": 0,
+       "word": "fifty"
+      },
+      {
+       "sentence": 0,
+       "word": "thirteen"
+      },
+      {
+       "sentence": 0,
+       "word": "seventeen"
+      }
+     ]
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "a",
+   "follow": "npc-083",
+   "title": "Chuyện gì khác trên đường tới suối",
+   "focus": "@a_mid",
+   "sentences": [
+    {
+     "en": "On those islands, {p} percent of trips start toward a nearly empty spring with World A's rule, and less than one percent with World B's.",
+     "vi": "Trên các hòn đảo đó, {p} phần trăm số chuyến bắt đầu về phía một suối gần cạn với luật của World A, và chưa tới một phần trăm với luật của World B.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "share_of_trips",
+       "args": [
+        "p",
+        "trips",
+        "A",
+        "started_to_little"
+       ]
+      },
+      {
+       "check": "share_under_one",
+       "args": [
+        "trips",
+        "B",
+        "started_to_little"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "But residents on these islands change destination midway on {p} percent of trips with World B's rule.",
+     "vi": "Nhưng với luật của World B, cư dân trên các hòn đảo này đổi đích giữa đường ở {p} phần trăm số chuyến.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "share_of_trips",
+       "args": [
+        "p",
+        "trips",
+        "B",
+        "changed_before_empty"
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "{n} other islands: all trips to springs",
+    "vi": "{n} hòn đảo khác: mọi chuyến đi tới suối",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "islands",
+      "args": [
+       "n",
+       "trips"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "World A tua nhanh; các suối đổi màu khi nước vơi đi.",
+    "camera": "Vùng giữa đảo, trôi chậm.",
+    "sound": "Nền nhỏ, không có tiếng cho đoạn tua nhanh.",
+    "visualization": "Bản đồ nước của World A và hai cặp thanh: chuyến đi tới suối gần cạn, chuyến đổi đích giữa đường.",
+    "purpose": "Cơ chế nhìn thấy được, kèm mặt trái của luật B: 39% số chuyến đổi đích."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     192.0
+    ],
+    [
+     {
+      "at": "end"
+     },
+     480.0
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "island": true
+     },
+     "zoom": 0.46,
+     "zoom_to": 0.56
+    }
+   ],
+   "names": [],
+   "show": [],
+   "overlays": [
+    {
+     "kind": "heatmap",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     }
+    },
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 0,
+      "part": 0.1
+     },
+     "to": {
+      "at": "end"
+     }
+    },
+    {
+     "kind": "study_panel",
+     "panel": "trips",
+     "dataset": "trips",
+     "policies": [
+      "A",
+      "B"
+     ],
+     "from": {
+      "sentence": 0,
+      "word": "forty-seven"
+     },
+     "to": {
+      "at": "end"
+     },
+     "rows": [
+      {
+       "sentence": 0,
+       "word": "forty-seven"
+      },
+      {
+       "sentence": 1,
+       "word": "change destination"
+      }
+     ]
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "b",
+   "follow": "npc-060",
+   "title": "Bước ngoặt: 060",
+   "focus": "@b_060",
+   "sentences": [
+    {
+     "en": "So does a better overall outcome benefit everyone?",
+     "vi": "Vậy kết quả chung tốt hơn có tốt cho mọi cư dân?",
+     "class": "QUESTION",
+     "checks": []
+    },
+    {
+     "en": "World B, day {d}, hour {h}. Resident 060 collapses.",
+     "vi": "World B, ngày {d}, giờ {h}. Cư dân 060 gục.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "collapse",
+       "args": [
+        "@b_060",
+        "npc-060"
+       ]
+      },
+      {
+       "check": "day",
+       "args": [
+        "d",
+        "@b_060"
+       ]
+      },
+      {
+       "check": "hour_of_day",
+       "args": [
+        "h",
+        "@b_060"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "In World A and World C, 060 never does.",
+     "vi": "Ở World A và World C, 060 chưa lần nào gục.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "never_at_zero",
+       "args": [
+        "npc-060"
+       ],
+       "run": "a"
+      },
+      {
+       "check": "never_at_zero",
+       "args": [
+        "npc-060"
+       ],
+       "run": "c"
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "Day {d} · Hour {h}",
+    "vi": "Ngày {d} · Giờ {h}",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "day",
+      "args": [
+       "d",
+       "@b_060"
+      ]
+     },
+     {
+      "check": "hour_of_day",
+      "args": [
+       "h",
+       "@b_060"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "060 kiệt dần rồi gục; cùng cỡ hình và cùng chữ máu lớn như 083 ở cảnh đầu.",
+    "camera": "Đẩy vào như cảnh đầu tập.",
+    "sound": "Lặng sau câu hỏi; tiếng cỏ sột soạt khi 060 gục, rồi lặng.",
+    "visualization": "Chỉ số máu thật, chữ lớn, giống cảnh 1.",
+    "purpose": "Bước ngoặt: vần lại hình ảnh mở đầu với một người khác. Hai kết quả song song, không kể như đổi chỗ hay trả giá."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     468.2
+    ],
+    [
+     {
+      "sentence": 1,
+      "part": 0.0
+     },
+     470.0
+    ],
+    [
+     {
+      "sentence": 1,
+      "word": "collapses"
+     },
+     "@b_060"
+    ],
+    [
+     {
+      "at": "end"
+     },
+     471.0
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "npc": "npc-060"
+     },
+     "zoom": 3.4,
+     "zoom_to": 5.0
+    }
+   ],
+   "names": [],
+   "show": [
+    "clock"
+   ],
+   "overlays": [
+    {
+     "kind": "vitals",
+     "from": {
+      "sentence": 0,
+      "part": 0.0
+     },
+     "to": {
+      "at": "end"
+     }
+    },
+    {
+     "kind": "spotlight",
+     "from": {
+      "sentence": 1,
+      "part": 0.4
+     },
+     "to": {
+      "at": "end"
+     }
+    }
+   ],
+   "sounds": [
+    {
+     "kind": "fall",
+     "event": "@b_060"
+    }
+   ],
+   "quiet": {
+    "from": {
+     "sentence": 1,
+     "part": 1.0
+    },
+    "to": {
+     "at": "end"
+    }
+   },
+   "light_hour": 17.5
+  },
+  {
+   "run": "b",
+   "follow": "npc-060",
+   "title": "Ai không còn gục, ai mới gục",
+   "focus": "@b_last060",
+   "sentences": [
+    {
+     "en": "On this island, {x} residents collapse only in World A, and {y} only in World B.",
+     "vi": "Trên hòn đảo này, {x} cư dân chỉ gục ở World A, và {y} chỉ gục ở World B.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "changed_sides",
+       "args": [
+        "x",
+        "y",
+        "a",
+        "b"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "On {m} of {all} other islands, some residents also collapse only under World B's rule: a median of {k}.",
+     "vi": "Trên {m} trong {all} hòn đảo khác, cũng có cư dân chỉ gục với luật của World B: trung vị là {k}.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "median_newly",
+       "args": [
+        "k",
+        "study",
+        "B",
+        "A"
+       ]
+      },
+      {
+       "check": "seeds_newly",
+       "args": [
+        "m",
+        "all",
+        "study",
+        "B",
+        "A"
+       ]
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "en": "{n} other islands: median of {k} residents",
+    "vi": "{n} hòn đảo khác: trung vị {k} cư dân",
+    "class": "OBSERVED",
+    "checks": [
+     {
+      "check": "islands",
+      "args": [
+       "n",
+       "study"
+      ]
+     },
+     {
+      "check": "median_newly",
+      "args": [
+       "k",
+       "study",
+       "B",
+       "A"
+      ]
+     }
+    ]
+   },
+   "direction": {
+    "visual": "Bản đồ nơi cư dân gục trong World B, cạnh lưới 100 cư dân.",
+    "camera": "Toàn đảo, đứng gần như yên.",
+    "sound": "Nền toàn đảo, nhỏ.",
+    "visualization": "Lưới 100 ô: chỉ gục ở A, chỉ gục ở B, cả hai, không lần nào. Hai nhóm đầu nổi bật như nhau.",
+    "purpose": "Hệ quả phân bổ không đều: cả lợi và hại. Tách số của đảo này khỏi trung vị của 12 đảo."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     640.0
+    ],
+    [
+     {
+      "sentence": 0,
+      "part": 0.8
+     },
+     720
+    ],
+    [
+     {
+      "at": "end"
+     },
+     720
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "push_in",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "target": {
+      "island": true
+     },
+     "zoom": 0.46,
+     "zoom_to": 0.5
+    }
+   ],
+   "names": [],
+   "show": [],
+   "overlays": [
+    {
+     "kind": "collapse_map",
+     "from": {
+      "at": "start"
+     },
+     "to": {
+      "at": "end"
+     },
+     "stocked_from": {
+      "at": "end"
+     }
+    },
+    {
+     "kind": "study_panel",
+     "panel": "sides",
+     "worlds": [
+      "a",
+      "b"
+     ],
+     "from": {
+      "sentence": 0,
+      "part": 0.22
+     },
+     "to": {
+      "sentence": 1,
+      "part": 0.0
+     },
+     "rows": [
+      {
+       "sentence": 0,
+       "part": 0.25
+      },
+      {
+       "sentence": 0,
+       "part": 0.75
+      }
+     ]
+    },
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 1,
+      "part": 0.05
+     },
+     "to": {
+      "at": "end"
+     }
+    }
+   ],
+   "light_hour": 10
+  },
+  {
+   "run": "b",
+   "follow": "npc-060",
+   "title": "Giới hạn và câu trả lời",
+   "focus": "@b_060_end",
+   "sentences": [
+    {
+     "en": "In each run on these islands, all residents share one rule, so no single choice is tested alone.",
+     "vi": "Trong mỗi run trên các hòn đảo này, mọi cư dân dùng chung một luật, nên không lựa chọn riêng lẻ nào được thử tách ra.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "one_rule_per_run",
+       "args": [
+        "study"
+       ]
+      }
+     ]
+    },
+    {
+     "en": "In this simulation, a better total is not better for everyone: 060 collapses in World B, and never in World A.",
+     "vi": "Trong mô phỏng này, tổng tốt hơn không có nghĩa là tốt hơn cho mọi cư dân: 060 gục ở World B, và chưa lần nào ở World A.",
+     "class": "OBSERVED",
+     "checks": [
+      {
+       "check": "collapse",
+       "args": [
+        "@b_060",
+        "npc-060"
+       ]
+      },
+      {
+       "check": "never_at_zero",
+       "args": [
+        "npc-060"
+       ],
+       "run": "a"
+      }
+     ]
+    },
+    {
+     "en": "What would residents choose if nobody knew how much water was left?",
+     "vi": "Cư dân sẽ chọn gì nếu không ai biết còn bao nhiêu nước?",
+     "class": "QUESTION",
+     "checks": []
+    }
+   ],
+   "screen": {
+    "en": "What if nobody knew how much water was left?",
+    "vi": "Nếu không ai biết còn bao nhiêu nước?",
+    "class": "QUESTION",
+    "checks": []
+   },
+   "direction": {
+    "visual": "060 nằm trên cỏ ở ngày cuối; hình lùi ra tới toàn đảo.",
+    "camera": "Bắt đầu gần 060, lùi chậm ra toàn đảo.",
+    "sound": "Sóng và gió; nền lùi xuống sau câu hỏi cuối.",
+    "visualization": "Không biểu đồ. Câu hỏi cuối hiện trên hình.",
+    "purpose": "Nói giới hạn, trả lời câu hỏi phân tích bằng dữ liệu, để ngỏ một câu hỏi về thông tin."
+   },
+   "time": [
+    [
+     {
+      "at": "start"
+     },
+     716.0
+    ],
+    [
+     {
+      "sentence": 1,
+      "part": 0.0
+     },
+     718.0
+    ],
+    [
+     {
+      "at": "end"
+     },
+     720
+    ]
+   ],
+   "camera": [
+    {
+     "preset": "key",
+     "at": {
+      "at": "start"
+     },
+     "target": {
+      "npc": "npc-060"
+     },
+     "zoom": 3.2
+    },
+    {
+     "preset": "key",
+     "at": {
+      "sentence": 1,
+      "part": 0.6
+     },
+     "target": {
+      "npc": "npc-060"
+     },
+     "zoom": 2.2
+    },
+    {
+     "preset": "key",
+     "at": {
+      "at": "end"
+     },
+     "target": {
+      "island": true
+     },
+     "zoom": 0.46
+    }
+   ],
+   "names": [
+    {
+     "npc": "npc-060",
+     "to": {
+      "sentence": 2,
+      "part": 0.0
+     }
+    }
+   ],
+   "show": [
+    "clock"
+   ],
+   "overlays": [
+    {
+     "kind": "chip",
+     "from": {
+      "sentence": 2,
+      "part": 0.0
+     },
+     "to": {
+      "at": "closing"
+     }
+    }
+   ],
+   "quiet": {
+    "from": {
+     "sentence": 2,
+     "part": 1.0
+    },
+    "to": {
+     "at": "closing"
+    }
+   },
+   "light_hour": 10,
+   "fade_out": 0.7
+  }
+ ],
+ "titles": [
+  {
+   "en": "We Changed One Rule. Not Every Islander Was Better Off",
+   "vi": "Chúng tôi đổi một luật. Không phải cư dân nào cũng khá hơn",
+   "note": "Đề xuất. Nêu cả thay đổi và mặt trái; bằng chứng: 060 và 13 cư dân mới gục.",
+   "evidence": [
+    "@b_060"
+   ]
+  },
+  {
+   "en": "Same Resident, Same Hour, Two Different Worlds",
+   "vi": "Cùng cư dân, cùng giờ, hai thế giới",
+   "note": "Đúng với hook; chưa nói tới thí nghiệm.",
+   "evidence": [
+    "@a_collapse",
+    "@b_same"
+   ]
+  },
+  {
+   "en": "One Rule Changed Who Collapsed on This Island",
+   "vi": "Một luật đổi ai là người gục trên hòn đảo này",
+   "note": "Đúng với thế giới EP001; toàn bộ khác biệt giữa hai run là do luật.",
+   "evidence": [
+    "@a_collapse",
+    "@b_060"
+   ]
+  },
+  {
+   "en": "The Better Rule That Did Not Help Everyone",
+   "vi": "Luật tốt hơn không giúp được mọi cư dân",
+   "note": "Ngắn; tiết lộ câu trả lời.",
+   "evidence": [
+    "@b_060"
+   ]
+  },
+  {
+   "en": "What Happens When 100 Islanders Get One New Rule?",
+   "vi": "Điều gì xảy ra khi 100 cư dân trên đảo có một luật mới?",
+   "note": "Dạng câu hỏi, gần câu hỏi trung tâm nhất.",
+   "evidence": [
+    "@b_first"
+   ]
+  }
+ ],
+ "thumbnail": {
+  "run": "b",
+  "time": 471,
+  "target": {
+   "npc": "npc-060",
+   "point": [
+    35.0,
+    16.0
+   ]
+  },
+  "zoom": 8.4,
+  "text": "NOT EVERYONE",
+  "tile": "@b_060_tile",
+  "claims": [
+   {
+    "claim": "health",
+    "value": 0
+   },
+   {
+    "claim": "on_tile"
+   }
+  ]
+ },
+ "thumbnail_candidates": [
+  {
+   "run": "a",
+   "time": 480,
+   "target": {
+    "npc": "npc-083",
+    "point": [
+     53.0,
+     24.0
+    ]
+   },
+   "zoom": 8.4,
+   "text": "ONE RULE",
+   "tile": "@a_083_tile",
+   "claims": [
+    {
+     "claim": "health",
+     "value": 0
+    },
+    {
+     "claim": "on_tile"
+    }
+   ]
+  },
+  {
+   "run": "a",
+   "time": 49,
+   "target": {
+    "npc": "npc-083",
+    "point": [
+     20.2,
+     32.2
+    ]
+   },
+   "zoom": 5.6,
+   "text": "WHICH SPRING?",
+   "tile": "@near",
+   "claims": [
+    {
+     "claim": "health",
+     "value": 100
+    },
+    {
+     "claim": "units",
+     "value": 10
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "seconds": 2.8,
+  "texts": [
+   "CIVILIZATION ZERO",
+   "True stories from a simulated island"
+  ]
+ },
+ "gate": {
+  "min_seconds": 150,
+  "max_seconds": 180,
+  "longer_approved": "APPROVAL VS4.5, section 2: target 150 to 170 seconds, hard limit 180 seconds"
+ }
+}

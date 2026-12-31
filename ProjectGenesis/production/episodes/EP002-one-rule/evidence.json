@@ -6,7 +6,7 @@
    "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
    "label": "World A",
    "policy_id": "base",
-   "policy_label": "nearest spring",
+   "policy_label": "NEAREST",
    "engine_version": "0.3.0-vs1",
    "seed": 2026,
    "scenario": "island-balanced-v1",
@@ -25,7 +25,7 @@
    "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
    "label": "World B",
    "policy_id": "water-reserve-v1",
-   "policy_label": "most water minus steps",
+   "policy_label": "STOCK-AWARE",
    "engine_version": "0.3.0-vs1+water-reserve-v1",
    "seed": 2026,
    "scenario": "island-balanced-v1",
@@ -44,7 +44,7 @@
    "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
    "label": "World C",
    "policy_id": "water-crowd-v1",
-   "policy_label": "as B, minus others heading there",
+   "policy_label": "CROWD-AWARE",
    "engine_version": "0.3.0-vs1+water-crowd-v1",
    "seed": 2026,
    "scenario": "island-balanced-v1",
@@ -65,8 +65,8 @@
    "scene": 1,
    "shown_world": "a",
    "sentence_id": "S01-1",
-   "en": "Day twenty, hour twenty-three. In World A, Resident 083 collapses: no health left.",
-   "vi": "Ngày 20, giờ 23. Ở World A, cư dân 083 gục: máu đã cạn.",
+   "en": "In one world, Resident 083 collapses.",
+   "vi": "Ở thế giới này, cư dân 083 gục.",
    "classification": "OBSERVED",
    "scope": "one_world",
    "worlds": [
@@ -77,24 +77,8 @@
      "check": "collapse",
      "world": "a",
      "arguments": [
-      78810,
+      82140,
       "npc-083"
-     ]
-    },
-    {
-     "check": "day",
-     "world": "a",
-     "arguments": [
-      "d",
-      78810
-     ]
-    },
-    {
-     "check": "hour_of_day",
-     "world": "a",
-     "arguments": [
-      "h",
-      78810
      ]
     }
    ],
@@ -102,9 +86,9 @@
     {
      "world": "a",
      "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 480,
-     "event_seq": 78810,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78810"
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
     }
    ],
    "datasets": []
@@ -113,8 +97,8 @@
    "scene": 2,
    "shown_world": "b",
    "sentence_id": "S02-1",
-   "en": "In World B, same hour as World A, 083 has full health.",
-   "vi": "Ở World B, cùng giờ với World A, 083 còn đầy máu.",
+   "en": "In another world, same moment, the same resident is perfectly healthy.",
+   "vi": "Ở một thế giới khác, cùng thời điểm, chính cư dân ấy hoàn toàn khỏe mạnh.",
    "classification": "OBSERVED",
    "scope": "worlds",
    "worlds": [
@@ -128,11 +112,11 @@
      "arguments": [
       [
        "a",
-       78810
+       82140
       ],
       [
        "b",
-       79474
+       82990
       ]
      ]
     },
@@ -140,7 +124,7 @@
      "check": "fact",
      "world": "b",
      "arguments": [
-      79474,
+      82990,
       "after.npc-083.needs.health",
       100
      ]
@@ -150,16 +134,16 @@
     {
      "world": "b",
      "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
-     "tick": 480,
-     "event_seq": 79474,
-     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:79474"
+     "tick": 503,
+     "event_seq": 82990,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:82990"
     },
     {
      "world": "a",
      "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 480,
-     "event_seq": 78810,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78810"
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
     }
    ],
    "datasets": []
@@ -168,21 +152,70 @@
    "scene": 2,
    "shown_world": "b",
    "sentence_id": "S02-2",
-   "en": "What happens when we change one resource-selection rule?",
-   "vi": "Điều gì xảy ra khi ta đổi một luật chọn tài nguyên?",
-   "classification": "QUESTION",
-   "scope": null,
-   "worlds": [],
-   "checks": [],
-   "evidence": [],
+   "en": "Only one thing differs between these worlds: how residents look for water.",
+   "vi": "Giữa các thế giới này chỉ có một điều khác: cách cư dân tìm nước.",
+   "classification": "INFERRED",
+   "scope": "worlds",
+   "worlds": [
+    "a",
+    "b",
+    "c"
+   ],
+   "checks": [
+    {
+     "check": "only_water_goal",
+     "world": "b",
+     "arguments": [
+      [
+       "a",
+       8655
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "world": "b",
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "tick": 1,
+     "event_seq": 1,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:1"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 1,
+     "event_seq": 1,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:1"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 50,
+     "event_seq": 8655,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:8655"
+    },
+    {
+     "world": "c",
+     "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+     "tick": 1,
+     "event_seq": 1,
+     "event_id": "c1d4181f-920d-4248-abf2-f1cead51ae72:1"
+    }
+   ],
    "datasets": []
   },
   {
    "scene": 3,
    "shown_world": "a",
    "sentence_id": "S03-1",
-   "en": "This is a computer simulation: one island, one hundred residents, thirty days.",
-   "vi": "Đây là mô phỏng máy tính: một hòn đảo, 100 cư dân, 30 ngày.",
+   "en": "This is a computer simulation: one hundred residents, one island, thirty days.",
+   "vi": "Đây là mô phỏng máy tính: 100 cư dân, một hòn đảo, 30 ngày.",
    "classification": "OBSERVED",
    "scope": "one_world",
    "worlds": [
@@ -226,9 +259,9 @@
    "scene": 3,
    "shown_world": "a",
    "sentence_id": "S03-2",
-   "en": "Three worlds start alike and differ in one rule: which spring a resident walks to.",
-   "vi": "3 thế giới bắt đầu như nhau và chỉ khác một luật: cư dân đi tới suối nào.",
-   "classification": "INFERRED",
+   "en": "Three worlds start exactly alike.",
+   "vi": "3 thế giới bắt đầu giống hệt nhau.",
+   "classification": "OBSERVED",
    "scope": "worlds",
    "worlds": [
     "a",
@@ -247,21 +280,6 @@
        "c"
       ]
      ]
-    },
-    {
-     "check": "only_water_goal",
-     "world": "a",
-     "arguments": [
-      [
-       "a",
-       8655
-      ],
-      [
-       "a",
-       "b",
-       "c"
-      ]
-     ]
     }
    ],
    "evidence": [
@@ -271,13 +289,6 @@
      "tick": 1,
      "event_seq": 1,
      "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:1"
-    },
-    {
-     "world": "a",
-     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 50,
-     "event_seq": 8655,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:8655"
     },
     {
      "world": "b",
@@ -300,8 +311,8 @@
    "scene": 4,
    "shown_world": "a",
    "sentence_id": "S04-1",
-   "en": "World A's rule: walk to the nearest spring with any water left.",
-   "vi": "Luật của World A: đi tới suối gần nhất còn nước.",
+   "en": "Rule A: go to the nearest spring with water left, no matter how much.",
+   "vi": "Luật A: đi tới suối gần nhất còn nước, bất kể còn bao nhiêu.",
    "classification": "INFERRED",
    "scope": "one_world",
    "worlds": [
@@ -335,42 +346,11 @@
    "datasets": []
   },
   {
-   "scene": 4,
-   "shown_world": "a",
-   "sentence_id": "S04-2",
-   "en": "How much is left plays no part.",
-   "vi": "Còn bao nhiêu nước không được xét tới.",
-   "classification": "INFERRED",
-   "scope": "one_world",
-   "worlds": [
-    "a"
-   ],
-   "checks": [
-    {
-     "check": "ignores_stock",
-     "world": "a",
-     "arguments": [
-      8655
-     ]
-    }
-   ],
-   "evidence": [
-    {
-     "world": "a",
-     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 50,
-     "event_seq": 8655,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:8655"
-    }
-   ],
-   "datasets": []
-  },
-  {
    "scene": 5,
    "shown_world": "b",
    "sentence_id": "S05-1",
-   "en": "World B's rule: the most water, minus the steps to get there.",
-   "vi": "Luật của World B: nhiều nước nhất, trừ đi số bước để tới.",
+   "en": "Rule B counts the water that is left, minus every step.",
+   "vi": "Luật B tính lượng nước còn lại, trừ đi từng bước.",
    "classification": "INFERRED",
    "scope": "one_world",
    "worlds": [
@@ -407,43 +387,20 @@
    "scene": 5,
    "shown_world": "b",
    "sentence_id": "S05-2",
-   "en": "On day three, at hour one, World A and World B part: here 083 walks to twelve units, not ten.",
-   "vi": "Ở ngày 3, giờ 1, World A và World B tách ra: ở đây 083 đi tới suối 12 đơn vị, không phải 10.",
+   "en": "So 083 passes up ten units nearby, for twelve.",
+   "vi": "Vậy là 083 bỏ qua 10 đơn vị ở gần, để tới 12 đơn vị.",
    "classification": "OBSERVED",
-   "scope": "worlds",
+   "scope": "one_world",
    "worlds": [
-    "a",
     "b"
    ],
    "checks": [
     {
-     "check": "first_apart",
+     "check": "units",
      "world": "b",
      "arguments": [
-      "npc-083",
-      [
-       "a",
-       8655
-      ],
-      [
-       "b",
-       8638
-      ]
-     ]
-    },
-    {
-     "check": "day",
-     "world": "b",
-     "arguments": [
-      "d",
-      8638
-     ]
-    },
-    {
-     "check": "hour_of_day",
-     "world": "b",
-     "arguments": [
-      "h",
+      "v",
+      2004,
       8638
      ]
     },
@@ -457,12 +414,12 @@
      ]
     },
     {
-     "check": "units",
+     "check": "fact",
      "world": "b",
      "arguments": [
-      "v",
-      2004,
-      8638
+      8638,
+      "actor_id",
+      "npc-083"
      ]
     }
    ],
@@ -473,13 +430,6 @@
      "tick": 50,
      "event_seq": 8638,
      "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:8638"
-    },
-    {
-     "world": "a",
-     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 50,
-     "event_seq": 8655,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:8655"
     }
    ],
    "datasets": []
@@ -488,8 +438,8 @@
    "scene": 6,
    "shown_world": "c",
    "sentence_id": "S06-1",
-   "en": "World C's rule also subtracts for residents already on their way to a spring.",
-   "vi": "Luật của World C còn trừ thêm khi đã có cư dân khác đang tới suối đó.",
+   "en": "Rule C does the same, and also counts the crowd.",
+   "vi": "Luật C cũng làm vậy, và còn tính cả đám đông.",
    "classification": "INFERRED",
    "scope": "one_world",
    "worlds": [
@@ -497,7 +447,7 @@
    ],
    "checks": [
     {
-     "check": "chose_by_rule",
+     "check": "uses_stock",
      "world": "c",
      "arguments": [
       13000
@@ -511,12 +461,10 @@
      ]
     },
     {
-     "check": "fact",
+     "check": "chose_by_rule",
      "world": "c",
      "arguments": [
-      13000,
-      "actor_id",
-      "npc-083"
+      13000
      ]
     }
    ],
@@ -535,35 +483,32 @@
    "scene": 6,
    "shown_world": "c",
    "sentence_id": "S06-2",
-   "en": "Both World B and World C use stock information that World A's rule ignores.",
-   "vi": "Cả World B và World C đều dùng thông tin trữ lượng mà luật của World A bỏ qua.",
+   "en": "One resident is already heading for the near spring, so 083 goes further.",
+   "vi": "Đã có 1 cư dân đang tới suối gần, vậy là 083 đi xa hơn.",
    "classification": "INFERRED",
-   "scope": "worlds",
+   "scope": "one_world",
    "worlds": [
-    "a",
-    "b",
     "c"
    ],
    "checks": [
     {
-     "check": "uses_stock",
-     "world": "b",
-     "arguments": [
-      8638
-     ]
-    },
-    {
-     "check": "uses_stock",
+     "check": "heading_there",
      "world": "c",
      "arguments": [
-      13000
+      "q",
+      2134,
+      13000,
+      [
+       "npc-042"
+      ]
      ]
     },
     {
-     "check": "ignores_stock",
-     "world": "a",
+     "check": "outweighed_by_others",
+     "world": "c",
      "arguments": [
-      8655
+      13000,
+      2134
      ]
     }
    ],
@@ -571,23 +516,16 @@
     {
      "world": "c",
      "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+     "tick": 74,
+     "event_seq": 12954,
+     "event_id": "c1d4181f-920d-4248-abf2-f1cead51ae72:12954"
+    },
+    {
+     "world": "c",
+     "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
      "tick": 75,
      "event_seq": 13000,
      "event_id": "c1d4181f-920d-4248-abf2-f1cead51ae72:13000"
-    },
-    {
-     "world": "a",
-     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 50,
-     "event_seq": 8655,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:8655"
-    },
-    {
-     "world": "b",
-     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
-     "tick": 50,
-     "event_seq": 8638,
-     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:8638"
     }
    ],
    "datasets": []
@@ -596,8 +534,8 @@
    "scene": 7,
    "shown_world": "b",
    "sentence_id": "S07-1",
-   "en": "In thirty days, 083 collapses three times in World A, and never in World B or World C.",
-   "vi": "Trong 30 ngày, 083 gục 3 lần ở World A, và chưa lần nào ở World B hay World C.",
+   "en": "083 collapses three times in World A, and never in World B or World C.",
+   "vi": "Ở World A, 083 gục 3 lần. Ở World B và World C, chưa lần nào.",
    "classification": "OBSERVED",
    "scope": "worlds",
    "worlds": [
@@ -606,13 +544,6 @@
     "c"
    ],
    "checks": [
-    {
-     "check": "days_in_run",
-     "world": "a",
-     "arguments": [
-      "days"
-     ]
-    },
     {
      "check": "collapses_of",
      "world": "a",
@@ -654,13 +585,6 @@
     {
      "world": "a",
      "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 1,
-     "event_seq": 1,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:1"
-    },
-    {
-     "world": "a",
-     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
      "tick": 480,
      "event_seq": 78810,
      "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78810"
@@ -678,13 +602,6 @@
      "tick": 503,
      "event_seq": 82140,
      "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
-    },
-    {
-     "world": "a",
-     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 720,
-     "event_seq": 109655,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:109655"
     },
     {
      "world": "c",
@@ -707,8 +624,8 @@
    "scene": 7,
    "shown_world": "b",
    "sentence_id": "S07-2",
-   "en": "But one resident is not a result. What about everyone else?",
-   "vi": "Nhưng một cư dân chưa phải là kết quả. Còn mọi cư dân khác?",
+   "en": "But what about everyone else?",
+   "vi": "Nhưng còn mọi cư dân khác?",
    "classification": "QUESTION",
    "scope": null,
    "worlds": [],
@@ -720,8 +637,8 @@
    "scene": 8,
    "shown_world": "b",
    "sentence_id": "S08-1",
-   "en": "On twelve other islands, the median number of residents who collapse at least once is fifty with World A's rule, thirteen with World B's, seventeen with World C's.",
-   "vi": "Trên 12 hòn đảo khác, trung vị số cư dân gục ít nhất một lần là 50 với luật của World A, 13 với luật của World B, 17 với luật của World C.",
+   "en": "Now twelve other islands. The middle result, the median: fifty residents collapse under Rule A, thirteen under Rule B, seventeen under Rule C. Both new rules: fewer on all twelve islands.",
+   "vi": "Giờ là 12 hòn đảo khác. Kết quả ở giữa, tức trung vị: 50 cư dân gục với Luật A, 13 với Luật B, 17 với Luật C. Cả hai luật mới: ít hơn trên cả 12 hòn đảo.",
    "classification": "OBSERVED",
    "scope": "seed_set",
    "worlds": [],
@@ -759,6 +676,17 @@
       "k",
       "study",
       "C"
+     ]
+    },
+    {
+     "check": "both_fewer_everywhere",
+     "world": "b",
+     "arguments": [
+      "m",
+      "study",
+      "B",
+      "C",
+      "A"
      ]
     }
    ],
@@ -947,33 +875,7 @@
       "07aacce2-eab8-46db-a8ed-b3050da942be"
      ],
      "recomputed_from_rows": true
-    }
-   ]
-  },
-  {
-   "scene": 8,
-   "shown_world": "b",
-   "sentence_id": "S08-2",
-   "en": "With either new rule, fewer residents collapse on all twelve islands.",
-   "vi": "Với cả hai luật mới, ít cư dân gục hơn trên cả 12 hòn đảo.",
-   "classification": "OBSERVED",
-   "scope": "seed_set",
-   "worlds": [],
-   "checks": [
-    {
-     "check": "both_fewer_everywhere",
-     "world": "b",
-     "arguments": [
-      "m",
-      "study",
-      "B",
-      "C",
-      "A"
-     ]
-    }
-   ],
-   "evidence": [],
-   "datasets": [
+    },
     {
      "dataset": "study",
      "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
@@ -1082,17 +984,17 @@
   },
   {
    "scene": 9,
-   "shown_world": "a",
+   "shown_world": "b",
    "sentence_id": "S09-1",
-   "en": "On those islands, forty-seven percent of trips start toward a nearly empty spring with World A's rule, and less than one percent with World B's.",
-   "vi": "Trên các hòn đảo đó, 47 phần trăm số chuyến bắt đầu về phía một suối gần cạn với luật của World A, và chưa tới một phần trăm với luật của World B.",
+   "en": "On these islands, forty-seven percent of trips under Rule A head for a nearly empty spring. Under Rule B, less than one.",
+   "vi": "Trên các hòn đảo này, 47 phần trăm số chuyến theo Luật A hướng tới một suối gần cạn. Với Luật B, chưa tới một phần trăm.",
    "classification": "OBSERVED",
    "scope": "seed_set",
    "worlds": [],
    "checks": [
     {
      "check": "share_of_trips",
-     "world": "a",
+     "world": "b",
      "arguments": [
       "p",
       "trips",
@@ -1102,7 +1004,7 @@
     },
     {
      "check": "share_under_one",
-     "world": "a",
+     "world": "b",
      "arguments": [
       "trips",
       "B",
@@ -1195,22 +1097,32 @@
    ]
   },
   {
-   "scene": 9,
-   "shown_world": "a",
-   "sentence_id": "S09-2",
-   "en": "But residents on these islands change destination midway on thirty-nine percent of trips with World B's rule.",
-   "vi": "Nhưng với luật của World B, cư dân trên các hòn đảo này đổi đích giữa đường ở 39 phần trăm số chuyến.",
+   "scene": 10,
+   "shown_world": "b",
+   "sentence_id": "S10-1",
+   "en": "But residents on these islands switch springs midway on thirty-nine percent of trips under Rule B. Under Rule A, five.",
+   "vi": "Nhưng cư dân trên các hòn đảo này đổi suối giữa đường ở 39 phần trăm số chuyến theo Luật B. Theo Luật A là 5.",
    "classification": "OBSERVED",
    "scope": "seed_set",
    "worlds": [],
    "checks": [
     {
      "check": "share_of_trips",
-     "world": "a",
+     "world": "b",
      "arguments": [
       "p",
       "trips",
       "B",
+      "changed_before_empty"
+     ]
+    },
+    {
+     "check": "share_of_trips",
+     "world": "b",
+     "arguments": [
+      "q",
+      "trips",
+      "A",
       "changed_before_empty"
      ]
     }
@@ -1256,28 +1168,165 @@
       "5d3a7a70-13be-4d89-bf65-545593f10074"
      ],
      "recomputed_from_rows": true
+    },
+    {
+     "dataset": "trips",
+     "file": "artifacts/evidence/VS4.5/trips.json",
+     "sha256": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c",
+     "path": "worked out from the rows",
+     "value": 4.56,
+     "unit": "trips",
+     "measure": "percent of trips: changed_before_empty",
+     "policy": "0.3.0-vs1",
+     "against": "0.3.0-vs1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "88c4a225-77be-4760-aa8a-5234613862b7"
+     ],
+     "recomputed_from_rows": true
     }
    ]
   },
   {
-   "scene": 10,
-   "shown_world": "b",
-   "sentence_id": "S10-1",
-   "en": "So does a better overall outcome benefit everyone?",
-   "vi": "Vậy kết quả chung tốt hơn có tốt cho mọi cư dân?",
-   "classification": "QUESTION",
-   "scope": null,
-   "worlds": [],
-   "checks": [],
-   "evidence": [],
+   "scene": 11,
+   "shown_world": "a",
+   "sentence_id": "S11-1",
+   "en": "In World A, 083 collapses at this spring. That same hour, Resident 060 takes the last water.",
+   "vi": "Ở World A, 083 gục tại suối này. Cũng trong giờ đó, cư dân 060 lấy phần nước cuối cùng.",
+   "classification": "OBSERVED",
+   "scope": "one_world",
+   "worlds": [
+    "a"
+   ],
+   "checks": [
+    {
+     "check": "collapse",
+     "world": "a",
+     "arguments": [
+      82140,
+      "npc-083"
+     ]
+    },
+    {
+     "check": "at",
+     "world": "a",
+     "arguments": [
+      "npc-083",
+      503,
+      1077
+     ]
+    },
+    {
+     "check": "takes_last",
+     "world": "a",
+     "arguments": [
+      82199,
+      "npc-060",
+      1077
+     ]
+    },
+    {
+     "check": "same_hour",
+     "world": "a",
+     "arguments": [
+      82140,
+      82199
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82199,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82199"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82222,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82222"
+    }
+   ],
    "datasets": []
   },
   {
-   "scene": 10,
+   "scene": 12,
    "shown_world": "b",
-   "sentence_id": "S10-2",
-   "en": "World B, day twenty, hour fourteen. Resident 060 collapses.",
-   "vi": "World B, ngày 20, giờ 14. Cư dân 060 gục.",
+   "sentence_id": "S12-1",
+   "en": "In World B, 083 never collapses.",
+   "vi": "Ở World B, 083 chưa lần nào gục.",
+   "classification": "OBSERVED",
+   "scope": "one_world",
+   "worlds": [
+    "b"
+   ],
+   "checks": [
+    {
+     "check": "never_at_zero",
+     "world": "b",
+     "arguments": [
+      "npc-083"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "world": "b",
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "tick": 1,
+     "event_seq": 85,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:85"
+    },
+    {
+     "world": "b",
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "tick": 720,
+     "event_seq": 112469,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:112469"
+    }
+   ],
+   "datasets": []
+  },
+  {
+   "scene": 12,
+   "shown_world": "b",
+   "sentence_id": "S12-2",
+   "en": "But 060 does.",
+   "vi": "Nhưng 060 thì có.",
    "classification": "OBSERVED",
    "scope": "one_world",
    "worlds": [
@@ -1290,22 +1339,6 @@
      "arguments": [
       78498,
       "npc-060"
-     ]
-    },
-    {
-     "check": "day",
-     "world": "b",
-     "arguments": [
-      "d",
-      78498
-     ]
-    },
-    {
-     "check": "hour_of_day",
-     "world": "b",
-     "arguments": [
-      "h",
-      78498
      ]
     }
    ],
@@ -1321,71 +1354,71 @@
    "datasets": []
   },
   {
-   "scene": 10,
+   "scene": 13,
    "shown_world": "b",
-   "sentence_id": "S10-3",
-   "en": "In World A and World C, 060 never does.",
-   "vi": "Ở World A và World C, 060 chưa lần nào gục.",
+   "sentence_id": "S13-1",
+   "en": "On our original island, fifty-one residents collapse in World A, thirty-one in World B.",
+   "vi": "Trên hòn đảo gốc của chúng ta, 51 cư dân gục ở World A, và 31 ở World B.",
    "classification": "OBSERVED",
    "scope": "worlds",
    "worlds": [
     "a",
-    "c"
+    "b"
    ],
    "checks": [
     {
-     "check": "never_at_zero",
+     "check": "residents_affected",
      "world": "a",
      "arguments": [
-      "npc-060"
+      "x"
      ]
     },
     {
-     "check": "never_at_zero",
-     "world": "c",
+     "check": "residents_affected",
+     "world": "b",
      "arguments": [
-      "npc-060"
+      "y"
      ]
     }
    ],
    "evidence": [
     {
-     "world": "a",
-     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 1,
-     "event_seq": 62,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:62"
+     "world": "b",
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "tick": 275,
+     "event_seq": 48421,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:48421"
+    },
+    {
+     "world": "b",
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "tick": 695,
+     "event_seq": 109160,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:109160"
     },
     {
      "world": "a",
      "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 720,
-     "event_seq": 109697,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:109697"
+     "tick": 194,
+     "event_seq": 35308,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:35308"
     },
     {
-     "world": "c",
-     "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
-     "tick": 1,
-     "event_seq": 62,
-     "event_id": "c1d4181f-920d-4248-abf2-f1cead51ae72:62"
-    },
-    {
-     "world": "c",
-     "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
-     "tick": 720,
-     "event_seq": 111059,
-     "event_id": "c1d4181f-920d-4248-abf2-f1cead51ae72:111059"
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 698,
+     "event_seq": 107385,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:107385"
     }
    ],
    "datasets": []
   },
   {
-   "scene": 11,
+   "scene": 14,
    "shown_world": "b",
-   "sentence_id": "S11-1",
-   "en": "On this island, thirty-three residents collapse only in World A, and thirteen only in World B.",
-   "vi": "Trên hòn đảo này, 33 cư dân chỉ gục ở World A, và 13 chỉ gục ở World B.",
+   "sentence_id": "S14-1",
+   "en": "But not all the same residents. Thirty-three collapse only in World A. Thirteen, only in World B. Eighteen in both, thirty-six in neither.",
+   "vi": "Nhưng không hoàn toàn là cùng những cư dân. 33 chỉ gục ở World A. 13 chỉ gục ở World B. 18 gục ở cả hai, 36 không gục ở đâu cả.",
    "classification": "OBSERVED",
    "scope": "worlds",
    "worlds": [
@@ -1399,6 +1432,16 @@
      "arguments": [
       "x",
       "y",
+      "a",
+      "b"
+     ]
+    },
+    {
+     "check": "both_and_neither",
+     "world": "b",
+     "arguments": [
+      "k",
+      "z",
       "a",
       "b"
      ]
@@ -1437,11 +1480,101 @@
    "datasets": []
   },
   {
-   "scene": 11,
+   "scene": 14,
    "shown_world": "b",
-   "sentence_id": "S11-2",
-   "en": "On eleven of twelve other islands, some residents also collapse only under World B's rule: a median of four.",
-   "vi": "Trên 11 trong 12 hòn đảo khác, cũng có cư dân chỉ gục với luật của World B: trung vị là 4.",
+   "sentence_id": "S14-2",
+   "en": "So World B is better overall than World A, but not for every resident.",
+   "vi": "Vậy World B nhìn chung tốt hơn World A, nhưng không phải với mọi cư dân.",
+   "classification": "OBSERVED",
+   "scope": "worlds",
+   "worlds": [
+    "a",
+    "b"
+   ],
+   "checks": [
+    {
+     "check": "fewer_affected",
+     "world": "b",
+     "arguments": [
+      "b",
+      "a"
+     ]
+    },
+    {
+     "check": "collapse",
+     "world": "b",
+     "arguments": [
+      78498,
+      "npc-060"
+     ]
+    },
+    {
+     "check": "never_at_zero",
+     "world": "a",
+     "arguments": [
+      "npc-060"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "world": "b",
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "tick": 275,
+     "event_seq": 48421,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:48421"
+    },
+    {
+     "world": "b",
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "tick": 471,
+     "event_seq": 78498,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:78498"
+    },
+    {
+     "world": "b",
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "tick": 695,
+     "event_seq": 109160,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:109160"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 1,
+     "event_seq": 62,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:62"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 194,
+     "event_seq": 35308,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:35308"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 698,
+     "event_seq": 107385,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:107385"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 720,
+     "event_seq": 109697,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:109697"
+    }
+   ],
+   "datasets": []
+  },
+  {
+   "scene": 15,
+   "shown_world": "b",
+   "sentence_id": "S15-1",
+   "en": "On eleven of twelve other islands, some residents also collapse only under Rule B. The median: four.",
+   "vi": "Trên 11 trong 12 hòn đảo khác, cũng có cư dân chỉ gục với Luật B. Trung vị: 4.",
    "classification": "OBSERVED",
    "scope": "seed_set",
    "worlds": [],
@@ -1577,11 +1710,11 @@
    ]
   },
   {
-   "scene": 12,
+   "scene": 16,
    "shown_world": "b",
-   "sentence_id": "S12-1",
-   "en": "In each run on these islands, all residents share one rule, so no single choice is tested alone.",
-   "vi": "Trong mỗi run trên các hòn đảo này, mọi cư dân dùng chung một luật, nên không lựa chọn riêng lẻ nào được thử tách ra.",
+   "sentence_id": "S16-1",
+   "en": "One limit: on these islands, all residents share one rule. No single choice was tested alone.",
+   "vi": "Một giới hạn: trên các hòn đảo này, mọi cư dân dùng chung một luật, nên chưa lựa chọn riêng lẻ nào được thử tách ra.",
    "classification": "OBSERVED",
    "scope": "seed_set",
    "worlds": [],
@@ -1663,63 +1796,9 @@
    ]
   },
   {
-   "scene": 12,
+   "scene": 16,
    "shown_world": "b",
-   "sentence_id": "S12-2",
-   "en": "In this simulation, a better total is not better for everyone: 060 collapses in World B, and never in World A.",
-   "vi": "Trong mô phỏng này, tổng tốt hơn không có nghĩa là tốt hơn cho mọi cư dân: 060 gục ở World B, và chưa lần nào ở World A.",
-   "classification": "OBSERVED",
-   "scope": "worlds",
-   "worlds": [
-    "a",
-    "b"
-   ],
-   "checks": [
-    {
-     "check": "collapse",
-     "world": "b",
-     "arguments": [
-      78498,
-      "npc-060"
-     ]
-    },
-    {
-     "check": "never_at_zero",
-     "world": "a",
-     "arguments": [
-      "npc-060"
-     ]
-    }
-   ],
-   "evidence": [
-    {
-     "world": "b",
-     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
-     "tick": 471,
-     "event_seq": 78498,
-     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:78498"
-    },
-    {
-     "world": "a",
-     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 1,
-     "event_seq": 62,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:62"
-    },
-    {
-     "world": "a",
-     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
-     "tick": 720,
-     "event_seq": 109697,
-     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:109697"
-    }
-   ],
-   "datasets": []
-  },
-  {
-   "scene": 12,
-   "shown_world": "b",
-   "sentence_id": "S12-3",
+   "sentence_id": "S16-2",
    "en": "What would residents choose if nobody knew how much water was left?",
    "vi": "Cư dân sẽ chọn gì nếu không ai biết còn bao nhiêu nước?",
    "classification": "QUESTION",

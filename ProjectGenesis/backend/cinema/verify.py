@@ -34,6 +34,8 @@ class Truth:
         self.needs, self.actions = {}, {}  # tick -> event numbers
         self.heard = set()  # (kind, event, resident or None) of everything that may have a sound
         self.collapses = []  # (event, resident, tile, food or water on that tile) each time a health reached zero
+        self.choosing = {}  # tick -> (health of everyone, water per spring) after the needs of the hour were counted, which is when residents choose
+        self.goals = {0: {}}  # tick -> spring -> residents whose last action was to walk there or to take water there, whatever their health
         with RunStore(database) as store:
             initial = json.loads(next(store.checkpoints(run_id))["state_json"])
             projection = Projection(initial)
@@ -48,6 +50,7 @@ class Truth:
                     self.states[seq], self.tick_of[seq] = self._copy(projection), core["tick"]
                 if core["kind"] == "metabolism_changed":
                     self.needs[core["tick"]] = seq
+                    self.choosing[core["tick"]] = [p["health"] for p in projection.people.values()], {i: projection.state["tiles"][i]["stock"] for i, kind in enumerate(self.terrain) if kind == "spring"}
                     for change in core["payload"]["changes"]:
                         if change["after"]["health"] == 0 != change["before"]["health"]:
                             fallen = projection.people[change["npc_id"]]
@@ -63,6 +66,11 @@ class Truth:
                     self.actions.setdefault(core["tick"], []).append(seq)
                 elif core["kind"] == "tick_state":
                     self.committed[core["tick"]] = self.states[seq] = self._copy(projection)
+                    goals = self.goals[core["tick"]] = {}
+                    for n, p in enumerate(projection.people.values()):
+                        last = p["last_action"]
+                        if last and last["type"] in ("MOVE", "GATHER") and last["resource"] == "water":
+                            goals.setdefault(last["target_tile"], set()).add(n)
                     self.tick_of[seq] = core["tick"]
 
     def seq_at(self, time: float) -> int:
@@ -132,9 +140,14 @@ def check_world(truth: Truth, cut: dict, scene: dict, frame: dict) -> list[str]:
     found, text = [], f"{world['label']} · {world['policy_label']}"
     if frame.get("run_id") != world["run_id"] or world["run_id"] != truth.run_id:
         return [f"{name}: drawn from the run {frame.get('run_id')}, the scene shows {world['run_id']}"]
-    if frame["hud"].get("world") != text or "world" not in frame["hud"].get("boxes", {}):
-        found.append(f"{name}: the world is called {frame['hud'].get('world')!r}, not {text!r}")
     seconds, whole = frame["frame"] / cut["fps"], "people" in frame
+    if study.fills(scene, seconds):  # figures of an experiment, or of two worlds: nothing may tie them to the world behind
+        if frame["hud"].get("world") or {"world", "legend", "clock", "panel"} & frame["hud"].get("boxes", {}).keys() or frame.get("heat"):
+            found.append(f"{name}: something of one world is shown with a chart that fills the picture")
+    elif cut.get("outro") and seconds >= cut["outro"]["from"] and "world" not in frame["hud"]:
+        pass  # the closing card may stand without the name
+    elif frame["hud"].get("world") != text or "world" not in frame["hud"].get("boxes", {}):
+        found.append(f"{name}: the world is called {frame['hud'].get('world')!r}, not {text!r}")
     if (frame["frame"] == 0 or (frame["frame"] - 1) / cut["fps"] < scene["start"]) and not whole:
         found.append(f"{name}: the first frame of a scene does not report everyone")
     if whole and frame["hud"]["seq"] in truth.states:

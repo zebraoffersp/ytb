@@ -1,22 +1,26 @@
-# EP002: tiêu đề và thumbnail ứng viên
-Chờ bạn chọn. Mọi tiêu đề đều có sự kiện làm bằng chứng trong `episode_manifest.json`. Mọi thumbnail được vẽ từ database và so lại với database khi render.
+# EP002 RC2: tiêu đề và thumbnail ứng viên
+Chờ người dùng chọn. Tiêu đề có sự kiện làm bằng chứng trong `episode_manifest.json`. Thumbnail được vẽ từ database và so lại với database khi render.
 
-## Tiêu đề
-| # | Tiếng Anh | Nghĩa | Bằng chứng | Nhận xét |
-|---|---|---|---|---|
-| **1** | **We Changed One Rule. Not Every Islander Was Better Off** | Chúng tôi đổi một luật. Không phải cư dân nào cũng khá hơn | 060 gục ở World B; 13 cư dân chỉ gục ở World B | **Đề xuất.** Nêu cả thay đổi và mặt trái, không tiết lộ ai |
-| 2 | Same Resident, Same Hour, Two Different Worlds | Cùng cư dân, cùng giờ, hai thế giới | 083 ở ngày 20, giờ 23 trong A và B | Đúng với mở đầu; chưa nói tới thí nghiệm |
-| 3 | One Rule Changed Who Collapsed on This Island | Một luật đổi ai là người gục trên hòn đảo này | Hai run cùng điểm xuất phát, chỉ khác luật | Rõ, hơi khô |
-| 4 | The Better Rule That Did Not Help Everyone | Luật tốt hơn không giúp được mọi cư dân | 060 gục ở World B | Ngắn, nhưng nói luôn câu trả lời |
-| 5 | What Happens When 100 Islanders Get One New Rule? | Điều gì xảy ra khi 100 cư dân có một luật mới? | Quyết định đầu tiên khác nhau ở ngày 3 | Gần câu hỏi trung tâm nhất |
-
-Không tiêu đề nào nói AI điều khiển cư dân, ai đó được cứu, hay B tốt hơn C.
-
-## Thumbnail
-| # | Hình | Chữ | Điều được kiểm tra |
+## Hai cặp
+| | Tiêu đề | Thumbnail | Vì sao đi cùng nhau |
 |---|---|---|---|
-| **1** | 060 nằm trên ruộng, World B, ngày 20 giờ 14 | **NOT EVERYONE** | Máu 060 bằng 0, đúng ô đang nằm. **Đề xuất**, đi cùng tiêu đề 1 |
-| 2 | 083 nằm trên ruộng, World A, ngày 20 giờ 23 | ONE RULE | Máu 083 bằng 0, đúng ô đang nằm |
-| 3 | 083 đứng giữa các suối, World A, ngày 3 | WHICH SPRING? | Máu 100; suối gần có 10 đơn vị |
+| **Đề xuất** | **We Changed One Rule. Not Every Islander Was Better Off** | **NOT EVERYONE** | Tiêu đề nói điều đã làm, hình cho thấy một người không khá hơn |
+| Thay thế | 100 People. One Island. Three Different Futures. | WHICH SPRING? | Tiêu đề nêu quy mô, hình nêu lựa chọn; hợp với người chưa biết series |
 
-Thumbnail 1 tránh dùng lại 083 nằm gục, hình đã dùng cho EP001. Thumbnail 2 gần EP001 nhất nên chỉ là phương án dự phòng.
+## Kiểm tra
+| Tiêu chí | NOT EVERYONE | WHICH SPRING? |
+|---|---|---|
+| Hình là gì | 060 nằm trên ruộng, World B, ngày 20 giờ 14 | 083 đứng giữa hai suối, World A, ngày 3 |
+| Bằng chứng | Máu 060 bằng 0, đúng ô đang nằm | Máu 083 là 100; suối gần có 10 đơn vị |
+| Chủ thể rõ | Một người, lớn, không vật thể nào cạnh tranh | Một người và suối; nhẹ kịch tính hơn |
+| Đọc ở cỡ nhỏ | Hai từ. Đã xem ở 320 và 168 px | Hai từ. Đã xem ở 320 và 168 px |
+| Dễ hiểu sai | "Everyone" không nói tới cái chết; không cư dân nào chết trong mô phỏng | "Futures" là ba lần chạy, không phải dự báo |
+| Giống EP001 | Người khác, hình khác | 083 đứng, không nằm gục như EP001 |
+
+"People" trong tiêu đề thay thế là cư dân mô phỏng. Nếu chọn tiêu đề này, dòng đầu của mô tả phải nói đây là mô phỏng, và mô tả hiện đã làm vậy.
+
+## Tiêu đề dự phòng
+- What Happens When 100 Islanders Get One New Rule?
+- Same Resident, Same Hour, Two Different Worlds
+
+Thumbnail ONE RULE của RC1 đã bỏ: rối và dùng lại hình 083 nằm gục của EP001. Không tiêu đề nào nói AI điều khiển cư dân, ai đó được cứu, hay B tốt hơn C.

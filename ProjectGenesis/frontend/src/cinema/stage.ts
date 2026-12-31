@@ -35,7 +35,7 @@ export class Stage {
   private view: View | null = null;
 
   /** One replay, or several by the name of their world with the text that says which one it is. */
-  constructor(private readonly source: Replay | Record<string, { replay: Replay; name: string; label: string }>, readonly width: number, readonly height: number, private readonly size?: "large" | "contextual") {}
+  constructor(private readonly source: Replay | Record<string, { replay: Replay; name: string; label: string; policy: string }>, readonly width: number, readonly height: number, private readonly size?: "large" | "contextual") {}
 
   get replay() {
     return this.set.replay;
@@ -67,9 +67,10 @@ export class Stage {
     await this.app.init({ width: this.width, height: this.height, background: SEA, antialias: true, autoStart: false, preference: "webgl", preserveDrawingBuffer: true });
     host.appendChild(this.app.canvas);
     textDetail(!!this.size);
-    const worlds = this.source instanceof Replay ? { "": { replay: this.source, name: undefined, label: "" } } : this.source;
+    const worlds = this.source instanceof Replay ? { "": { replay: this.source, name: undefined, label: "", policy: "" } } : this.source;
     const labels = Object.fromEntries(Object.entries(worlds).map(([key, w]) => [key, w.label]));
-    for (const [key, { replay, name }] of Object.entries(worlds)) this.sets.set(key, { replay, world: new World(replay), hud: new Hud(replay, this.width, this.height, this.size, name, labels, key) });
+    const policies = Object.fromEntries(Object.entries(worlds).map(([key, w]) => [key, w.policy]));
+    for (const [key, { replay, name }] of Object.entries(worlds)) this.sets.set(key, { replay, world: new World(replay), hud: new Hud(replay, this.width, this.height, this.size, name, labels, key, policies) });
     this.set = this.of();
     const huds = new Container();
     for (const { world, hud } of this.sets.values()) {
@@ -105,7 +106,7 @@ export class Stage {
     this.focus.visible = !!view.focus;
     if (view.focus) {
       const feet = this.world.feet(view.hero);
-      this.focus.alpha = view.focus;
+      this.focus.alpha = view.focus * (view.world === undefined ? 1 : 0.7); // enough to lead the eye; the picture around stays readable on a phone
       this.focus.position.set(this.scene.x + feet.x * zoom, this.scene.y + (feet.y - 14) * zoom);
     }
     this.light.tint = lightAt(view.lightHour ?? view.time % 24);

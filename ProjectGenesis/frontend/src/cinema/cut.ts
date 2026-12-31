@@ -10,7 +10,15 @@ export type PanelSpec = Span & { kind: "compare" | "collapses" | "springs" | "to
 export type StudyChart =
   | { kind: "seeds"; policies: Record<string, string>; seeds: number[]; rows: number[][]; medians: number[]; population: number }
   | { kind: "trips"; policies: Record<string, string>; shares: Record<"started_to_little" | "changed_before_empty", Record<string, number>>; little: number }
-  | { kind: "sides"; worlds: string[]; only_first: number; only_second: number; both: number; population: number };
+  | { kind: "sides"; worlds: string[]; only_first: number; only_second: number; both: number; population: number }
+  | { kind: "table"; worlds: string[]; only_first: number; only_second: number; both: number; population: number }
+  | { kind: "medians"; policies: Record<string, string>; seeds: number[]; medians: number[]; lower_on: number[]; population: number }
+  | { kind: "share"; policies: Record<string, string>; seeds: number[]; measure: "started_to_little" | "changed_before_empty"; shares: Record<string, number>; little: number }
+  | { kind: "newly"; policies: Record<string, string>; seeds: number[]; newly: number[]; median: number }
+  | { kind: "totals"; worlds: string[]; counts: number[]; population: number }
+  | { kind: "score"; world: string; npc: string; tick: number; tiles: number[]; water: number[]; steps: number[]; others?: number[]; step_cost: number; crowd_cost: number; scores: number[] };
+/** Charts on a neutral ground: figures of many islands, or of two worlds, that must not be read as belonging to the island behind them. */
+export const FILLS = ["medians", "share", "newly", "table"];
 export type StudySpec = Span & { rows: number[]; chart: StudyChart };
 type Picture = { time: number; camera: [Target, number]; text: string; tile: number; world?: string; hero?: string };
 export type Scene = {

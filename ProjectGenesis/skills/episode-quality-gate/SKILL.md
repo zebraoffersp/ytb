@@ -17,6 +17,8 @@ Read ADR 0010 items 11 and 12, docs/EPISODE_QUALITY_GATE.md and skills/quality-g
 5. Compare title and thumbnail with the stored state at the cited event.
 6. Report files with checksums, commands, known issues and what was not tested. Then stop for approval.
 
+7. Read `reading_time` in measurements.json and its warnings. They change no result; explain each one that stays. Look at frames at 1920x1080, 1280x720, 960x540 and 640x360. That is a check by machine and by the maker, not the phone review of a person, which only the user can record.
+
 ## Gate V2
 1. Run `python -m editorial.review --episode <folder>`. Hard gates: evidence, technical, copyright, originality, policy, series continuity, human approval.
 2. Write AI points only as `ai_review`, with a reason, and none for retention. Never fill in `human` or an approval the user did not give.

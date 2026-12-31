@@ -21,7 +21,8 @@ stored_runs = pytest.mark.skipif(not (ROOT / "data/ep002/B-s2026.db").is_file(),
 
 @pytest.fixture(scope="module")
 def board():
-    return json.loads((EPISODE / "storyboard.json").read_text(encoding="utf-8"))
+    """The charts seeds, trips and sides are those of the first release candidate; the manifest may still name them."""
+    return json.loads((EPISODE / "rc1/storyboard.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")

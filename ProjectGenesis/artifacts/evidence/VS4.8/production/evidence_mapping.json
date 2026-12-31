@@ -1,0 +1,1379 @@
+{
+ "worlds": {
+  "a": {
+   "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+   "label": "World A",
+   "policy_id": "base",
+   "policy_label": "NEAREST",
+   "engine_version": "0.3.0-vs1",
+   "seed": 2026,
+   "scenario": "island-balanced-v1",
+   "population": 100,
+   "island": "island_one",
+   "ticks": [
+    0,
+    720
+   ],
+   "database_sha256": "d27bdbd56248d486920751d7b9cbedb4d7aff6f2bb507057c18e69ff05c018a8",
+   "state_hash": "edccd107bb16a2313d803ceb202a9db9e473758028b3316b9f5f1aed6ec3ab09",
+   "event_head_hash": "cc17d47594233b1322d986da22ab58e63778697f4bdbe61af2ad5245b35218ec",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "replay_bundle_sha256": "f574065b2d3b0499b341f1f651f39ffe67a0abce911bcce1e38b6d568ea31904"
+  },
+  "b": {
+   "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+   "label": "World B",
+   "policy_id": "water-reserve-v1",
+   "policy_label": "STOCK-AWARE",
+   "engine_version": "0.3.0-vs1+water-reserve-v1",
+   "seed": 2026,
+   "scenario": "island-balanced-v1",
+   "population": 100,
+   "island": "island_one",
+   "ticks": [
+    0,
+    720
+   ],
+   "database_sha256": "7bb6c092c5c332e2f7572c8d068fb661e2fb151ce3c2fa58124555ad928b2c50",
+   "state_hash": "c7efde5ff70459915e5fbecaf5203fe1bfdd1accd5f807c96fdad35acd858809",
+   "event_head_hash": "7aef25f92f988aff4edc5baafb38b1532d9392fca8dad27a20b1fb9907a092e7",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "replay_bundle_sha256": "9ff89c1796e5da730658d9cda34e0e272bd0fd700527a2ba07e30a601a9ce85a"
+  },
+  "c": {
+   "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+   "label": "World C",
+   "policy_id": "water-crowd-v1",
+   "policy_label": "CROWD-AWARE",
+   "engine_version": "0.3.0-vs1+water-crowd-v1",
+   "seed": 2026,
+   "scenario": "island-balanced-v1",
+   "population": 100,
+   "island": "island_one",
+   "ticks": [
+    0,
+    720
+   ],
+   "database_sha256": "7265799c9326bafc3c4e9ba04e42ebdd22faa85365cae37d63034bffdb65d9db",
+   "state_hash": "e96d3f0f506d118733ace24994eedb844b505f99bb9df3f2c0588b3bbcb11b16",
+   "event_head_hash": "36d12a589d3c1c8dc185dc63726b0a69dde2bd3a26f00cbd8139f95b2c75e5d5",
+   "start_state_hash": "c4ff2c0282dcb98c18bcc539a80b7dd605a0d045ec2572e96a07b3563471931e",
+   "replay_bundle_sha256": "2082db93f160e7c73c51f472373c902e18338977b6a4ba2a9aa6dfe64b1cd18e"
+  }
+ },
+ "sentences": [
+  {
+   "sentence_id": "S01-1",
+   "classification": "OBSERVED",
+   "scene": 1,
+   "from": 0.4,
+   "to": 3.71,
+   "frames": [
+    12,
+    111
+   ],
+   "events_on_screen": [
+    82139,
+    82140
+   ],
+   "cited_shown_in_scene": [
+    82140
+   ],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "a",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S02-1",
+   "classification": "OBSERVED",
+   "scene": 2,
+   "from": 4.71,
+   "to": 9.262,
+   "frames": [
+    141,
+    278
+   ],
+   "events_on_screen": [
+    82989,
+    82990
+   ],
+   "cited_shown_in_scene": [
+    82990
+   ],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": "worlds",
+   "cited_from_other_worlds": [
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
+    }
+   ],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S02-2",
+   "classification": "INFERRED",
+   "scene": 2,
+   "from": 9.262,
+   "to": 14.228,
+   "frames": [
+    278,
+    427
+   ],
+   "events_on_screen": [
+    82989,
+    83085
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [
+    1
+   ],
+   "world": "b",
+   "scope": "worlds",
+   "cited_from_other_worlds": [
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 1,
+     "event_seq": 1,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:1"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 50,
+     "event_seq": 8655,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:8655"
+    },
+    {
+     "world": "c",
+     "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+     "tick": 1,
+     "event_seq": 1,
+     "event_id": "c1d4181f-920d-4248-abf2-f1cead51ae72:1"
+    }
+   ],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S03-1",
+   "classification": "OBSERVED",
+   "scene": 3,
+   "from": 15.228,
+   "to": 20.193,
+   "frames": [
+    457,
+    606
+   ],
+   "events_on_screen": [
+    1,
+    4806
+   ],
+   "cited_shown_in_scene": [
+    1
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    109655
+   ],
+   "world": "a",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S03-2",
+   "classification": "OBSERVED",
+   "scene": 3,
+   "from": 20.193,
+   "to": 22.262,
+   "frames": [
+    606,
+    668
+   ],
+   "events_on_screen": [
+    1,
+    6376
+   ],
+   "cited_shown_in_scene": [
+    1
+   ],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "a",
+   "scope": "worlds",
+   "cited_from_other_worlds": [
+    {
+     "world": "b",
+     "run_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c",
+     "tick": 1,
+     "event_seq": 1,
+     "event_id": "739603af-5b95-4b28-b8f0-68ac5b2b1c3c:1"
+    },
+    {
+     "world": "c",
+     "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+     "tick": 1,
+     "event_seq": 1,
+     "event_id": "c1d4181f-920d-4248-abf2-f1cead51ae72:1"
+    }
+   ],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S04-1",
+   "classification": "INFERRED",
+   "scene": 4,
+   "from": 23.262,
+   "to": 29.055,
+   "frames": [
+    698,
+    872
+   ],
+   "events_on_screen": [
+    8619,
+    8690
+   ],
+   "cited_shown_in_scene": [
+    8655
+   ],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "a",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S05-1",
+   "classification": "INFERRED",
+   "scene": 5,
+   "from": 30.055,
+   "to": 34.607,
+   "frames": [
+    902,
+    1038
+   ],
+   "events_on_screen": [
+    8602,
+    8640
+   ],
+   "cited_shown_in_scene": [
+    8638
+   ],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S05-2",
+   "classification": "OBSERVED",
+   "scene": 5,
+   "from": 34.607,
+   "to": 39.159,
+   "frames": [
+    1038,
+    1175
+   ],
+   "events_on_screen": [
+    8602,
+    8708
+   ],
+   "cited_shown_in_scene": [
+    8638
+   ],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S06-1",
+   "classification": "INFERRED",
+   "scene": 6,
+   "from": 40.159,
+   "to": 44.297,
+   "frames": [
+    1205,
+    1329
+   ],
+   "events_on_screen": [
+    12989,
+    13002
+   ],
+   "cited_shown_in_scene": [
+    13000
+   ],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "c",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S06-2",
+   "classification": "INFERRED",
+   "scene": 6,
+   "from": 44.297,
+   "to": 50.503,
+   "frames": [
+    1329,
+    1515
+   ],
+   "events_on_screen": [
+    12989,
+    13079
+   ],
+   "cited_shown_in_scene": [
+    13000
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    12954
+   ],
+   "world": "c",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S07-1",
+   "classification": "OBSERVED",
+   "scene": 7,
+   "from": 53.303,
+   "to": 60.338,
+   "frames": [
+    1599,
+    1810
+   ],
+   "events_on_screen": [
+    97202,
+    112509
+   ],
+   "cited_shown_in_scene": [
+    112469
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    85
+   ],
+   "world": "b",
+   "scope": "worlds",
+   "cited_from_other_worlds": [
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 480,
+     "event_seq": 78810,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:78810"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 494,
+     "event_seq": 81203,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:81203"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 503,
+     "event_seq": 82140,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:82140"
+    },
+    {
+     "world": "c",
+     "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+     "tick": 1,
+     "event_seq": 85,
+     "event_id": "c1d4181f-920d-4248-abf2-f1cead51ae72:85"
+    },
+    {
+     "world": "c",
+     "run_id": "c1d4181f-920d-4248-abf2-f1cead51ae72",
+     "tick": 720,
+     "event_seq": 111082,
+     "event_id": "c1d4181f-920d-4248-abf2-f1cead51ae72:111082"
+    }
+   ],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S07-2",
+   "classification": "QUESTION",
+   "scene": 7,
+   "from": 60.338,
+   "to": 62.407,
+   "frames": [
+    1810,
+    1872
+   ],
+   "events_on_screen": [
+    97202,
+    112509
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": null,
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S08-1",
+   "classification": "OBSERVED",
+   "scene": 8,
+   "from": 63.407,
+   "to": 76.234,
+   "frames": [
+    1902,
+    2287
+   ],
+   "events_on_screen": [
+    52405,
+    52518
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": "seed_set",
+   "cited_from_other_worlds": [],
+   "datasets": [
+    {
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "path": "worked out from the rows",
+     "value": 12,
+     "unit": "seeds",
+     "measure": "islands with a run of every rule",
+     "policy": "0.3.0-vs1",
+     "against": "0.3.0-vs1+water-crowd-v1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "e6e05880-0a40-4bac-ae7d-f2056105162b",
+      "b483f69e-0138-4954-8934-f149aa67c09a",
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "d13b4f17-e5a9-4a10-b60f-8e5aaf3f96f3",
+      "5ebbc0ed-a812-4cfd-8b0f-587d8cc3320c",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "284ecf7d-8e4c-4998-a7b7-b4e49621c168",
+      "d783b949-c097-4ddc-b250-d8bda94e7392",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "546fde8f-595d-4c31-b99b-cbef66d3f154",
+      "f7f346e4-8868-4278-9093-9ca2c9ba8066",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "dc6e5945-8591-4f48-8e88-59abfc14f4fb",
+      "3e8f34af-9ad5-4ef7-af0a-880fb3d87c23",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "c8931df0-4516-418e-ad99-7e6c0cf90768",
+      "beaa2050-1ba2-4825-9f27-23d8d171c698",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "841e8c03-5369-4c4a-b1c7-ad10bb808418",
+      "a79bb42f-5c4e-4072-a30f-8e9d473d747a",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "08a5ca16-00c8-45ea-a0e9-227fa49ae4bd",
+      "366ea36c-7923-42ba-8b02-4fa3e74adc2a",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "b797c462-474a-4d24-b5fd-9c38f51971e2",
+      "e2e7aaab-0617-4b82-84ca-3b245af9c195",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "556fcd02-abcc-4a70-9f7f-eab4c8d4d4c8",
+      "6116e894-1a2b-4422-84c0-671bb01f646d",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "b1bedea0-379a-4ea3-8b6b-d4b50ca9e3d7",
+      "799cd8b3-9bea-4b28-b1af-d510018720ba",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "07aacce2-eab8-46db-a8ed-b3050da942be",
+      "5d3a7a70-13be-4d89-bf65-545593f10074",
+      "88c4a225-77be-4760-aa8a-5234613862b7"
+     ],
+     "recomputed_from_rows": true
+    },
+    {
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "path": "worked out from the rows",
+     "value": 50.0,
+     "unit": "residents",
+     "measure": "residents affected, median of the seeds",
+     "policy": "0.3.0-vs1",
+     "against": "0.3.0-vs1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "88c4a225-77be-4760-aa8a-5234613862b7"
+     ],
+     "recomputed_from_rows": true
+    },
+    {
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "path": "worked out from the rows",
+     "value": 13.0,
+     "unit": "residents",
+     "measure": "residents affected, median of the seeds",
+     "policy": "0.3.0-vs1+water-reserve-v1",
+     "against": "0.3.0-vs1+water-reserve-v1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "b483f69e-0138-4954-8934-f149aa67c09a",
+      "5ebbc0ed-a812-4cfd-8b0f-587d8cc3320c",
+      "d783b949-c097-4ddc-b250-d8bda94e7392",
+      "f7f346e4-8868-4278-9093-9ca2c9ba8066",
+      "3e8f34af-9ad5-4ef7-af0a-880fb3d87c23",
+      "beaa2050-1ba2-4825-9f27-23d8d171c698",
+      "a79bb42f-5c4e-4072-a30f-8e9d473d747a",
+      "366ea36c-7923-42ba-8b02-4fa3e74adc2a",
+      "e2e7aaab-0617-4b82-84ca-3b245af9c195",
+      "6116e894-1a2b-4422-84c0-671bb01f646d",
+      "799cd8b3-9bea-4b28-b1af-d510018720ba",
+      "5d3a7a70-13be-4d89-bf65-545593f10074"
+     ],
+     "recomputed_from_rows": true
+    },
+    {
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "path": "worked out from the rows",
+     "value": 17.0,
+     "unit": "residents",
+     "measure": "residents affected, median of the seeds",
+     "policy": "0.3.0-vs1+water-crowd-v1",
+     "against": "0.3.0-vs1+water-crowd-v1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "e6e05880-0a40-4bac-ae7d-f2056105162b",
+      "d13b4f17-e5a9-4a10-b60f-8e5aaf3f96f3",
+      "284ecf7d-8e4c-4998-a7b7-b4e49621c168",
+      "546fde8f-595d-4c31-b99b-cbef66d3f154",
+      "dc6e5945-8591-4f48-8e88-59abfc14f4fb",
+      "c8931df0-4516-418e-ad99-7e6c0cf90768",
+      "841e8c03-5369-4c4a-b1c7-ad10bb808418",
+      "08a5ca16-00c8-45ea-a0e9-227fa49ae4bd",
+      "b797c462-474a-4d24-b5fd-9c38f51971e2",
+      "556fcd02-abcc-4a70-9f7f-eab4c8d4d4c8",
+      "b1bedea0-379a-4ea3-8b6b-d4b50ca9e3d7",
+      "07aacce2-eab8-46db-a8ed-b3050da942be"
+     ],
+     "recomputed_from_rows": true
+    },
+    {
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "path": "hypothesis.B against A.seeds_better",
+     "value": 12,
+     "unit": "seeds",
+     "measure": "residents affected",
+     "policy": "0.3.0-vs1+water-reserve-v1",
+     "against": "0.3.0-vs1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "b483f69e-0138-4954-8934-f149aa67c09a",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "5ebbc0ed-a812-4cfd-8b0f-587d8cc3320c",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "d783b949-c097-4ddc-b250-d8bda94e7392",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "f7f346e4-8868-4278-9093-9ca2c9ba8066",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "3e8f34af-9ad5-4ef7-af0a-880fb3d87c23",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "beaa2050-1ba2-4825-9f27-23d8d171c698",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "a79bb42f-5c4e-4072-a30f-8e9d473d747a",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "366ea36c-7923-42ba-8b02-4fa3e74adc2a",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "e2e7aaab-0617-4b82-84ca-3b245af9c195",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "6116e894-1a2b-4422-84c0-671bb01f646d",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "799cd8b3-9bea-4b28-b1af-d510018720ba",
+      "88c4a225-77be-4760-aa8a-5234613862b7",
+      "5d3a7a70-13be-4d89-bf65-545593f10074"
+     ],
+     "recomputed_from_rows": true
+    },
+    {
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "path": "hypothesis.C against A.seeds_better",
+     "value": 12,
+     "unit": "seeds",
+     "measure": "residents affected",
+     "policy": "0.3.0-vs1+water-crowd-v1",
+     "against": "0.3.0-vs1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "e6e05880-0a40-4bac-ae7d-f2056105162b",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "d13b4f17-e5a9-4a10-b60f-8e5aaf3f96f3",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "284ecf7d-8e4c-4998-a7b7-b4e49621c168",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "546fde8f-595d-4c31-b99b-cbef66d3f154",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "dc6e5945-8591-4f48-8e88-59abfc14f4fb",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "c8931df0-4516-418e-ad99-7e6c0cf90768",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "841e8c03-5369-4c4a-b1c7-ad10bb808418",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "08a5ca16-00c8-45ea-a0e9-227fa49ae4bd",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "b797c462-474a-4d24-b5fd-9c38f51971e2",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "556fcd02-abcc-4a70-9f7f-eab4c8d4d4c8",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "b1bedea0-379a-4ea3-8b6b-d4b50ca9e3d7",
+      "88c4a225-77be-4760-aa8a-5234613862b7",
+      "07aacce2-eab8-46db-a8ed-b3050da942be"
+     ],
+     "recomputed_from_rows": true
+    }
+   ]
+  },
+  {
+   "sentence_id": "S09-1",
+   "classification": "OBSERVED",
+   "scene": 9,
+   "from": 79.834,
+   "to": 88.938,
+   "frames": [
+    2395,
+    2668
+   ],
+   "events_on_screen": [
+    52405,
+    52518
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": "seed_set",
+   "cited_from_other_worlds": [],
+   "datasets": [
+    {
+     "dataset": "trips",
+     "file": "artifacts/evidence/VS4.5/trips.json",
+     "sha256": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c",
+     "path": "worked out from the rows",
+     "value": 47.48,
+     "unit": "trips",
+     "measure": "percent of trips: started_to_little",
+     "policy": "0.3.0-vs1",
+     "against": "0.3.0-vs1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "88c4a225-77be-4760-aa8a-5234613862b7"
+     ],
+     "recomputed_from_rows": true
+    },
+    {
+     "dataset": "trips",
+     "file": "artifacts/evidence/VS4.5/trips.json",
+     "sha256": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c",
+     "path": "worked out from the rows",
+     "value": 0.13,
+     "unit": "trips",
+     "measure": "percent of trips: started_to_little",
+     "policy": "0.3.0-vs1+water-reserve-v1",
+     "against": "0.3.0-vs1+water-reserve-v1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "b483f69e-0138-4954-8934-f149aa67c09a",
+      "5ebbc0ed-a812-4cfd-8b0f-587d8cc3320c",
+      "d783b949-c097-4ddc-b250-d8bda94e7392",
+      "f7f346e4-8868-4278-9093-9ca2c9ba8066",
+      "3e8f34af-9ad5-4ef7-af0a-880fb3d87c23",
+      "beaa2050-1ba2-4825-9f27-23d8d171c698",
+      "a79bb42f-5c4e-4072-a30f-8e9d473d747a",
+      "366ea36c-7923-42ba-8b02-4fa3e74adc2a",
+      "e2e7aaab-0617-4b82-84ca-3b245af9c195",
+      "6116e894-1a2b-4422-84c0-671bb01f646d",
+      "799cd8b3-9bea-4b28-b1af-d510018720ba",
+      "5d3a7a70-13be-4d89-bf65-545593f10074"
+     ],
+     "recomputed_from_rows": true
+    }
+   ]
+  },
+  {
+   "sentence_id": "S10-1",
+   "classification": "OBSERVED",
+   "scene": 10,
+   "from": 91.638,
+   "to": 99.914,
+   "frames": [
+    2749,
+    2997
+   ],
+   "events_on_screen": [
+    52405,
+    52518
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": "seed_set",
+   "cited_from_other_worlds": [],
+   "datasets": [
+    {
+     "dataset": "trips",
+     "file": "artifacts/evidence/VS4.5/trips.json",
+     "sha256": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c",
+     "path": "worked out from the rows",
+     "value": 38.89,
+     "unit": "trips",
+     "measure": "percent of trips: changed_before_empty",
+     "policy": "0.3.0-vs1+water-reserve-v1",
+     "against": "0.3.0-vs1+water-reserve-v1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "b483f69e-0138-4954-8934-f149aa67c09a",
+      "5ebbc0ed-a812-4cfd-8b0f-587d8cc3320c",
+      "d783b949-c097-4ddc-b250-d8bda94e7392",
+      "f7f346e4-8868-4278-9093-9ca2c9ba8066",
+      "3e8f34af-9ad5-4ef7-af0a-880fb3d87c23",
+      "beaa2050-1ba2-4825-9f27-23d8d171c698",
+      "a79bb42f-5c4e-4072-a30f-8e9d473d747a",
+      "366ea36c-7923-42ba-8b02-4fa3e74adc2a",
+      "e2e7aaab-0617-4b82-84ca-3b245af9c195",
+      "6116e894-1a2b-4422-84c0-671bb01f646d",
+      "799cd8b3-9bea-4b28-b1af-d510018720ba",
+      "5d3a7a70-13be-4d89-bf65-545593f10074"
+     ],
+     "recomputed_from_rows": true
+    },
+    {
+     "dataset": "trips",
+     "file": "artifacts/evidence/VS4.5/trips.json",
+     "sha256": "e7e8378d1d0145e1fe1eb240f476910bdfb8ff8083f39bcc752ec57e1738856c",
+     "path": "worked out from the rows",
+     "value": 4.56,
+     "unit": "trips",
+     "measure": "percent of trips: changed_before_empty",
+     "policy": "0.3.0-vs1",
+     "against": "0.3.0-vs1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "88c4a225-77be-4760-aa8a-5234613862b7"
+     ],
+     "recomputed_from_rows": true
+    }
+   ]
+  },
+  {
+   "sentence_id": "S11-1",
+   "classification": "OBSERVED",
+   "scene": 11,
+   "from": 102.914,
+   "to": 111.603,
+   "frames": [
+    3087,
+    3348
+   ],
+   "events_on_screen": [
+    82139,
+    82234
+   ],
+   "cited_shown_in_scene": [
+    82140,
+    82199,
+    82222
+   ],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "a",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S12-1",
+   "classification": "OBSERVED",
+   "scene": 12,
+   "from": 112.603,
+   "to": 115.914,
+   "frames": [
+    3378,
+    3477
+   ],
+   "events_on_screen": [
+    78279,
+    78497
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [
+    85,
+    112469
+   ],
+   "world": "b",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S12-2",
+   "classification": "OBSERVED",
+   "scene": 12,
+   "from": 115.914,
+   "to": 117.983,
+   "frames": [
+    3477,
+    3539
+   ],
+   "events_on_screen": [
+    78279,
+    78498
+   ],
+   "cited_shown_in_scene": [
+    78498
+   ],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": "one_world",
+   "cited_from_other_worlds": [],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S13-1",
+   "classification": "OBSERVED",
+   "scene": 13,
+   "from": 120.583,
+   "to": 126.376,
+   "frames": [
+    3617,
+    3791
+   ],
+   "events_on_screen": [
+    102147,
+    112509
+   ],
+   "cited_shown_in_scene": [
+    109160
+   ],
+   "cited_from_other_scenes_or_not_shown": [
+    48421
+   ],
+   "world": "b",
+   "scope": "worlds",
+   "cited_from_other_worlds": [
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 194,
+     "event_seq": 35308,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:35308"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 698,
+     "event_seq": 107385,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:107385"
+    }
+   ],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S14-1",
+   "classification": "OBSERVED",
+   "scene": 14,
+   "from": 129.176,
+   "to": 138.693,
+   "frames": [
+    3875,
+    4161
+   ],
+   "events_on_screen": [
+    110327,
+    110430
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [
+    48421,
+    109160
+   ],
+   "world": "b",
+   "scope": "worlds",
+   "cited_from_other_worlds": [
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 194,
+     "event_seq": 35308,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:35308"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 698,
+     "event_seq": 107385,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:107385"
+    }
+   ],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S14-2",
+   "classification": "OBSERVED",
+   "scene": 14,
+   "from": 138.693,
+   "to": 144.486,
+   "frames": [
+    4161,
+    4335
+   ],
+   "events_on_screen": [
+    110327,
+    110430
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [
+    48421,
+    78498,
+    109160
+   ],
+   "world": "b",
+   "scope": "worlds",
+   "cited_from_other_worlds": [
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 1,
+     "event_seq": 62,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:62"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 194,
+     "event_seq": 35308,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:35308"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 698,
+     "event_seq": 107385,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:107385"
+    },
+    {
+     "world": "a",
+     "run_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a",
+     "tick": 720,
+     "event_seq": 109697,
+     "event_id": "eaa37ae7-1815-4443-91d0-c501b6c3867a:109697"
+    }
+   ],
+   "datasets": []
+  },
+  {
+   "sentence_id": "S15-1",
+   "classification": "OBSERVED",
+   "scene": 15,
+   "from": 145.586,
+   "to": 152.621,
+   "frames": [
+    4368,
+    4579
+   ],
+   "events_on_screen": [
+    52405,
+    52518
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": "seed_set",
+   "cited_from_other_worlds": [],
+   "datasets": [
+    {
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "path": "worked out from the rows",
+     "value": 4.0,
+     "unit": "residents",
+     "measure": "residents affected only under the first policy, median of the seeds",
+     "policy": "0.3.0-vs1+water-reserve-v1",
+     "against": "0.3.0-vs1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "b483f69e-0138-4954-8934-f149aa67c09a",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "5ebbc0ed-a812-4cfd-8b0f-587d8cc3320c",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "d783b949-c097-4ddc-b250-d8bda94e7392",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "f7f346e4-8868-4278-9093-9ca2c9ba8066",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "3e8f34af-9ad5-4ef7-af0a-880fb3d87c23",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "beaa2050-1ba2-4825-9f27-23d8d171c698",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "a79bb42f-5c4e-4072-a30f-8e9d473d747a",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "366ea36c-7923-42ba-8b02-4fa3e74adc2a",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "e2e7aaab-0617-4b82-84ca-3b245af9c195",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "6116e894-1a2b-4422-84c0-671bb01f646d",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "799cd8b3-9bea-4b28-b1af-d510018720ba",
+      "88c4a225-77be-4760-aa8a-5234613862b7",
+      "5d3a7a70-13be-4d89-bf65-545593f10074"
+     ],
+     "recomputed_from_rows": true
+    },
+    {
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "path": "worked out from the rows",
+     "value": 11,
+     "unit": "seeds",
+     "measure": "seeds with a resident affected only under the first policy",
+     "policy": "0.3.0-vs1+water-reserve-v1",
+     "against": "0.3.0-vs1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "b483f69e-0138-4954-8934-f149aa67c09a",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "5ebbc0ed-a812-4cfd-8b0f-587d8cc3320c",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "d783b949-c097-4ddc-b250-d8bda94e7392",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "f7f346e4-8868-4278-9093-9ca2c9ba8066",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "3e8f34af-9ad5-4ef7-af0a-880fb3d87c23",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "beaa2050-1ba2-4825-9f27-23d8d171c698",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "a79bb42f-5c4e-4072-a30f-8e9d473d747a",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "366ea36c-7923-42ba-8b02-4fa3e74adc2a",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "e2e7aaab-0617-4b82-84ca-3b245af9c195",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "6116e894-1a2b-4422-84c0-671bb01f646d",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "799cd8b3-9bea-4b28-b1af-d510018720ba",
+      "88c4a225-77be-4760-aa8a-5234613862b7",
+      "5d3a7a70-13be-4d89-bf65-545593f10074"
+     ],
+     "recomputed_from_rows": true
+    }
+   ]
+  },
+  {
+   "sentence_id": "S16-1",
+   "classification": "OBSERVED",
+   "scene": 16,
+   "from": 155.721,
+   "to": 162.341,
+   "frames": [
+    4672,
+    4870
+   ],
+   "events_on_screen": [
+    112092,
+    112297
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": "seed_set",
+   "cited_from_other_worlds": [],
+   "datasets": [
+    {
+     "dataset": "study",
+     "file": "artifacts/evidence/EP002-EXPERIMENT/experiment_results.json",
+     "sha256": "4fbb39ad744c5d840fcc418578787cc9ef3bdfd00189e5bc210adf0001c500ce",
+     "path": "worked out from the rows",
+     "value": 36,
+     "unit": "runs",
+     "measure": "runs in which all residents have the same rule",
+     "policy": "0.3.0-vs1",
+     "against": "0.3.0-vs1+water-crowd-v1",
+     "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212
+     ],
+     "run_ids": [
+      "e6e05880-0a40-4bac-ae7d-f2056105162b",
+      "b483f69e-0138-4954-8934-f149aa67c09a",
+      "fe49a7e3-4d01-485b-b635-114542eb8ff0",
+      "d13b4f17-e5a9-4a10-b60f-8e5aaf3f96f3",
+      "5ebbc0ed-a812-4cfd-8b0f-587d8cc3320c",
+      "3294681e-3521-41a8-bb2f-6732179cfc2b",
+      "284ecf7d-8e4c-4998-a7b7-b4e49621c168",
+      "d783b949-c097-4ddc-b250-d8bda94e7392",
+      "d6a6e4d2-dd82-467d-8c8b-8f364b1858cb",
+      "546fde8f-595d-4c31-b99b-cbef66d3f154",
+      "f7f346e4-8868-4278-9093-9ca2c9ba8066",
+      "b7429a31-4a18-4271-bfe1-cb6918c5ac5a",
+      "dc6e5945-8591-4f48-8e88-59abfc14f4fb",
+      "3e8f34af-9ad5-4ef7-af0a-880fb3d87c23",
+      "36474aaa-afdd-446c-8f56-98d517e088ab",
+      "c8931df0-4516-418e-ad99-7e6c0cf90768",
+      "beaa2050-1ba2-4825-9f27-23d8d171c698",
+      "1029440e-7f09-48ac-9f18-338b7ec48d7a",
+      "841e8c03-5369-4c4a-b1c7-ad10bb808418",
+      "a79bb42f-5c4e-4072-a30f-8e9d473d747a",
+      "5f1c924f-3f43-4c81-b4a8-bb4ba7005d75",
+      "08a5ca16-00c8-45ea-a0e9-227fa49ae4bd",
+      "366ea36c-7923-42ba-8b02-4fa3e74adc2a",
+      "9b6bef47-db43-4426-a8d1-cc2fc9c8a9f1",
+      "b797c462-474a-4d24-b5fd-9c38f51971e2",
+      "e2e7aaab-0617-4b82-84ca-3b245af9c195",
+      "099f5b2f-9ee8-446b-a5c9-819113377232",
+      "556fcd02-abcc-4a70-9f7f-eab4c8d4d4c8",
+      "6116e894-1a2b-4422-84c0-671bb01f646d",
+      "6dbbcbd2-a164-4d44-a1ff-cc06aa0c7fa3",
+      "b1bedea0-379a-4ea3-8b6b-d4b50ca9e3d7",
+      "799cd8b3-9bea-4b28-b1af-d510018720ba",
+      "5a8bd5a6-c772-4e80-8406-5d455d0a3551",
+      "07aacce2-eab8-46db-a8ed-b3050da942be",
+      "5d3a7a70-13be-4d89-bf65-545593f10074",
+      "88c4a225-77be-4760-aa8a-5234613862b7"
+     ],
+     "recomputed_from_rows": true
+    }
+   ]
+  },
+  {
+   "sentence_id": "S16-2",
+   "classification": "QUESTION",
+   "scene": 16,
+   "from": 162.341,
+   "to": 167.307,
+   "frames": [
+    4870,
+    5019
+   ],
+   "events_on_screen": [
+    112092,
+    112404
+   ],
+   "cited_shown_in_scene": [],
+   "cited_from_other_scenes_or_not_shown": [],
+   "world": "b",
+   "scope": null,
+   "cited_from_other_worlds": [],
+   "datasets": []
+  }
+ ]
+}

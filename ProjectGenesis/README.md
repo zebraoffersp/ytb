@@ -11,9 +11,9 @@ Version 1.0 | 2026-12-30 | Windows-first | EP001 has narration and a finished vi
 | EP002, thí nghiệm cách chọn suối (ADR 0013, VS4.2) | đã chạy đủ 38 run, giả thuyết được hỗ trợ; báo cáo ở `artifacts/evidence/EP002-EXPERIMENT/experiment_report.md` |
 | EP002, brief biên tập (VS4.3) | đã duyệt: `production/episodes/EP002-one-rule/episode_brief.md` |
 | Pipeline cho nhiều thế giới trong một tập (ADR 0015) | bước 1 và 2 đã làm (VS4.4, VS4.5): nhiều thế giới, biểu đồ thí nghiệm, hồ sơ biên tập. Split-screen không làm |
-| EP002, kịch bản ứng viên và video xem trước (VS4.5 đến VS4.7) | **chờ người dùng duyệt**, chưa có giọng đọc: mở `production/episodes/EP002-one-rule/HUMAN_REVIEW.html` |
+| EP002, bản RC2: kịch bản ứng viên và video xem trước (VS4.5 đến VS4.8) | **chờ người dùng duyệt**, chưa có giọng đọc: mở `production/episodes/EP002-one-rule/HUMAN_REVIEW.html` |
 | Xử lý review độc lập | `REVIEW.md` và `REVIEW_RESPONSE.md`; ADR 0016 (khóa thí nghiệm) đã duyệt và đã làm; review độc lập xác nhận P0-2 đã sửa, đã gộp vào main |
-| Skill và hợp đồng agent (V1.1) | 26 skill, kiểm tra bằng `tools/check_skills.py`; báo cáo ở `artifacts/evidence/SKILLS-V1.1/report.md` |
+| Skill và hợp đồng agent (V1.2) | 29 skill, kiểm tra bằng `tools/check_skills.py`; mô hình vận hành Chủ kênh và agent ở `AGENTS.md`; báo cáo V1.1 ở `artifacts/evidence/SKILLS-V1.1/report.md`, V1.2 ở `artifacts/evidence/SKILLS-V1.2/report.md` |
 | M3, Cloud AI, dashboard | chưa bắt đầu |
 
 Trên GitHub, dự án nằm trong thư mục `ProjectGenesis/` của repo `zebraoffersp/ytb`. Sau khi clone, chạy mọi lệnh dưới đây từ thư mục `ytb\ProjectGenesis`.

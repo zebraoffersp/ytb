@@ -1,162 +1,146 @@
 1
-00:00:00,400 --> 00:00:06,540
-Ngày 20, giờ 23. Ở World A,
-cư dân 083 gục: máu đã cạn.
+00:00:00,400 --> 00:00:03,644
+Ở thế giới này, cư dân 083 gục.
 
 2
-00:00:07,607 --> 00:00:13,333
-Ở World B, cùng giờ với
-World A, 083 còn đầy máu.
+00:00:04,710 --> 00:00:09,195
+Ở một thế giới khác, cùng thời điểm,
+chính cư dân ấy hoàn toàn khỏe mạnh.
 
 3
-00:00:13,400 --> 00:00:16,644
-Điều gì xảy ra khi ta đổi
-một luật chọn tài nguyên?
+00:00:09,262 --> 00:00:14,161
+Giữa các thế giới này chỉ có một
+điều khác: cách cư dân tìm nước.
 
 4
-00:00:17,710 --> 00:00:22,609
-Đây là mô phỏng máy tính: một
-hòn đảo, 100 cư dân, 30 ngày.
+00:00:15,228 --> 00:00:20,126
+Đây là mô phỏng máy tính: 100
+cư dân, một hòn đảo, 30 ngày.
 
 5
-00:00:22,676 --> 00:00:28,816
-3 thế giới bắt đầu như nhau và chỉ
-khác một luật: cư dân đi tới suối nào.
+00:00:20,193 --> 00:00:22,195
+3 thế giới bắt đầu giống hệt nhau.
 
 6
-00:00:29,883 --> 00:00:34,782
-Luật của World A: đi tới
-suối gần nhất còn nước.
+00:00:23,262 --> 00:00:28,989
+Luật A: đi tới suối gần nhất
+còn nước, bất kể còn bao nhiêu.
 
 7
-00:00:34,848 --> 00:00:37,678
-Còn bao nhiêu nước không được xét tới.
+00:00:30,055 --> 00:00:34,540
+Luật B tính lượng nước
+còn lại, trừ đi từng bước.
 
 8
-00:00:38,745 --> 00:00:43,644
-Luật của World B: nhiều nước
-nhất, trừ đi số bước để tới.
+00:00:34,607 --> 00:00:39,092
+Vậy là 083 bỏ qua 10 đơn
+vị ở gần, để tới 12 đơn vị.
 
 9
-00:00:43,710 --> 00:00:45,244
-Ở ngày 3, giờ 1,
+00:00:40,159 --> 00:00:44,230
+Luật C cũng làm vậy, và
+còn tính cả đám đông.
 
 10
-00:00:45,311 --> 00:00:52,747
-World A và World B tách ra: ở đây 083
-đi tới suối 12 đơn vị, không phải 10.
+00:00:44,297 --> 00:00:50,437
+Đã có 1 cư dân đang tới suối
+gần, vậy là 083 đi xa hơn.
 
 11
-00:00:53,814 --> 00:00:59,540
-Luật của World C còn trừ thêm khi
-đã có cư dân khác đang tới suối đó.
+00:00:53,303 --> 00:01:00,271
+Ở World A, 083 gục 3 lần. Ở
+World B và World C, chưa lần nào.
 
 12
-00:00:59,607 --> 00:01:05,333
-Cả World B và World C đều dùng thông tin
-trữ lượng mà luật của World A bỏ qua.
+00:01:00,338 --> 00:01:02,340
+Nhưng còn mọi cư dân khác?
 
 13
-00:01:06,400 --> 00:01:14,609
-Trong 30 ngày, 083 gục 3 lần ở World A,
-và chưa lần nào ở World B hay World C.
+00:01:03,407 --> 00:01:10,007
+Giờ là 12 hòn đảo khác. Kết quả ở giữa,
+tức trung vị: 50 cư dân gục với Luật A,
 
 14
-00:01:14,676 --> 00:01:19,161
-Nhưng một cư dân chưa phải là
-kết quả. Còn mọi cư dân khác?
+00:01:10,074 --> 00:01:16,168
+13 với Luật B, 17 với Luật C. Cả hai
+luật mới: ít hơn trên cả 12 hòn đảo.
 
 15
-00:01:20,228 --> 00:01:21,950
-Trên 12 hòn đảo khác,
+00:01:19,834 --> 00:01:21,388
+Trên các hòn đảo này,
 
 16
-00:01:22,017 --> 00:01:27,573
-trung vị số cư dân gục ít nhất một
-lần là 50 với luật của World A,
+00:01:21,455 --> 00:01:26,171
+47 phần trăm số chuyến theo Luật
+A hướng tới một suối gần cạn.
 
 17
-00:01:27,639 --> 00:01:31,747
-13 với luật của World B,
-17 với luật của World C.
+00:01:26,238 --> 00:01:28,871
+Với Luật B, chưa tới một phần trăm.
 
 18
-00:01:31,814 --> 00:01:36,299
-Với cả hai luật mới, ít cư dân
-gục hơn trên cả 12 hòn đảo.
+00:01:31,638 --> 00:01:35,786
+Nhưng cư dân trên các hòn
+đảo này đổi suối giữa đường ở
 
 19
-00:01:37,366 --> 00:01:38,736
-Trên các hòn đảo đó,
+00:01:35,852 --> 00:01:39,847
+39 phần trăm số chuyến theo
+Luật B. Theo Luật A là 5.
 
 20
-00:01:38,802 --> 00:01:44,267
-47 phần trăm số chuyến bắt đầu về phía
-một suối gần cạn với luật của World A,
+00:01:42,914 --> 00:01:48,000
+Ở World A, 083 gục tại suối
+này. Cũng trong giờ đó,
 
 21
-00:01:44,334 --> 00:01:47,644
-và chưa tới một phần trăm
-với luật của World B.
+00:01:48,067 --> 00:01:51,537
+cư dân 060 lấy phần nước cuối cùng.
 
 22
-00:01:47,710 --> 00:01:49,543
-Nhưng với luật của World B,
+00:01:52,603 --> 00:01:55,847
+Ở World B, 083 chưa lần nào gục.
 
 23
-00:01:49,610 --> 00:01:54,678
-cư dân trên các hòn đảo này đổi đích
-giữa đường ở 39 phần trăm số chuyến.
+00:01:55,914 --> 00:01:57,916
+Nhưng 060 thì có.
 
 24
-00:01:55,745 --> 00:01:58,989
-Vậy kết quả chung tốt hơn
-có tốt cho mọi cư dân?
+00:02:00,583 --> 00:02:06,309
+Trên hòn đảo gốc của chúng ta, 51 cư
+dân gục ở World A, và 31 ở World B.
 
 25
-00:01:59,055 --> 00:02:03,540
-World B, ngày 20, giờ 14. Cư dân 060 gục.
+00:02:09,176 --> 00:02:14,019
+Nhưng không hoàn toàn là cùng
+những cư dân. 33 chỉ gục ở World A.
 
 26
-00:02:03,607 --> 00:02:08,092
-Ở World A và World C,
-060 chưa lần nào gục.
+00:02:14,086 --> 00:02:18,626
+13 chỉ gục ở World B. 18 gục ở
+cả hai, 36 không gục ở đâu cả.
 
 27
-00:02:09,159 --> 00:02:15,713
-Trên hòn đảo này, 33 cư dân chỉ gục
-ở World A, và 13 chỉ gục ở World B.
+00:02:18,693 --> 00:02:24,420
+Vậy World B nhìn chung tốt hơn World A,
+nhưng không phải với mọi cư dân.
 
 28
-00:02:15,779 --> 00:02:18,363
-Trên 11 trong 12 hòn đảo khác,
+00:02:25,586 --> 00:02:32,554
+Trên 11 trong 12 hòn đảo khác, cũng có
+cư dân chỉ gục với Luật B. Trung vị: 4.
 
 29
-00:02:18,429 --> 00:02:23,575
-cũng có cư dân chỉ gục với luật
-của World B: trung vị là 4.
-
-30
-00:02:24,641 --> 00:02:28,877
-Trong mỗi run trên các hòn đảo này,
+00:02:35,721 --> 00:02:39,511
+Một giới hạn: trên các hòn đảo này,
 mọi cư dân dùng chung một luật,
 
-31
-00:02:28,943 --> 00:02:32,023
-nên không lựa chọn riêng
+30
+00:02:39,578 --> 00:02:42,275
+nên chưa lựa chọn riêng
 lẻ nào được thử tách ra.
 
-32
-00:02:32,090 --> 00:02:36,662
-Trong mô phỏng này, tổng tốt
-hơn không có nghĩa là tốt hơn
-
-33
-00:02:36,728 --> 00:02:41,540
-cho mọi cư dân: 060 gục ở World B,
-và chưa lần nào ở World A.
-
-34
-00:02:41,607 --> 00:02:46,506
+31
+00:02:42,341 --> 00:02:47,240
 Cư dân sẽ chọn gì nếu không
 ai biết còn bao nhiêu nước?

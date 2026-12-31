@@ -1,0 +1,188 @@
+{
+ "files": {
+  "preview_silent.mp4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "profile": "High",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "30/1",
+     "duration": "169.900000",
+     "nb_read_frames": "5097"
+    }
+   ],
+   "format": {
+    "duration": "169.900000",
+    "size": "132147202",
+    "bit_rate": "6222352",
+    "tags": {
+     "major_brand": "isom",
+     "minor_version": "512",
+     "compatible_brands": "isomiso2avc1mp41"
+    }
+   }
+  },
+  "preview_ambience.mp4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "profile": "High",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "30/1",
+     "duration": "169.900000",
+     "nb_read_frames": "5097"
+    },
+    {
+     "codec_name": "aac",
+     "profile": "LC",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "duration": "169.907000",
+     "nb_read_frames": "7965"
+    }
+   ],
+   "format": {
+    "duration": "169.907000",
+    "size": "136348344",
+    "bit_rate": "6419904",
+    "tags": {
+     "major_brand": "isom",
+     "minor_version": "512",
+     "compatible_brands": "isomiso2avc1mp41"
+    }
+   }
+  }
+ },
+ "picture": {
+  "black": [],
+  "frozen_starts": []
+ },
+ "sound": {
+  "preview_ambience.mp4": {
+   "integrated_lufs": -32.3,
+   "true_peak_dbfs": -15.6,
+   "sample_peak_db": -15.602335,
+   "silent_starts": []
+  }
+ },
+ "ssim_against_lossless_frames": 0.991453,
+ "frames_checked": 5097,
+ "states_checked": 2163,
+ "reading_time": {
+  "note": "Guidance of this project, not a rule of YouTube; changes no result",
+  "items": [
+   {
+    "scene": 4,
+    "kind": "compare",
+    "from": 24.13,
+    "complete_at": 26.28,
+    "to": 29.66,
+    "visible": 5.52,
+    "fully_visible": 3.38,
+    "for_reading": 2.58,
+    "least": 3.0
+   },
+   {
+    "scene": 5,
+    "kind": "score",
+    "from": 30.63,
+    "complete_at": 35.31,
+    "to": 39.76,
+    "visible": 9.12,
+    "fully_visible": 4.45,
+    "for_reading": 3.65,
+    "least": 4.0
+   },
+   {
+    "scene": 6,
+    "kind": "score",
+    "from": 40.37,
+    "complete_at": 48.82,
+    "to": 52.9,
+    "visible": 12.54,
+    "fully_visible": 4.08,
+    "for_reading": 3.28,
+    "least": 4.0
+   },
+   {
+    "scene": 8,
+    "kind": "medians",
+    "from": 63.01,
+    "complete_at": 73.92,
+    "to": 79.43,
+    "visible": 16.43,
+    "fully_visible": 5.52,
+    "for_reading": 4.72,
+    "least": 5.0
+   },
+   {
+    "scene": 9,
+    "kind": "share",
+    "from": 79.43,
+    "complete_at": 87.51,
+    "to": 91.24,
+    "visible": 11.8,
+    "fully_visible": 3.72,
+    "for_reading": 2.92,
+    "least": 3.0
+   },
+   {
+    "scene": 10,
+    "kind": "share",
+    "from": 91.24,
+    "complete_at": 99.28,
+    "to": 102.51,
+    "visible": 11.28,
+    "fully_visible": 3.23,
+    "for_reading": 2.43,
+    "least": 3.0
+   },
+   {
+    "scene": 13,
+    "kind": "totals",
+    "from": 120.18,
+    "complete_at": 125.61,
+    "to": 128.78,
+    "visible": 8.59,
+    "fully_visible": 3.16,
+    "for_reading": 2.36,
+    "least": 3.0
+   },
+   {
+    "scene": 14,
+    "kind": "table",
+    "from": 128.78,
+    "complete_at": 137.88,
+    "to": 145.19,
+    "visible": 16.41,
+    "fully_visible": 7.31,
+    "for_reading": 6.51,
+    "least": 6.0
+   },
+   {
+    "scene": 15,
+    "kind": "newly",
+    "from": 145.19,
+    "complete_at": 152.12,
+    "to": 155.32,
+    "visible": 10.13,
+    "fully_visible": 3.2,
+    "for_reading": 2.4,
+    "least": 3.0
+   }
+  ],
+  "warnings": []
+ }
+}

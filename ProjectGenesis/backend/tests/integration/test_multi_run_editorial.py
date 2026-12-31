@@ -152,7 +152,9 @@ def test_two_episodes_are_compared_across_kinds_of_brief(brief, board):
     turned = BriefV2.model_validate(brief | {"episode_id": "EP003"})
     again = originality.judge(turned, board, [(entry(BriefV2.model_validate(brief), board, FOLDER), board)])
     assert again["status"] == "EPISODE_REJECTED"  # the same story under a new number
-    assert meaning.claims(board, "npc-083") and branches.spoken_of(board["scenes"][9]["narration"][2]) == {("npc-060", "a"), ("npc-060", "c")}
+    in_three = next(s for b in board["scenes"] for s in b["narration"] if s["en"].startswith("083 collapses"))
+    assert branches.spoken_of(in_three) == {("npc-083", w) for w in "abc"}
+    assert meaning.claims(board, "npc-083") and branches.spoken_of(next(s for b in board["scenes"] for s in b["narration"] if s["en"] == "But 060 does.")) == {("npc-060", "b")}
 
 
 def test_the_new_episode_waits_for_people(series):

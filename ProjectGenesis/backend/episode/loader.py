@@ -317,12 +317,15 @@ def load(path: Path, root: Path = ROOT) -> Episode:
             shot["sounds"] = [(s.kind, names.event(s.event)) for s in scene.sounds]
         if scene.quiet:
             shot["quiet"] = span(scene.quiet)
+        if getattr(scene, "hold", None):
+            shot["hold"] = float(scene.hold)
         return shot | {k: getattr(scene, k) for k in ("light_hour", "fade_out") if getattr(scene, k) is not None}
 
     def write(scene) -> dict:
         names.here = scene.run
         screen, d = text(scene.screen), scene.direction
         return seen(scene) | {
+            **({"hold": float(scene.hold)} if getattr(scene, "hold", None) else {}),
             "title": scene.title, "sentences": [text(s) for s in scene.sentences], "focus": names.event(scene.focus), "visual": d.visual, "camera": d.camera,
             "screen": (screen[0], screen[1], screen[3], *([] if screen[2] == "OBSERVED" else [screen[2]])), **{k: getattr(d, k) for k in ("view", "sound") if getattr(d, k)},
         } | (told(scene) if getattr(d, "purpose", None) else {})  # fmt: skip
@@ -335,7 +338,8 @@ def load(path: Path, root: Path = ROOT) -> Episode:
             quoted.add(chart.dataset)
         need(chart is None or not chart.worlds or set(chart.worlds) <= worlds.keys(), f"{scene.title}: the chart speaks of another world")
         return {"about": {"visualization": d.visualization, "editorial_purpose": d.purpose, "camera_presets": [c.preset for c in scene.camera], "overlays": sorted({o.kind for o in scene.overlays}), "from": hour(scene.time[0][1]), "to": hour(scene.time[-1][1])},
-                **({"chart": {"kind": chart.panel, "dataset": chart.dataset, "policies": chart.policies, "worlds": chart.worlds}} if chart else {})}  # fmt: skip
+                **({"chart": {"kind": chart.panel, "dataset": chart.dataset, "policies": chart.policies, "worlds": chart.worlds, **({"measure": chart.measure} if chart.measure else {}),
+                              **({"event": names.event(chart.event), "other": names.index(chart.other)} if chart.event else {})}} if chart else {})}  # fmt: skip
 
     for scene in manifest.scenes:
         _moments(scene)

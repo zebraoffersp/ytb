@@ -21,7 +21,7 @@ async function main() {
   const replay = async (name: string) => new Replay(await load<Replay["bundle"]>(name));
   const { worlds } = cut;
   const source = worlds
-    ? Object.fromEntries(await Promise.all(Object.entries(worlds).map(async ([key, w]) => [key, { replay: await replay(w.replay), name: `${w.label} · ${w.policy_label}`, label: w.label }] as const)))
+    ? Object.fromEntries(await Promise.all(Object.entries(worlds).map(async ([key, w]) => [key, { replay: await replay(w.replay), name: `${w.label} · ${w.policy_label}`, label: w.label, policy: w.policy_label }] as const)))
     : await replay("replay.json");
   useCast(cut.cast_colours);
   const stage = new Stage(source, cut.width, cut.height, cut.hud);

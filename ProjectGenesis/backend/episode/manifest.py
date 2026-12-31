@@ -516,18 +516,28 @@ class StudyPanel(Span):
     """A chart of figures that were worked out from the experiment, or from two worlds of the episode. `rows`: when each group of values appears."""
 
     kind: Literal["study_panel"]
-    panel: Literal["seeds", "trips", "sides"]
-    dataset: Key | None = Field(None, description="For seeds and trips")
-    policies: list[Annotated[str, StringConstraints(pattern=r"^[A-Z]$")]] | None = Field(None, min_length=2, max_length=3, description="For seeds and trips; each must be the rule of a world of the episode")
-    worlds: list[Key] | None = Field(None, min_length=2, max_length=2, description="For sides")
-    rows: list[Moment] = Field(min_length=2, max_length=3)
+    panel: Literal["seeds", "trips", "sides", "medians", "share", "newly", "totals", "table", "score"] = Field(description="medians, share, newly and table fill the picture and hide the island")
+    dataset: Key | None = Field(None, description="For seeds, trips, medians, share and newly")
+    policies: list[Annotated[str, StringConstraints(pattern=r"^[A-Z]$")]] | None = Field(None, min_length=2, max_length=3, description="With a dataset; each must be the rule of a world of the episode. newly: collapsed under the first, never under the second")
+    worlds: list[Key] | None = Field(None, min_length=2, max_length=2, description="For sides, totals and table")
+    measure: Literal["started_to_little", "changed_before_empty"] | None = Field(None, description="For share")
+    event: Ref | None = Field(None, description="For score: the MOVE whose choice is worked out")
+    other: Ref | None = Field(None, description="For score: the spring that was not chosen")
+    rows: list[Moment] = Field(min_length=2, max_length=4)
 
     @model_validator(mode="after")
     def _shape(self):
-        sides = self.panel == "sides"
-        if sides != (self.worlds is not None) or sides == (self.dataset is not None) or sides == (self.policies is not None):
-            raise ValueError("sides needs two worlds; seeds and trips need a dataset and its policies")
-        if len(self.rows) != (2 if sides or self.panel == "trips" else len(self.policies)):
+        sides, score = self.panel in ("sides", "totals", "table"), self.panel == "score"
+        if sides != (self.worlds is not None) or (sides or score) == (self.dataset is not None) or (sides or score) == (self.policies is not None):
+            raise ValueError("sides, totals and table need two worlds; the charts of an experiment need a dataset and its policies")
+        if (self.panel == "share") != (self.measure is not None) or score != (self.event is not None) or score != (self.other is not None):
+            raise ValueError("measure belongs to share; event and other belong to score")
+        if self.panel == "newly" and len(self.policies) != 2:
+            raise ValueError("newly compares two policies")
+        wanted = {"sides": (2,), "trips": (2,), "totals": (2,), "newly": (2,), "table": (4,), "score": (3, 4)}.get(self.panel) or (len(self.policies),)
+        if self.panel == "medians":
+            wanted = (len(self.policies) + 1,)
+        if len(self.rows) not in wanted:
             raise ValueError(f"{self.panel}: needs a moment for every group of values")
         return self
 
@@ -551,6 +561,7 @@ class SceneV2(Scene):
     overlays: list[OverlayV2] = Field(default_factory=list)
 
     follow: NpcId | None = Field(None, description="Resident followed in this scene; without it the hero of the episode")
+    hold: Annotated[Number, Field(ge=0, le=6)] | None = Field(None, description="Seconds the picture stays after the speech, so that a chart can be read")
     sentences: list[TemplateV2] = Field(min_length=1, max_length=8)
     screen: TemplateV2
 
@@ -580,7 +591,7 @@ class ManifestV2(Manifest):
     runs: dict[Key, StoredWorld] = Field(min_length=1, max_length=4)
     events: dict[Key, NamedEventV2]
     hud: Literal["contextual"]
-    scenes: list[SceneV2] = Field(min_length=3, max_length=12)
+    scenes: list[SceneV2] = Field(min_length=3, max_length=16)
     datasets: dict[Key, Dataset] = Field(default_factory=dict)
     thumbnail_candidates: list[Thumbnail] = Field(default_factory=list, max_length=4, description="Other pictures the user may choose; each is drawn and compared with the database like the first")
     words_not_to_use: list[Text] = Field(default_factory=list, description="In addition to those that are never allowed")
@@ -597,6 +608,10 @@ class ManifestV2(Manifest):
             raise ValueError("more than 120 seconds need the approval of the user")
         if unknown := {t.run for t in self.thumbnail_candidates} - self.runs.keys():
             raise ValueError(f"thumbnail candidates show {sorted(unknown)}, which is not a run")
+        for scene in self.scenes:
+            kinds = {o.kind for o in scene.overlays}
+            if any(o.kind == "study_panel" and o.dataset for o in scene.overlays) and kinds & {"heatmap", "collapse_map", "trail", "goal_line"}:
+                raise ValueError(f"{scene.title}: figures of many islands are not shown over the map data of one world")
         worlds = list(self.runs.values())
         for name in ("run_id", "database", "label"):
             if len({getattr(w, name) for w in worlds}) != len(worlds):

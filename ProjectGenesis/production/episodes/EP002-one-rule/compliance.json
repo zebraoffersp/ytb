@@ -1,6 +1,6 @@
 {
  "episode_id": "EP002",
- "checked_on": "2026-12-30",
+ "checked_on": "2026-12-31",
  "checks": {
   "inauthentic_content": {
    "result": "REVIEW_REQUIRED",
@@ -47,7 +47,7 @@
   },
   "title_and_thumbnail_accuracy": {
    "result": "PASS",
-   "basis": "060 has zero health at the moment of the thumbnail, compared with the database when it is drawn. 13 residents collapse only in World B, so not every islander was better off. Neither text says that a language model controls residents or that somebody was rescued.",
+   "basis": "060 has zero health at the moment of the thumbnail, compared with the database when it is drawn. 13 residents collapse only in World B, so not every islander was better off. The alternative title says People for simulated residents; the first line of the description has to name the simulation. No text says that a language model controls residents or that somebody was rescued.",
    "sources": [
     "https://support.google.com/youtube/answer/2801973",
     "https://support.google.com/youtube/answer/9229980",
