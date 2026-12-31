@@ -2777,6 +2777,7 @@
   "longer_approved": "APPROVAL VS4.5, section 2: target 150 to 170 seconds, hard limit 180 seconds"
  },
  "voice": {
-  "settings": "spec/voice.ep002.json"
+  "settings": "spec/voice.ep002.json",
+  "recording_sha256": "644187cff7276ce4ac9db41cf32d8bc2099f0e4eb08c24060515c162c46b3803"
  }
 }

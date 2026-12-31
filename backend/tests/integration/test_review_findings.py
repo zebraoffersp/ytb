@@ -222,3 +222,21 @@ def test_time_for_reading_is_never_taken_from_the_pauses():
     scenes = [{"narration": [{"sentence_id": "a"}]}, {"narration": [{"sentence_id": "b"}]}]
     assert cutting.pauses(scenes, {"a": 60.0, "b": 60.0}, 180.0 - 4.0) == 1.0
     assert cutting.pauses(scenes, {"a": 90.0, "b": 84.5}, 180.0 - 4.0) < 1.0
+
+
+# --- With the recorded voice, which is faster than planned
+def test_a_fast_voice_takes_no_reading_time_away(cut):
+    spoken = record("artifacts/evidence/EP002-FINAL/production/cut.json")
+    assert spoken["narration"] == "recorded" and spoken["seconds"] < cut["seconds"]
+    before, after = ({(i["scene"], i["kind"]): i["fully_visible"] for i in reading.items(c)} for c in (cut, spoken))
+    assert before.keys() == after.keys() and all(after[k] >= before[k] - 0.02 for k in before)
+    assert reading.warnings(spoken) == []
+
+
+def test_no_cue_outlasts_its_sentence(cut):
+    spoken = record("artifacts/evidence/EP002-FINAL/production/cut.json")
+    ends = {s["sentence_id"]: s["to"] for s in spoken["speech"]}
+    for name in ("subtitles", "subtitles_vi"):
+        cues = spoken[name]
+        assert all(c["to"] <= ends[c["sentence_id"]] + 1e-9 for c in cues)
+        assert all(a["to"] < b["from"] for a, b in zip(cues, cues[1:]))

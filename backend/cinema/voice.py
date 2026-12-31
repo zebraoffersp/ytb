@@ -7,10 +7,12 @@ Usage: python -m cinema.voice --settings <file> --storyboard <file> <one of the 
   --out <folder>  records everything that is not recorded yet, and writes the folder that cinema.produce reads
 
 The settings can name a `script_lock`: then only the storyboard with the locked checksum is accepted.
+They can hold `seeds`, a seed of its own for a sentence that has to be recorded again. The words stay the same, and the characters count against the same budget.
 Original audio and the ledger of all requests live in --store. A sentence that is stored there is never requested again.
 """
 import argparse
 import base64
+import copy
 import hashlib
 import json
 import math
@@ -259,18 +261,28 @@ def identity(settings: dict, text: str) -> str:
     return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
 
 
+def for_sentence(settings: dict, name: str) -> dict:
+    """The settings of one sentence: those of the episode, or with the seed of its new recording."""
+    return settings | {"seed": settings["seeds"][name]} if name in settings.get("seeds", {}) else settings
+
+
 def fetch(texts: dict[str, str], provider: VoiceProvider, settings: dict, store: Path) -> dict[str, dict]:
     """Original audio of every sentence: from the store when it is there, otherwise one request. A failure stops; nothing is retried by itself."""
     with _alone(store):
         ledger, result, previous = Ledger(store / "ledger.jsonl", settings["budget"]), {}, []
-        ledger.check(sum(len(t) for t in texts.values() if not (store / f"{identity(settings, t)}.json").exists()))
+        ledger.check(sum(len(t) for n, t in texts.items() if not (store / f"{identity(for_sentence(settings, n), t)}.json").exists()))
         for name, text in texts.items():
-            key = identity(settings, text)
+            mine = for_sentence(settings, name)
+            key = identity(mine, text)
             note, audio = store / f"{key}.json", store / f"{key}.audio"
             if not note.exists():
                 ledger.check(len(text))
                 ledger.write("request", sentence=name, characters=len(text), identity=key)
-                speech = provider.synthesize(text, [i for t, i in previous if time.time() - t < STITCH_SECONDS])
+                speaker = provider
+                if mine is not settings:
+                    speaker = copy.copy(provider)
+                    speaker.settings = mine
+                speech = speaker.synthesize(text, [i for t, i in previous if time.time() - t < STITCH_SECONDS])
                 audio.write_bytes(speech.audio)
                 write_json(note, {"sentence": name, "text": text, "sha256": sha256(audio), "request_id": speech.request_id, "billed": speech.billed, "starts": speech.starts, "recorded": time.time()})
                 ledger.write("received", sentence=name, identity=key, billed=speech.billed, sha256=sha256(audio))
@@ -350,7 +362,7 @@ def _run(args, settings: dict, texts: dict[str, str]) -> int:
     if chosen is None and settings["voice"] and hasattr(provider, "library_voice"):
         chosen = provider.library_voice(settings["voice"])
     wanted = {n: t for n, t in texts.items() if n.startswith("S01-")} if args.sample else texts
-    missing = sum(len(t) for t in wanted.values() if not (args.store / f"{identity(settings, t)}.json").exists())
+    missing = sum(len(t) for n, t in wanted.items() if not (args.store / f"{identity(for_sentence(settings, n), t)}.json").exists())
     problems = account_blockers(account, chosen, missing, settings["purpose"])
     report = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "account": account, "purpose": settings["purpose"], "voice": chosen, "problems": problems}
     if args.account:
@@ -365,7 +377,7 @@ def _run(args, settings: dict, texts: dict[str, str]) -> int:
         print(f"the sample is already in {out}")
         return 0
     sentences = prepare(originals, args.store, out)
-    write_json(out / "voice.json", {k: settings[k] for k in ("provider", "model", "voice", "style", "voice_settings", "seed", "output_format")} | {
+    write_json(out / "voice.json", {k: settings[k] for k in ("provider", "model", "voice", "style", "voice_settings", "seed", "output_format")} | ({"seeds": settings["seeds"]} if settings.get("seeds") else {}) | {
         "voice_name": chosen["name"], "voice_category": chosen["category"], "licence": report, "characters": sum(map(len, wanted.values())),
         "characters_used_in_total": ledger.characters(), "highest_cost_usd": round(ledger.cost(ledger.characters()), 4), "sentences": sentences})  # fmt: skip
     if args.sample:
