@@ -35,8 +35,11 @@
    "note": ""
   },
   "human_approval": {
-   "result": "PASS",
-   "problems": [],
+   "result": "BLOCKED",
+   "problems": [
+    "final_video: the approval does not refer to the present version",
+    "title_and_thumbnail: the approval does not refer to the present version"
+   ],
    "note": ""
   }
  },
@@ -107,8 +110,8 @@
   "editorial_value": "9f611c1555951d7c2b29abe5c8e81d503c482f0f6bee2c2b9b8255b4a8014a58",
   "script": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
   "storyboard": "fdcd103eef7a3d94662208ebad29945079773fbe9e1ce4f78e7728864846be53",
-  "final_video": "6282c0aa3d71dd510e94ff10c5deb598b8bb89a540455a9b057aadc0f71a97ed",
-  "title_and_thumbnail": "bb0ccc1c5d0c671fd2ada5f762349e52addb404c02fcd461ed62c87be2aef5ae",
+  "final_video": "50cf67d2731d7924be772171e60227203368bad768ebc740018da077bd7cbc36",
+  "title_and_thumbnail": "8b00e00c6317024356c14e99f35b266933a182db0d307b748eba972c61c0a173",
   "rights_and_policy": "6afccc441aaad802b5f93c72ee8f5668704d0025a1ac7aad5bb6903379a7a5af"
  }
 }

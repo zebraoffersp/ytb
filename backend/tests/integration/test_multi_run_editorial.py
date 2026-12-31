@@ -164,7 +164,9 @@ def test_the_new_episode_is_ready_only_with_every_decision_of_people(series):
     # What the user has not decided is named; what is approved holds only for the very files that were approved
     given = read(EPISODE / "review.json", Review)
     wanted = quality["approval_checksums"]
-    open_points = [n for n in APPROVALS if given.approvals[n].decision is None]
+    undecided = [n for n in APPROVALS if given.approvals[n].decision is None]
+    # An approval of an earlier file does not carry over to a file drawn again
+    open_points = [n for n in APPROVALS if n in undecided or given.approvals[n].sha256 != wanted[n]]
     assert [p.split(":")[0] for p in gates["human_approval"]["problems"]] == open_points
     assert gates["human_approval"]["result"] == ("BLOCKED" if open_points else "PASS")
     # An approved video is not enough: without all seven scores of a person the episode is not ready
@@ -174,4 +176,4 @@ def test_the_new_episode_is_ready_only_with_every_decision_of_people(series):
     assert (quality["overall"] == "PASS") == (enough and all(g["result"] == "PASS" for g in gates.values())) == (quality["status"] == "READY_FOR_THE_USER_TO_PUBLISH")
     assert len(approvals(Review.model_validate(given.model_dump() | {"approvals": {}}), wanted)["problems"]) == len(APPROVALS) == 8
     changed = approvals(given, {n: "0" * 64 for n in APPROVALS})["problems"]
-    assert len(changed) == 8 and sum("does not refer to the present version" in p for p in changed) == 8 - len(open_points)
+    assert len(changed) == 8 and sum("does not refer to the present version" in p for p in changed) == 8 - len(undecided)

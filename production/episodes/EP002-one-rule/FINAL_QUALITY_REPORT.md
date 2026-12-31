@@ -1,10 +1,24 @@
-# EP002 bản cuối: báo cáo chất lượng
-Ngày 2026-12-31, nhánh `vs4.5`. Người làm và người tự kiểm tra là Claude. **Người dùng đã xem, nghe và duyệt bản cuối ngày 2026-12-31**, cùng kịch bản, tiêu đề, thumbnail 1 và ba mục chính sách. Còn thiếu điểm bảy tiêu chí.
+# EP002 bản cuối, Visual Identity V2: báo cáo chất lượng
+Ngày 2026-12-31, nhánh `vs4.5`. Người làm và người tự kiểm tra là Claude. Người dùng đã duyệt bản hình cũ ngày 2026-12-31. **Bản này vẽ lại toàn bộ hình theo Visual Identity V2 và chưa được duyệt.** Kịch bản, tiêu đề và ba mục chính sách vẫn giữ duyệt cũ. Còn thiếu điểm bảy tiêu chí.
 
 ## Chín kiểm tra kỹ thuật
-Render exact, hai lượt đầy đủ, 43 phút: **9 PASS, 0 BLOCKED, 0 FAIL.** 4.944 khung hình được so với database. Lượt thứ hai cho cùng mã ảnh ở mọi khung.
+Render exact, hai lượt đầy đủ, 57 phút: **9 PASS, 0 BLOCKED, 0 FAIL.** 4.944 khung hình được so với database. Lượt thứ hai cho cùng mã ảnh ở mọi khung.
 
-Thumbnail render lại lệch file đã duyệt 16 trên 921.600 điểm ảnh, mỗi điểm một mức màu. File người dùng đã duyệt được giữ nguyên.
+Bản dựng (`cut.json`) giống hệt bản hình cũ, nên thời điểm của mọi câu, cảnh và biểu đồ không đổi. Hai thumbnail được vẽ lại, cùng chủ thể, giờ và chữ.
+
+## Kiểm tra hình bằng mắt
+Đã xem ảnh tĩnh qua tám vòng sửa, một bản nháp trọn phim và khung hình của file cuối. Những gì đã sửa sau khi xem:
+
+| Thấy gì | Đã sửa |
+|---|---|
+| Đường bờ có vệt nhọn ở góc | Tự tính đường bờ thay cho nét viền có sẵn |
+| Vòng sáng của nhân vật bị luống ruộng che | Đưa vòng sáng lên trên mặt ruộng |
+| Gợn nước phủ lên người 083 | Đưa gợn nước xuống lớp mặt đất |
+| 060 chìm vào ruộng ở thumbnail 1 | Đổi ánh sáng và tập trung sáng vào 060 |
+| Đốm ăn uống ở thumbnail gây hiểu sai | Thumbnail không hiện dấu hành động |
+| Túi đeo của cư dân không có trong dữ liệu | Bỏ |
+
+`verify.py` có thêm một phép so: mỗi dấu GATHER, DRINK hay EAT trên hình phải có đúng sự kiện đó trong database.
 
 ## Âm thanh
 | | |
@@ -13,12 +27,13 @@ Thumbnail render lại lệch file đã duyệt 16 trên 921.600 điểm ảnh, 
 | Âm lượng | −16,6 LUFS, đỉnh −2,2 dBFS |
 | Đã dùng | 2.245 trên 5.000 ký tự; 0,2245 trên 0,50 USD |
 
-Máy đo được âm lượng, cắt tiếng và độ khớp phụ đề. Phát âm, nhịp và cảm xúc do người dùng nghe và chấp nhận.
+Máy đo được âm lượng, cắt tiếng và độ khớp phụ đề. Bản thu là bản người dùng đã nghe và chấp nhận; không gọi lại nhà cung cấp giọng đọc.
 
 ## Cổng biên tập
 | Cổng | Kết quả | Còn thiếu |
 |---|---|---|
-| Cả bảy cổng, gồm chính sách và phê duyệt | PASS | |
+| Sáu cổng, gồm chính sách | PASS | |
+| Phê duyệt của người | BLOCKED | Video mới, thumbnail 1 mới |
 | Điểm của người | BLOCKED | Bảy điểm của người dùng |
 
 Tổng điểm cần ít nhất 85 trên 100 thì cổng mới báo sẵn sàng đăng.
@@ -45,8 +60,8 @@ Mức tối thiểu là hướng dẫn của dự án, so với cột "Hiện đ
 ## Hồi quy
 | Kiểm tra | Kết quả |
 |---|---|
-| Backend | 742/742, sáu phần song song |
-| Playwright | 14/14 |
+| Backend | 743/743, sáu phần song song |
+| Playwright | 15/15 |
 | Frontend build | PASS |
 | Package, 29 skill, archive 142 file và 38 database | PASS |
 | 772 checksum cũ, gồm EP001, và 149 checksum thí nghiệm | Không đổi |
@@ -55,12 +70,14 @@ Mức tối thiểu là hướng dẫn của dự án, so với cột "Hiện đ
 ## Video
 | File trong `review/` | Cỡ | SHA-256 |
 |---|---|---|
-| `EP002_final_1080p.mp4` | 129,5 MB | `6282c0aa3d71dd510e94ff10c5deb598b8bb89a540455a9b057aadc0f71a97ed` |
-| `EP002_final_review_720p.mp4` | 18,8 MB | `d71bc023ba432135a4e89a95a627cfb7cc3b46ed7e242c802c4d97c55d416db9` |
+| `EP002_final_1080p.mp4` | 158,9 MB | `50cf67d2731d7924be772171e60227203368bad768ebc740018da077bd7cbc36` |
+| `EP002_final_review_720p.mp4` | 18,8 MB | `a2e3855157ea5b890e04a3cee3df06ca46e167f41b067ba2fcc493af94d2aede` |
 
-Hai file chỉ nằm trên máy của người dùng. Bản ghi render: `artifacts/evidence/EP002-FINAL/production/`.
+Hai file chỉ nằm trên máy của người dùng. Bản ghi render: `artifacts/evidence/EP002-DIORAMA/production/`. Bản hình cũ: `artifacts/evidence/EP002-FINAL/`.
 
 ## Điểm yếu đã biết
+- Chỉ có hai thumbnail; EP001 giữ hình cũ nên khác EP002.
+- Địa hình rút thăm từng ô, nên không có vùng rừng hay đồng lớn.
 - "But what about everyone else?" ở 0:55 chỉ dài 1,4 giây, dù đã thu 13 lần.
 - Bảy con số trong khoảng 40 giây ở cảnh 8 đến 10; năm biểu đồ cùng một kiểu nền.
 - Chưa có người xem nào ngoài người dùng.

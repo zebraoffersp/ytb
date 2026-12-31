@@ -12,7 +12,7 @@ from pathlib import Path
 
 STATUS = {"pending": "CHỜ BẠN"}  # only the user answers; review.json holds the approvals
 COLOUR = {"PASS": "ok", "FAIL": "bad", "BLOCKED": "wait", "REVIEW_REQUIRED": "wait"}
-STYLE = """
+STYLE = """code{overflow-wrap:anywhere}
 :root{color-scheme:light dark;--bg:#f6f7f8;--card:#fff;--ink:#17212b;--soft:#5a6873;--line:#d8dee3;--ok:#1d7a4f;--bad:#b3261e;--wait:#8a5a00;--accent:#1f5f9e}
 @media(prefers-color-scheme:dark){:root{--bg:#0f151b;--card:#18212a;--ink:#eef2f5;--soft:#a9b6c0;--line:#2d3a46;--ok:#5fd09a;--bad:#ff9a90;--wait:#f0c264;--accent:#86bdf5}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
@@ -104,6 +104,8 @@ def page(folder: Path, video: str, cut: dict, costs: str) -> str:
     spoken = cut["narration"] == "recorded"
     given = {k: a.get("decision") for k, a in read("review.json")["approvals"].items()}
     yes = lambda k: given.get(k) == "approved"  # noqa: E731
+    stale = any(p.startswith("title_and_thumbnail:") for p in quality["hard_gates"]["human_approval"]["problems"])
+    picked = "Tiêu đề và thumbnail: bạn đã chọn số 1" + ("; hình vẽ lại đang chờ bạn duyệt" if stale else "")
     state = "Bản cuối, có giọng đọc tổng hợp." if spoken else "Bản xem trước chưa có giọng đọc."
     heard = "Trong video có giọng đọc, tiếng sóng, gió và tiếng cỏ." if spoken else "Trong video hiện chỉ có tiếng sóng, gió và tiếng cỏ."
     return f"""<!DOCTYPE html>
@@ -116,7 +118,7 @@ def page(folder: Path, video: str, cut: dict, costs: str) -> str:
 <h2 id="decide">Việc cần bạn quyết định</h2><ol class="ask">{ask}</ol>{told}
 <h3>Vấn đề còn lại</h3><ul>{issues}</ul><h3>Chi phí</h3><p>{esc(costs)}</p>
 <h2 id="script">{"Kịch bản đã khóa" if yes("script") else "Kịch bản ứng viên"}</h2><p>Lời đọc là tiếng Anh. Bấm vào thời điểm để xem đúng cảnh. {"Bạn đã duyệt kịch bản này." if yes("script") else "Kịch bản chưa được ai duyệt."}</p><div class="scroll"><table><tr><th>Lúc</th><th>Tiếng Anh</th><th>Tiếng Việt</th></tr>{script}</table></div>
-<h2 id="pick">{"Tiêu đề và thumbnail: bạn đã chọn số 1" if yes("title_and_thumbnail") else "Tiêu đề và thumbnail ứng viên"}</h2><div class="thumbs">{thumbs}</div><h3>Tiêu đề</h3><div class="scroll"><table><tr><th>#</th><th>Tiêu đề</th><th>Nhận xét</th></tr>{titles}</table></div>
+<h2 id="pick">{picked if yes("title_and_thumbnail") else "Tiêu đề và thumbnail ứng viên"}</h2><div class="thumbs">{thumbs}</div><h3>Tiêu đề</h3><div class="scroll"><table><tr><th>#</th><th>Tiêu đề</th><th>Nhận xét</th></tr>{titles}</table></div>
 <h2 id="proof">Bằng chứng của từng câu</h2><p>OBSERVED: thấy trực tiếp trong run đã lưu hoặc đếm từ đó. INFERRED: suy ra từ luật đã ghi. QUESTION: câu hỏi, không khẳng định gì.</p><div class="scroll"><table><tr><th>Câu</th><th>Lời đọc</th><th>Loại</th><th>Nguồn</th></tr>{proof}</table></div>
 <h2 id="gates">Kết quả kiểm tra</h2><p>BLOCKED là chưa đủ điều kiện, không phải đạt. Điểm số không thay được cổng nào.</p>
 <h3>Cổng biên tập</h3><div class="scroll"><table><tr><th>Cổng</th><th>Kết quả</th><th>Còn lại</th></tr>{gates}</table></div>

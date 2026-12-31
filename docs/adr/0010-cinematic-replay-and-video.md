@@ -46,6 +46,10 @@ VS2 produced a proven script and storyboard. The user now wants a first complete
     drop-outs, place of every sentence and distance to the ambience. Tone, pronunciation and feeling need a human listener and are reported
     as pending, never as passed.
 15. **Title.** No pronoun with a gender: the simulation stores none.
+16. **Visual Identity V2** (user, 2026-12-31; replaces the drawing style of item 7 for videos made from then on). One continuous meadow with rounded
+    floors instead of tiles with edges, soft shore, layered cliffs, one direction of light. Residents outside the cast wear neutral cloth, so
+    the cast stands out. Dust, ripples, drops and motes are shown only for a stored MOVE, GATHER, DRINK or EAT; `verify.py` compares every
+    sign of GATHER, DRINK and EAT with the database. Stock levels, `level` and all rules above are unchanged. EP001 stays as it was rendered.
 
 ## Options not taken
 - Another engine (Godot, Unity, Three.js): no need shown.
