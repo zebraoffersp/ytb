@@ -3,11 +3,11 @@ Chỉ đánh dấu mục người dùng đã quyết định hoặc bản ghi ch
 
 - [x] Đọc và duyệt kịch bản tiếng Anh (`script_en.md`): người dùng duyệt 2026-12-31
 - [x] Duyệt ngân sách giọng đọc, thu giọng, render lại với giọng thật
-- [ ] Xem và nghe hết video hình mới (bản hình cũ: người dùng đã duyệt 2026-12-31)
+- [x] Xem và nghe hết video hình mới: người dùng, 2027-01-01
 - [ ] Xem hết video trên điện thoại, cả màn hình dọc và ngang
 - [ ] Đọc hết phụ đề tiếng Việt
 - [x] Chọn một tiêu đề và một thumbnail: cặp 1
-- [ ] Duyệt hình mới của thumbnail 1
+- [x] Duyệt hình mới của thumbnail 1: người dùng, 2027-01-01
 - [ ] Chọn trong YouTube Studio mục "altered or synthetic content"
 - [ ] Đọc lại chính sách YouTube nếu lần đọc 2026-12-30 đã quá 30 ngày
 - [ ] Quyết định EP001 có được đăng trước không; tập này xem độc lập được, nhưng World A là thế giới của EP001

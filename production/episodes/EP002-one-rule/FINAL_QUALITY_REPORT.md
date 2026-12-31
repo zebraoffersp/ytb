@@ -1,5 +1,5 @@
 # EP002 bản cuối, Visual Identity V2: báo cáo chất lượng
-Ngày 2026-12-31, nhánh `vs4.5`. Người làm và người tự kiểm tra là Claude. Người dùng đã duyệt bản hình cũ ngày 2026-12-31. **Bản này vẽ lại toàn bộ hình theo Visual Identity V2 và chưa được duyệt.** Kịch bản, tiêu đề và ba mục chính sách vẫn giữ duyệt cũ. Còn thiếu điểm bảy tiêu chí.
+Ngày 2026-12-31, nhánh `vs4.5`. Người làm và người tự kiểm tra là Claude. Người dùng đã duyệt bản hình cũ ngày 2026-12-31. **Bản này vẽ lại toàn bộ hình theo Visual Identity V2; người dùng đã xem, nghe và duyệt ngày 2027-01-01**, cùng thumbnail 1 mới và ba mục chính sách. Còn thiếu điểm bảy tiêu chí.
 
 ## Chín kiểm tra kỹ thuật
 Render exact, hai lượt đầy đủ, 57 phút: **9 PASS, 0 BLOCKED, 0 FAIL.** 4.944 khung hình được so với database. Lượt thứ hai cho cùng mã ảnh ở mọi khung.
@@ -32,8 +32,7 @@ Máy đo được âm lượng, cắt tiếng và độ khớp phụ đề. Bả
 ## Cổng biên tập
 | Cổng | Kết quả | Còn thiếu |
 |---|---|---|
-| Sáu cổng, gồm chính sách | PASS | |
-| Phê duyệt của người | BLOCKED | Video mới, thumbnail 1 mới |
+| Cả bảy cổng, gồm chính sách và phê duyệt | PASS | |
 | Điểm của người | BLOCKED | Bảy điểm của người dùng |
 
 Tổng điểm cần ít nhất 85 trên 100 thì cổng mới báo sẵn sàng đăng.

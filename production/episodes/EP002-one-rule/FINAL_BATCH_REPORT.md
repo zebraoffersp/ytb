@@ -1,11 +1,11 @@
 # EP002 bản cuối, Visual Identity V2: tóm tắt cho Chủ kênh
-Ngày 2026-12-31, nhánh `vs4.5`. **Video đã vẽ lại hoàn toàn và chờ bạn duyệt.** Mở `HUMAN_REVIEW.html` để xem video và mọi quyết định ở một chỗ.
+Ngày 2026-12-31, nhánh `vs4.5`. **Video hình mới đã được duyệt ngày 2027-01-01; cổng biên tập còn chờ điểm của bạn.** Mở `HUMAN_REVIEW.html` để xem video và mọi quyết định ở một chỗ.
 
 | Phần | Kết quả |
 |---|---|
 | Video | 164,8 giây, cùng lời kể, cùng giọng Darian, cùng nhịp phim |
 | Chín kiểm tra kỹ thuật | 9 PASS, hai lượt render exact giống hệt |
-| Cổng biên tập | Còn chờ bạn: video mới, thumbnail mới, bảy điểm |
+| Cổng biên tập | 7/7 PASS; điểm của người chưa có |
 | Hồi quy | Backend 743/743, Playwright 15/15, package, 29 skill và archive PASS |
 | Chi phí đợt này | 0 USD |
 
@@ -19,8 +19,6 @@ Ngày 2026-12-31, nhánh `vs4.5`. **Video đã vẽ lại hoàn toàn và chờ 
 Kịch bản, storyboard, bản thu, engine, 38 run và hồ sơ EP001. Bản hình cũ vẫn còn trên máy, ở `artifacts/ep002/final/`.
 
 ## Còn chờ bạn
-1. Duyệt video mới và thumbnail 1 mới. Duyệt cũ gắn với file cũ nên không tự chuyển sang.
-2. Điểm bảy tiêu chí, tổng từ 85 trên 100.
-3. Cho phép gộp vào `main`.
+Điểm bảy tiêu chí. Có điểm, tổng từ 85 trên 100, thì cổng báo sẵn sàng đăng và nhánh được gộp vào `main`, như bạn đã cho phép.
 
 Chi tiết: `FINAL_QUALITY_REPORT.md`.

@@ -5,14 +5,16 @@
    "question": "**Video vẽ lại theo Visual Identity V2:** duyệt bản này thay cho bản bạn đã duyệt?",
    "recommendation": "xem hết một lần trên máy tính, một lần trên điện thoại. Lời kể, giọng, nhịp phim và số liệu không đổi; chỉ hình đổi. Nếu bạn duyệt, ba mục chính sách bạn đã chấp nhận vẫn giữ.",
    "cost": "0 USD",
-   "status": "pending"
+   "status": "answered",
+   "answer": "Duyệt, đã xem và nghe. Ba mục chính sách vẫn được chấp nhận; tự chọn khai báo khi đăng. (2027-01-01)"
   },
   {
    "id": "thumbnail_v2",
    "question": "**Thumbnail 1 (NOT EVERYONE) vẽ lại:** duyệt hình mới?",
    "recommendation": "duyệt; vẫn là 060 nằm trên ruộng, cùng giờ, cùng chữ.",
    "cost": "0 USD",
-   "status": "pending"
+   "status": "answered",
+   "answer": "Duyệt. (2027-01-01)"
   },
   {
    "id": "scores",
@@ -26,14 +28,16 @@
    "question": "**Gộp nhánh vs4.5 vào main:** cho phép với bản hình mới?",
    "recommendation": "sau khi bạn duyệt video mới và cho điểm. Lần cho phép trước là cho bản hình cũ.",
    "cost": "0 USD",
-   "status": "pending"
+   "status": "answered",
+   "answer": "Cho phép, sau khi có điểm và cổng biên tập báo sẵn sàng đăng. (2027-01-01)"
   },
   {
    "id": "ep003",
    "question": "**Đề xuất cho EP003:** tên cư dân theo phương án A (màu + số) hay B (tên ngắn)? Có làm bản đồ `island-biomes-v2` và lối mòn từ dữ liệu không?",
    "recommendation": "B, có, có. Chi tiết: `docs/proposals/EP003_VISUAL_AND_NAMING_PROPOSAL.md`. Không ảnh hưởng EP002.",
    "cost": "0 USD ở bước đề xuất",
-   "status": "pending"
+   "status": "answered",
+   "answer": "Tên theo phương án B; làm lối mòn trước; soạn ADR đề xuất cho island-biomes-v2. Chưa viết code trong đợt này. (2027-01-01)"
   },
   {
    "id": "script",
